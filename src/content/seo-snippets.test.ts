@@ -215,6 +215,10 @@ describe("Nov 30 search snippets", () => {
     expect(description).toContain(priceText("[[min]]", SNAPSHOT_GUIDE));
     expect(description).toContain(priceText("[[load:4]]", SNAPSHOT_GUIDE));
     expect(description).toContain(priceText("[[load:8]]", SNAPSHOT_GUIDE));
+    expect(description).toContain("full 14-yard trailer");
+    expect(description).toContain("half trailer (about 7 cubic yards)");
+    expect(description.toLowerCase()).not.toContain("half-full basement");
+    expect(description.toLowerCase()).not.toContain("half full");
     expect(description).not.toContain("[[");
 
     const curly = stored.replace("'", "\u2019");
@@ -231,13 +235,17 @@ describe("Nov 30 search snippets", () => {
     );
     expect(
       html.startsWith(
-        `<h1 id="base">${override!.title}</h1><p>A typical basement cleanout runs from `,
+        `<h1 id="base">${override!.title}</h1><p>Average basement cleanout cost runs from `,
       ),
     ).toBe(true);
     expect(html).toContain(
-      `from ${priceText("[[min]]", SNAPSHOT_GUIDE)} for a small load to ${priceText("[[load:8]]", SNAPSHOT_GUIDE)} for a full trailer`,
+      `from ${priceText("[[min]]", SNAPSHOT_GUIDE)} for a small load to ${priceText("[[load:8]]", SNAPSHOT_GUIDE)} for a full 14-yard trailer`,
     );
-    expect(html).toContain(`is ${priceText("[[load:4]]", SNAPSHOT_GUIDE)}`);
+    expect(html).toContain(
+      `a half trailer (about 7 cubic yards) is ${priceText("[[load:4]]", SNAPSHOT_GUIDE)}`,
+    );
+    expect(html.toLowerCase()).not.toContain("half-full basement");
+    expect(html.toLowerCase()).not.toContain("half full");
     expect(html).toContain(
       "<p>Most basement cleanouts cost somewhere between a few hundred dollars and a couple thousand.</p>",
     );

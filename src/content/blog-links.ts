@@ -126,7 +126,7 @@ export const BLOG_HEAD_OVERRIDES: Record<
   "basement-cleanout-cost": {
     title: "Average Basement Cleanout Cost: Typical Range",
     description:
-      "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full trailer. A half-full basement of ordinary household items is [[load:4]].",
+      "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full 14-yard trailer; a half trailer (about 7 cubic yards) is [[load:4]].",
     syncHeading: true,
   },
 };
@@ -137,7 +137,7 @@ export const BLOG_HEAD_OVERRIDES: Record<
  */
 export const BLOG_LEADS: Record<string, string> = {
   "basement-cleanout-cost":
-    "A typical basement cleanout runs from [[min]] for a small load to [[load:8]] for a full trailer. A basement about half full of ordinary household items is [[load:4]].",
+    "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full 14-yard trailer; a half trailer (about 7 cubic yards) is [[load:4]].",
 };
 
 function plainHeading(value: string): string {
