@@ -64,6 +64,17 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("$800 for a full trailer");
   });
 
+  it("updates basement load prices without eating the comma after the amount", () => {
+    const out = rewriteEzPriceText(
+      "A garage that’s one quarter full of junk is $275, and a full garage purge might be a half. A packed basement might take a full trailer at $800, or more than one trip.",
+      guide,
+    );
+    expect(out).toContain("is $240, and");
+    expect(out).toContain("full trailer at $840, or");
+    expect(out).not.toContain("$275");
+    expect(out).not.toContain("$800");
+  });
+
   it("leaves national averages, fence math, dump fees, and third-party fees alone", () => {
     const samples = [
       "Junk removal usually costs between about $100 and $800 per job.",

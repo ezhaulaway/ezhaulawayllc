@@ -137,6 +137,8 @@ function duplicates(pages: Meta[], field: "title" | "description"): string[] {
 const CHANGED = [
   "/blog/bed-frame-disposal",
   "/blog/deck-removal-cost",
+  "/blog/do-you-tip-junk-haulers",
+  "/blog/basement-cleanout-cost",
   "/services/hot-tub-removal",
   "/service-areas/lone-tree",
   "/service-areas/highlands-ranch",

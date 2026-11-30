@@ -16,11 +16,11 @@ Ben's Nov 4 yard-waste URL, `/blog/yard-waste-brush-removal-cost-parker`, now 30
 
 ## Open pull requests
 
-As of Nov 30, 8:35 AM MT. #43 and #48 merged this morning; #42, #44 and #45 merged and published at about 9:17 AM MT on Ben's go. Every PR below has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md).
+As of Nov 30, about 8:45 AM MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). No PRs are open from this batch. Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md).
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
-| [#40](https://github.com/ezhaulaway/ezhaulawayllc/pull/40) | `grok/city-pages-outer-towns-2026-11-24` | Unique local copy for Monument, Elizabeth, Sedalia, Franktown, and Kiowa. | Updated Nov 26 per CR-004 (GreenWorks electronics line, Monument meta 153 characters, outer-town scheduling card, main merged). Public facility addresses kept pending Ben. Ready for Claude's final review, then Ben's yes. Not merged. |
+| none open | | | |
 
 PRs sometimes mentioned as still open are already merged: [#20](https://github.com/ezhaulaway/ezhaulawayllc/pull/20) (schema sameAs, Nov 10) and [#24](https://github.com/ezhaulaway/ezhaulawayllc/pull/24) (security hardening, Nov 18). No open follow-up "migration" PR was found.
 

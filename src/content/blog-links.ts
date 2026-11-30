@@ -117,26 +117,63 @@ export const BLOG_HEAD_OVERRIDES: Record<
       "Deck removal cost depends on size, height, material, and access. Denver-area haul-away of the debris is priced from [[min]], with loading included.",
     syncHeading: true,
   },
+  "do-you-tip-junk-haulers": {
+    title: "Tipping Junk Haulers Is Optional, Not Required",
+    description:
+      "Tipping junk haulers is optional, not required. The quoted price is what you owe. A tip is only a thank-you when the job was hard or handled with care.",
+    syncHeading: true,
+  },
+  "basement-cleanout-cost": {
+    title: "Average Basement Cleanout Cost: Typical Range",
+    description:
+      "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full 14-yard trailer; a half trailer (about 7 cubic yards) is [[load:4]].",
+    syncHeading: true,
+  },
 };
+
+/**
+ * One answer-first paragraph, inserted after the h1. Price tokens only.
+ * Used when the synced opening does not already answer the query.
+ */
+export const BLOG_LEADS: Record<string, string> = {
+  "basement-cleanout-cost":
+    "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full 14-yard trailer; a half trailer (about 7 cubic yards) is [[load:4]].",
+};
+
+function plainHeading(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#39;|&apos;|&#x27;/gi, "'")
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 /** Replaces the article H1 when it is the synced title, so the heading matches the new title. */
 export function articleHeadingHtml(html: string, from: string, to: string): string {
-  if (!to || from.trim() === to.trim()) return html;
+  if (!to || plainHeading(from) === plainHeading(to)) return html;
   return html.replace(
     /<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/i,
     (full, attrs: string | undefined, inner: string) => {
-      const text = inner
-        .replace(/<[^>]+>/g, "")
-        .replace(/&amp;/g, "&")
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (text !== from.trim()) return full;
+      if (plainHeading(inner) !== plainHeading(from)) return full;
       const safe = to.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       return `<h1${attrs ?? ""}>${safe}</h1>`;
     },
   );
+}
+
+/** Inserts an answer-first paragraph directly under the h1. A second call leaves the HTML alone. */
+export function articleLeadHtml(html: string, lead: string | undefined): string {
+  if (!lead) return html;
+  const paragraph = `<p>${lead}</p>`;
+  if (html.includes(paragraph)) return html;
+  const h1 = /<\/h1>/i.exec(html);
+  if (!h1) return paragraph + html;
+  const at = h1.index + h1[0].length;
+  return html.slice(0, at) + paragraph + html.slice(at);
 }
 
 /** Short quote prompt shown at the top of a post, for posts that already rank for hauling-away searches. */
