@@ -20,7 +20,7 @@ As of Nov 26, 9:15 AM MT, plus the Nov 30 snippet row. #43 and #48 had merged to
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
-| (opened Nov 30) | `grok/snippets-2026-11-30` | Search snippets for the tipping post and basement cleanout cost. No new URLs. December core update: title, meta, and one basement answer sentence only. | Not merged. Waiting on Claude's audit and Ben's yes. |
+| [#50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50) | `grok/snippets-2026-11-30` | Search snippets for the tipping post and basement cleanout cost. No new URLs. December core update: title, meta, and one basement answer sentence only. | Not merged. Waiting on Claude's audit and Ben's yes. |
 | [#40](https://github.com/ezhaulaway/ezhaulawayllc/pull/40) | `grok/city-pages-outer-towns-2026-11-24` | Unique local copy for Monument, Elizabeth, Sedalia, Franktown, and Kiowa. | EZ SEO & Blog to update before merge: GreenWorks wording (CR-002), Monument meta length, two public-facility street addresses, Monument landlord card. See CR-004. |
 | [#42](https://github.com/ezhaulaway/ezhaulawayllc/pull/42) | `claude/indexing-fixes` | Footer links every service and town; pallet page soft-404 rewrite. | Ben said yes. Audit fix applied (per-pallet sentence). Ready. |
 | [#44](https://github.com/ezhaulaway/ezhaulawayllc/pull/44) | `claude/seo-review-2026-11-26` | Docs: reviews, Ben's answers, cross-audit rule, Nov 26 indexing pass. | Audit fixes applied; retargeted to `main`. Ready. |
