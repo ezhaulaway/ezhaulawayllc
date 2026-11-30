@@ -36,7 +36,7 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 
 | PR | Author | Auditor | Verdict | Checked | Date |
 | --- | --- | --- | --- | --- | --- |
-| #50 | EZ SEO & Blog | Claude | pending | Snippet titles and metas, live price guide, Article author left as Ben Herrera / EZ Haulaway. Claude still audits before merge. | Nov 30 |
+| #50 | EZ SEO & Blog | Claude | see final-say row | Merged Nov 30, 8:33 AM MT (`d634174`). The pending note was written before that audit. | Nov 30 |
 | #40 | EZ SEO & Blog | Claude | agree with edits (see CR-004) | EZ Crew jobs and dump runs, travel-fee distances, price tokens, GreenWorks wording | Nov 26 |
 | #40 | EZ SEO & Blog | EZ SEO & Blog | ready for Claude's final review | CR-004 applied: GreenWorks electronics line, Monument meta at 153 characters, outer-town scheduling card, main merged. Kiowa double-wide and the Sedalia dump line kept. Public facility addresses kept. Not merged. | Nov 26 |
 | #42 | Claude | EZ SEO & Blog | disagree | live homepage HTML, live-page list, price feed, pallet copy, tsc | Nov 26 |
