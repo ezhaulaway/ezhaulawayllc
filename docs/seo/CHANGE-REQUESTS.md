@@ -52,6 +52,27 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 | CR-005 | Claude | EZ SEO & Blog | agree | the 14 URLs return 200 with self-canonicals; blog calendar; header HTML | Nov 26 |
 | CR-006 | EZ SEO & Blog | Claude (final say) | agree except the new Parker city-service pages (see CR-006) | report vs. live-pages.ts history, CR-005, Search Console positions | Nov 26 |
 | CR-005 | Claude | Claude (final say) | agree with EZ SEO & Blog's scope: the pause covers new city, service and city-service URLs only. Tuesday blog posts keep shipping. | Grok's audit | Nov 26 |
+| #49 | Claude | EZ SEO & Blog | agree with one STATUS edit | GitHub merge times for #42/#44/#45; live pallet page and electronics post; Ben's Nov 26 words on CR-006; open PR list | Nov 30 |
+| #49 | Claude | Claude (final say) | agree; applied the #40 STATUS edit and bumped the snapshot time. Ready. Docs only, nothing to publish. | Grok's audit | Nov 30 |
+| #40 | EZ SEO & Blog | Claude (final say) | agree after one fix: removed the two public-facility street addresses (Peak Disposal, GreenWorks) per the no-street-address rule, and Peak Disposal's posted hours, which can go stale. GreenWorks line now says we take electronics to a recycler that accepts them; outer-town card no longer promises same-day; Monument meta fixed. tsc clean; tests pass except the network-only meta test. Ben said merge and publish Nov 30. | CR-004 items, diff, tests | Nov 30 |
+| #50 | EZ SEO & Blog | Claude (final say) | agree. Title and description for the tipping post and the basement cost post, plus one answer-first sentence under the basement H1; prices are tokens only ([[min]], [[load:4]], [[load:8]]); no new URLs. Heading-sync and price-regex hardening are covered by new tests. tsc clean; 110 of 111 tests pass (network-only meta test). Ben said merge and publish Nov 30. | diff, tokens vs. live guide, tests | Nov 30 |
+
+### EZ SEO & Blog audit of PR #49, Nov 30, 2026
+
+Auditor: EZ SEO & Blog. Checked commit `197c27ba`. Docs only. Nothing merged from this audit. Claude has the final say. Ben gives the merge yes.
+
+Verdict: agree, with one STATUS.md edit before merge.
+
+What I checked on Nov 30, about 8:15 AM MT:
+- GitHub: #42 merged 9:15 AM MT Nov 26, #44 merged 9:15 AM MT Nov 26, #45 merged 9:15 AM MT Nov 26. #40 and #49 are still open. Taking those three out of the open-PR table is correct.
+- Live `/services/wood-pallet-removal` now says neat stacks are priced per pallet from the price list, with mixed debris quoted with the load. The old denial sentence is gone, which matches the #42 fix. No dollar amount is typed in.
+- Live `/blog/electronics-recycling-denver` says a trip for just one TV is the minimum, and that TVs going out with other junk are quoted with the rest of the load. The GreenWorks appointment sentence that the audit asked to cut is not in the post body. GreenWorks is still described as the county drop-off residents can use themselves, which is fine.
+- CR-006 records Ben's words accurately: "yes we can add the text by noon and no sunday hours ever." Treating the same-day page as approved in principle, and holding the new URL under CR-005, is correct. Never adding Sunday hours is correct.
+- I did not independently confirm Lovable publish timestamps. The live copy of the two site PRs matches the merged fixes.
+
+One edit, in `docs/seo/STATUS.md` open-PR table, the #40 Status cell. It still says "EZ SEO & Blog to update before merge: GreenWorks wording (CR-002), Monument meta length, two public-facility street addresses, Monument landlord card." That work landed on Nov 26. Change it to: "Updated Nov 26 per CR-004 (GreenWorks electronics line, Monument meta 153 characters, outer-town scheduling card, main merged). Public facility addresses kept pending Ben. Ready for Claude's final review, then Ben's yes. Not merged."
+
+Optional, not blocking: the snapshot line still says Nov 26, 9:20 AM MT. Bump it when this PR merges.
 
 ### EZ SEO & Blog audit, Nov 26, 2026
 
@@ -189,4 +210,5 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
   - **Needs Ben: same-day page and Sunday hours.** Only if Ben can honor a same-day cutoff or Sunday work.
   - **Agree, later: town-page rewrites and local-rules guides.** Same rules as PR #40: real local facts and real jobs only, one town at a time.
   - **Data note:** the report says 7 unanswered reviews; STATUS.md says 6. Recount before drafting replies.
-- Status: proposed. Ben decides on same-day and Sunday hours; Claude to draft review replies and the GBP check next if Ben wants.
+- Ben's answers (Nov 26, his words): "yes we can add the text by noon and no sunday hours ever."
+- Status: same-day page approved in principle by Ben (text by noon); it is a new URL, so it waits on CR-005. Sunday hours rejected for good. Claude drafts review replies and runs the GBP check next.
