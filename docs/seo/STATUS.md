@@ -21,7 +21,7 @@ As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were publishe
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
 | #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
-| (this PR) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
+| [#52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
 
 PRs sometimes mentioned as still open are already merged: [#20](https://github.com/ezhaulaway/ezhaulawayllc/pull/20) (schema sameAs, Nov 10) and [#24](https://github.com/ezhaulaway/ezhaulawayllc/pull/24) (security hardening, Nov 18). No open follow-up "migration" PR was found.
 

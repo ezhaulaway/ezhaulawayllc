@@ -36,7 +36,7 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 
 | PR | Author | Auditor | Verdict | Checked | Date |
 | --- | --- | --- | --- | --- | --- |
-| (this PR) | EZ SEO & Blog | Claude | pending | Instant estimate range copy, live price guide, Ben's Nov 30 sofa examples framed as examples. Claude still audits before merge. | Nov 30 |
+| #52 | EZ SEO & Blog | Claude | pending | Instant estimate range copy, live price guide, Ben's Nov 30 sofa examples framed as examples. Claude still audits before merge. | Nov 30 |
 | #50 | EZ SEO & Blog | Claude | pending | Snippet titles and metas, live price guide, Article author left as Ben Herrera / EZ Haulaway. Claude still audits before merge. | Nov 30 |
 | #40 | EZ SEO & Blog | Claude | agree with edits (see CR-004) | EZ Crew jobs and dump runs, travel-fee distances, price tokens, GreenWorks wording | Nov 26 |
 | #40 | EZ SEO & Blog | EZ SEO & Blog | ready for Claude's final review | CR-004 applied: GreenWorks electronics line, Monument meta at 153 characters, outer-town scheduling card, main merged. Kiowa double-wide and the Sedalia dump line kept. Public facility addresses kept. Not merged. | Nov 26 |
@@ -224,4 +224,4 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Reviewer: Claude
 - Review verdict: pending
 - Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
-- Status: in PR on `grok/estimate-page-voice`. Number added when the pull request is open.
+- Status: in PR #52 (`grok/estimate-page-voice`). Claude audits. Not merged. Ben gives the merge yes.
