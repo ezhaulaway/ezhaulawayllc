@@ -389,7 +389,7 @@ const raw_locations: Location[] = [
       {
         heading: "What the Local Dump Does, and What We Do",
         paragraphs: [
-          "The Town of Monument does not run a municipal junk pickup. If you want to haul a load yourself, Peak Disposal & Recycling has a self-service transfer station at 856 Washington Street in town. You drive onto the scale, dump, and pay. There is no minimum weight. Their hours, as published, are Monday through Friday 8 a.m. to 4 p.m. and Saturday 10 a.m. to 4 p.m., closed Sunday.",
+          "The Town of Monument does not run a municipal junk pickup. If you want to haul a load yourself, Peak Disposal & Recycling has a self-service transfer station in town. You drive onto the scale, dump, and pay. Check their posted hours before you go.",
           "Peak takes household trash, furniture, mattresses, appliances, yard waste, construction debris, and most electronics. They do not take CRT TVs, wet paint, batteries, tires, chemicals, propane tanks, or asbestos. If you would rather not load a truck, wait in line, or sort the leftover pile, we come to the house, carry it out, and take it with us.",
         ],
       },
@@ -1606,7 +1606,7 @@ const raw_locations: Location[] = [
       {
         heading: "The Landfill, GreenWorks, and What We Can Take",
         paragraphs: [
-          "Right next to the landfill, at 5675 Delva Way, Douglas County runs GreenWorks. It is a separate county site, not a window inside the landfill.",
+          "Right next to the landfill, Douglas County runs GreenWorks. It is a separate county site, not a window inside the landfill.",
           "On a paid pickup, we take electronics to a recycler that accepts them. See our [electronics recycling guide](/blog/electronics-recycling-denver). We take the rest of the load to the proper disposal site.",
         ],
       },
