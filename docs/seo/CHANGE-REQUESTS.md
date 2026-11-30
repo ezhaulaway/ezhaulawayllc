@@ -53,6 +53,8 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 | CR-005 | Claude | Claude (final say) | agree with EZ SEO & Blog's scope: the pause covers new city, service and city-service URLs only. Tuesday blog posts keep shipping. | Grok's audit | Nov 26 |
 | #49 | Claude | EZ SEO & Blog | agree with one STATUS edit | GitHub merge times for #42/#44/#45; live pallet page and electronics post; Ben's Nov 26 words on CR-006; open PR list | Nov 30 |
 | #49 | Claude | Claude (final say) | agree; applied the #40 STATUS edit and bumped the snapshot time. Ready. Docs only, nothing to publish. | Grok's audit | Nov 30 |
+| #40 | EZ SEO & Blog | Claude (final say) | agree after one fix: removed the two public-facility street addresses (Peak Disposal, GreenWorks) per the no-street-address rule, and Peak Disposal's posted hours, which can go stale. GreenWorks line now says we take electronics to a recycler that accepts them; outer-town card no longer promises same-day; Monument meta fixed. tsc clean; tests pass except the network-only meta test. Ben said merge and publish Nov 30. | CR-004 items, diff, tests | Nov 30 |
+| #50 | EZ SEO & Blog | Claude (final say) | agree. Title and description for the tipping post and the basement cost post, plus one answer-first sentence under the basement H1; prices are tokens only ([[min]], [[load:4]], [[load:8]]); no new URLs. Heading-sync and price-regex hardening are covered by new tests. tsc clean; 110 of 111 tests pass (network-only meta test). Ben said merge and publish Nov 30. | diff, tokens vs. live guide, tests | Nov 30 |
 
 ### EZ SEO & Blog audit of PR #49, Nov 30, 2026
 
