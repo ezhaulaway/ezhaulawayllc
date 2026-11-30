@@ -16,11 +16,12 @@ Ben's Nov 4 yard-waste URL, `/blog/yard-waste-brush-removal-cost-parker`, now 30
 
 ## Open pull requests
 
-As of Nov 30, about 8:45 AM MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). No PRs are open from this batch. Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md).
+As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md).
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
-| none open | | | |
+| #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
+| (this PR) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
 
 PRs sometimes mentioned as still open are already merged: [#20](https://github.com/ezhaulaway/ezhaulawayllc/pull/20) (schema sameAs, Nov 10) and [#24](https://github.com/ezhaulaway/ezhaulawayllc/pull/24) (security hardening, Nov 18). No open follow-up "migration" PR was found.
 
