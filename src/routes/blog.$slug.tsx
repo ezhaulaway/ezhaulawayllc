@@ -5,7 +5,13 @@ import { PageShell, CtaBand } from "@/components/site-chrome";
 import { HOURS_TEXT, PHONE, SITE_URL } from "@/content/site";
 import { NextSteps, blogNextSteps } from "@/components/next-steps";
 import { BlogCallout, BlogRelatedServices } from "@/components/blog-links";
-import { articleHeadingHtml, BLOG_HEAD_OVERRIDES, BLOG_RELATED } from "@/content/blog-links";
+import {
+  articleHeadingHtml,
+  articleLeadHtml,
+  BLOG_HEAD_OVERRIDES,
+  BLOG_LEADS,
+  BLOG_RELATED,
+} from "@/content/blog-links";
 import { BLOG_SLUG_REDIRECTS } from "@/content/redirects";
 import { getBlogPost } from "@/lib/blog.functions";
 import { cleanHtml, insertPostHero, optimizeBlogImages } from "@/lib/blog-html";
@@ -168,10 +174,13 @@ function BlogPost() {
             __html: fillBlogPriceText(
               optimizeBlogImages(
                 insertPostHero(
-                  articleHeadingHtml(
-                    cleanHtml(p.content_html ?? ""),
-                    p.title,
-                    override?.syncHeading ? override.title : p.title,
+                  articleLeadHtml(
+                    articleHeadingHtml(
+                      cleanHtml(p.content_html ?? ""),
+                      p.title,
+                      override?.syncHeading ? override.title : p.title,
+                    ),
+                    BLOG_LEADS[p.slug],
                   ),
                   hero,
                 ),

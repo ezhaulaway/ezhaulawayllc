@@ -51,7 +51,7 @@ function replaceLoadLabels(input: string, guide: PriceGuide): string {
   let out = input;
   for (const { pattern, eighths } of LOAD_LABELS) {
     const re = new RegExp(
-      `(${pattern})((?:\\s*</t[dh]>\\s*<t[dh][^>]*>|\\s+is|\\s+at)?\\s*)\\$\\s?[\\d,]+`,
+      `(${pattern})((?:\\s*</t[dh]>\\s*<t[dh][^>]*>|\\s+is|\\s+at)?\\s*)\\$\\s?\\d{1,3}(?:,\\d{3})*`,
       "gi",
     );
     const price = eighthPrice(guide, eighths);
@@ -209,17 +209,17 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     ],
     [/\$125\s*(?:–|-|to)\s*\$150/gi, fridge],
     [
-      /By item that would be \$[\d,]+ for the treadmill, \$[\d,]+ for the mattress and \$[\d,]+ for the couch\./gi,
+      /By item that would be \$\d{1,3}(?:,\d{3})* for the treadmill, \$\d{1,3}(?:,\d{3})* for the mattress and \$\d{1,3}(?:,\d{3})* for the couch\./gi,
       `By item that would be ${treadmill} for the treadmill, ${mattress} for the mattress and ${itemWords(guide, "couch-small")} for a 2–3 seat couch.`,
     ],
     [
-      /If the furniture fills half a trailer, that(?:'|’)s \$[\d,]+ plus \$[\d,]+ for the pair, so \$[\d,]+ total\./gi,
+      /If the furniture fills half a trailer, that(?:'|’)s \$\d{1,3}(?:,\d{3})* plus \$\d{1,3}(?:,\d{3})* for the pair, so \$\d{1,3}(?:,\d{3})* total\./gi,
       pair != null && halfAmount != null
         ? `If the furniture fills half a trailer, that’s ${half} plus ${formatMoney(pair)} for the pair, so ${formatMoney(halfAmount + pair)} total.`
         : `If the furniture fills half a trailer, that’s ${half} plus the washer and dryer prices, so call or text for a quote for the total.`,
     ],
     [
-      /The jump from the minimum to a full trailer is \$[\d,]+/gi,
+      /The jump from the minimum to a full trailer is \$\d{1,3}(?:,\d{3})*/gi,
       jump == null
         ? "The jump from the minimum to a full trailer is call or text for a quote"
         : `The jump from the minimum to a full trailer is ${formatMoney(jump)}`,
@@ -230,75 +230,78 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     [/\$650 to \$800/g, `${threeQuarter} to ${full}`],
     [/\$150 to \$800/g, `${min} to ${full}`],
     [
-      /Hauling costs start at \$[\d,]+ for a minimum or small load, rise to \$[\d,]+ for a quarter trailer, and reach \$[\d,]+ for a full trailer/gi,
+      /Hauling costs start at \$\d{1,3}(?:,\d{3})* for a minimum or small load, rise to \$\d{1,3}(?:,\d{3})* for a quarter trailer, and reach \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `Hauling costs start at ${min} for a minimum or small load, rise to ${quarter} for a quarter trailer, and reach ${full} for a full trailer`,
     ],
     [
-      /A minimum or small load is \$[\d,]+, a quarter trailer is \$[\d,]+, and a full trailer is \$[\d,]+/gi,
+      /A minimum or small load is \$\d{1,3}(?:,\d{3})*, a quarter trailer is \$\d{1,3}(?:,\d{3})*, and a full trailer is \$\d{1,3}(?:,\d{3})*/gi,
       `A minimum or small load is ${min}, a quarter trailer is ${quarter}, and a full trailer is ${full}`,
     ],
     [
-      /Our prices are per trailer load: \$[\d,]+ for a minimum load, \$[\d,]+ for a quarter trailer, \$[\d,]+ for a half trailer and \$[\d,]+ for a full trailer/gi,
+      /Our prices are per trailer load: \$\d{1,3}(?:,\d{3})* for a minimum load, \$\d{1,3}(?:,\d{3})* for a quarter trailer, \$\d{1,3}(?:,\d{3})* for a half trailer and \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `Our prices are per trailer load: ${min} for a minimum load, ${quarter} for a quarter trailer, ${half} for a half trailer and ${full} for a full trailer`,
     ],
     [
-      /starts at \$[\d,]+ for a minimum or small load, \$[\d,]+ for 1\/8 of a trailer, \$[\d,]+ for 1\/4, \$[\d,]+ for 3\/8, and \$[\d,]+ for 1\/2/gi,
+      /starts at \$\d{1,3}(?:,\d{3})* for a minimum or small load, \$\d{1,3}(?:,\d{3})* for 1\/8 of a trailer, \$\d{1,3}(?:,\d{3})* for 1\/4, \$\d{1,3}(?:,\d{3})* for 3\/8, and \$\d{1,3}(?:,\d{3})* for 1\/2/gi,
       `starts at ${min} for a minimum or small load, ${eighth} for 1/8 of a trailer, ${quarter} for 1/4, ${threeEighths} for 3/8, and ${half} for 1/2`,
     ],
     [
-      /starts at \$[\d,]+ for a minimum or small load and \$[\d,]+ for a 1\/8 trailer/gi,
+      /starts at \$\d{1,3}(?:,\d{3})* for a minimum or small load and \$\d{1,3}(?:,\d{3})* for a 1\/8 trailer/gi,
       `starts at ${min} for a minimum or small load and ${eighth} for a 1/8 trailer`,
     ],
     [
-      /quarter-trailer job, \$[\d,]+, or an eighth at \$[\d,]+/gi,
+      /quarter-trailer job, \$\d{1,3}(?:,\d{3})*, or an eighth at \$\d{1,3}(?:,\d{3})*/gi,
       `quarter-trailer job, ${quarter}, or an eighth at ${eighth}`,
     ],
-    [/one quarter full of junk is \$[\d,]+/gi, `one quarter full of junk is ${quarter}`],
-    [/quarter trailer is \$[\d,]+/gi, `quarter trailer is ${quarter}`],
-    [/minimum or small load is \$[\d,]+/gi, `minimum or small load is ${min}`],
-    [/minimum load is \$[\d,]+/gi, `minimum load is ${min}`],
-    [/minimum load at \$[\d,]+/gi, `minimum load at ${min}`],
-    [/starts at \$[\d,]+ for a minimum load/gi, `starts at ${min} for a minimum load`],
     [
-      /\$[\d,]+ minimum, \$[\d,]+ for a quarter trailer, \$[\d,]+ for a half and \$[\d,]+ for a full trailer/gi,
+      /one quarter full of junk is \$\d{1,3}(?:,\d{3})*/gi,
+      `one quarter full of junk is ${quarter}`,
+    ],
+    [/quarter trailer is \$\d{1,3}(?:,\d{3})*/gi, `quarter trailer is ${quarter}`],
+    [/minimum or small load is \$\d{1,3}(?:,\d{3})*/gi, `minimum or small load is ${min}`],
+    [/minimum load is \$\d{1,3}(?:,\d{3})*/gi, `minimum load is ${min}`],
+    [/minimum load at \$\d{1,3}(?:,\d{3})*/gi, `minimum load at ${min}`],
+    [/starts at \$\d{1,3}(?:,\d{3})* for a minimum load/gi, `starts at ${min} for a minimum load`],
+    [
+      /\$\d{1,3}(?:,\d{3})* minimum, \$\d{1,3}(?:,\d{3})* for a quarter trailer, \$\d{1,3}(?:,\d{3})* for a half and \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `${min} minimum, ${quarter} for a quarter trailer, ${half} for a half and ${full} for a full trailer`,
     ],
     [
-      /Our loads start at \$[\d,]+ and run to \$[\d,]+ for a full trailer/gi,
+      /Our loads start at \$\d{1,3}(?:,\d{3})* and run to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `Our loads start at ${min} and run to ${full} for a full trailer`,
     ],
     [
-      /A treadmill on its own is \$[\d,]+, which is the same as our minimum load/gi,
+      /A treadmill on its own is \$\d{1,3}(?:,\d{3})*, which is the same as our minimum load/gi,
       `A treadmill on its own is ${treadmill}. The minimum for a pickup is ${min}`,
     ],
-    [/\$[\d,]+\s+for a mattress/gi, `${mattress} for a mattress`],
-    [/from \$[\d,]+\s+for a piano/gi, `${piano} for a piano`],
-    [/\$[\d,]+\s+for a full trailer/gi, `${full} for a full trailer`],
-    [/\$[\d,]+\s+for a quarter trailer/gi, `${quarter} for a quarter trailer`],
-    [/\$[\d,]+\s+for a half trailer/gi, `${half} for a half trailer`],
-    [/\$[\d,]+\s+for a 1\/8(?: of a)? trailer/gi, `${eighth} for a 1/8 trailer`],
-    [/\$[\d,]+\s+for 1\/8 of a trailer/gi, `${eighth} for 1/8 of a trailer`],
-    [/\$[\d,]+\s+for 1\/4(?![\d/])/gi, `${quarter} for 1/4`],
-    [/\$[\d,]+\s+for 3\/8/gi, `${threeEighths} for 3/8`],
-    [/\$[\d,]+\s+for 1\/2(?![\d/])/gi, `${half} for 1/2`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for a mattress/gi, `${mattress} for a mattress`],
+    [/from \$\d{1,3}(?:,\d{3})*\s+for a piano/gi, `${piano} for a piano`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for a full trailer/gi, `${full} for a full trailer`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for a quarter trailer/gi, `${quarter} for a quarter trailer`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for a half trailer/gi, `${half} for a half trailer`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for a 1\/8(?: of a)? trailer/gi, `${eighth} for a 1/8 trailer`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for 1\/8 of a trailer/gi, `${eighth} for 1/8 of a trailer`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for 1\/4(?![\d/])/gi, `${quarter} for 1/4`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for 3\/8/gi, `${threeEighths} for 3/8`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for 1\/2(?![\d/])/gi, `${half} for 1/2`],
     [
-      /starts at a \$[\d,]+ minimum and goes up by trailer fraction to \$[\d,]+ for a full trailer/gi,
+      /starts at a \$\d{1,3}(?:,\d{3})* minimum and goes up by trailer fraction to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `starts at a ${min} minimum and goes up by trailer fraction to ${full} for a full trailer`,
     ],
     [
-      /from \$[\d,]+ for a minimum(?:\s+trailer)? load to \$[\d,]+ for a full trailer/gi,
+      /from \$\d{1,3}(?:,\d{3})* for a minimum(?:\s+trailer)? load to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `from ${min} for a minimum load to ${full} for a full trailer`,
     ],
     [
-      /starting at \$[\d,]+ for a minimum load up to \$[\d,]+ for a full trailer/gi,
+      /starting at \$\d{1,3}(?:,\d{3})* for a minimum load up to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `starting at ${min} for a minimum load up to ${full} for a full trailer`,
     ],
     [
-      /starts at \$[\d,]+ \(minimum load\) and tops out at \$[\d,]+ for a full trailer/gi,
+      /starts at \$\d{1,3}(?:,\d{3})* \(minimum load\) and tops out at \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `starts at ${min} (minimum load) and tops out at ${full} for a full trailer`,
     ],
     [
-      /\$[\d,]+ minimum, \$[\d,]+ for a 1\/4 trailer, \$[\d,]+ for a 1\/2 trailer, \$[\d,]+ for a full trailer/gi,
+      /\$\d{1,3}(?:,\d{3})* minimum, \$\d{1,3}(?:,\d{3})* for a 1\/4 trailer, \$\d{1,3}(?:,\d{3})* for a 1\/2 trailer, \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `${min} minimum, ${quarter} for a 1/4 trailer, ${half} for a 1/2 trailer, ${full} for a full trailer`,
     ],
   ];
@@ -328,7 +331,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     (_match, prefix: string) => `${prefix}${min}`,
   );
   out = out.replace(
-    /mattress and bulky item removal(<\/a>)?\s+service handles them for \$[\d,]+ each/gi,
+    /mattress and bulky item removal(<\/a>)?\s+service handles them for \$\d{1,3}(?:,\d{3})* each/gi,
     (_match, close: string | undefined) =>
       `mattress and bulky item removal${close ?? ""} service handles them for ${mattress} each`,
   );
