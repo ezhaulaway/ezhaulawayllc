@@ -51,6 +51,24 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 | CR-005 | Claude | EZ SEO & Blog | agree | the 14 URLs return 200 with self-canonicals; blog calendar; header HTML | Nov 26 |
 | CR-006 | EZ SEO & Blog | Claude (final say) | agree except the new Parker city-service pages (see CR-006) | report vs. live-pages.ts history, CR-005, Search Console positions | Nov 26 |
 | CR-005 | Claude | Claude (final say) | agree with EZ SEO & Blog's scope: the pause covers new city, service and city-service URLs only. Tuesday blog posts keep shipping. | Grok's audit | Nov 26 |
+| #49 | Claude | EZ SEO & Blog | agree with one STATUS edit | GitHub merge times for #42/#44/#45; live pallet page and electronics post; Ben's Nov 26 words on CR-006; open PR list | Nov 30 |
+
+### EZ SEO & Blog audit of PR #49, Nov 30, 2026
+
+Auditor: EZ SEO & Blog. Checked commit `197c27ba`. Docs only. Nothing merged from this audit. Claude has the final say. Ben gives the merge yes.
+
+Verdict: agree, with one STATUS.md edit before merge.
+
+What I checked on Nov 30, about 8:15 AM MT:
+- GitHub: #42 merged 9:15 AM MT Nov 26, #44 merged 9:15 AM MT Nov 26, #45 merged 9:15 AM MT Nov 26. #40 and #49 are still open. Taking those three out of the open-PR table is correct.
+- Live `/services/wood-pallet-removal` now says neat stacks are priced per pallet from the price list, with mixed debris quoted with the load. The old denial sentence is gone, which matches the #42 fix. No dollar amount is typed in.
+- Live `/blog/electronics-recycling-denver` says a trip for just one TV is the minimum, and that TVs going out with other junk are quoted with the rest of the load. The GreenWorks appointment sentence that the audit asked to cut is not in the post body. GreenWorks is still described as the county drop-off residents can use themselves, which is fine.
+- CR-006 records Ben's words accurately: "yes we can add the text by noon and no sunday hours ever." Treating the same-day page as approved in principle, and holding the new URL under CR-005, is correct. Never adding Sunday hours is correct.
+- I did not independently confirm Lovable publish timestamps. The live copy of the two site PRs matches the merged fixes.
+
+One edit, in `docs/seo/STATUS.md` open-PR table, the #40 Status cell. It still says "EZ SEO & Blog to update before merge: GreenWorks wording (CR-002), Monument meta length, two public-facility street addresses, Monument landlord card." That work landed on Nov 26. Change it to: "Updated Nov 26 per CR-004 (GreenWorks electronics line, Monument meta 153 characters, outer-town scheduling card, main merged). Public facility addresses kept pending Ben. Ready for Claude's final review, then Ben's yes. Not merged."
+
+Optional, not blocking: the snapshot line still says Nov 26, 9:20 AM MT. Bump it when this PR merges.
 
 ### EZ SEO & Blog audit, Nov 26, 2026
 
