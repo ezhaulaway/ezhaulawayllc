@@ -5,7 +5,10 @@ import { createHash, timingSafeEqual } from "node:crypto";
 // ai_estimate_requests and quote_requests as JSON. Secured with a shared
 // secret sent in the x-sync-secret header (CREW_LEADS_SYNC_SECRET).
 
-const SIGNED_URL_TTL_SECONDS = 60 * 60; // 1 hour
+// Seven days, so the crew app can still copy a photo if a sync is missed (Ben, Dec 1 2026:
+// links expired before the app could see and store them). The feed signs fresh links
+// on every request, so this only matters for links the app saved earlier.
+const SIGNED_URL_TTL_SECONDS = 60 * 60 * 24 * 7;
 const MAX_ROWS = 100;
 
 function unauthorized(): Response {
@@ -64,7 +67,31 @@ export const Route = createFileRoute("/api/public/crew-leads")({
           );
         }
 
-        const ai_estimate_requests = (aiResult.data ?? []).map((row) => ({
+        // Instant-estimate photos, looked up on their own so a database without the
+        // photo_paths column still serves the feed.
+        const aiPhotoPaths = new Map<string, string[]>();
+        const aiIds = (aiResult.data ?? []).map((row) => row.id);
+        if (aiIds.length) {
+          const { data: ph, error: phErr } = await supabaseAdmin
+            .from("ai_estimate_requests")
+            .select("id, photo_paths")
+            .in("id", aiIds);
+          if (phErr) console.error("crew-leads ai photo paths error", phErr.message);
+          for (const r of ph ?? []) if (r.photo_paths?.length) aiPhotoPaths.set(r.id, r.photo_paths);
+        }
+        const signPhotos = async (paths: string[]): Promise<string[]> => {
+          if (!paths.length) return [];
+          const { data: signed, error: signError } = await supabaseAdmin.storage
+            .from("quote-photos")
+            .createSignedUrls(paths, SIGNED_URL_TTL_SECONDS);
+          if (signError) {
+            console.error("crew-leads signed url error", signError);
+            return [];
+          }
+          return (signed ?? []).map((entry) => entry.signedUrl).filter((url): url is string => Boolean(url));
+        };
+
+        const ai_estimate_requests = await Promise.all((aiResult.data ?? []).map(async (row) => ({
           id: row.id,
           created_at: row.created_at,
           name: row.name,
@@ -75,26 +102,13 @@ export const Route = createFileRoute("/api/public/crew-leads")({
           price_low: row.price_low,
           price_high: row.price_high,
           items_identified: row.items_identified,
-          photo_urls: [] as string[],
-        }));
+          photo_urls: await signPhotos(aiPhotoPaths.get(row.id) ?? []),
+        })));
 
-        // Mint short-lived signed URLs for each quote's uploaded photos.
+        // Signed links for each quote's uploaded photos.
         const quote_requests = await Promise.all(
           (quoteResult.data ?? []).map(async (row) => {
-            let photoUrls: string[] = [];
-            if (row.photo_paths.length > 0) {
-              const { data: signed, error: signError } =
-                await supabaseAdmin.storage
-                  .from("quote-photos")
-                  .createSignedUrls(row.photo_paths, SIGNED_URL_TTL_SECONDS);
-              if (signError) {
-                console.error("crew-leads signed url error", signError);
-              } else {
-                photoUrls = (signed ?? [])
-                  .map((entry) => entry.signedUrl)
-                  .filter((url): url is string => Boolean(url));
-              }
-            }
+            const photoUrls = await signPhotos(row.photo_paths);
             return {
               id: row.id,
               created_at: row.created_at,

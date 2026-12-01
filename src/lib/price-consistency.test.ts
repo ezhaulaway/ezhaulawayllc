@@ -142,7 +142,9 @@ describe("one price guide", () => {
     expect(text).not.toContain("per cushion");
     expect(text).not.toMatch(PRICE_TOKEN);
     const source = walkFiles("src")
-      .filter((path) => !path.endsWith("blog-ez-prices.ts") && !path.endsWith("blog-ez-prices.test.ts"))
+      .filter(
+        (path) => !path.endsWith("blog-ez-prices.ts") && !path.endsWith("blog-ez-prices.test.ts"),
+      )
       .map((path) => readFileSync(path, "utf8"))
       .join("\n");
     for (const banned of ["$800", "per cushion", "$60 per", "pricing#instant-estimate", "?? 800"]) {
@@ -187,10 +189,53 @@ describe("one price guide", () => {
     const military = SNAPSHOT_GUIDE.discounts.find((discount) => /military/i.test(discount.label));
     expect(military).toBeTruthy();
     expect(formatDiscount(military!).amount).toBe("$25 off");
-    expect(SNAPSHOT_GUIDE.discounts.some((discount) => /tv|computer/i.test(discount.label))).toBe(false);
+    expect(SNAPSHOT_GUIDE.discounts.some((discount) => /tv|computer/i.test(discount.label))).toBe(
+      false,
+    );
     expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toMatch(/free tv/i);
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain("$25 off");
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toMatch(/free tv|over \$100/i);
+  });
+
+  it("explains the instant-estimate range with guide prices and Ben's Nov 30 examples", async () => {
+    setGuide(SNAPSHOT_GUIDE);
+    const source = readFileSync("src/routes/instant-estimate.tsx", "utf8");
+    const rendered = priceText(source, SNAPSHOT_GUIDE);
+    expect(source).toContain("How we set your range");
+    expect(rendered).toContain("starts at our $120 minimum");
+    expect(rendered).toContain("does not go under our $120 minimum");
+    expect(rendered).toContain("leaves a cushion in the range");
+    expect(rendered).toContain("usually lands in the middle");
+    expect(rendered).toContain("a recliner or loveseat is $125");
+    expect(rendered).toContain("a small couch (2 to 3 seats) is $150");
+    expect(rendered).toContain("A large sectional on the list is $350");
+    expect(rendered).toContain("about $500 to $600");
+    expect(rendered).toContain("about $60 a cushion");
+    expect(rendered).toContain("rough examples from jobs I see");
+    expect(rendered).toContain("not a binding final price");
+    expect(rendered).toContain("before we load anything");
+    expect(rendered).not.toContain("[[");
+    expect(source).not.toContain("per cushion");
+    expect(source).not.toContain("$60 per");
+    const { Route } = await import("@/routes/instant-estimate");
+    const head = Route.options.head;
+    if (typeof head !== "function") throw new Error("instant-estimate head is missing");
+    const result = (await head({} as never)) as { scripts?: Array<{ children?: unknown }> };
+    const graph = JSON.parse(String(result.scripts?.[0]?.children)) as {
+      "@graph": Array<{
+        "@type"?: string;
+        mainEntity?: Array<{ name?: string; acceptedAnswer?: { text?: string } }>;
+      }>;
+    };
+    const faq = graph["@graph"].find((node) => node["@type"] === "FAQPage");
+    const answer = faq?.mainEntity?.find(
+      (item) => item.name === "How do you set the low and high on the estimate?",
+    )?.acceptedAnswer?.text;
+    expect(answer).toContain("$120");
+    expect(answer).toContain("leaves a cushion in the range");
+    expect(answer).toContain("About $60 a cushion");
+    expect(answer).toContain("$500 to $600");
+    expect(answer).not.toContain("[[");
   });
 
   it("reads the travel fee from the guide", () => {

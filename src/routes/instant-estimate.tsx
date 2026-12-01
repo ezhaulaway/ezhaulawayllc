@@ -16,6 +16,7 @@ import {
 import { AiEstimator } from "@/components/ai-estimator";
 import { FaqAccordion, PageShell } from "@/components/site-chrome";
 import { Button } from "@/components/ui/button";
+import { priceText } from "@/lib/price-store";
 import { serviceAreaList, SERVICE_AREA_CITIES } from "@/content/service-areas";
 import { PHONE, PHONE_TEL, SITE_URL } from "@/content/site";
 import benHeadshot from "@/assets/ben-headshot.webp";
@@ -42,7 +43,11 @@ const faqs: Array<[string, string]> = [
   ],
   [
     "Is the price on screen the final price?",
-    "It is a preliminary estimate based on the information you provide. EZ Haulaway confirms the final price before loading begins, so you can approve it before any work starts.",
+    "It is a preliminary estimate, not a binding final price. When you see a range, the high number leaves a cushion and the final price usually lands in the middle. We confirm the number with you before loading begins, so you can approve it before any work starts.",
+  ],
+  [
+    "How do you set the low and high on the estimate?",
+    "When you see two numbers, the low one is the smaller load that fits your photos and description, and it does not go under the [[min]] minimum. The high one leaves a cushion in the range. That room covers a bigger piece, a longer carry, or a little more stuff than the photos show. The range is a ballpark, and the final price usually lands in the middle. One number means the guide has a single price for what you sent. Either way it is a preliminary estimate, not a binding price, and we confirm it on site before we load anything. A recliner or a two-seater couch is a minimum pickup. A recliner or loveseat is [[item:recliner]], and a small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load is a rough example around $500 to $600 or more. About $60 a cushion is my rule of thumb for couches, not a line on the price list.",
   ],
   [
     "What areas can use the online junk removal estimator?",
@@ -61,7 +66,7 @@ const steps = [
     icon: Sparkles,
     number: "02",
     title: "See Your Estimate",
-    text: "After you submit, a preliminary price range shows on your screen, based on your items and our current pricing guide.",
+    text: "After you submit, a preliminary price range shows on your screen. The low and high come from your photos, your note, and our current price guide. The low number does not go under the [[min]] minimum.",
   },
   {
     icon: Truck,
@@ -111,8 +116,8 @@ export const Route = createFileRoute("/instant-estimate")({
               "@type": "FAQPage",
               mainEntity: faqs.map(([question, answer]) => ({
                 "@type": "Question",
-                name: question,
-                acceptedAnswer: { "@type": "Answer", text: answer },
+                name: priceText(question),
+                acceptedAnswer: { "@type": "Answer", text: priceText(answer) },
               })),
             },
           ],
@@ -154,8 +159,9 @@ function InstantEstimatePage() {
             <div className="order-3 min-w-0 lg:order-none">
             <p className="mt-3 text-base font-semibold">Locking in your quote is almost too EZ.</p>
             <p className="mt-5 max-w-xl text-base leading-7 text-secondary-foreground/75 sm:text-lg">
-              Add your name, city, and phone, then snap a photo or describe what you have. Our free junk removal
-              cost estimator shows a preliminary price range on this page, usually within a minute.
+              {priceText(
+                "Add your name, city, and phone, then snap a photo or describe what you have. Our free junk removal cost estimator shows a preliminary price range on this page, usually within a minute. The range is a ballpark from our price guide. It starts at our [[min]] minimum, and the final price usually lands in the middle.",
+              )}
             </p>
             <ul className="mt-7 grid gap-3 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-1">
               <li className="flex items-center gap-2"><Clock3 className="size-4 text-primary" /> Estimate shown right on your screen</li>
@@ -211,7 +217,7 @@ function InstantEstimatePage() {
                   <span className="font-display text-sm font-extrabold text-muted-foreground">{number}</span>
                 </div>
                 <h3 className="mt-6 text-xl font-bold">{stepTitle}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{text}</p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{priceText(text)}</p>
               </article>
             ))}
           </div>
@@ -260,8 +266,9 @@ function InstantEstimatePage() {
               account for the work involved.
             </p>
             <p>
-              The price on screen is a ballpark, not a binding final total. Once you request the actual quote, the crew
-              reviews your information and confirms the price before loading anything. You stay in control throughout.
+              {priceText(
+                "The price on screen is a ballpark, not a binding final total. When the screen shows two numbers, the high one leaves a cushion, and the final price usually lands in the middle. The low number does not go under the [[min]] minimum. The crew confirms the number with you before loading anything.",
+              )}
             </p>
             <p>
               This free junk removal estimate is available across Parker, Castle Rock, and the Denver metro. For a full
@@ -279,6 +286,35 @@ function InstantEstimatePage() {
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-14 sm:py-20">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary">The numbers on the screen</p>
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">How we set your range</h2>
+          <div className="mt-6 space-y-5 leading-7 text-muted-foreground">
+            <p>
+              {priceText(
+                "The range is a ballpark. The low number is the smaller load that fits the photos and what you typed. It does not go under our [[min]] minimum. The high number leaves a cushion in the range. That room covers a bigger piece, a longer carry, or a little more stuff the photo does not show. The final price usually lands in the middle.",
+              )}
+            </p>
+            <p>
+              If the screen shows one number, that is the price our guide gives for what you sent. It is still a preliminary estimate, not a binding final price. Either way, we confirm the number with you on site before we load anything. You can say no.
+            </p>
+            <p>
+              {priceText(
+                "A standard sofa haul is the example I give people. A recliner or a two-seater couch is a minimum pickup. On our price list, a recliner or loveseat is [[item:recliner]] and a small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load can run about $500 to $600, and sometimes more. My rule of thumb for couches is about $60 a cushion. Those last two numbers are rough examples from jobs I see. They are not lines on the price list. A large sectional on the list is [[item:sectional-large]]. If the couch is going out with a roomful of other junk, we price the trailer space, and we do not add that rule of thumb on top of the load price.",
+              )}
+            </p>
+            <p>
+              Labor, loading, hauling, and disposal are included in the price we confirm. The full chart is on our{" "}
+              <Link to="/pricing" className="font-semibold text-primary underline underline-offset-4">junk removal pricing page</Link>
+              , and couches are on the{" "}
+              <Link to="/services/$slug" params={{ slug: "furniture-removal" }} className="font-semibold text-primary underline underline-offset-4">furniture removal</Link>
+              {" "}page. EZ in, junk out.
+            </p>
+          </div>
         </div>
       </section>
 
