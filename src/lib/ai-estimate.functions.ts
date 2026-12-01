@@ -49,6 +49,8 @@ type StoredEstimate = {
    * The lead is still saved, with no price anyone could have typed in.
    */
   unverified: boolean;
+  /** Photos the server saved for this estimate (quote-photos bucket, estimates/…). */
+  photo_paths?: string[];
 };
 
 async function recordLead(
@@ -70,6 +72,7 @@ async function recordLead(
     : (estimate.summary ?? "");
   const items = estimate.unverified ? [] : (estimate.items_identified ?? []);
   const leadId = crypto.randomUUID();
+  const photoPaths = estimate.unverified ? [] : (estimate.photo_paths ?? []);
 
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -88,6 +91,14 @@ async function recordLead(
       status: "new",
     });
     if (error) console.error("ai estimate lead insert error", error);
+    // Saved separately so a database without the photo_paths column still records the lead.
+    if (!error && photoPaths.length) {
+      const { error: pe } = await supabaseAdmin
+        .from("ai_estimate_requests")
+        .update({ photo_paths: photoPaths })
+        .eq("id", leadId);
+      if (pe) console.error("ai estimate lead photo paths error", pe.message);
+    }
   } catch (dbError) {
     console.error("ai estimate lead insert failed", dbError);
   }
@@ -321,6 +332,11 @@ async function logEstimateEvent(
       console.error("estimate event insert error", error);
       return null;
     }
+    // Keep the photos so the crew app gets them with the lead (never fails the estimate).
+    if (data.images.length) {
+      const { saveEstimatePhotos } = await import("./estimate-photos.server");
+      await saveEstimatePhotos(supabaseAdmin, row.id, data.images);
+    }
     return row.id;
   } catch (e) {
     console.error("estimate event log failed", e);
@@ -414,6 +430,16 @@ export const submitEstimateLead = createServerFn({ method: "POST" })
             summary: signedSummary,
             unverified: false,
           };
+          // Photos the server saved for this estimate (looked up on their own, so an older
+          // database without the column still takes the lead).
+          const { data: ph, error: phErr } = await supabaseAdmin
+            .from("estimate_events")
+            .select("photo_paths")
+            .eq("id", verifiedId)
+            .maybeSingle();
+          if (phErr) console.error("estimate photo paths lookup error", phErr.message);
+          const { isEstimatePhotoPath } = await import("./estimate-photos");
+          stored.photo_paths = (ph?.photo_paths ?? []).filter(isEstimatePhotoPath).slice(0, 4);
         }
       } catch (e) {
         console.error("estimate event lookup failed", e);
