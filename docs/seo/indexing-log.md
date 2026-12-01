@@ -13,6 +13,7 @@ EZ SEO & Blog told Ben that 12 URLs changed on Nov 23 and still needed a Google 
 
 | URL | Changed (America/Denver) | Bing IndexNow | Google request | Indexed? |
 | --- | --- | --- | --- | --- |
+| https://www.ezhaulawayllc.com/instant-estimate | Tue Dec 1, 2026, 12:29 PM MT. Range copy merged in [PR #52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) (`72d6dc6`). Not on the live page at the check right after merge. | unknown | Not yet; after the new copy is on the live page | unknown for this edit. The URL itself was already a live page. |
 | https://www.ezhaulawayllc.com/blog/do-you-tip-junk-haulers | Not shipped. Snippet title and meta in [PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50) (Nov 30, 2026). Body already opened with the answer, so it was left as written. | unknown | Not yet; after the PR is live | yes on Nov 26 (not in the not-indexed list). This edit is not live. |
 | https://www.ezhaulawayllc.com/blog/basement-cleanout-cost | Not shipped. Snippet title, meta, and one answer-first price sentence in [PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50) (Nov 30, 2026). Prices stay on the render-time guide. | unknown | Not yet; after the PR is live | yes on Nov 26 (not in the not-indexed list). This edit is not live. |
 | https://www.ezhaulawayllc.com/blog/electronics-recycling-denver | Tue Nov 24, 2026, 7:03 AM MT (PR #39) | 200 accepted Nov 24 | Not needed | yes (Nov 26) |
