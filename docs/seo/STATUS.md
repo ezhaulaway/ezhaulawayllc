@@ -22,6 +22,7 @@ As of Dec 1, about 12:35 PM MT. Ben merged #52 at 12:29 PM MT. #53 (donation pos
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
 | #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
+| [#55](https://github.com/ezhaulaway/ezhaulawayllc/pull/55) | `grok/estimate-shipped-2026-12-01` | Docs only: record that Ben merged the instant estimate copy | Open. Not merged. |
 
 PRs sometimes mentioned as still open are already merged: [#20](https://github.com/ezhaulaway/ezhaulawayllc/pull/20) (schema sameAs, Nov 10) and [#24](https://github.com/ezhaulaway/ezhaulawayllc/pull/24) (security hardening, Nov 18). No open follow-up "migration" PR was found.
 
