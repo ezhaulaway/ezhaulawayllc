@@ -544,6 +544,119 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       },
     ],
   },
+  {
+    slug: "what-can-be-donated",
+    title: "Where to Donate Furniture in Denver and the South Metro",
+    meta_description:
+      "Where to donate furniture in Denver and the south metro: what Goodwill, Salvation Army, Habitat and arc take, who picks up, and where the rest goes.",
+    publish_at: "2026-12-01T14:00:00.000Z",
+    hero: {
+      src: "/blog/what-can-be-donated/hero.webp",
+      alt: "Gray fabric reclining sofa with no rips or stains being wheeled out on a dolly by an EZ Haulaway crew member on a sidewalk in daylight",
+      width: 1600,
+      height: 900,
+    },
+    content_html: `<h1>Where to Donate Furniture in Denver and the South Metro</h1>
+<p>Looking for where to donate furniture in Denver, Parker or anywhere in the south metro? The big names are Goodwill, the Salvation Army, Habitat for Humanity ReStores and arc Thrift. They want clean, complete pieces. Even then, here's the honest answer I give people:</p>
+<blockquote><p>"It all depends on what they have in stock and the condition of the items. So you never really know until you bring it there and they take a look at it."</p></blockquote>
+<p>I'm Ben. I own EZ Haulaway in Parker, and I haul a lot of couches. On November 2 it was an 8-foot gray fabric couch sitting in a garage in Parker. Some of what we pick up gets donated. Some gets resold, and our resale log since mid-November has a couch, a chair, a 28-book set, a Jenga game and a painting sold on Facebook Marketplace. The rest goes to the dump.</p>
+<p>Below is what each charity takes, who picks up, and what I've seen happen.</p>
+<h2>Where can you donate furniture in Denver and the south metro?</h2>
+<p>Goodwill of Colorado, the Salvation Army, Habitat for Humanity of Metro Denver ReStores and arc Thrift Stores all take used furniture in good condition, and each one has a spot in or near the south metro. Drop-off is free at Goodwill's attended donation centers and at the ReStores. Denver Rescue Mission takes some smaller pieces too.</p>
+<p>Only two of these are places we've actually used. In my words: "We brought items to Goodwill and the Salvation Army around the Parker area." Everything else on this list comes from each charity's own rules.</p>
+<ul>
+<li><strong>Goodwill of Colorado.</strong> Takes furniture in "gently used, re-sellable condition." There's a store and donation center in Parker. Look over <a href="https://goodwillcolorado.org/donations/material-donations/" rel="noopener">Goodwill's donation list</a> first.</li>
+<li><strong>The Salvation Army.</strong> There's a thrift store and donation center in Parker. Its Denver-area list takes small furniture and upholstered items. See the <a href="https://denverarc.salvationarmy.org/denver_adult_rehabilitation_center/bulky-items/" rel="noopener">Salvation Army's Denver bulky item list</a>.</li>
+<li><strong>Habitat for Humanity ReStores.</strong> Metro Denver ReStores are in Denver, Littleton, Aurora and Arvada. The Denver and Littleton donation docks are open every day, 10 a.m. to 5:30 p.m. Read the <a href="https://habitatmetrodenver.org/restore/donate/donate-guide/" rel="noopener">ReStore donation guidelines</a> first.</li>
+<li><strong>arc Thrift Stores.</strong> Has a store in Parker and donation stations in Castle Rock, Castle Pines and Lone Tree. See <a href="https://arcthrift.com/donations/" rel="noopener">arc's donation page</a> for locations.</li>
+<li><strong>Denver Rescue Mission.</strong> Lists couches, loveseats and small kitchen tables and chairs among the donations it prioritizes, for people moving into small apartments. Furniture goes to its Ministry Outreach Center, weekdays. Check <a href="https://denverrescuemission.org/ways-to-give/give-items/" rel="noopener">its item list</a>.</li>
+</ul>
+<p>Rules change, so pull up the charity's page before you load the truck.</p>
+<h2>What furniture can be donated?</h2>
+<p>Clean, complete and still working. That's what gets furniture donated. No rips or stains, no broken frame, nothing missing. Sofas, loveseats, dressers, dining tables with their chairs, coffee tables, end tables and bookcases are the pieces donation centers list.</p>
+<p>When people ask me what can be donated, I tell them to look at it the way a shopper would. Here's how I'd describe a couch we hauled that still had plenty of life in it:</p>
+<blockquote><p>"One that was in good shape was completely intact. The fabric was still all intact with no tears. It didn't have any obvious defects or eyesores in the couch."</p></blockquote>
+<p>The ReStore spells it out more than anyone. It takes sofas, loveseats, dining tables with chairs, dressers and chests, coffee and end tables, household desks 48 inches wide or smaller, and bookcases. Everything has to be fully assembled. No rips, stains, fading or excessive wear, and cushioned seating has to keep its cushions. Bed frames need the headboard, footboard, side rails and hardware.</p>
+<img src="/blog/what-can-be-donated/wood-table.webp" alt="EZ Haulaway crew member carrying a solid wood table overhead outside a townhome building on a sunny day" width="1536" height="864" loading="lazy">
+<h2>What furniture will donation centers turn away?</h2>
+<p>Broken, stained or worn furniture gets turned down almost everywhere. Mattresses and box springs are a no at Goodwill, the ReStores and on the Salvation Army's Denver-area list. Sleeper sofas, sectionals, bunk beds, office furniture and big pieces like armoires are refused by at least one of the major charities.</p>
+<p>Here's the other couch, the one that didn't make it:</p>
+<blockquote><p>"Part of the couch was broken. It had been sunken in, and some of the springs that were attached at the bottom were completely broken off and beyond reassembly. So that one went to the dump, because it was just no longer useful."</p></blockquote>
+<p>Each charity has its own list. These come from their own pages:</p>
+<ul>
+<li><strong>Goodwill of Colorado:</strong> no broken, stained or worn furniture, and no mattresses, box springs, bed pillows or waterbed parts.</li>
+<li><strong>Salvation Army (Denver-area list):</strong> no damaged furniture, sectional sofas, hide-a-beds, entertainment centers, china cabinets, armoires, large office furniture, or mattresses, box springs and bed frames.</li>
+<li><strong>Habitat ReStores:</strong> no sleeper sofas, bunk beds, trundle beds, futons with mattresses, baby furniture, office furniture, IKEA bed frames, adjustable beds, storage beds or mattresses.</li>
+<li><strong>Denver Rescue Mission:</strong> no furniture that's damaged, dirty, stained or covered in pet hair, and no furniture with glass in it.</li>
+</ul>
+<h2>Will they take it when you show up?</h2>
+<p>Not always. Even a piece that fits the rules can get turned down at the door, because each donation center decides based on its own space, stock and the condition it sees in person. Habitat says every donation is subject to final approval by its staff, and arc's drivers have the final say on pickups.</p>
+<p>That's the part I mentioned up top. You never really know until you bring it there. If you're hauling a couch yourself, have a backup plan in case it rides back home with you.</p>
+<h2>Who will pick up donated furniture in Denver?</h2>
+<p>arc Thrift offers free curbside pickup for homes along Colorado's Front Range. Habitat ReStores pick up for an appointment fee, and Goodwill's home pickup goes through a paid partner called ReSupply. With the free and standard pickups, the furniture has to be outside or in the garage, because the crews don't come inside.</p>
+<ul>
+<li><strong>arc Thrift:</strong> homes only, no storage units or businesses. Pickups run Monday through Friday, 8 a.m. to 5 p.m. Put items outside at ground level on the driveway, front yard or curb, mark them "A-R-C," and list every piece on the request, because drivers leave anything that isn't listed.</li>
+<li><strong>Habitat ReStore:</strong> standard pickup has an appointment fee, usually comes in 2 to 3 business days, and runs Tuesday through Saturday. Staff can't go into your home. A priority pickup through ReSupply can come inside.</li>
+<li><strong>Goodwill:</strong> home pickup is a fee-based service through ReSupply, and Goodwill says it doesn't get any of those fees. Dropping off yourself is free.</li>
+<li><strong>Salvation Army:</strong> you can check for a pickup by ZIP code on <a href="https://satruck.org/" rel="noopener">satruck.org</a>.</li>
+<li><strong>Denver Rescue Mission:</strong> you can request a free pickup for furniture or large items.</li>
+</ul>
+<p>Curbside pickup sounds easy until you remember the couch is in the basement. Somebody still has to get it up the stairs and out to the driveway. That's most of what we do on a <a href="/services/furniture-removal">furniture removal</a> job.</p>
+<h2>Where does your furniture go when we haul it away?</h2>
+<p>If it's usable, it gets donated or resold. If it's broken, sunken or torn, it goes to the landfill. Here's how I put it when a customer asks me:</p>
+<blockquote><p>"A lot of the time when we donate it, we're bringing it to places like the Salvation Army, like Goodwill. There are resale items too that we list on Facebook Marketplace and other online resellers. So this is where a lot of the furniture ends up if it's usable. If it's not usable, most of it ends up in the landfill."</p></blockquote>
+<p>Selling stuff is what fills that resale log I mentioned. The reason we bother:</p>
+<blockquote><p>"We try to keep as much out of the landfill as possible, just for helping out the community that we live in, giving people cheaper access to furniture when we sell it."</p></blockquote>
+<h2>Is it cheaper to donate furniture or have it hauled?</h2>
+<p>Dropping it off yourself is free, so if you have a truck and the piece is in good shape, that's the cheapest way. If we haul it, the price is the same whether it ends up donated, resold or at the landfill. You don't get a discount for donating, and it doesn't cost extra either.</p>
+<p>Straight from me:</p>
+<blockquote><p>"We charge the same whether we donate it or bring it to the landfill. Our prices include our services to come out and haul it away, the fuel costs, and all of that included."</p></blockquote>
+<p>Our current single-item prices: a 2 to 3 seat couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a dresser is [[item:dresser]], a sleeper couch is [[item:sleeper-couch]] and a large sectional is [[item:sectional-large]]. Jobs start at our [[min]] minimum. Bigger loads are priced by how much of the trailer they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
+<p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. A 3-seat couch in Parker was our standard couch price. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
+<h2>What do you do with a mattress nobody will take?</h2>
+<p>Most charities won't take mattresses, so plan for one separately. If you live in Denver and have city trash service, Large Item Pickup comes every nine weeks and takes mattresses that are bagged and wrapped. Outside the city, a hauler is usually the easiest way.</p>
+<p>Denver's <a href="https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Large-Item-Pickup" rel="noopener">Large Item Pickup</a> takes up to 5 large items and 10 bags on your regular trash day, set out by 6 a.m. We haul mattresses for [[item:mattress]] through our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a>. For worn-out couches and the city and drop-off options, our <a href="https://www.ezhaulawayllc.com/blog/furniture-disposal-denver">furniture disposal guide for Denver</a> goes deeper.</p>
+<h2>Need furniture gone?</h2>
+<p>We're a family-owned, insured junk removal company based in Parker. We cover <a href="/service-areas/parker">Parker</a>, <a href="/service-areas/castle-rock">Castle Rock</a>, <a href="/service-areas/highlands-ranch/furniture-removal">Highlands Ranch</a>, <a href="/service-areas/denver/furniture-removal">Denver</a> and the rest of the metro. We do the lifting from wherever the furniture is, then donate or resell what we can.</p>
+<p>Call or text us at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a couple photos and I'll get you a price, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. EZ in, junk out.</p>`,
+    faqs: [
+      {
+        question: "Does Goodwill take couches in Colorado?",
+        answer:
+          "Yes, if the couch is in gently used, re-sellable condition. Goodwill of Colorado won't take broken, stained or worn furniture. Drop-off at an attended donation center is free. Home pickup goes through ReSupply, which charges a fee.",
+      },
+      {
+        question: "Does the Salvation Army take sectionals or sleeper sofas in Denver?",
+        answer:
+          "Not according to its Denver-area list, which doesn't accept sectional sofas, hide-a-beds, armoires, entertainment centers, large office furniture, damaged furniture, or mattresses and bed frames. It does take small furniture and upholstered items.",
+      },
+      {
+        question: "Will a Habitat ReStore take a sleeper sofa or bunk beds?",
+        answer:
+          "No. Habitat for Humanity of Metro Denver's guidelines list sleeper sofas, bunk beds, trundle beds, futons with mattresses, baby furniture, office furniture, IKEA bed frames and mattresses as items it can't accept. Regular sofas and loveseats are fine if they have no rips, stains, fading or excessive wear.",
+      },
+      {
+        question: "Who will pick up donated furniture for free in Denver?",
+        answer:
+          "arc Thrift Stores offers free curbside pickup for homes along the Front Range. Items have to be outside at ground level, marked \"A-R-C\" and listed on your request. Denver Rescue Mission also takes free pickup requests for furniture. Habitat's standard pickup has an appointment fee.",
+      },
+      {
+        question: "Can I donate a couch with a tear or a stain?",
+        answer:
+          "Usually not. Goodwill, the Salvation Army, Habitat and Denver Rescue Mission all turn down stained, ripped or damaged furniture. If it's torn, sunken or the springs are broken, it's probably headed for disposal, not donation.",
+      },
+      {
+        question: "Do you charge less if my furniture gets donated?",
+        answer:
+          "No. We charge the same whether a piece is donated, resold or taken to the landfill. The price covers coming out, carrying it out, hauling and fuel. A 2 to 3 seat couch is [[item:couch-small]], and jobs start at [[min]].",
+      },
+      {
+        question: "What happens to furniture EZ Haulaway hauls away?",
+        answer:
+          "If it's still usable, we bring it to places like Goodwill and the Salvation Army around Parker, or we sell it on Facebook Marketplace and other online resellers. If it's not usable, it goes to the landfill.",
+      },
+    ],
+  },
 ];
 
 type Row = Database["public"]["Tables"]["blg_articles"]["Row"];
