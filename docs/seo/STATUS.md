@@ -6,6 +6,7 @@ Snapshot as of Thursday, Nov 26, 2026, America/Denver. Facts below were checked 
 
 | When (America/Denver) | What | Proof |
 | --- | --- | --- |
+| Tue Dec 1, 12:29 PM MT | Instant estimate range copy merged. Live `/instant-estimate` checked right after the merge and did not yet show "How we set your range." | [PR #52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52), merge `72d6dc6`. |
 | Tue Nov 24, 7:03 AM MT | [Electronics Recycling in Denver and Douglas County](https://www.ezhaulawayllc.com/blog/electronics-recycling-denver) went live. Target keyword: electronics recycling denver. On `/blog` and in `/blog-sitemap.xml`. | [PR #39](https://github.com/ezhaulaway/ezhaulawayllc/pull/39), squash `4fb0d15`. |
 | Mon Nov 23, morning–evening | Search snippets and related site updates: Denver furniture, general furniture, Centennial, what-we-take, bed-frame and deck blog titles, hot tub description, four city descriptions, blog byline fix, phone-call click tracking, and the pricing-page trailer "what fits" work. | PRs [#28](https://github.com/ezhaulaway/ezhaulawayllc/pull/28), [#31](https://github.com/ezhaulaway/ezhaulawayllc/pull/31), [#35](https://github.com/ezhaulaway/ezhaulawayllc/pull/35), [#36](https://github.com/ezhaulaway/ezhaulawayllc/pull/36), [#37](https://github.com/ezhaulaway/ezhaulawayllc/pull/37), [#38](https://github.com/ezhaulaway/ezhaulawayllc/pull/38). |
 | Tue Nov 25, 10:26 AM MT | "Blog" link added to the desktop header (mobile and footer already had it). | [PR #41](https://github.com/ezhaulaway/ezhaulawayllc/pull/41), merge `c42a65bc`, Claude. |
@@ -16,12 +17,12 @@ Ben's Nov 4 yard-waste URL, `/blog/yard-waste-brush-removal-cost-parker`, now 30
 
 ## Open pull requests
 
-As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md).
+As of Dec 1, about 12:35 PM MT. Ben merged #52 at 12:29 PM MT. #53 (donation post, 7:05 AM MT, `e996eea`) and #54 (instant-estimate photos, 12:29 PM MT, `cf9a3be`) are also merged in git. Their live pages were not rechecked in this pass. #51 is still open.
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
 | #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
-| [#52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
+| [#55](https://github.com/ezhaulaway/ezhaulawayllc/pull/55) | `grok/estimate-shipped-2026-12-01` | Docs only: record that Ben merged the instant estimate copy | Open. Not merged. |
 
 PRs sometimes mentioned as still open are already merged: [#20](https://github.com/ezhaulaway/ezhaulawayllc/pull/20) (schema sameAs, Nov 10) and [#24](https://github.com/ezhaulaway/ezhaulawayllc/pull/24) (security hardening, Nov 18). No open follow-up "migration" PR was found.
 
