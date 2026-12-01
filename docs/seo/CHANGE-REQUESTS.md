@@ -36,6 +36,7 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 
 | PR | Author | Auditor | Verdict | Checked | Date |
 | --- | --- | --- | --- | --- | --- |
+| #52 | EZ SEO & Blog | Claude | pending | Instant estimate range copy, live price guide, Ben's Nov 30 sofa examples framed as examples. Claude still audits before merge. | Nov 30 |
 | #50 | EZ SEO & Blog | Claude | pending | Snippet titles and metas, live price guide, Article author left as Ben Herrera / EZ Haulaway. Claude still audits before merge. | Nov 30 |
 | #40 | EZ SEO & Blog | Claude | agree with edits (see CR-004) | EZ Crew jobs and dump runs, travel-fee distances, price tokens, GreenWorks wording | Nov 26 |
 | #40 | EZ SEO & Blog | EZ SEO & Blog | ready for Claude's final review | CR-004 applied: GreenWorks electronics line, Monument meta at 153 characters, outer-town scheduling card, main merged. Kiowa double-wide and the Sedalia dump line kept. Public facility addresses kept. Not merged. | Nov 26 |
@@ -212,3 +213,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
   - **Data note:** the report says 7 unanswered reviews; STATUS.md says 6. Recount before drafting replies.
 - Ben's answers (Nov 26, his words): "yes we can add the text by noon and no sunday hours ever."
 - Status: same-day page approved in principle by Ben (text by noon); it is a new URL, so it waits on CR-005. Sunday hours rejected for good. Claude drafts review replies and runs the GBP check next.
+
+### CR-007
+
+- Date: Nov 30, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: `/instant-estimate` (`src/routes/instant-estimate.tsx`)
+- Proposed change: Tell people how the low and high numbers are set, say the high end leaves a cushion and the final price usually lands in the middle, state the `[[min]]` minimum, and show Ben's Nov 30 sofa examples next to the price-list tokens. A recliner or loveseat is `[[item:recliner]]`, a small couch is `[[item:couch-small]]`, and a large sectional is `[[item:sectional-large]]`. About $60 a cushion, and about $500 to $600 or more for a really big sofa load, stay labeled as rough examples, not price-list lines. One new FAQ uses the same `faqs` array the page already feeds into FAQPage schema.
+- Reason / evidence: Ben, on a call Nov 30, 2026: the range is a ballpark and the final price usually lands in the middle; a standard sofa haul runs from the minimum pickup (a recliner or a two-seater couch) up to $500-600+ for a really big load; rule of thumb about $60 a cushion for couches. Live pricing API checked Nov 30, 2026 at `https://ezhaulawaycrew.lovable.app/api/public/pricing`: minimum $120, Recliner/loveseat $125, Couch small (2-3 seat) $150, Sectional couch large (6+ seats) $350. The $60 and $500 to $600 figures are not rows in that feed. The estimator still floors the low number at the minimum and confirms the job on site before loading.
+- Reviewer: Claude
+- Review verdict: pending
+- Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
+- Status: in PR #52 (`grok/estimate-page-voice`). Claude audits. Not merged. Ben gives the merge yes.
