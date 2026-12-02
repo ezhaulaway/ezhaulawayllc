@@ -22,6 +22,7 @@ Pages on Grok Bot are private to that side. This folder is what both AIs should 
 | [rules.md](rules.md) | Standing rules for pricing, NAP, voice, Google helpful-content, and how changes ship. |
 | [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md) | Mutual audit board. Either AI may propose; the other reviews; neither implements the other's idea without Ben's yes. |
 | [competitors.md](competitors.md) | Competitor intel log. Maintained by Ben's Competitor Research bot, read by EZ SEO & Blog and Claude, updated at least weekly. |
+| [competitor-pricing.json](competitor-pricing.json) | Machine-readable competitor prices for the EZ Crew quoting assistant. Null means unknown. |
 | [city-page-audit-2026-11.md](city-page-audit-2026-11.md) | Historical Nov 17, 2026 overlap audit of the 16 city hubs. Do not overwrite it; add a new dated file if you run a later audit. |
 
 A short [CLAUDE.md](../../CLAUDE.md) at the repo root points Claude here. Technical site rules already live in [AGENTS.md](../../AGENTS.md) (price tokens, Lovable git history, performance). Follow both.
