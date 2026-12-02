@@ -1,0 +1,663 @@
+{
+  "updated": "2026-12-01",
+  "currency": "USD",
+  "notes": "Read-only reference. null = unknown. Flag prices older than 60 days as stale.",
+  "ez_haulaway": {
+    "minimum": 120,
+    "full_load": 840,
+    "full_load_yards": 14,
+    "google_rating": 5.0,
+    "google_reviews": 22,
+    "checked": "2026-12-01"
+  },
+  "competitors": [
+    {
+      "name": "Parker Junk Removal",
+      "website": "https://parkerjunkremoval.com/",
+      "based_in": "Parker",
+      "minimum": null,
+      "price_range_low": 250,
+      "price_range_high": 299,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Online slider only. One setting showed $250 to $299, rechecked 2026-12-01. Rating 4.9 is from 2026-11-26.",
+      "google_rating": 4.9,
+      "google_reviews": 126,
+      "checked": "2026-12-01",
+      "source_url": "https://parkerjunkremoval.com/"
+    },
+    {
+      "name": "Jolly Junk Removal",
+      "website": "https://jollyjunk.com/parker/",
+      "based_in": "Parker",
+      "minimum": 125,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "From $125, stairs $25 a flight, read 2026-11-11 and not rechecked 2026-12-01. Parker Google listing 4.9 (65) and Castle Rock listing 4.9 (629), Exa 2026-11-26.",
+      "google_rating": 4.9,
+      "google_reviews": 65,
+      "checked": "2026-11-11",
+      "source_url": "https://jollyjunk.com/parker/"
+    },
+    {
+      "name": "Altitude Hauling",
+      "website": "https://altitudehauling.com/pricing/",
+      "based_in": "Denver",
+      "minimum": 145,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": 625
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Minimum and review count rechecked 2026-12-01. Full load $625, per-cubic-yard rates, and a 12-yard dumpster at $350 were read 2026-11-11. Rating 5.0 copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 939,
+      "checked": "2026-12-01",
+      "source_url": "https://altitudehauling.com/pricing/"
+    },
+    {
+      "name": "V&J Junk Removal",
+      "website": "https://www.vjjunkremoval.com/service-area/castle-rock/",
+      "based_in": "Castle Rock",
+      "minimum": 99,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": 350,
+        "three_quarter": null,
+        "full": 600
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Sixth-load $150. Full load is 18 cubic yards. Prices read 2026-11-11. Google 5.0 (429) copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 429,
+      "checked": "2026-11-11",
+      "source_url": "https://www.vjjunkremoval.com/service-area/castle-rock/"
+    },
+    {
+      "name": "Rockies Cleanouts",
+      "website": "https://rockiescleanouts.com/hot-tub-removal/hot-tub-removal-parker/",
+      "based_in": "Denver",
+      "minimum": null,
+      "price_range_low": 150,
+      "price_range_high": 950,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": 950
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "About $150 small to about $950 full, from its Aurora FAQ, read 2026-11-11. Google 5.0 (694) copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 694,
+      "checked": "2026-11-11",
+      "source_url": "https://rockiescleanouts.com/hot-tub-removal/hot-tub-removal-parker/"
+    },
+    {
+      "name": "Mountain Men Junk Removal",
+      "website": "https://www.mountainmenjunk.com/junk-removal-parker/",
+      "based_in": "Parker",
+      "minimum": 95,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Minimum $95, read 2026-11-11. Not rechecked 2026-12-01. Google rating and review count not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-11",
+      "source_url": "https://www.mountainmenjunk.com/junk-removal-parker/"
+    },
+    {
+      "name": "Out of Space Junk Removal & Demolition",
+      "website": "https://outofspacellc.com/",
+      "based_in": "Parker",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No public price. Free on-site quote. Google 5.0 (69) copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 69,
+      "checked": "2026-11-26",
+      "source_url": "https://outofspacellc.com/"
+    },
+    {
+      "name": "JCS Junk Removal",
+      "website": "https://www.jcs-junk-removal.com/",
+      "based_in": "Denver",
+      "minimum": 99,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": 225,
+        "half": 325,
+        "three_quarter": 495,
+        "full": 650
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": 90,
+        "bag": null
+      },
+      "pricing_notes": "TV $50 and fridge $90. Says it matches written competitor quotes. Prices read 2026-11-26. Google 5.0 (30) copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 30,
+      "checked": "2026-11-26",
+      "source_url": "https://www.jcs-junk-removal.com/"
+    },
+    {
+      "name": "Junk King Denver South",
+      "website": "https://www.junk-king.com/locations/denver-south/parker",
+      "based_in": "Denver",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No public price list. Google 4.9 (2,287) copied 2026-11-04.",
+      "google_rating": 4.9,
+      "google_reviews": 2287,
+      "checked": "2026-11-26",
+      "source_url": "https://www.junk-king.com/locations/denver-south/parker"
+    },
+    {
+      "name": "1-800-GOT-JUNK?",
+      "website": "https://www.1800gotjunk.com/us_en/locations/junk-removal-denver/us04031/parker",
+      "based_in": "Denver",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No price list. Single item or truck volume, read 2026-11-26 and not rechecked 2026-12-01. 4.98 is the rating on its site. Review count not verified.",
+      "google_rating": 4.98,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://www.1800gotjunk.com/us_en/locations/junk-removal-denver/us04031/parker"
+    },
+    {
+      "name": "The Junkluggers of Colorado",
+      "website": "https://www.junkluggers.com/colorado/castle-rock-junk-removal/",
+      "based_in": "Castle Rock",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Free written on-site estimate by volume. Read 2026-11-26. Page has rating markup; the value was not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://www.junkluggers.com/colorado/castle-rock-junk-removal/"
+    },
+    {
+      "name": "JDog Junk Removal & Hauling",
+      "website": "https://jdogsouthdenver.com/junk-removal-parker-co/",
+      "based_in": "South Denver",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No public price list. Google 5.0 (522) is the Centennial location, copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 522,
+      "checked": "2026-11-26",
+      "source_url": "https://jdogsouthdenver.com/junk-removal-parker-co/"
+    },
+    {
+      "name": "College Hunks Hauling Junk",
+      "website": "https://www.collegehunkshaulingjunk.com/south-denver/",
+      "based_in": "South Denver",
+      "minimum": null,
+      "price_range_low": 99,
+      "price_range_high": 699,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "$99 to $699 range, rechecked 2026-12-01. Google 4.9 (894) copied 2026-11-04.",
+      "google_rating": 4.9,
+      "google_reviews": 894,
+      "checked": "2026-12-01",
+      "source_url": "https://www.collegehunkshaulingjunk.com/south-denver/"
+    },
+    {
+      "name": "LoadUp",
+      "website": "https://goloadup.com/junk-removal/co/parker/",
+      "based_in": "National",
+      "minimum": 75,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "From $75 in Parker, Monument, and Castle Pines, rechecked 2026-12-01. From $60 in Kiowa. Same-day adds $10 and curbside saves $5, read 2026-11-26. Local Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-12-01",
+      "source_url": "https://goloadup.com/junk-removal/co/parker/"
+    },
+    {
+      "name": "Dropcurb",
+      "website": "https://dropcurb.com/co/parker",
+      "based_in": "Parker",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": 79,
+        "mattress": 89,
+        "bag": 59
+      },
+      "pricing_notes": "Bag $59 and sofa $79 rechecked 2026-12-01. Mattress from $89 for the first item, later items cheaper, read 2026-11-26. Google rating not verified. Site says 400+ reviews across Google and Trustpilot.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-12-01",
+      "source_url": "https://dropcurb.com/co/parker"
+    },
+    {
+      "name": "Haultogo",
+      "website": "https://haultogo.com/junk-removal-parker-co/",
+      "based_in": "Aurora",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": 300,
+        "three_quarter": null,
+        "full": 550
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Englewood page: $75 single item, $150 small, $300 half, $550 full. Read 2026-11-26. Site shows 4.9. Review count not verified.",
+      "google_rating": 4.9,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://haultogo.com/englewood-co/"
+    },
+    {
+      "name": "Junkman Enterprises",
+      "website": "https://junkmanonline.com/pricing/",
+      "based_in": "Denver",
+      "minimum": 75,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": 275,
+        "half": 375,
+        "three_quarter": 475,
+        "full": 575
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Dirt, concrete, and sod bed loads $250 to $550. Prices read 2026-11-26. Google 5.0 (1,723) copied 2026-11-04.",
+      "google_rating": 5.0,
+      "google_reviews": 1723,
+      "checked": "2026-11-26",
+      "source_url": "https://junkmanonline.com/pricing/"
+    },
+    {
+      "name": "Junk Rangers",
+      "website": "https://www.junkrangers.co/pricing",
+      "based_in": "Denver",
+      "minimum": 125,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": 379,
+        "three_quarter": null,
+        "full": 654
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Half and full prices read 2026-11-26. A cost guide dated 2026-04-12 lists more load sizes that were not recorded. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://www.junkrangers.co/pricing"
+    },
+    {
+      "name": "Mountain Goat Junk Co.",
+      "website": "https://mountaingoatjunkco.com/service-areas/lone-tree/",
+      "based_in": "Lone Tree",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No public price list. Read 2026-11-26. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://mountaingoatjunkco.com/service-areas/lone-tree/"
+    },
+    {
+      "name": "Lone Tree Junk",
+      "website": "https://lonetreejunk.com/",
+      "based_in": "Lone Tree",
+      "minimum": 95,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "From $95 in the page title, read 2026-11-26. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://lonetreejunk.com/"
+    },
+    {
+      "name": "Elizabeth Junkers",
+      "website": "https://elizabethjunkers.com/",
+      "based_in": "Elizabeth",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Flat rate by load size. Amounts not recorded. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://elizabethjunkers.com/"
+    },
+    {
+      "name": "South Metro Junk Removal",
+      "website": "https://sm-junk.com/",
+      "based_in": "Englewood",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Free estimate. No public prices. Read 2026-11-26. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://sm-junk.com/"
+    },
+    {
+      "name": "GP&C Junk Removal and Trailer Rental",
+      "website": "https://gpcjunkremoval.com/",
+      "based_in": "Monument",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No public price list. Read 2026-11-26. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://gpcjunkremoval.com/"
+    },
+    {
+      "name": "Junkernaut Junk Removal",
+      "website": "https://junkernautjunkremoval.com/service-areas/monument/",
+      "based_in": "Monument",
+      "minimum": 245,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Jobs from $245, read 2026-11-26. Rating 5.0 (39) is from its own page.",
+      "google_rating": 5.0,
+      "google_reviews": 39,
+      "checked": "2026-11-26",
+      "source_url": "https://junkernautjunkremoval.com/service-areas/monument/"
+    },
+    {
+      "name": "Rocket Services",
+      "website": "https://www.rocketservicesllc.com/junk-removal/kiowa",
+      "based_in": "Kiowa",
+      "minimum": 99,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "From $99 in the page title, read 2026-11-26. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://www.rocketservicesllc.com/junk-removal/kiowa"
+    },
+    {
+      "name": "Colorado Junk Removal",
+      "website": "https://www.cojunkremoval.com/home-1-1-1-1",
+      "based_in": "Denver",
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "7-yard dump trailer from $295, as listed, read 2026-11-26. Not entered as a junk-removal minimum. Google rating not verified.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": "2026-11-26",
+      "source_url": "https://www.cojunkremoval.com/home-1-1-1-1"
+    },
+    {
+      "name": "RK",
+      "website": null,
+      "based_in": null,
+      "minimum": null,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "No row in the competitor log. Not verified on 2026-12-01.",
+      "google_rating": null,
+      "google_reviews": null,
+      "checked": null,
+      "source_url": null
+    }
+  ]
+}
