@@ -114,15 +114,19 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
       const photoPaths: string[] = [];
       const uploadErrors: string[] = [];
 
-      for (const file of files) {
+      const { toJpeg } = await import("@/lib/photo-jpeg");
+      for (const original of files) {
+        // JPEG so the crew app can open it on any device (iPhone HEIC can't).
+        const file = await toJpeg(original);
         const path = `${quoteId}/${safeFileName(file.name)}`;
         const { error } = await supabase.storage.from("quote-photos").upload(path, file, {
+          contentType: file.type || undefined,
           cacheControl: "3600",
           upsert: false,
         });
         if (error) {
           console.error("photo upload error", error);
-          uploadErrors.push(file.name);
+          uploadErrors.push(original.name);
         } else {
           photoPaths.push(path);
         }
