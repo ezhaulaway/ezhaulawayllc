@@ -25,6 +25,7 @@ export type Database = {
           name: string
           phone: string
           photo_count: number
+          photo_paths: string[]
           price_high: number | null
           price_low: number | null
           status: string
@@ -41,6 +42,7 @@ export type Database = {
           name: string
           phone: string
           photo_count?: number
+          photo_paths?: string[]
           price_high?: number | null
           price_low?: number | null
           status?: string
@@ -56,6 +58,7 @@ export type Database = {
           name?: string
           phone?: string
           photo_count?: number
+          photo_paths?: string[]
           price_high?: number | null
           price_low?: number | null
           status?: string
@@ -188,6 +191,7 @@ export type Database = {
           output_tokens: number | null
           page: string | null
           photo_count: number
+          photo_paths: string[]
           price_high: number | null
           price_low: number | null
           referrer: string | null
@@ -213,6 +217,7 @@ export type Database = {
           output_tokens?: number | null
           page?: string | null
           photo_count?: number
+          photo_paths?: string[]
           price_high?: number | null
           price_low?: number | null
           referrer?: string | null
@@ -237,6 +242,7 @@ export type Database = {
           output_tokens?: number | null
           page?: string | null
           photo_count?: number
+          photo_paths?: string[]
           price_high?: number | null
           price_low?: number | null
           referrer?: string | null

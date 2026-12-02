@@ -15,6 +15,13 @@
       "when": 1794714475422,
       "tag": "0001_lock_ai_estimate_inserts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796187545533,
+      "tag": "0002_add_photo_paths_to_estimate_tables",
+      "breakpoints": true
     }
   ]
 }
