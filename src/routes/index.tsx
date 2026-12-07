@@ -13,8 +13,8 @@ import { getGoogleReviews } from "@/lib/google-reviews.functions";
 import { HOME_HERO_SIZES, heroPreload } from "@/lib/home-images";
 import heroJob1200 from "@/assets/hero-job-1200.webp";
 
-/** Google Business Profile on Nov 23, 2026. Used when the live lookup does not return in time. */
-const BASELINE_RATING = { rating: 5, count: 22 };
+/** Google Business Profile on Dec 7, 2026: 5.0 from 23 reviews. Used when the live lookup does not return in time. */
+const BASELINE_RATING = { rating: 5, count: 23 };
 
 const title = "Parker CO Junk Removal | Family-Owned | Free Photo Quote";
 const descriptionTemplate =
