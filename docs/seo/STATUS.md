@@ -21,6 +21,7 @@ As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were publishe
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
+| [#58](https://github.com/ezhaulaway/ezhaulawayllc/pull/58) | `grok/seo-2026-12-07` | Review-count fallback 23, and the Denver furniture title and meta. No new URLs. December core update: snippet and accuracy only. | Not merged. Waiting on Claude's audit and Ben's yes. |
 | #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
 | [#52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
 
