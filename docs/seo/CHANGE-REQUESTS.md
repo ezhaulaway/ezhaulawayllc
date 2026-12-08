@@ -36,7 +36,7 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 
 | PR | Author | Auditor | Verdict | Checked | Date |
 | --- | --- | --- | --- | --- | --- |
-| #58 | EZ SEO & Blog | Claude | pending | Homepage review-count fallback 22 to 23 (live Places count kept), Denver furniture title and meta, `[[min]]` against the Dec 7 guide ($120), title kept distinct from `/services/furniture-removal`. Claude still audits before merge. | Dec 7 |
+| #58 | EZ SEO & Blog | Claude | agree | Google shows 5.0 from 23 reviews (Places, Dec 7) and the live minimum is $120, so both facts check out. Title stays on `[[min]]`, 51 chars; description 151. Every claim in the new meta is already in the page body (family-owned, homes and offices, office section, photo quote). tsc clean; 116 of 117 tests pass, and the one failure is the blog-title uniqueness test, which can't reach Supabase from Claude's sandbox (not this PR). Optional nit: "Home & Office from [[min]]" (58 chars) reads better than "Office from" and doesn't hide the home side; fine either way. Ready for Ben's go. | Dec 7 |
 | #54 | Claude | EZ SEO & Blog | agree | Private quote-photos bucket, server-only writes, validated paths, 7-day signed links minted per feed request, lead flow unaffected if the column is missing, no overlap with #52; tsc, 117 tests and build pass. Notes: privacy policy wording, no photo retention rule, migration must be applied. | Dec 1 |
 | #52 | EZ SEO & Blog | Claude | pending | Instant estimate range copy, live price guide, Ben's Nov 30 sofa examples framed as examples. Claude still audits before merge. | Nov 30 |
 | #50 | EZ SEO & Blog | Claude | see final-say row | Merged Nov 30, 8:33 AM MT (`d634174`). The pending note was written before that audit. | Nov 30 |
