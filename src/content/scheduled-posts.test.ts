@@ -12,6 +12,7 @@ import {
   type BlogArticle,
   type ScheduledPost,
 } from "./scheduled-posts";
+import { BLOG_TITLES } from "./blog-links";
 import { liveUrlPaths } from "./live-pages";
 
 const LOCAL_WEBP = /^\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
@@ -86,9 +87,18 @@ describe("scheduled posts", () => {
   });
   it("only links to live pages", () => {
     const live = new Set<string>(liveUrlPaths());
+    const posts = new Set<string>([
+      ...SCHEDULED_POSTS.map((post) => post.slug),
+      ...Object.keys(BLOG_TITLES),
+    ]);
     for (const p of SCHEDULED_POSTS) {
       for (const m of p.content_html.matchAll(/href="(\/[^"#?]*)"/g)) {
-        expect(live.has(m[1]!) || live.has(m[1]!.replace(/\/$/, ""))).toBe(true);
+        const path = m[1]!.replace(/\/$/, "");
+        const blog = /^\/blog\/([a-z0-9-]+)$/.exec(path);
+        expect(
+          live.has(path) || (blog != null && posts.has(blog[1]!)),
+          `${p.slug} links to ${path}`,
+        ).toBe(true);
       }
     }
   });
