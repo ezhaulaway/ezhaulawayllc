@@ -69,3 +69,11 @@ Answered Nov 26 and moved to "Ben's answers" above: GreenWorks (CR-002), single-
 - Lovable noted the site database is on the Tiny size plan and can struggle if traffic spikes. Mini is their recommendation. That is Ben's call; it is not an SEO content change.
 - MerchantCircle was verified fixed Nov 25. Still waiting on earlier listing follow-ups is not tracked in this folder unless someone adds it here.
 - GPTZero rated the Nov 24 electronics post as AI-written after one voice rewrite; a second scan hit a sign-up wall. Use Ben's interview answers on the next posts.
+
+## Parker page and the homepage (Dec 8, 2026)
+
+Stage 1 is the open PR on `grok/parker-page-stage1`. Ben approved building it on Dec 7, 2026. It makes `/service-areas/parker` the page for "junk removal parker co" and "parker junk removal". The homepage title, H1, and hero are unchanged. Claude audits. Ben gives the merge yes. Not merged. Not published.
+
+Stage 2 is a later PR, after Google's December 2026 core update ends, plus about one week, about two weeks after Stage 1 ships. The homepage becomes the brand hub. Title: `EZ Haulaway | Family-Owned Junk Removal, Denver Metro`. H1: `Family-Owned Junk Removal Across the Denver Metro`. It lists all 16 cities. Parker mentions are cut to about 8–10. That work is not in Stage 1.
+
+All 16 city pages stay. Ben confirmed that. No URL changes in Stage 1.

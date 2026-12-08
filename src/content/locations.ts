@@ -30,13 +30,13 @@ const raw_locations: Location[] = [
     slug: "parker",
     city: "Parker",
     county: "Douglas County",
-    metaTitle: "Junk Removal Parker CO | EZ Haulaway LLC – Fast, Free Estimates",
+    metaTitle: "Junk Removal in Parker, CO | Family-Owned, From [[min]]",
     metaDescription:
-      "Junk removal in Parker, CO from [[min]]. Stonegate, Stroh Ranch, The Pinery, and Mainstreet. Free photo quotes. Call " +
+      "Family-owned Parker crew. Pickups from [[min]]. Stonegate, Stroh Ranch, The Pinery, Mainstreet. Free photo quote, " +
       PHONE_DISPLAY +
       ".",
     intro:
-      "Parker is home base. EZ Haulaway is a family-owned crew, and a Parker job is in our own neighborhood. Call or text and you reach Ben and Zoe, the same people who put the truck on the schedule. EZ in, junk out.",
+      "Need junk removal in Parker? This is home base. EZ Haulaway is a family-owned crew, and a Parker job is in our own neighborhood. Call or text and you reach Ben and Zoe, the same people who put the truck on the schedule. EZ in, junk out.",
     local:
       "Share the street address, photos of what needs to go, and anything that changes the carry: stairs, a locked gate, a steep driveway, or a long walk from the backyard. Landmarks such as O’Brien Park, the PACE Center, or the historic 20 Mile House help describe the area. The address is what we use to plan the stop.",
     nearby: ["lone-tree", "castle-rock", "centennial", "franktown", "castle-pines", "sedalia", "elizabeth"],
@@ -44,7 +44,7 @@ const raw_locations: Location[] = [
     faqs: [
       [
         "How much does junk removal cost in Parker?",
-        "Pickups start at [[min]]. Labor, loading, hauling, and disposal are included in the price we confirm before anything is loaded. Text photos for a free photo quote, or use the free instant estimate for the exact price.",
+        "A Parker pickup starts at [[min]], and a Parker address does not get a distance fee. Labor, loading, hauling, and disposal are included in the price we confirm before we load. Text photos for a free photo quote, use the free instant estimate, or see the pricing page.",
       ],
       [
         "Do you charge extra to come to Parker?",
@@ -60,7 +60,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How do I book, and how soon can you come?",
-        `Call or text ${PHONE_DISPLAY}, or use the free instant estimate. That form asks for your name, city, and phone first, then photos or a description, and then shows a preliminary range. Hours are ${HOURS_TEXT}. Same-day and next-day appointments often available. If the trailer is already booked, we tell you the next time that works.`,
+        `Call or text ${PHONE_DISPLAY}, or use the free instant estimate. That form asks for your name, city, and phone first, then photos or a description, and then shows a preliminary range. Hours are ${HOURS_TEXT}. Because Parker is home base, we can often come the same day or the next day. If the trailer is already booked, we tell you the next time that works.`,
       ],
       [
         "Do I have to be home or drag everything to the curb?",
@@ -68,11 +68,11 @@ const raw_locations: Location[] = [
       ],
       [
         "Does Parker trash service take couches and mattresses?",
-        "Most Parker trash service, and many HOAs, limit bulky items or how long a pile can sit in the driveway. We take the couches, mattresses, and appliances those services will not, and we schedule a window so the pile is not left out for days.",
+        "The Town of Parker does not provide trash service. Most Parker HOAs we work in do not pick up bulky items, appliances, or furniture from the curb. We take the couches, mattresses, and appliances those services will not, and we schedule a window so the pile is not left out for days.",
       ],
       [
         "Where does the junk go after you leave Parker?",
-        "Usable furniture and household goods go to donation when a partner will accept them. Metal, appliances, and electronics go to recycling. What cannot be reused goes to a licensed disposal site. Loads that are not donated or recycled go to the Sedalia landfill.",
+        "Usable furniture and household goods are resold in Parker and nearby towns, or donated when a partner will accept them, including the Salvation Army thrift store on Lincoln Meadows Parkway. Metal, appliances, and electronics go to recycling. Loads that are not resold, donated, or recycled go to the Sedalia landfill.",
       ],
       [
         "Do you serve Stroh Ranch and downtown Mainstreet?",
@@ -93,7 +93,7 @@ const raw_locations: Location[] = [
       {
         heading: "What We Haul in Parker",
         paragraphs: [
-          "We carry items out of the garage, basement, backyard, or upstairs bedroom. You do not drag anything to the curb. The usual Parker loads are couches, sectionals, mattresses, and appliances, plus garage and basement cleanouts before a move or a listing.",
+          "We carry items out of the garage, basement, backyard, or upstairs bedroom. You do not drag anything to the curb. Most of the Parker calls we get are [appliance removal](/services/appliance-removal) and [mattress removal](/services/mattress-and-bulky-item-removal). The usual loads are couches, sectionals, mattresses, and appliances, plus garage and basement cleanouts before a move or a listing.",
           "A small couch (2–3 seats) is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper couch is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A mattress is [[item:mattress]]. Once a refrigerator, freezer, washer, or dryer is unplugged and the water is off, we take it from the kitchen, basement, or garage. A full-size fridge or freezer is [[item:fridge-full]], and those units go to recyclers that handle the cooling gas.",
           "Hot tubs, sheds, decks, and fences are part of the same visit when you want them gone, not a second contractor. Yard debris means branches, brush, and storm mess that will not fit in the trash cart. We do not take wet paint, chemicals, solvents, asbestos, or fuels.",
         ],
@@ -113,7 +113,7 @@ const raw_locations: Location[] = [
       {
         heading: "How Parker Junk Removal Pricing Works",
         paragraphs: [
-          "Pickups start at [[min]]. Labor, loading, hauling, and disposal are included in the price we confirm before anything is loaded. Parker addresses do not get a distance fee.",
+          "Pickups start at [[min]]. Labor, loading, hauling, and disposal are included in the price we confirm before anything is loaded. Parker addresses do not get a distance fee. The full chart is on our [pricing page](/pricing).",
           "For an exact price, send a free photo quote or use the [free instant estimate](/instant-estimate). We look at the photos, give you a preliminary number, and then confirm it in person before a single item goes on the trailer. The number you approve is the number you pay.",
         ],
         list: [
@@ -131,21 +131,41 @@ const raw_locations: Location[] = [
         heading: "How Booking Works in Parker",
         paragraphs: [
           `Hours are ${HOURS_TEXT}. Call or text ${PHONE_DISPLAY} with a few photos, or use the [free instant estimate](/instant-estimate). That form asks for your name, city, and phone first, then photos or a description. After you submit, a preliminary range shows on the screen and the request comes to us.`,
-          "We tell you the soonest time the trailer is actually open. Same-day and next-day appointments often available. If that day is already booked, we say so and offer the next window. On site we walk the pile with you, confirm the price, then load. Floors, door frames, and walls get blankets and a careful carry, and we sweep the area we loaded from.",
+          "We tell you the soonest time the trailer is actually open. Because Parker is home base, that window is often the same day or the next day. If that day is already booked, we say so and offer the next window. On site we walk the pile with you, confirm the price, then load. Floors, door frames, and walls get blankets and a careful carry, and we sweep the area we loaded from.",
           "You do not have to be home for a curbside or garage pickup if we can get in and take payment by phone. We text you when the load is gone.",
         ],
       },
       {
         heading: "A Real Parker Job: Basement Cleared in About 45 Minutes",
         paragraphs: [
-          "A recent Parker basement held boxes, a treadmill, a dresser, a TV, a bin of cables and a pile of trash. Our crew carried it all up the stairs, loaded the trailer and left the floor empty in about 45 minutes. We took before and after photos, as we do on every job.",
+          "A recent Parker basement held boxes, a treadmill, a dresser, a TV, a bin of cables and a pile of trash. Our crew carried it all up the stairs, loaded the trailer and left the floor empty in about 45 minutes. We took before and after photos of that basement.",
         ],
         serviceLinks: [{ slug: "house-and-estate-cleanouts", label: "House and estate cleanouts, including basements" }],
       },
       {
+        heading: "A Cable Machine in Canterberry Crossing",
+        paragraphs: [
+          "On December 7, 2026, we took apart a large cable workout machine in a basement in Canterberry Crossing. It was too bulky to carry up in one piece, so we broke it down and hauled it to the truck piece by piece.",
+        ],
+      },
+      {
+        heading: "Bulky Items and Parker HOAs",
+        paragraphs: [
+          "Most Parker HOAs we work in do not pick up bulky items, appliances, or furniture from the curb. A couch or a fridge in the driveway is usually our job, not the trash truck's.",
+          "The [Town of Parker](https://parkerco.gov/2081/Recycling) does not provide trash or recycling service, so bulky pickup is not a town program. Your hauler or your HOA sets what can sit at the curb. If they will not take it, we will.",
+        ],
+      },
+      {
+        heading: "Why Parker Is Home for Us",
+        paragraphs: [
+          "Parker matters to us because Ben was born and raised here. His first job was at Mountain Man Nut & Fruit in Parker. He met Zoe at the Starbucks at Parker Rd and Lincoln. We like being part of this town and meeting the people who live here.",
+        ],
+      },
+      {
         heading: "Where a Parker Load Goes",
         paragraphs: [
-          "We sort on the job. Clean, sturdy furniture and household goods go to donation when a partner will take them. Stained, torn, or broken pieces usually will not. Metal, appliances, and electronics go to recycling. What is left goes to a licensed disposal site. Loads that are not donated or recycled go to the Sedalia landfill.",
+          "We sort on the job. Clean furniture and household goods that still have a use get resold in Parker and the towns around it, or donated when a partner will take them. Stained, torn, or broken pieces usually will not.",
+          "Donations go to local donation centers that will accept them, including the Salvation Army thrift store on Lincoln Meadows Parkway. Metal, appliances, and electronics go to recycling. Loads that are not resold, donated, or recycled go to the Sedalia landfill.",
         ],
         closing:
           "Ready to clear it out? Call, text, or send photos for a free estimate from the Parker crew.",
@@ -602,7 +622,7 @@ const raw_locations: Location[] = [
       "We serve the area several times a week, from single-item pickups to complete garage and basement clearing.",
     local:
       "Storage-heavy homes with finished basements tend to accumulate furniture and exercise equipment nobody uses anymore. Those are some of our most common calls here.",
-    nearby: ["littleton", "centennial", "lone-tree"],
+    nearby: ["parker", "littleton", "centennial", "lone-tree"],
     topServices: ["mattress-and-bulky-item-removal", "garage-cleanouts", "furniture-removal"],
     content: [
       {
@@ -868,7 +888,7 @@ const raw_locations: Location[] = [
       "Need junk removal in Aurora, CO? Our **junk removal services** cover the whole city, from Southlands out toward the older neighborhoods — and no two junk removal jobs here look alike.",
     local:
       "Rental turnovers and estate cleanouts make up a good share of our Aurora work, alongside everyday appliance and furniture pickups.",
-    nearby: ["denver", "centennial"],
+    nearby: ["parker", "denver", "centennial"],
     topServices: ["house-and-estate-cleanouts", "appliance-removal", "garage-cleanouts"],
     content: [
       {
