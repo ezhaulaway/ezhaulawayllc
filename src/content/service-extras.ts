@@ -122,7 +122,6 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
     ],
     faqs: [
       ["How much does hot tub removal cost in Denver?", "A standard hot tub is [[item:hot-tub-standard]]. Smaller and larger spas are [[item:hot-tub-small]] and [[item:hot-tub-large]]. The price goes up with size, access, and whether a deck or surround has to come apart. We confirm the price before any cutting starts."],
-      ["Do you disconnect the electrical?", "No. A licensed electrician has to disconnect the spa. You arrange that, or it is arranged separately. We start only after it is safely disconnected."],
     ],
   },
 "deck-removal": {

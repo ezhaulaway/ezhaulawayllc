@@ -10,12 +10,22 @@ import { WhatFits } from "@/components/what-fits";
 import { DeferredAiEstimator } from "@/components/deferred-ai-estimator";
 import { PHONE, SITE_URL, businessLinkedData } from "@/content/site";
 import { eighthPrice } from "@/lib/price-guide";
+import { faqPageJsonLd } from "@/lib/faq-schema";
 import { priceText } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
 
 const title = "Junk Removal Prices & Cost in Denver Metro | EZ Haulaway";
 const description =
   `What junk removal costs in Parker, Denver and nearby. All-inclusive pricing by trailer load, free photo quotes and no surprise fees. Call ${PHONE}.`;
+
+/** Visible accordion and FAQPage schema both read this list. */
+export const pricingFaqs = [
+  ["Why aren't exact prices listed here?", "Two jobs of the same size can be very different — a basement full of concrete is not the same work as a garage of cardboard. We'd rather quote your actual job than post a number that turns out to be wrong."],
+  ["How do I get a real number?", "Text or send photos through the quote form. For most jobs we can give a close estimate from photos, then confirm it on site before we start."],
+  ["Do you charge for the quote?", "No. Quotes are always free."],
+  ["What payment do you take?", "Talk to us when you book and we'll confirm what works for your job."],
+  ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
+] as const;
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -31,7 +41,13 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/pricing` }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(businessLinkedData()) },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqPageJsonLd(pricingFaqs, `${SITE_URL}/pricing#faq`)),
+      },
+    ],
   }),
   component: PricingPage,
 });
@@ -59,14 +75,6 @@ const included = [
   "Sweeping up the area afterward",
   "Donation and recycling sorting where possible",
 ];
-
-const faqs = [
-  ["Why aren't exact prices listed here?", "Two jobs of the same size can be very different — a basement full of concrete is not the same work as a garage of cardboard. We'd rather quote your actual job than post a number that turns out to be wrong."],
-  ["How do I get a real number?", "Text or send photos through the quote form. For most jobs we can give a close estimate from photos, then confirm it on site before we start."],
-  ["Do you charge for the quote?", "No. Quotes are always free."],
-  ["What payment do you take?", "Talk to us when you book and we'll confirm what works for your job."],
-  ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
-] as const;
 
 function PricingPage() {
   const guide = usePriceGuide();
@@ -195,7 +203,7 @@ function PricingPage() {
               text="Want a number for your job? Send photos and we'll get you close before we ever show up."
             />
             <div className="mt-8">
-              <FaqAccordion faqs={faqs} />
+              <FaqAccordion faqs={pricingFaqs} />
             </div>
           </div>
           <InlineQuoteForm />

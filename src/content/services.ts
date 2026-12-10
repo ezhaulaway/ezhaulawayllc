@@ -198,7 +198,7 @@ const raw_services: Service[] = [
     faqs: [
       ["How much does hot tub removal cost in Denver?", "A standard hot tub (4–6 people) is [[item:hot-tub-standard]] in the Denver metro area. Smaller and larger spas are [[item:hot-tub-small]] and [[item:hot-tub-large]]. Price depends on the size of the spa, how tight the access is, and whether surrounding decking needs to come out too. Send photos and we will quote it firmly up front."],
       ["Do I need to drain the hot tub first?", "You do not have to. If it is already drained, that shortens the job and can lower the price."],
-      ["Does the power need to be disconnected?", "Yes. A licensed electrician has to do the electrical disconnect. You arrange that, or it is arranged separately from the haul. We do not do electrical work. Once the spa is safely disconnected, we remove the tub."],
+      ["Do you disconnect the electrical?", "No. The electrical disconnect has to be done by a licensed electrician before we arrive. You arrange that, or it is arranged separately. We do not do electrical work, and we do not open the panel."],
       ["What if there is no gate access to the backyard?", "We cut the tub into smaller sections so it can come out through whatever access exists — a narrow side gate, a walkout basement, or over a fence line."],
       ["Can you remove the deck around the hot tub too?", "Yes. Surrounding decking, skirting, and steps can all be removed on the same visit."],
       ["Do you take swim spas and above-ground pools?", "Yes. Swim spas, jetted tubs, and above-ground pools are all jobs we do regularly."],
