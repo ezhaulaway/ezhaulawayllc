@@ -217,7 +217,7 @@ describe("scheduled posts", () => {
     const business = blocks.find((block) => block["@type"] === "LocalBusiness");
     expect(business).toMatchObject({
       "@id": `${SITE_URL}/#localbusiness`,
-      name: "EZ Haulaway LLC",
+      name: "EZ Haulaway",
       legalName: "EZ Haulaway LLC",
       telephone: "(720) 614-7223",
     });

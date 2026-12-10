@@ -1,5 +1,6 @@
 import { BUSINESS_ID, SITE_URL } from "@/content/site";
 import { faqKey } from "@/lib/faq-schema";
+import { priceText } from "@/lib/price-store";
 import type { Json } from "@/integrations/supabase/types";
 
 type PostLike = {
@@ -274,19 +275,50 @@ export function articleNodesWithoutFaq(nodes: readonly unknown[]): unknown[] {
   return nodes.filter((node) => !isFaqPageNode(node)).map(stripFaqPages);
 }
 
+/** Plain text of the article a reader can see, for checking that a FAQ question is on the page. */
+export function visibleArticleText(html: string): string {
+  return priceText(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#39;|&apos;|&rsquo;|&lsquo;/g, "'")
+    .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function faqQuestionsInBody(node: Record<string, unknown>, contentHtml: string): Record<string, unknown> | null {
+  const body = visibleArticleText(contentHtml);
+  if (!body) return null;
+  const main = Array.isArray(node["mainEntity"]) ? node["mainEntity"] : [];
+  const kept = main.filter(
+    (item) => isRecord(item) && typeof item["name"] === "string" && body.includes(visibleArticleText(item["name"])),
+  );
+  if (kept.length === 0) return null;
+  return { ...node, mainEntity: kept };
+}
+
 /**
- * One FAQPage for a post. Visible post.faqs win. Otherwise the first stored FAQPage is kept, with repeated questions removed.
+ * One FAQPage for a post. The visible post.faqs list wins.
+ * A stored FAQPage is used only when that list is empty, and only for questions that appear in the article body.
  */
 export function onePostFaqPage(options: {
   slug: string;
   faqs: readonly { question: string; answer: string }[] | null | undefined;
   extras: readonly unknown[];
+  contentHtml?: string | null;
 }): unknown | null {
   if (options.faqs && options.faqs.length > 0) return scheduledFaqJsonLd(options.slug, options.faqs);
   for (const extra of options.extras) {
     const found = collectFaqPages(extra);
     const first = found[0];
-    if (first) return dedupeFaqNode(first);
+    if (!first) continue;
+    return faqQuestionsInBody(dedupeFaqNode(first), options.contentHtml ?? "");
   }
   return null;
 }

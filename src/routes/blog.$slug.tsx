@@ -94,6 +94,7 @@ export const Route = createFileRoute("/blog/$slug")({
       slug: p.slug,
       faqs: p.faqs,
       extras: [...stored, p.faq_json_ld, ...generated],
+      contentHtml: p.content_html,
     });
     const nodes = [...articleNodesWithoutFaq([...stored, ...generated]), ...(faq == null ? [] : [faq])];
     const scripts = nodes

@@ -20,9 +20,9 @@ describe("business profile structured data", () => {
     expect([...BUSINESS_JSONLD.sameAs]).toEqual([...BUSINESS_SAME_AS]);
     expect(JSON.stringify(BUSINESS_JSONLD)).not.toContain("share.google");
 
-    expect(BUSINESS_SCHEMA.name).toBe("EZ Haulaway LLC");
+    expect(BUSINESS_SCHEMA.name).toBe("EZ Haulaway");
     expect(BUSINESS_SCHEMA.legalName).toBe("EZ Haulaway LLC");
-    expect(BUSINESS_SCHEMA.alternateName).toBe("EZ Haulaway");
+    expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("alternateName");
     expect(BUSINESS_SCHEMA.telephone).toBe("(720) 614-7223");
     expect(BUSINESS_SCHEMA["@id"]).toBe(BUSINESS_ID);
     expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("streetAddress");
@@ -49,8 +49,7 @@ describe("business profile structured data", () => {
       expect(data.sameAs).toContain(GOOGLE_CID);
       expect(data.sameAs).toEqual([...BUSINESS_SAME_AS]);
       expect(block).not.toContain("share.google");
-      expect(data.name).toBe("EZ Haulaway LLC");
-      expect(JSON.parse(block).alternateName).toBe("EZ Haulaway");
+      expect(data.name).toBe("EZ Haulaway");
       expect(JSON.parse(block).telephone).toBe("(720) 614-7223");
       expect(block).not.toContain("streetAddress");
       expect(block).not.toContain("AggregateRating");

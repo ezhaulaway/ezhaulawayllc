@@ -1,6 +1,6 @@
 # SEO status
 
-Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`), pending Claude's audit and Ben's merge yes. Not merged. Not published. `robots.txt` allows OAI-SearchBot, ChatGPT-User, and PerplexityBot and still lists both sitemaps. LocalBusiness JSON-LD uses one @id, `https://www.ezhaulawayllc.com/#localbusiness`. The homepage aggregateRating was removed. Repeated hot tub and mattress FAQ questions were dropped so each page has one FAQPage.
+Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`). Claude's audit asked for three fixes; they are on the branch and waiting on a re-audit. Ben still gives the merge yes. Not merged. Not published. Schema name is EZ Haulaway, matching the Google Business Profile, with legalName EZ Haulaway LLC. LocalBusiness JSON-LD uses one @id, `https://www.ezhaulawayllc.com/#localbusiness`. The homepage aggregateRating was removed. A stored blog FAQPage is emitted only when its questions are in the article.
 
 Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.
 

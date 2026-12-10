@@ -1,9 +1,9 @@
 import { priced } from "@/lib/price-store";
 import { SERVICE_AREAS, SERVICE_AREA_CITIES as AREA_CITIES } from "@/content/service-areas";
 
-/** Legal name. Structured data uses this as the business name. */
+/** Legal name. Schema legalName uses this. */
 export const BUSINESS_LEGAL_NAME = "EZ Haulaway LLC";
-/** Public name on the Google Business Profile. Visible brand copy keeps this. */
+/** Public name on the Google Business Profile. Schema name uses this. */
 export const BUSINESS_PUBLIC_NAME = "EZ Haulaway";
 export const BUSINESS_NAME = BUSINESS_LEGAL_NAME;
 export const PHONE = "720-614-7223";
@@ -43,9 +43,8 @@ export const BUSINESS_ID = `${SITE_URL}/#localbusiness`;
 /** Name, legal name, profiles, and map shared by the one business JSON-LD node. */
 export const BUSINESS_JSONLD = {
   "@id": BUSINESS_ID,
-  name: BUSINESS_LEGAL_NAME,
+  name: BUSINESS_PUBLIC_NAME,
   legalName: BUSINESS_LEGAL_NAME,
-  alternateName: BUSINESS_PUBLIC_NAME,
   sameAs: [...BUSINESS_SAME_AS],
   hasMap: GOOGLE_PROFILE_URL,
 };

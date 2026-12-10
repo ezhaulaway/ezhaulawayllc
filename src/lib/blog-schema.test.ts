@@ -6,6 +6,7 @@ import {
   BLOG_BYLINE,
   blogSchemas,
   normalizeArticleAuthors,
+  onePostFaqPage,
 } from "@/lib/blog-schema";
 
 describe("blog authorship", () => {
@@ -120,6 +121,57 @@ describe("imported blog post head", () => {
       .find((script) => script.includes("BlogPosting"));
     expect(article).toContain('"name":"Ben Herrera"');
     expect(article).not.toContain('"name":"Ben"');
+  });
+});
+
+describe("stored blog FAQ markup", () => {
+  const stored = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Do I have to drain the spa?",
+        acceptedAnswer: { "@type": "Answer", text: "No." },
+      },
+      {
+        "@type": "Question",
+        name: "Is there a crane fee?",
+        acceptedAnswer: { "@type": "Answer", text: "No." },
+      },
+    ],
+  };
+
+  it("keeps a stored question only when the article body shows it", () => {
+    const kept = onePostFaqPage({
+      slug: "hot-tub-removal-cost",
+      faqs: null,
+      extras: [stored],
+      contentHtml: "<p>Do I have to drain the spa? You do not.</p>",
+    }) as { mainEntity: Array<{ name: string }> };
+    expect(kept.mainEntity.map((item) => item.name)).toEqual(["Do I have to drain the spa?"]);
+  });
+
+  it("emits no FAQPage when no stored question is in the article", () => {
+    expect(
+      onePostFaqPage({
+        slug: "hot-tub-removal-cost",
+        faqs: null,
+        extras: [stored],
+        contentHtml: "<p>We haul spas in Parker.</p>",
+      }),
+    ).toBeNull();
+  });
+
+  it("uses the visible FAQ list when the post has one", () => {
+    const faq = onePostFaqPage({
+      slug: "sample",
+      faqs: [{ question: "How much is a tree pickup?", answer: "A single tree starts at [[min]]." }],
+      extras: [stored],
+      contentHtml: "<p>No questions in the body.</p>",
+    }) as { "@type": string; mainEntity: Array<{ name: string }> };
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq.mainEntity.map((item) => item.name)).toEqual(["How much is a tree pickup?"]);
   });
 });
 

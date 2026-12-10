@@ -194,7 +194,7 @@ describe("Nov 30 search snippets", () => {
     expect(JSON.stringify(article?.["author"])).toContain("Ben Herrera");
     expect(JSON.stringify(article?.["author"])).toContain("https://www.ezhaulawayllc.com/#localbusiness");
     const business = nodes.find((node) => node["@type"] === "LocalBusiness");
-    expect(business?.["name"]).toBe("EZ Haulaway LLC");
+    expect(business?.["name"]).toBe("EZ Haulaway");
     expect(business?.["@id"]).toBe("https://www.ezhaulawayllc.com/#localbusiness");
     const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList") as {
       itemListElement?: Array<{ name?: string }>;
