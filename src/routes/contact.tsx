@@ -6,7 +6,7 @@ import { Clock, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand, InlineQuoteForm, PageHero, PageShell, SectionHeader } from "@/components/site-chrome";
 import { PhoneLink } from "@/components/phone-link";
-import { PHONE, PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/content/site";
+import { PHONE, PHONE_DISPLAY, PHONE_TEL, SITE_URL, businessLinkedData } from "@/content/site";
 import { locations } from "@/content/locations";
 
 const title = "Contact EZ Haulaway — Free Junk Removal Quotes";
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: ContactPage,
 });

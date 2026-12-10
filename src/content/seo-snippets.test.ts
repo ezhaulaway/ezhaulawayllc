@@ -192,7 +192,10 @@ describe("Nov 30 search snippets", () => {
     expect(article?.["description"]).toBe(description);
     expect(article?.["dateModified"]).toBe(updated);
     expect(JSON.stringify(article?.["author"])).toContain("Ben Herrera");
-    expect(JSON.stringify(article?.["author"])).toContain("EZ Haulaway");
+    expect(JSON.stringify(article?.["author"])).toContain("https://www.ezhaulawayllc.com/#localbusiness");
+    const business = nodes.find((node) => node["@type"] === "LocalBusiness");
+    expect(business?.["name"]).toBe("EZ Haulaway");
+    expect(business?.["@id"]).toBe("https://www.ezhaulawayllc.com/#localbusiness");
     const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList") as {
       itemListElement?: Array<{ name?: string }>;
     };

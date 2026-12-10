@@ -2,7 +2,7 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { PageShell, CtaBand } from "@/components/site-chrome";
-import { HOURS_TEXT, PHONE, SITE_URL } from "@/content/site";
+import { HOURS_TEXT, PHONE, SITE_URL, businessLinkedData } from "@/content/site";
 import { NextSteps, blogNextSteps } from "@/components/next-steps";
 import { BlogCallout, BlogRelatedServices } from "@/components/blog-links";
 import {
@@ -22,11 +22,13 @@ import { articleHero } from "@/content/scheduled-posts";
 import {
   applyBusinessIdentity,
   absoluteSiteUrl,
+  articleNodesWithoutFaq,
   BLOG_AUTHOR_NAME,
   BLOG_BYLINE,
   blogDates,
   blogSchemas,
   normalizeArticleAuthors,
+  onePostFaqPage,
 } from "@/lib/blog-schema";
 
 type Json = unknown;
@@ -88,19 +90,24 @@ export const Route = createFileRoute("/blog/$slug")({
     const hero = articleHero(p);
     const stored =
       p.id < 0 && Array.isArray(p.json_ld) ? p.json_ld : p.json_ld == null ? [] : [p.json_ld];
-    const scripts = [...stored, ...(p.faq_json_ld == null ? [] : [p.faq_json_ld])]
+    const faq = onePostFaqPage({
+      slug: p.slug,
+      faqs: p.faqs,
+      extras: [...stored, p.faq_json_ld, ...generated],
+      contentHtml: p.content_html,
+    });
+    const nodes = [...articleNodesWithoutFaq([...stored, ...generated]), ...(faq == null ? [] : [faq])];
+    const scripts = nodes
       .map((x) => ({
         type: "application/ld+json",
         children: ser(
           applyBusinessIdentity(normalizeArticleAuthors(repoint(fillBlogPriceJson(x, guide), url))),
         ),
       }))
-      .concat(
-        generated.map((x) => ({
-          type: "application/ld+json",
-          children: ser(applyBusinessIdentity(normalizeArticleAuthors(x))),
-        })),
-      );
+      .concat({
+        type: "application/ld+json",
+        children: ser(businessLinkedData()),
+      });
     const image = p.hero_image_url ? absoluteSiteUrl(p.hero_image_url) : null;
     return {
       meta: [

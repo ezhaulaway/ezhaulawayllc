@@ -1,5 +1,7 @@
 # SEO status
 
+Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`). Claude re-audited `dfd81f3` and the verdict is ready to publish. Ben still gives the merge yes. Not merged. Not published. Schema name is EZ Haulaway, matching the Google Business Profile, with legalName EZ Haulaway LLC. The same LocalBusiness node is also on About, Contact, Pricing, What we take, Service areas, and Privacy. The homepage aggregateRating was removed. A stored blog FAQPage is emitted only when its questions are in the article.
+
 Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.
 
 Snapshot as of Thursday, Nov 26, 2026, America/Denver. Facts below were checked against the live site, the GitHub repo, the public pricing API, and the work leading up to this file. Do not treat guesses as updates; mark unknowns as unknown and fix them in the next pass.

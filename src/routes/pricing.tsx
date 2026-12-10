@@ -8,7 +8,7 @@ import { CtaBand, FaqAccordion, InlineQuoteForm, PageHero, PageShell, SectionHea
 import { TrailerPricing } from "@/components/trailer-pricing";
 import { WhatFits } from "@/components/what-fits";
 import { DeferredAiEstimator } from "@/components/deferred-ai-estimator";
-import { PHONE, SITE_URL } from "@/content/site";
+import { PHONE, SITE_URL, businessLinkedData } from "@/content/site";
 import { eighthPrice } from "@/lib/price-guide";
 import { priceText } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
@@ -31,6 +31,7 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/pricing` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: PricingPage,
 });

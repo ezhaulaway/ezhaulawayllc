@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HeartHandshake, Leaf, ShieldCheck, Users } from "lucide-react";
 import { HelpfulGuides } from "@/components/blog-links";
 import { CtaBand, PageHero, PageShell, SectionHeader } from "@/components/site-chrome";
-import { SITE_URL, reviews, GOOGLE_PROFILE_URL } from "@/content/site";
+import { SITE_URL, reviews, GOOGLE_PROFILE_URL, businessLinkedData } from "@/content/site";
 import { Star } from "lucide-react";
 import benZoe720 from "@/assets/ben-zoe-trailer-portrait-720.webp";
 import benZoe1080 from "@/assets/ben-zoe-trailer-portrait-1080.webp";
@@ -38,6 +38,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: AboutPage,
 });
