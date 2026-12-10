@@ -8,7 +8,7 @@ import { CtaBand, PageHero, PageShell, SectionHeader } from "@/components/site-c
 import { locations } from "@/content/locations";
 import { services } from "@/content/services";
 import { locationPhoto } from "@/content/location-images";
-import { SITE_URL } from "@/content/site";
+import { SITE_URL, businessLinkedData } from "@/content/site";
 import { ServiceAreaMap } from "@/components/service-area-map";
 
 const title = "Junk Removal Parker & Castle Rock CO | Service Areas";
@@ -29,6 +29,7 @@ export const Route = createFileRoute("/service-areas/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/service-areas` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: ServiceAreasPage,
 });

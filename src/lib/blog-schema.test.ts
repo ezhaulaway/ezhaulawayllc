@@ -6,6 +6,7 @@ import {
   BLOG_BYLINE,
   blogSchemas,
   normalizeArticleAuthors,
+  onePostFaqPage,
 } from "@/lib/blog-schema";
 
 describe("blog authorship", () => {
@@ -25,7 +26,7 @@ describe("blog authorship", () => {
       "@type": "Person",
       name: "Ben Herrera",
       jobTitle: "Owner",
-      worksFor: { "@type": "Organization", name: "EZ Haulaway" },
+      worksFor: { "@id": "https://www.ezhaulawayllc.com/#localbusiness" },
     });
     expect(JSON.stringify(article["author"])).not.toMatch(
       /bio|certified|journalist|years of experience/i,
@@ -123,16 +124,74 @@ describe("imported blog post head", () => {
   });
 });
 
+describe("stored blog FAQ markup", () => {
+  const stored = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Do I have to drain the spa?",
+        acceptedAnswer: { "@type": "Answer", text: "No." },
+      },
+      {
+        "@type": "Question",
+        name: "Is there a crane fee?",
+        acceptedAnswer: { "@type": "Answer", text: "No." },
+      },
+    ],
+  };
+
+  it("keeps a stored question only when the article body shows it", () => {
+    const kept = onePostFaqPage({
+      slug: "hot-tub-removal-cost",
+      faqs: null,
+      extras: [stored],
+      contentHtml: "<p>Do I have to drain the spa? You do not.</p>",
+    }) as { mainEntity: Array<{ name: string }> };
+    expect(kept.mainEntity.map((item) => item.name)).toEqual(["Do I have to drain the spa?"]);
+  });
+
+  it("emits no FAQPage when no stored question is in the article", () => {
+    expect(
+      onePostFaqPage({
+        slug: "hot-tub-removal-cost",
+        faqs: null,
+        extras: [stored],
+        contentHtml: "<p>We haul spas in Parker.</p>",
+      }),
+    ).toBeNull();
+  });
+
+  it("uses the visible FAQ list when the post has one", () => {
+    const faq = onePostFaqPage({
+      slug: "sample",
+      faqs: [{ question: "How much is a tree pickup?", answer: "A single tree starts at [[min]]." }],
+      extras: [stored],
+      contentHtml: "<p>No questions in the body.</p>",
+    }) as { "@type": string; mainEntity: Array<{ name: string }> };
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq.mainEntity.map((item) => item.name)).toEqual(["How much is a tree pickup?"]);
+  });
+});
+
 describe("homepage review schema", () => {
-  it("uses 5.0 from 22 reviews when the live lookup does not return", async () => {
+  it("does not mark up a self-serving aggregate rating", async () => {
     const headFn = HomeRoute.options.head;
     if (typeof headFn !== "function") throw new Error("homepage head is missing");
-    const head = await headFn({ loaderData: undefined } as unknown as Parameters<typeof headFn>[0]);
-    const block = (head.scripts ?? [])
-      .map((script) => String(script?.children ?? ""))
-      .find((script) => script.includes("AggregateRating"));
-    expect(block).toContain('"ratingValue":"5.0"');
-    expect(block).toContain('"reviewCount":22');
-    expect(block).not.toContain('"@type":"Review"');
+    const head = await headFn({} as Parameters<typeof headFn>[0]);
+    const scripts = (head.scripts ?? []).map((script) => String(script?.children ?? ""));
+    const joined = scripts.join("\n");
+    expect(joined).not.toContain("AggregateRating");
+    expect(joined).not.toContain('"@type":"Review"');
+    const businesses = scripts
+      .map((script) => JSON.parse(script) as { "@type"?: string; "@id"?: string })
+      .filter((node) => node["@type"] === "LocalBusiness");
+    expect(businesses).toHaveLength(1);
+    expect(businesses[0]?.["@id"]).toBe("https://www.ezhaulawayllc.com/#localbusiness");
+    const faqs = scripts
+      .map((script) => JSON.parse(script) as { "@type"?: string })
+      .filter((node) => node["@type"] === "FAQPage");
+    expect(faqs).toHaveLength(1);
   });
 });

@@ -657,6 +657,95 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       },
     ],
   },
+  {
+    slug: "holiday-cleanouts-parker",
+    title: "Holiday Junk Removal in Parker: Clear Out Before Guests",
+    meta_description:
+      "Holiday junk removal in Parker before family arrives. Usually 3 to 4 days out, sometimes next day. We resell, donate, or landfill. A clear path helps.",
+    publish_at: "2026-12-08T14:00:00.000Z",
+    hero: {
+      src: "/blog/holiday-cleanouts-parker/hero.webp",
+      alt: "Basement cleanout in progress with boxes, a filing cabinet, cords and a trash can stacked by the stairs",
+      width: 1600,
+      height: 900,
+    },
+    content_html: `<h1>Holiday Junk Removal in Parker: Clear Out Before Guests</h1>
+<p>I'm Ben. I own EZ Haulaway and I grew up right here in Parker. As I tell people, "A lot of people have in-laws or family coming over for Christmas, and they have clutter that has built up in the guest bedroom or in the basement where these people are usually staying. A lot of the time we get called around the Christmas and Thanksgiving season to help declutter some of these items that are taking up space where your family is going to come in and stay."</p>
+<p>Text a couple pictures to <a href="tel:+17206147223">(720) 614-7223</a> and I'll send you a number. Or get one in a minute with our <a href="/instant-estimate">instant estimate</a>.</p>
+
+<h2>What should I get rid of before holiday guests arrive?</h2>
+<p>A lot of the items that we pick up around the holidays are just household clutter that has been compiled into the guest bedroom or the basement where the family usually stays. A lot of the time we're coming in and taking out chairs, boxes, and old pieces of furniture that aren't needed anymore, just to clear some rooms so that they can have a place to stay.</p>
+<ul>
+<li>A December 1 job in Centennial was old blinds, doors, canvases and a recliner.</li>
+<li>A Franktown barn garage on the schedule this week has a big upholstered armchair and a working treadmill. That same Franktown pickup includes a 7-foot Christmas tree the family was done with.</li>
+<li>One Parker storage unit we quoted this month had a dozen or so old printers and computers, a TV, patio chairs, a headboard, a glass table, pallets, two tires, and a lot of boxes. That was about three-quarters of a trailer.</li>
+</ul>
+
+<h2>How fast can I get junk hauled away before Christmas?</h2>
+<p>As I tell people, "A lot of the time we can schedule three or four days out. Sometimes we have availability the next day." Same-day removal is for a last-minute need, when the schedule allows.</p>
+<p>Back in November a homeowner in Aurora asked us to get two 84-inch sofas and a 65-inch rear-projection TV out "before Saturday." Text photos to <a href="tel:+17206147223">(720) 614-7223</a> or use the <a href="/instant-estimate">instant estimate</a>, and I'll tell you the first day we can come.</p>
+
+<h2>How much does holiday junk removal cost?</h2>
+<p>We price by how much of the trailer your stuff fills, and holiday jobs cost the same as any other week. Our minimum is [[min]]. A quarter trailer is [[load:2]], a half trailer is [[load:4]], three-quarters is [[load:6]], and a full 14-cubic-yard trailer is [[load:8]]. Loading, hauling, and disposal are included.</p>
+<p>Sizes from our own jobs:</p>
+<ul>
+<li>A single recliner or a couple of small pieces is a minimum pickup. A recliner on its own is [[item:recliner]].</li>
+<li>A single-car garage cleanout we did this fall filled about a quarter of the trailer.</li>
+<li>That Parker storage unit full of printers, furniture, boxes and cardboard came out to about three-quarters of a trailer.</li>
+</ul>
+<p>Fridges, freezers and other Freon appliances are [[adj:freon]] extra each because of how they have to be handled. Heavy stuff like concrete, dirt or tile is priced separately. You can see the full list on our <a href="/pricing">pricing page</a>.</p>
+
+<img src="/blog/holiday-cleanouts-parker/basement-after.webp" alt="Empty finished basement corner with gray walls and light wood floors after a cleanout" width="1200" height="900">
+
+<h2>Where do old Christmas decorations and holiday junk go?</h2>
+<p>As I tell people, "If these items can be resold, we resell them on Facebook Marketplace, and we give them to places like Goodwill or the Salvation Army. If they are not able to be resold or donated, they end up in the landfill." We charge the same either way.</p>
+<ul>
+<li><strong>Old string lights:</strong> Denver runs free holiday light recycling from November 30, 2026 through January 9, 2027 at the Cherry Creek Recycling Drop-off and Blue Star Recyclers on Decatur Street. Pull the lights out of their bags and boxes first, and bubble or neon lights aren't accepted. Check <a href="https://denvergov.org/My-Property/Recycle-Compost-Trash/Seasonal-Programs/Recycle-Your-Holiday-Lights" rel="noopener">Denver's holiday light page</a> for hours, since Blue Star closes December 24 through January 1.</li>
+<li><strong>Real Christmas trees:</strong> those go to free town and county drop-offs after the holiday. I wrote a whole post on that: <a href="/blog/christmas-tree-disposal">Christmas tree disposal in Parker and Denver</a>.</li>
+<li><strong>Artificial trees, broken decorations, cardboard:</strong> we take those with everything else.</li>
+</ul>
+
+<h2>Why not just put it out with the trash?</h2>
+<p>Big stuff usually can't go out with the trash. In Parker, most HOAs don't have anything set up to pick up bulky items, appliances or furniture from the curb. Regular bins fill up fast in December with boxes and wrapping paper.</p>
+
+<h2>What should I have ready so a holiday-week pickup goes fast?</h2>
+<p>As I tell people, "Easy accessibility will always make a job go by quicker. If there's a clear path from the garage, or from the basement or the room where all the clutter is kept, it makes it easy. If there's a lot of stairs involved or tight corners, it can definitely make the job take a little bit longer if the items that need to be removed are hard to access."</p>
+<p>On that Franktown job the family is moving things around the barn first so it's all in one place when we pull up. We have a longer checklist in <a href="/blog/how-to-prepare-for-junk-removal">how to prepare for junk removal</a>.</p>
+
+<h2>Do you do full garage or house cleanouts before the holidays?</h2>
+<p>Yep. A few pieces, or the whole garage, basement, or house. See our <a href="/services/garage-cleanouts">garage cleanout</a> and <a href="/services/house-and-estate-cleanouts">house and estate cleanout</a> pages for what's included, or <a href="/services/furniture-removal">furniture removal</a> if it's just the couch and chairs.</p>
+<p>We serve Parker, Castle Rock, Castle Pines, Lone Tree, Highlands Ranch, Aurora, Centennial, Franktown, Elizabeth and the rest of the south Denver metro. More about how we work in town is on our <a href="/service-areas/parker">Parker junk removal</a> page.</p>
+
+<h2>Need it gone before family shows up?</h2>
+<p>Text a couple photos to <a href="tel:+17206147223">(720) 614-7223</a> or get a free <a href="/instant-estimate">instant estimate</a> from a photo. We usually schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. We're local, insured, and family-owned. EZ in, junk out.</p>`,
+    faqs: [
+      {
+        question: "What's the fastest way to book junk removal before the holidays?",
+        answer:
+          "Text a couple photos to (720) 614-7223 or use the instant estimate on our site. A lot of the time we can schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. A clear path from the garage, the basement, or the room where the clutter is kept makes the job go quicker. Stairs or tight corners can make it take a little longer if the items are hard to access.",
+      },
+      {
+        question: "Does holiday junk removal cost more in December?",
+        answer:
+          "No. We price by how much of the trailer your stuff fills, same as any other month. The minimum is [[min]], a half trailer is [[load:4]], and a full trailer is [[load:8]], with loading, hauling and disposal included.",
+      },
+      {
+        question: "Will you take an artificial Christmas tree and old decorations?",
+        answer:
+          "Yep. Fake trees, broken decorations, boxes, cardboard, all of it goes on the trailer with the rest of your stuff. Real trees are better off at the free town and county drop-offs after Christmas.",
+      },
+      {
+        question: "Do you donate holiday junk instead of dumping it?",
+        answer:
+          "If they can be resold, we resell them on Facebook Marketplace, and we give them to places like Goodwill or the Salvation Army. If they are not able to be resold or donated, they end up in the landfill. We charge the same either way.",
+      },
+      {
+        question: "Where can I recycle old Christmas lights near Denver?",
+        answer:
+          "Denver takes old light strings for free from November 30, 2026 to January 9, 2027 at the Cherry Creek Recycling Drop-off and Blue Star Recyclers. Take them out of bags and boxes first. Bubble and neon lights aren't accepted.",
+      },
+    ],
+  },
 ];
 
 type Row = Database["public"]["Tables"]["blg_articles"]["Row"];

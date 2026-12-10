@@ -5,7 +5,7 @@ import { priceText } from "@/lib/price-store";
 export type FaqProps = { faqs: ReadonlyArray<readonly [string, string]> };
 export function FaqView({ faqs, open = null, onToggle }: FaqProps & { open?: number | null; onToggle?: (index: number) => void }) {
   return <div className="border-t border-border">
-    {faqs.map(([question, answer], index) => <div key={question} className="border-b border-border">
+    {faqs.map(([question, answer], index) => <div key={`${index}-${question}`} className="border-b border-border">
       <h3 className="flex">
         <Button variant="ghost" aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => onToggle?.(index)}
           className="h-auto w-full justify-between rounded-none px-0 py-5 text-left text-base font-bold whitespace-normal hover:bg-transparent hover:no-underline">

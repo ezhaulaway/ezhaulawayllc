@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site-chrome";
-import { PHONE, SITE_URL } from "@/content/site";
+import { PHONE, SITE_URL, businessLinkedData } from "@/content/site";
 
 const title = "Privacy Policy | EZ Haulaway LLC";
 const description =
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/privacy-policy")({
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/privacy-policy` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: PrivacyPolicyPage,
 });

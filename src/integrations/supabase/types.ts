@@ -31,6 +31,7 @@ export type Database = {
           status: string
           summary: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -81,6 +82,7 @@ export type Database = {
           synced_at: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           article_created_at?: string | null
           article_updated_at?: string | null
@@ -123,6 +125,7 @@ export type Database = {
           list_offset: number
           next_allowed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           backoff_seconds?: number
           id?: number
@@ -152,6 +155,7 @@ export type Database = {
           notes: string | null
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -196,6 +200,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -252,17 +257,18 @@ export type Database = {
         Row: {
           fetched_at: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           fetched_at?: string
           id: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Update: {
           fetched_at?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -281,6 +287,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           assigned_crew?: string | null
@@ -322,6 +329,7 @@ export type Database = {
           photo_paths: string[]
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details: string
@@ -351,6 +359,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -371,7 +380,7 @@ export type Database = {
     }
     Functions: {
       blg_claim_lease: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           backoff_seconds: number
           id: number

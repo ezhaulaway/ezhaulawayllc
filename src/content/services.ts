@@ -17,6 +17,7 @@ import commercialAsset from "@/assets/branded-service-commercial.webp";
 import shedImage from "@/assets/branded-service-shed.webp";
 import { deckRemoval, DEMOLITION_PERMIT_NOTE, fenceRemoval } from "./demolition-services";
 import { dirtRockMulchDelivery, sodAndLawnRemoval } from "./landscape-services";
+import { faqKey } from "@/lib/faq-schema";
 import { serviceExtras } from "./service-extras";
 import { rentalCleanout } from "./property-services";
 import { woodPalletRemoval } from "./wood-pallet-removal";
@@ -683,7 +684,13 @@ for (const service of services) {
   const extra = serviceExtras[service.slug];
   if (extra) {
     service.sections.push(...extra.sections);
-    service.faqs.push(...extra.faqs);
+    const seen = new Set(service.faqs.map(([question]) => faqKey(question)));
+    for (const faq of extra.faqs) {
+      const key = faqKey(faq[0]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      service.faqs.push(faq);
+    }
   }
 }
 

@@ -13,9 +13,9 @@ EZ SEO & Blog told Ben that 12 URLs changed on Nov 23 and still needed a Google 
 
 | URL | Changed (America/Denver) | Bing IndexNow | Google request | Indexed? |
 | --- | --- | --- | --- | --- |
-| https://www.ezhaulawayllc.com/instant-estimate | Tue Dec 1, 2026, 12:29 PM MT. Range copy merged in [PR #52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) (`72d6dc6`). Not on the live page at the check right after merge. | unknown | Not yet; after the new copy is on the live page | unknown for this edit. The URL itself was already a live page. |
-| https://www.ezhaulawayllc.com/blog/do-you-tip-junk-haulers | Not shipped. Snippet title and meta in [PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50) (Nov 30, 2026). Body already opened with the answer, so it was left as written. | unknown | Not yet; after the PR is live | yes on Nov 26 (not in the not-indexed list). This edit is not live. |
-| https://www.ezhaulawayllc.com/blog/basement-cleanout-cost | Not shipped. Snippet title, meta, and one answer-first price sentence in [PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50) (Nov 30, 2026). Prices stay on the render-time guide. | unknown | Not yet; after the PR is live | yes on Nov 26 (not in the not-indexed list). This edit is not live. |
+| https://www.ezhaulawayllc.com/instant-estimate | Tue Dec 1, 2026, 12:29 PM MT. Range copy merged in [PR #52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) (`72d6dc6`). It was not on the live page right after the merge. Rechecked Dec 10, 2026: the page shows "How we set your range." | unknown | Not yet | unknown for this edit. The URL itself was already a live page. |
+| https://www.ezhaulawayllc.com/blog/do-you-tip-junk-haulers | Mon Nov 30, 2026, 8:33 AM MT ([PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`). Title and meta only. The opening already answered. | unknown | Not yet | URL was indexed Nov 26. This snippet is not rechecked. |
+| https://www.ezhaulawayllc.com/blog/basement-cleanout-cost | Mon Nov 30, 2026, 8:33 AM MT ([PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`). Title, meta, and one trailer-volume sentence. Prices stay on the render-time guide. | unknown | Not yet | URL was indexed Nov 26. This snippet is not rechecked. |
 | https://www.ezhaulawayllc.com/blog/electronics-recycling-denver | Tue Nov 24, 2026, 7:03 AM MT (PR #39) | 200 accepted Nov 24 | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/denver/furniture-removal | Mon Nov 23, 2026 (PR #28, merged 10:01 AM MT) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/services/furniture-removal | Mon Nov 23, 2026 (PR #28) | unknown | Not needed | yes (Nov 26) |
@@ -81,6 +81,6 @@ Search Console is not blocked on a sign-in for Claude; it works through Ben's Ch
 
 ## Next indexing pass (Monday checkup, Nov 30)
 
-1. Once PR #42 is live, request indexing for `/services/wood-pallet-removal`, `/services/commercial-junk-removal` and `/services/sod-and-lawn-removal`. Request `/blog/what-can-be-donated` after the Dec 1 rewrite ships.
+1. Once PR #42 is live, request indexing for `/services/wood-pallet-removal`, `/services/commercial-junk-removal` and `/services/sod-and-lawn-removal`. Request `/blog/do-you-tip-junk-haulers` and `/blog/basement-cleanout-cost` now that PR #50 is live. Request `/blog/what-can-be-donated` after the Dec 1 rewrite ships.
 2. Recheck the 14 URLs in the not-indexed table and record each result here with the date.
 3. If Denver or Castle Rock still show "never crawled", check the inspected URL form (www, https, no trailing slash) before treating it as a content problem.
