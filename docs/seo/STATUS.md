@@ -1,5 +1,7 @@
 # SEO status
 
+Dec 10, 2026: The generic Visit EZ Haulaway card comes off the 13 imported posts that have it, at render and at sync, on `grok/card-and-dropoff-addresses`. Only that card's block is removed. Peak Disposal's address (856 Washington Street) and GreenWorks' address (5675 Delva Way) are back on the Monument and Sedalia pages. The street-address rule now covers only EZ Haulaway's own business address. Public dump, recycling, and drop-off facility addresses are fine to show. Ben approved both changes on Dec 9-10. Claude audits before merge. Not merged.
+
 Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`). Claude re-audited `dfd81f3` and the verdict is ready to publish. Ben still gives the merge yes. Not merged. Not published. Schema name is EZ Haulaway, matching the Google Business Profile, with legalName EZ Haulaway LLC. The same LocalBusiness node is also on About, Contact, Pricing, What we take, Service areas, and Privacy. The homepage aggregateRating was removed. A stored blog FAQPage is emitted only when its questions are in the article.
 
 Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.

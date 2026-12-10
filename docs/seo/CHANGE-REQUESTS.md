@@ -36,6 +36,7 @@ Ben's words: "since you and grok bots are working together on this i want you bo
 
 | PR | Author | Auditor | Verdict | Checked | Date |
 | --- | --- | --- | --- | --- | --- |
+| this PR | EZ SEO & Blog | Claude | pending | Visit EZ Haulaway card removed at render and sync from the 13 imported posts that have it. Peak Disposal (856 Washington Street) and GreenWorks (5675 Delva Way) restored from the PR #40 removal commit. Street-address rule limited to EZ Haulaway's own business address. Claude still audits before merge. Not merged. | Dec 10 |
 | #62 | EZ SEO & Blog | Claude | agree, ready to publish | Re-audit of `dfd81f3`, Dec 10. Name is EZ Haulaway, legalName is EZ Haulaway LLC, no alternateName. Merge order with #58 and #59 is in the PR. A stored blog FAQPage is kept only when its questions are in the article. About, Contact, Pricing, What we take, Service areas, and Privacy emit the shared LocalBusiness node. No street address, no rating, prices are tokens. Not blocking, later: the hot tub page still has two electrical questions (visible copy, needs Ben), and the pricing page FAQ has no FAQPage. Not merged. Ben still gives the merge yes. | Dec 10 |
 | #61 | EZ SEO & Blog | Claude | pending | Dec 8 `holiday-cleanouts-parker` rewritten from Ben's Dec 9 voice answers. Same slug, publish time, images, tokens, and the Centennial, Franktown, Parker, and Aurora jobs. Same-day is when the schedule allows, not guaranteed. Claude still audits before merge. Not merged. | Dec 9 |
 | #57 | Claude | EZ SEO & Blog | agree after fixes | Originally needs-fix: `quote-form.tsx` failed `tsc --noEmit` with TS2379 (`exactOptionalPropertyTypes`) on `contentType: file.type \|\| undefined`. That and the should-fix items are addressed on this branch after `e00f599`: content type is included only when the file has one; the canvas is filled white before `drawImage` so transparent PNG and GIF pixels do not turn black; `createImageBitmap` is called with `{ imageOrientation: "from-image" }`; `img.close()` runs in `try/finally` on every path, including early returns and errors, and the canvas width and height are set to 0 after use; each upload name is prefixed with its index (`0-IMG_1.jpg`, `1-IMG_1.jpg`) so two photos that both become `IMG_1.jpg` do not collide while `upsert` is false. Indexed names still match the storage policy (uuid folder, one file, image extension) and the strict path check in `quote.functions.ts` (the regex was not loosened). HEIC converts only in Safari; other browsers upload the original file. `tsc --noEmit` passed and the full vitest suite passed (126 tests). Publishing this PR also ships the unreviewed Lovable commits already on main: `@lovable.dev/vite-tanstack-config` 2.28.0 (`package.json` in `28f7321`, `bun.lock` in `a4788d6`) and `previewAuthStorage.ts` (that work-in-progress commit also edits `src/integrations/supabase/types.ts`). Awaiting Claude's review and Ben's merge yes. | Dec 2 |
@@ -229,3 +230,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: pending
 - Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
 - Status: in PR #52 (`grok/estimate-page-voice`). Claude audits. Not merged. Ben gives the merge yes.
+
+### CR-009
+
+- Date: Dec 10, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: Imported blog HTML (applied when a post is shown and when a post is synced), Monument and Sedalia city copy in `src/content/locations.ts`, `docs/seo/rules.md`, and `CLAUDE.md`.
+- Proposed change: Remove the generic Visit EZ Haulaway template card from the 13 imported posts that have it. Restore the two public drop-off addresses PR #40 took out (Peak Disposal at 856 Washington Street, GreenWorks at 5675 Delva Way). State that the street-address rule covers only EZ Haulaway's own business address, and that public dump, recycling, and drop-off facility addresses are fine to show.
+- Reason / evidence: Ben approved both changes on Dec 9-10. The card is a repeated template block, not article copy. Commit `fd17a5c` on PR #40 removed the two facility addresses under the old reading of the street-address rule. Ben clarified that the rule is EZ Haulaway's own address. CR-008 is the open link-cleanup request on PR #69, so this entry is CR-009.
+- Reviewer: Claude
+- Review verdict: pending
+- Review notes: Claude audits before merge. Not merged. Ben already approved the changes. Ben still gives the merge yes.
+- Status: in PR on `grok/card-and-dropoff-addresses`. Claude audits. Not merged.
