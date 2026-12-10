@@ -18,7 +18,8 @@ import { FaqAccordion, PageShell } from "@/components/site-chrome";
 import { Button } from "@/components/ui/button";
 import { priceText } from "@/lib/price-store";
 import { serviceAreaList, SERVICE_AREA_CITIES } from "@/content/service-areas";
-import { PHONE, PHONE_TEL, SITE_URL } from "@/content/site";
+import { BUSINESS_ID, PHONE, PHONE_TEL, SITE_URL, businessLinkedData } from "@/content/site";
+import { uniqueFaqs } from "@/lib/faq-schema";
 import benHeadshot from "@/assets/ben-headshot.webp";
 import wagonAsset from "@/assets/new-B8EC4C72.webp.asset.json";
 import dollyAsset from "@/assets/new-43291499.webp.asset.json";
@@ -103,18 +104,20 @@ export const Route = createFileRoute("/instant-estimate")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
+            businessLinkedData(),
             {
               "@type": "Service",
               name: "Instant Online Junk Removal Estimate",
               serviceType: "Junk removal estimate by photo",
-              provider: { "@id": `${SITE_URL}/#localbusiness` },
+              provider: { "@id": BUSINESS_ID },
               areaServed: SERVICE_AREA_CITIES.map((city) => `${city}, CO`),
               url: `${SITE_URL}/instant-estimate`,
               description,
             },
             {
               "@type": "FAQPage",
-              mainEntity: faqs.map(([question, answer]) => ({
+              "@id": `${SITE_URL}/instant-estimate#faq`,
+              mainEntity: uniqueFaqs(faqs).map(([question, answer]) => ({
                 "@type": "Question",
                 name: priceText(question),
                 acceptedAnswer: { "@type": "Answer", text: priceText(answer) },

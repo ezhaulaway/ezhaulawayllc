@@ -12,6 +12,7 @@ import {
   type BlogArticle,
   type ScheduledPost,
 } from "./scheduled-posts";
+import { BLOG_TITLES } from "./blog-links";
 import { liveUrlPaths } from "./live-pages";
 
 const LOCAL_WEBP = /^\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
@@ -86,9 +87,18 @@ describe("scheduled posts", () => {
   });
   it("only links to live pages", () => {
     const live = new Set<string>(liveUrlPaths());
+    const posts = new Set<string>([
+      ...SCHEDULED_POSTS.map((post) => post.slug),
+      ...Object.keys(BLOG_TITLES),
+    ]);
     for (const p of SCHEDULED_POSTS) {
       for (const m of p.content_html.matchAll(/href="(\/[^"#?]*)"/g)) {
-        expect(live.has(m[1]!) || live.has(m[1]!.replace(/\/$/, ""))).toBe(true);
+        const path = m[1]!.replace(/\/$/, "");
+        const blog = /^\/blog\/([a-z0-9-]+)$/.exec(path);
+        expect(
+          live.has(path) || (blog != null && posts.has(blog[1]!)),
+          `${p.slug} links to ${path}`,
+        ).toBe(true);
       }
     }
   });
@@ -147,8 +157,8 @@ describe("scheduled posts", () => {
     expect(article["image"]).toBe(`${SITE_URL}/apple-touch-icon.png`);
     expect(article["datePublished"]).toBe(bare.publish_at);
     expect(article["dateModified"]).toBe(bare.publish_at);
-    expect(article["author"]).toMatchObject({ "@type": "Organization", name: "EZ Haulaway" });
-    expect(article["publisher"]).toMatchObject({ "@type": "Organization", name: "EZ Haulaway" });
+    expect(article["author"]).toEqual({ "@id": `${SITE_URL}/#localbusiness` });
+    expect(article["publisher"]).toEqual({ "@id": `${SITE_URL}/#localbusiness` });
     expect((row.json_ld as Record<string, unknown>[])[1]?.["@type"]).toBe("BreadcrumbList");
   });
   it("carries a hero and FAQ into the row", () => {
@@ -201,9 +211,17 @@ describe("scheduled posts", () => {
       headline: withMedia.title,
       datePublished: withMedia.publish_at,
       dateModified: withMedia.publish_at,
-      author: { "@type": "Organization", name: "EZ Haulaway" },
-      publisher: { "@type": "Organization", name: "EZ Haulaway", legalName: "EZ Haulaway LLC" },
+      author: { "@id": `${SITE_URL}/#localbusiness` },
+      publisher: { "@id": `${SITE_URL}/#localbusiness` },
     });
+    const business = blocks.find((block) => block["@type"] === "LocalBusiness");
+    expect(business).toMatchObject({
+      "@id": `${SITE_URL}/#localbusiness`,
+      name: "EZ Haulaway",
+      legalName: "EZ Haulaway LLC",
+      telephone: "(720) 614-7223",
+    });
+    expect(blocks.filter((block) => block["@type"] === "FAQPage")).toHaveLength(1);
     expect(article?.["image"]).toMatchObject({
       url: `${SITE_URL}/blog/christmas-tree-disposal/hero.webp`,
     });

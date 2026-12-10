@@ -1,5 +1,9 @@
 # SEO status
 
+Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`). Claude re-audited `dfd81f3` and the verdict is ready to publish. Ben still gives the merge yes. Not merged. Not published. Schema name is EZ Haulaway, matching the Google Business Profile, with legalName EZ Haulaway LLC. The same LocalBusiness node is also on About, Contact, Pricing, What we take, Service areas, and Privacy. The homepage aggregateRating was removed. A stored blog FAQPage is emitted only when its questions are in the article.
+
+Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.
+
 Snapshot as of Thursday, Nov 26, 2026, America/Denver. Facts below were checked against the live site, the GitHub repo, the public pricing API, and the work leading up to this file. Do not treat guesses as updates; mark unknowns as unknown and fix them in the next pass.
 
 ## Live recently
@@ -21,7 +25,7 @@ As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were publishe
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
-| [#58](https://github.com/ezhaulaway/ezhaulawayllc/pull/58) | `grok/seo-2026-12-07` | Review-count fallback 23, and the Denver furniture title and meta. No new URLs. December core update: snippet and accuracy only. | Not merged. Waiting on Claude's audit and Ben's yes. |
+| [#58](https://github.com/ezhaulaway/ezhaulawayllc/pull/58) | `grok/seo-2026-12-07` | Denver furniture title and meta. The review-count fallback was dropped after #62 removed the homepage aggregateRating. No new URLs. | Not merged. Claude re-audits this head. |
 | #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
 | [#52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
 

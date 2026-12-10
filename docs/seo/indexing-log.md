@@ -27,7 +27,7 @@ EZ SEO & Blog told Ben that 12 URLs changed on Nov 23 and still needed a Google 
 | https://www.ezhaulawayllc.com/service-areas/highlands-ranch | Mon Nov 23, 2026 (PR #35, description only) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/aurora | Mon Nov 23, 2026 (PR #35, description only) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/castle-pines | Mon Nov 23, 2026 (PR #35, description only) | unknown | Not needed | yes (Nov 26) |
-| https://www.ezhaulawayllc.com/ | Not shipped. Review-count fallback 22 to 23 in [PR #58](https://github.com/ezhaulaway/ezhaulawayllc/pull/58) (Dec 7, 2026). Live Places count is unchanged when that lookup returns. Previously, Nov 23 (PR #28) set the schema price range to minimum–full trailer. | unknown | Not yet; after the PR is live | yes (Nov 26). This edit is not live. |
+| https://www.ezhaulawayllc.com/ | Mon Nov 23, 2026 (PR #28 also updated the homepage price-range in schema to minimum–full trailer). PR #58 no longer changes this URL: the review-count fallback was dropped after #62 removed the homepage aggregateRating. | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/parker | Mon Nov 23, 2026 (PR #28 schema price range) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/castle-rock | Mon Nov 23, 2026 (PR #28 schema price range) | unknown | Requested Nov 26 (Claude) | no: Discovered, not indexed (Nov 26) |
 | https://www.ezhaulawayllc.com/blog/christmas-tree-disposal | Mon Nov 16, 2026 (PR #27 rewrite) | unknown | Not needed | yes (Nov 26) |

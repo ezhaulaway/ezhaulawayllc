@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 
-const PHOTO_PATH =
+/** Uuid folder, one file, image extension. Stricter than the bucket policy on the file name itself. */
+export const QUOTE_PHOTO_PATH =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[A-Za-z0-9_-]{1,60}\.(?:jpe?g|png|webp|heic|heif|gif)$/;
 
 const quoteSchema = z.object({
@@ -10,10 +11,10 @@ const quoteSchema = z.object({
   phone: z.string().trim().min(1).max(30),
   location: z.string().trim().min(1).max(100),
   details: z.string().trim().min(1).max(2000),
-  // Paths are created by our form as <uuid folder>/<safe file name>; anything else is refused
+  // Paths are created by our form as <uuid folder>/<index>-<safe file name>; anything else is refused
   // so a caller cannot point the office alert at files they did not upload in this request.
   photoPaths: z
-    .array(z.string().max(120).regex(PHOTO_PATH))
+    .array(z.string().max(120).regex(QUOTE_PHOTO_PATH))
     .max(10)
     .default([])
     .refine((paths) => new Set(paths.map((p) => p.split("/")[0])).size <= 1, "Photos must share one folder"),

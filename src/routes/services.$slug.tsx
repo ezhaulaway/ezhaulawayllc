@@ -19,7 +19,7 @@ import { services } from "@/content/services";
 import { locations, priorityLocations } from "@/content/locations";
 import { locations as navigationLocations } from "@/content/navigation";
 import { PhoneLink } from "@/components/phone-link";
-import { PHONE, PHONE_DISPLAY, SITE_URL, BUSINESS_SCHEMA, processSteps } from "@/content/site";
+import { PHONE, PHONE_DISPLAY, SITE_URL, BUSINESS_ID, businessLinkedData, processSteps } from "@/content/site";
 import wordmarkSmall from "@/assets/ez-haulaway-wordmark-sm.webp";
 import { responsiveImage as logoImage } from "@/lib/logo-images";
 
@@ -63,8 +63,12 @@ export const Route = createFileRoute("/services/$slug")({
             description: service.metaDescription,
             url: `${SITE_URL}/services/${params.slug}`,
             areaServed: navigationLocations.map((location) => ({ "@type": "City", name: `${location.city}, CO` })),
-            provider: BUSINESS_SCHEMA,
+            provider: { "@id": BUSINESS_ID },
           }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(businessLinkedData()),
         },
         {
           type: "application/ld+json",

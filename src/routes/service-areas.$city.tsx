@@ -16,6 +16,7 @@ import { locations } from "@/content/locations";
 import { locationPhoto } from "@/content/location-images";
 import { services } from "@/content/services";
 import { cityFaqs } from "@/content/city-faqs";
+import { faqPageJsonLd, uniqueFaqs } from "@/lib/faq-schema";
 import { PhoneLink } from "@/components/phone-link";
 import {
   PHONE_DISPLAY,
@@ -49,16 +50,12 @@ export const Route = createFileRoute("/service-areas/$city")({
     }
     const { location } = loaderData;
     const pageTitle = priceText(cityHubTitle(location.city, location.slug));
-    const faqs = location.faqs ?? cityFaqs(location.city);
+    const faqs = uniqueFaqs(location.faqs ?? cityFaqs(location.city));
     const pageDescription =
       location.metaDescription ??
       `Local junk removal and hauling in ${location.city}, Colorado. Furniture, appliances, hot tubs, cleanouts and debris hauled away by EZ Haulaway. Free quotes.`;
     const photo = locationPhoto(location.slug);
     const photoUrl = photo?.src.startsWith("https://") ? photo.src : undefined;
-    const businessSchema =
-      location.slug === "parker" || location.slug === "castle-rock"
-        ? { ...BUSINESS_SCHEMA, priceRange: priceText("[[min]]-[[load:8]]") }
-        : BUSINESS_SCHEMA;
     return {
       meta: [
         { title: pageTitle },
@@ -87,7 +84,7 @@ export const Route = createFileRoute("/service-areas/$city")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [
-              businessSchema,
+              BUSINESS_SCHEMA,
               {
                 "@type": "Service",
                 "@id": `${SITE_URL}/service-areas/${params.city}#service`,
@@ -111,16 +108,7 @@ export const Route = createFileRoute("/service-areas/$city")({
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": `${SITE_URL}/service-areas/${params.city}#faq`,
-            mainEntity: faqs.map(([question, answer]) => ({
-              "@type": "Question",
-              name: question,
-              acceptedAnswer: { "@type": "Answer", text: priceText(answer) },
-            })),
-          }),
+          children: JSON.stringify(faqPageJsonLd(faqs, `${SITE_URL}/service-areas/${params.city}#faq`)),
         },
         {
           type: "application/ld+json",
@@ -183,7 +171,7 @@ function CityPage() {
     .map(({ slug }) => services.find((item) => item.slug === slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  const faqs = location.faqs ?? cityFaqs(location.city);
+  const faqs = uniqueFaqs(location.faqs ?? cityFaqs(location.city));
   const angle = CITY_ANGLES[location.slug];
   const highlights = CITY_HIGHLIGHTS[location.slug];
 

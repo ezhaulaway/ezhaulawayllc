@@ -36,15 +36,6 @@ function generateId() {
 }
 
 
-function safeFileName(name: string) {
-  const parts = name.split(".");
-  const ext = parts.length > 1 ? parts.pop()!.toLowerCase() : "jpg";
-  const base = parts.join(".").replace(/[^a-zA-Z0-9-_]/g, "-").slice(0, 60) || "photo";
-  return `${base}.${ext}`;
-}
-
-
-
 function formatFileSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -114,15 +105,19 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
       const photoPaths: string[] = [];
       const uploadErrors: string[] = [];
 
-      for (const file of files) {
-        const path = `${quoteId}/${safeFileName(file.name)}`;
+      const { toJpeg, quotePhotoFileName } = await import("@/lib/photo-jpeg");
+      for (const [i, original] of files.entries()) {
+        // JPEG so the crew app can open it on any device (iPhone HEIC can't).
+        const file = await toJpeg(original);
+        const path = `${quoteId}/${quotePhotoFileName(i, file.name)}`;
         const { error } = await supabase.storage.from("quote-photos").upload(path, file, {
+          ...(file.type ? { contentType: file.type } : {}),
           cacheControl: "3600",
           upsert: false,
         });
         if (error) {
           console.error("photo upload error", error);
-          uploadErrors.push(file.name);
+          uploadErrors.push(original.name);
         } else {
           photoPaths.push(path);
         }
