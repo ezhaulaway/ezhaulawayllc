@@ -6,7 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, PageHero, PageShell, SectionHeader } from "@/components/site-chrome";
 import { services } from "@/content/services";
-import { SITE_URL } from "@/content/site";
+import { SITE_URL, businessLinkedData } from "@/content/site";
 import { responsiveImage } from "@/lib/service-images";
 import cleanoutAsset from "@/assets/real-IMG_5076.jpg.asset.json";
 
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/what-we-take")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/what-we-take` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: WhatWeTakePage,
 });

@@ -138,3 +138,38 @@ describe("one FAQPage per service page", () => {
     expect(hotTub?.faqs.filter(([question]) => question === "How much does hot tub removal cost in Denver?")).toHaveLength(1);
   });
 });
+
+describe("core pages share the business node", () => {
+  it("emits one LocalBusiness and nothing else on the six core pages", async () => {
+    const routes = [
+      ["about", "@/routes/about"],
+      ["contact", "@/routes/contact"],
+      ["pricing", "@/routes/pricing"],
+      ["what-we-take", "@/routes/what-we-take"],
+      ["service-areas", "@/routes/service-areas.index"],
+      ["privacy-policy", "@/routes/privacy-policy"],
+    ] as const;
+    for (const [label, path] of routes) {
+      const module = await import(path);
+      const headFn = module.Route.options.head;
+      if (typeof headFn !== "function") throw new Error(`${label} head is missing`);
+      const head = await headFn({} as Parameters<typeof headFn>[0]);
+      const scripts = (head.scripts ?? []) as Array<{ children?: unknown }>;
+      const nodes = scripts.map(
+        (script) => JSON.parse(String(script.children ?? "null")) as { "@type"?: string; "@id"?: string; name?: string },
+      );
+      expect(nodes, label).toHaveLength(1);
+      expect(nodes[0], label).toMatchObject({
+        "@type": "LocalBusiness",
+        "@id": BUSINESS_ID,
+        name: "EZ Haulaway",
+        legalName: "EZ Haulaway LLC",
+        telephone: "(720) 614-7223",
+      });
+      const raw = JSON.stringify(nodes[0]);
+      expect(raw, label).not.toContain("streetAddress");
+      expect(raw, label).not.toContain("AggregateRating");
+      expect(raw, label).not.toContain('"@type":"Review"');
+    }
+  });
+});
