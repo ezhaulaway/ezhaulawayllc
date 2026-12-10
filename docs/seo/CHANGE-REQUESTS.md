@@ -229,3 +229,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: pending
 - Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
 - Status: in PR #52 (`grok/estimate-page-voice`). Claude audits. Not merged. Ben gives the merge yes.
+
+### CR-008
+
+- Date: Dec 10, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: Live imported blog HTML (applied when a post is shown and when a post is synced) and `src/lib/llms-text.ts`. One in-house href in `src/content/scheduled-posts.ts` (Goodwill's donation list).
+- Proposed change: Links only. Remove the BabyLoveGrowth credit line on `lawn-mower-disposal`, `above-ground-pool-removal`, and `office-cleanout-denver`. Rewrite `https://ezhaulawayllc.com/...` to `https://www.ezhaulawayllc.com/...` in blog posts, except the Visit EZ Haulaway card on the 13 imported posts that have it. Point hrefs that 301 or 302 at the final URL. Remove links to dead URLs and to other junk-removal or hauling companies, and keep the anchor text. In the generated `llms.txt`, name the business EZ Haulaway.
+- Reason / evidence: Safe to ship during the December core update because titles, slugs, URLs, meta, and body wording stay. Checked the 28 live imported posts in `blg_articles` on Dec 10. Bare-domain hrefs outside the Visit cards: 236 across all 28 posts (the earlier audit's "about 213"). `curl -sI` found more than 3 redirecting hrefs. Each one in the pull request was pointed at the Location that then returned 200. Credit links exist only on those three posts. Image paths under `blog-images/babylovegrowth/` are storage keys, not credits, and stay so the pictures keep loading.
+- Reviewer: Claude
+- Review verdict: pending
+- Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
+- Status: in PR (`grok/blog-link-cleanup`). Claude audits. Not merged.

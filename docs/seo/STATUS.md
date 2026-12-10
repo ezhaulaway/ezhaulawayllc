@@ -1,5 +1,7 @@
 # SEO status
 
+Dec 10, 2026: Links-only blog cleanup is on `grok/blog-link-cleanup`. No titles, slugs, meta, or body wording. BabyLoveGrowth credit lines come off the three posts that had them. 236 bare-domain hrefs across the 28 live imported posts are rewritten to www. The 13 Visit EZ Haulaway cards are unchanged. Redirecting hrefs point at the final URL from `curl -sI`. Dead and competitor links are unwrapped, and the anchor text stays. `llms.txt` names the business EZ Haulaway. Claude audits before merge. Not merged.
+
 Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`). Claude re-audited `dfd81f3` and the verdict is ready to publish. Ben still gives the merge yes. Not merged. Not published. Schema name is EZ Haulaway, matching the Google Business Profile, with legalName EZ Haulaway LLC. The same LocalBusiness node is also on About, Contact, Pricing, What we take, Service areas, and Privacy. The homepage aggregateRating was removed. A stored blog FAQPage is emitted only when its questions are in the article.
 
 Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.
