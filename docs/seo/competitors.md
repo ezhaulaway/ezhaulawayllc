@@ -8,7 +8,7 @@ This is the competitor intel log maintained by Ben's Competitor Research bot. EZ
 
 - Log only real, verified data. Every row needs a source link and a date. No guesses.
 - Never copy competitor text. Describe the move in your own words and link the evidence.
-- Do not edit other files in `docs/seo/` from this log, except to add a proposal in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md) marked `Proposed by: Competitor Research`. Status starts as `proposed`. Neither AI implements it without Ben's yes.
+- Do not edit other files in `docs/seo/` from this log, except to add a proposal in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md) marked `Proposed by: Competitor Research`. Status starts as `proposed`. A site change from that proposal is still a pull request, and it merges only under the Dec 9, 2026 rule in [rules.md](rules.md): Claude audits the current head commit, then implimentor says yes or no. Ben's per-PR yes is not required.
 - How to read the tables: "Read" means a person or tool opened the page on that date. Where a figure could not be verified, the cell says so. Google ratings and review counts come from third-party copies of Google listings, not from Google Maps directly, because the Google Business Profile (GBP) API is not connected yet.
 - EZ's service area: Parker, Castle Rock, Castle Pines, Lone Tree, Highlands Ranch, Monument, Elizabeth, Franktown, Kiowa, Aurora, Englewood, Denver.
 - Source shorthand: **CJR** = https://comparejunkremoval.com/co/parker (Google ratings as copied there, checked 2026-11-04; competitor price tables checked 2026-11-09). **Exa** = Exa place library listings read 2026-11-26. **EZ-GSC** = Search Console through the EZ Crew app (`seo_overview`, 2026-10-28 to 2026-11-24, read 2026-11-26).
