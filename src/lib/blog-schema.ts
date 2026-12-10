@@ -1,4 +1,5 @@
-import { BUSINESS_JSONLD, SITE_URL } from "@/content/site";
+import { BUSINESS_ID, SITE_URL } from "@/content/site";
+import { faqKey } from "@/lib/faq-schema";
 import type { Json } from "@/integrations/supabase/types";
 
 type PostLike = {
@@ -19,7 +20,7 @@ function personAuthor() {
     "@type": "Person" as const,
     name: BLOG_AUTHOR_NAME,
     jobTitle: "Owner",
-    worksFor: { "@type": "Organization" as const, ...BUSINESS_JSONLD },
+    worksFor: { "@id": BUSINESS_ID },
   };
 }
 
@@ -32,6 +33,7 @@ function approvedAuthor(author: unknown): unknown {
   if (Array.isArray(author)) return author.map((item) => approvedAuthor(item));
   if (!author || typeof author !== "object") return personAuthor();
   const record = author as Record<string, unknown>;
+  if (record["@id"] === BUSINESS_ID) return { "@id": BUSINESS_ID };
   const types = schemaTypes(record["@type"]);
   if (types.includes("Organization")) return record;
   return personAuthor();
@@ -58,19 +60,40 @@ function schemaTypes(type: unknown): string[] {
   return [];
 }
 
-/** Stamp the shared business identity onto every business node in a JSON-LD tree. */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function isRatingNode(node: unknown): boolean {
+  return isRecord(node) && schemaTypes(node["@type"]).some((type) => type === "Review" || type === "AggregateRating");
+}
+
+function isBusinessNode(node: unknown): boolean {
+  return isRecord(node) && schemaTypes(node["@type"]).some((type) => BUSINESS_NODE_TYPES.has(type));
+}
+
+/**
+ * Point every business node at the one @id, and drop self-serving ratings.
+ * A street address on an imported node is removed. This does not add one.
+ */
 export function applyBusinessIdentity(node: unknown): unknown {
-  if (Array.isArray(node)) return node.map(applyBusinessIdentity);
-  if (!node || typeof node !== "object") return node;
-  const next: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
-    next[key] = applyBusinessIdentity(value);
+  if (Array.isArray(node)) {
+    return node.map((item) => applyBusinessIdentity(item)).filter((item) => item != null && !isRatingNode(item));
   }
-  if (schemaTypes(next["@type"]).some((type) => BUSINESS_NODE_TYPES.has(type))) {
-    next["name"] = BUSINESS_JSONLD.name;
-    next["legalName"] = BUSINESS_JSONLD.legalName;
-    next["sameAs"] = [...BUSINESS_JSONLD.sameAs];
-    next["hasMap"] = BUSINESS_JSONLD.hasMap;
+  if (!isRecord(node)) return node;
+  if (isRatingNode(node)) return null;
+  if (isBusinessNode(node)) return { "@id": BUSINESS_ID };
+  const next: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(node)) {
+    if (key === "aggregateRating" || key === "review") continue;
+    const child = applyBusinessIdentity(value);
+    if (child == null) continue;
+    next[key] = child;
+  }
+  if (isRecord(next["address"])) {
+    const address = { ...next["address"] };
+    delete address["streetAddress"];
+    next["address"] = address;
   }
   return next;
 }
@@ -85,12 +108,7 @@ export function blogDates(p: Pick<PostLike, "article_created_at" | "article_upda
 export function blogSchemas(p: PostLike): unknown[] {
   const url = `${SITE_URL}/blog/${p.slug}`;
   const { published, modified } = blogDates(p);
-  const publisher = {
-    "@type": "Organization",
-    ...BUSINESS_JSONLD,
-    url: `${SITE_URL}/`,
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png` },
-  };
+  const publisher = { "@id": BUSINESS_ID };
   return [
     {
       "@context": "https://schema.org",
@@ -126,18 +144,8 @@ export function absoluteSiteUrl(src: string): string {
 
 type ScheduledHero = { src: string; alt: string; width: number; height: number };
 
-function organizationNode(withLogo: boolean): Json {
-  return {
-    "@type": "Organization",
-    name: BUSINESS_JSONLD.name,
-    legalName: BUSINESS_JSONLD.legalName,
-    sameAs: [...BUSINESS_JSONLD.sameAs],
-    hasMap: BUSINESS_JSONLD.hasMap,
-    url: `${SITE_URL}/`,
-    ...(withLogo
-      ? { logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png` } }
-      : {}),
-  };
+function organizationRef(): Json {
+  return { "@id": BUSINESS_ID };
 }
 
 /** BlogPosting + BreadcrumbList for an in-house post. Author and publisher are EZ Haulaway. */
@@ -170,8 +178,8 @@ export function scheduledArticleJsonLd(p: {
       image,
       datePublished: p.publish_at,
       dateModified: p.publish_at,
-      author: organizationNode(false),
-      publisher: organizationNode(true),
+      author: organizationRef(),
+      publisher: organizationRef(),
     },
     {
       "@context": "https://schema.org",
@@ -197,10 +205,88 @@ export function scheduledFaqJsonLd(
     "@type": "FAQPage",
     "@id": `${url}#faq`,
     url,
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: uniqueFaqItems(faqs).map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
+}
+
+function uniqueFaqItems(faqs: readonly { question: string; answer: string }[]) {
+  const seen = new Set<string>();
+  const unique: { question: string; answer: string }[] = [];
+  for (const faq of faqs) {
+    const key = faqKey(faq.question);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(faq);
+  }
+  return unique;
+}
+
+export function isFaqPageNode(node: unknown): boolean {
+  return isRecord(node) && schemaTypes(node["@type"]).includes("FAQPage");
+}
+
+function collectFaqPages(node: unknown, out: Record<string, unknown>[] = []): Record<string, unknown>[] {
+  if (Array.isArray(node)) {
+    for (const item of node) collectFaqPages(item, out);
+    return out;
+  }
+  if (!isRecord(node)) return out;
+  if (isFaqPageNode(node)) {
+    out.push(node);
+    return out;
+  }
+  if (Array.isArray(node["@graph"])) collectFaqPages(node["@graph"], out);
+  return out;
+}
+
+function dedupeFaqNode(node: Record<string, unknown>): Record<string, unknown> {
+  const main = Array.isArray(node["mainEntity"]) ? node["mainEntity"] : [];
+  const seen = new Set<string>();
+  const unique: unknown[] = [];
+  for (const item of main) {
+    if (!isRecord(item) || typeof item["name"] !== "string") continue;
+    const key = faqKey(item["name"]);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(item);
+  }
+  return { ...node, mainEntity: unique };
+}
+
+function stripFaqPages(node: unknown): unknown {
+  if (Array.isArray(node)) return node.filter((item) => !isFaqPageNode(item)).map(stripFaqPages);
+  if (!isRecord(node) || isFaqPageNode(node)) return node;
+  const next: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(node)) {
+    next[key] = key === "@graph" && Array.isArray(value)
+      ? value.filter((item) => !isFaqPageNode(item)).map(stripFaqPages)
+      : stripFaqPages(value);
+  }
+  return next;
+}
+
+/** Drop FAQ pages out of article JSON so a post can emit exactly one later. */
+export function articleNodesWithoutFaq(nodes: readonly unknown[]): unknown[] {
+  return nodes.filter((node) => !isFaqPageNode(node)).map(stripFaqPages);
+}
+
+/**
+ * One FAQPage for a post. Visible post.faqs win. Otherwise the first stored FAQPage is kept, with repeated questions removed.
+ */
+export function onePostFaqPage(options: {
+  slug: string;
+  faqs: readonly { question: string; answer: string }[] | null | undefined;
+  extras: readonly unknown[];
+}): unknown | null {
+  if (options.faqs && options.faqs.length > 0) return scheduledFaqJsonLd(options.slug, options.faqs);
+  for (const extra of options.extras) {
+    const found = collectFaqPages(extra);
+    const first = found[0];
+    if (first) return dedupeFaqNode(first);
+  }
+  return null;
 }

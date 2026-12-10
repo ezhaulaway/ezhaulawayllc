@@ -25,7 +25,7 @@ describe("blog authorship", () => {
       "@type": "Person",
       name: "Ben Herrera",
       jobTitle: "Owner",
-      worksFor: { "@type": "Organization", name: "EZ Haulaway" },
+      worksFor: { "@id": "https://www.ezhaulawayllc.com/#localbusiness" },
     });
     expect(JSON.stringify(article["author"])).not.toMatch(
       /bio|certified|journalist|years of experience/i,
@@ -124,15 +124,22 @@ describe("imported blog post head", () => {
 });
 
 describe("homepage review schema", () => {
-  it("uses 5.0 from 22 reviews when the live lookup does not return", async () => {
+  it("does not mark up a self-serving aggregate rating", async () => {
     const headFn = HomeRoute.options.head;
     if (typeof headFn !== "function") throw new Error("homepage head is missing");
-    const head = await headFn({ loaderData: undefined } as unknown as Parameters<typeof headFn>[0]);
-    const block = (head.scripts ?? [])
-      .map((script) => String(script?.children ?? ""))
-      .find((script) => script.includes("AggregateRating"));
-    expect(block).toContain('"ratingValue":"5.0"');
-    expect(block).toContain('"reviewCount":22');
-    expect(block).not.toContain('"@type":"Review"');
+    const head = await headFn({} as Parameters<typeof headFn>[0]);
+    const scripts = (head.scripts ?? []).map((script) => String(script?.children ?? ""));
+    const joined = scripts.join("\n");
+    expect(joined).not.toContain("AggregateRating");
+    expect(joined).not.toContain('"@type":"Review"');
+    const businesses = scripts
+      .map((script) => JSON.parse(script) as { "@type"?: string; "@id"?: string })
+      .filter((node) => node["@type"] === "LocalBusiness");
+    expect(businesses).toHaveLength(1);
+    expect(businesses[0]?.["@id"]).toBe("https://www.ezhaulawayllc.com/#localbusiness");
+    const faqs = scripts
+      .map((script) => JSON.parse(script) as { "@type"?: string })
+      .filter((node) => node["@type"] === "FAQPage");
+    expect(faqs).toHaveLength(1);
   });
 });

@@ -4,7 +4,7 @@ import { heroPreload, responsiveImage } from "@/lib/service-images";
 import { responsiveImage as responsiveCityImage } from "@/lib/city-images";
 import { isLiveCity, isLiveCityService } from "@/content/live-pages";
 import { retiredCityServicePath } from "@/content/redirects";
-import { faqPageJsonLd } from "@/lib/faq-schema";
+import { faqPageJsonLd, uniqueFaqs } from "@/lib/faq-schema";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ import { locations } from "@/content/locations";
 import { locationPhoto } from "@/content/location-images";
 import { services } from "@/content/services";
 import { PhoneLink } from "@/components/phone-link";
-import { PHONE, PHONE_DISPLAY, SITE_URL, BUSINESS_SCHEMA } from "@/content/site";
+import { PHONE, PHONE_DISPLAY, SITE_URL, BUSINESS_ID, businessLinkedData } from "@/content/site";
 import { rich } from "@/components/prose-section";
 import { priceText } from "@/lib/price-store";
 import {
@@ -38,20 +38,22 @@ function cityServiceFaqs(
   serviceFaqs: ReadonlyArray<readonly [string, string]>,
   customFaqs: ReadonlyArray<readonly [string, string]> | undefined,
 ): FaqPair[] {
-  if (customFaqs && customFaqs.length > 0)
-    return customFaqs.map(([question, answer]) => [question, answer]);
   const lower = serviceName.toLowerCase();
-  return [
-    [
-      `How much does ${lower} cost in ${city}?`,
-      `We price by how much space it takes in our 16-foot trailer, starting at a [[min]] minimum, and certain heavy items are priced individually. Text photos to ${PHONE} and we'll give you a price before any work starts. There is [[travel]].`,
-    ],
-    [
-      `How soon can you do ${lower} in ${city}?`,
-      `We're based in Parker and work in ${city} every week, so openings often come up within a few days. Call or text for the soonest slot.`,
-    ],
-    ...serviceFaqs.slice(0, 3).map(([question, answer]) => [question, answer] as FaqPair),
-  ];
+  const list: FaqPair[] =
+    customFaqs && customFaqs.length > 0
+      ? customFaqs.map(([question, answer]) => [question, answer])
+      : [
+          [
+            `How much does ${lower} cost in ${city}?`,
+            `We price by how much space it takes in our 16-foot trailer, starting at a [[min]] minimum, and certain heavy items are priced individually. Text photos to ${PHONE} and we'll give you a price before any work starts. There is [[travel]].`,
+          ],
+          [
+            `How soon can you do ${lower} in ${city}?`,
+            `We're based in Parker and work in ${city} every week, so openings often come up within a few days. Call or text for the soonest slot.`,
+          ],
+          ...serviceFaqs.slice(0, 3).map(([question, answer]) => [question, answer] as FaqPair),
+        ];
+  return uniqueFaqs(list);
 }
 
 export const Route = createFileRoute("/service-areas/$city_/$service")({
@@ -132,8 +134,12 @@ export const Route = createFileRoute("/service-areas/$city_/$service")({
             url,
             description,
             areaServed: { "@type": "City", name: `${location.city}, CO` },
-            provider: BUSINESS_SCHEMA,
+            provider: { "@id": BUSINESS_ID },
           }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(businessLinkedData()),
         },
         {
           type: "application/ld+json",

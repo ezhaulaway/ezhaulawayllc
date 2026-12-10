@@ -157,8 +157,8 @@ describe("scheduled posts", () => {
     expect(article["image"]).toBe(`${SITE_URL}/apple-touch-icon.png`);
     expect(article["datePublished"]).toBe(bare.publish_at);
     expect(article["dateModified"]).toBe(bare.publish_at);
-    expect(article["author"]).toMatchObject({ "@type": "Organization", name: "EZ Haulaway" });
-    expect(article["publisher"]).toMatchObject({ "@type": "Organization", name: "EZ Haulaway" });
+    expect(article["author"]).toEqual({ "@id": `${SITE_URL}/#localbusiness` });
+    expect(article["publisher"]).toEqual({ "@id": `${SITE_URL}/#localbusiness` });
     expect((row.json_ld as Record<string, unknown>[])[1]?.["@type"]).toBe("BreadcrumbList");
   });
   it("carries a hero and FAQ into the row", () => {
@@ -211,9 +211,17 @@ describe("scheduled posts", () => {
       headline: withMedia.title,
       datePublished: withMedia.publish_at,
       dateModified: withMedia.publish_at,
-      author: { "@type": "Organization", name: "EZ Haulaway" },
-      publisher: { "@type": "Organization", name: "EZ Haulaway", legalName: "EZ Haulaway LLC" },
+      author: { "@id": `${SITE_URL}/#localbusiness` },
+      publisher: { "@id": `${SITE_URL}/#localbusiness` },
     });
+    const business = blocks.find((block) => block["@type"] === "LocalBusiness");
+    expect(business).toMatchObject({
+      "@id": `${SITE_URL}/#localbusiness`,
+      name: "EZ Haulaway LLC",
+      legalName: "EZ Haulaway LLC",
+      telephone: "(720) 614-7223",
+    });
+    expect(blocks.filter((block) => block["@type"] === "FAQPage")).toHaveLength(1);
     expect(article?.["image"]).toMatchObject({
       url: `${SITE_URL}/blog/christmas-tree-disposal/hero.webp`,
     });

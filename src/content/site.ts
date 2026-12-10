@@ -1,9 +1,9 @@
 import { priced } from "@/lib/price-store";
 import { SERVICE_AREAS, SERVICE_AREA_CITIES as AREA_CITIES } from "@/content/service-areas";
 
-/** Legal name used in visible brand copy. Structured data uses BUSINESS_PUBLIC_NAME. */
+/** Legal name. Structured data uses this as the business name. */
 export const BUSINESS_LEGAL_NAME = "EZ Haulaway LLC";
-/** Public name on the Google Business Profile. */
+/** Public name on the Google Business Profile. Visible brand copy keeps this. */
 export const BUSINESS_PUBLIC_NAME = "EZ Haulaway";
 export const BUSINESS_NAME = BUSINESS_LEGAL_NAME;
 export const PHONE = "720-614-7223";
@@ -23,7 +23,11 @@ export const BBB_URL =
 export const CHAMBER_PROFILE_URL =
   "https://business.parkerchamber.com/list/member/ez-haulaway-17087";
 
-/** Profiles that represent this business. This is the only sameAs list. */
+/**
+ * Profiles that represent this business. This is the only sameAs list.
+ * Facebook, Instagram, the Google cid, Nextdoor, BBB, and the Parker Chamber
+ * are the profile URLs already in this repo. No Yelp, Alignable, or Thumbtack URL is stored here.
+ */
 export const BUSINESS_SAME_AS = [
   GOOGLE_PROFILE_URL,
   FACEBOOK_URL,
@@ -33,10 +37,15 @@ export const BUSINESS_SAME_AS = [
   CHAMBER_PROFILE_URL,
 ] as const;
 
-/** Name, legal name, profiles, and map shared by every business JSON-LD node. */
+/** Stable id for the one business entity. Page schema references this instead of copying a second business. */
+export const BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+
+/** Name, legal name, profiles, and map shared by the one business JSON-LD node. */
 export const BUSINESS_JSONLD = {
-  name: BUSINESS_PUBLIC_NAME,
+  "@id": BUSINESS_ID,
+  name: BUSINESS_LEGAL_NAME,
   legalName: BUSINESS_LEGAL_NAME,
+  alternateName: BUSINESS_PUBLIC_NAME,
   sameAs: [...BUSINESS_SAME_AS],
   hasMap: GOOGLE_PROFILE_URL,
 };
@@ -47,6 +56,12 @@ export const OPENING_HOURS_SPEC = [
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "07:00",
     closes: "19:00",
+  },
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: "Sunday",
+    opens: "00:00",
+    closes: "00:00",
   },
 ];
 
@@ -86,15 +101,14 @@ export const processSteps = [
   ],
 ] as const;
 
-/** One LocalBusiness identity. City pages cite this @id and add a city Service, rather than a second business. No street address. */
+/** One LocalBusiness identity. Other pages cite BUSINESS_ID instead of copying this node. City, region, and ZIP only. No street address. */
 const raw_BUSINESS_SCHEMA = {
   "@type": "LocalBusiness",
-  "@id": `${SITE_URL}/#localbusiness`,
   ...BUSINESS_JSONLD,
   url: `${SITE_URL}/`,
-  telephone: PHONE_E164,
+  telephone: PHONE_DISPLAY,
   image: `${SITE_URL}/apple-touch-icon.png`,
-  logo: `${SITE_URL}/apple-touch-icon.png`,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png` },
   priceRange: "[[min]]-[[load:8]]",
   address: {
     "@type": "PostalAddress",
@@ -108,4 +122,11 @@ const raw_BUSINESS_SCHEMA = {
   areaServed: SERVICE_AREAS.map((area) => ({ "@type": "City", name: `${area.city}, CO` })),
 };
 export const BUSINESS_SCHEMA = priced(raw_BUSINESS_SCHEMA);
-export const BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+
+/** Standalone JSON-LD script for the one business node. */
+export function businessLinkedData() {
+  return {
+    "@context": "https://schema.org" as const,
+    ...BUSINESS_SCHEMA,
+  };
+}

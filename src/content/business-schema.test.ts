@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BUSINESS_ID,
   BUSINESS_JSONLD,
   BUSINESS_SAME_AS,
   BUSINESS_SCHEMA,
@@ -12,26 +13,6 @@ import { Route as HomeRoute } from "@/routes/index";
 
 const GOOGLE_CID = "https://www.google.com/maps?cid=4376648729554099718";
 
-function sameAsBlocks(
-  value: unknown,
-  out: { sameAs?: unknown; name?: unknown; legalName?: unknown; hasMap?: unknown }[] = [],
-) {
-  if (Array.isArray(value)) {
-    value.forEach((item) => sameAsBlocks(item, out));
-    return out;
-  }
-  if (!value || typeof value !== "object") return out;
-  const record = value as {
-    sameAs?: unknown;
-    name?: unknown;
-    legalName?: unknown;
-    hasMap?: unknown;
-  };
-  if (Array.isArray(record.sameAs)) out.push(record);
-  Object.values(record).forEach((item) => sameAsBlocks(item, out));
-  return out;
-}
-
 describe("business profile structured data", () => {
   it("puts the Google cid in sameAs and leaves share.google out", async () => {
     expect(GOOGLE_PROFILE_URL).toBe(GOOGLE_CID);
@@ -39,8 +20,14 @@ describe("business profile structured data", () => {
     expect([...BUSINESS_JSONLD.sameAs]).toEqual([...BUSINESS_SAME_AS]);
     expect(JSON.stringify(BUSINESS_JSONLD)).not.toContain("share.google");
 
-    expect(BUSINESS_SCHEMA.name).toBe("EZ Haulaway");
+    expect(BUSINESS_SCHEMA.name).toBe("EZ Haulaway LLC");
     expect(BUSINESS_SCHEMA.legalName).toBe("EZ Haulaway LLC");
+    expect(BUSINESS_SCHEMA.alternateName).toBe("EZ Haulaway");
+    expect(BUSINESS_SCHEMA.telephone).toBe("(720) 614-7223");
+    expect(BUSINESS_SCHEMA["@id"]).toBe(BUSINESS_ID);
+    expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("streetAddress");
+    expect(JSON.stringify(BUSINESS_SCHEMA)).toContain('"dayOfWeek":"Sunday"');
+    expect(JSON.stringify(BUSINESS_SCHEMA)).toContain('"opens":"00:00"');
     expect(BUSINESS_SCHEMA.hasMap).toBe(GOOGLE_CID);
     expect([...(BUSINESS_SCHEMA.sameAs as readonly string[])]).toEqual([...BUSINESS_SAME_AS]);
     expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("share.google");
@@ -51,7 +38,7 @@ describe("business profile structured data", () => {
     const blocks = (head.scripts ?? [])
       .map((script) => String(script?.children ?? ""))
       .filter((script) => script.includes('"sameAs"'));
-    expect(blocks).toHaveLength(2);
+    expect(blocks).toHaveLength(1);
     for (const block of blocks) {
       const data = JSON.parse(block) as {
         name: string;
@@ -62,7 +49,12 @@ describe("business profile structured data", () => {
       expect(data.sameAs).toContain(GOOGLE_CID);
       expect(data.sameAs).toEqual([...BUSINESS_SAME_AS]);
       expect(block).not.toContain("share.google");
-      expect(data.name).toBe("EZ Haulaway");
+      expect(data.name).toBe("EZ Haulaway LLC");
+      expect(JSON.parse(block).alternateName).toBe("EZ Haulaway");
+      expect(JSON.parse(block).telephone).toBe("(720) 614-7223");
+      expect(block).not.toContain("streetAddress");
+      expect(block).not.toContain("AggregateRating");
+      expect(block).not.toContain('"@type":"Review"');
       expect(data.legalName).toBe("EZ Haulaway LLC");
       expect(data.hasMap).toBe(GOOGLE_CID);
     }
@@ -75,28 +67,33 @@ describe("business profile structured data", () => {
       article_created_at: null,
       article_updated_at: null,
     });
-    const organizations = sameAsBlocks(article);
-    expect(organizations.length).toBeGreaterThan(0);
-    for (const organization of organizations) {
-      expect(organization.sameAs).toEqual([...BUSINESS_SAME_AS]);
-      expect(organization.sameAs).toContain(GOOGLE_CID);
-      expect(organization.name).toBe("EZ Haulaway");
-      expect(organization.legalName).toBe("EZ Haulaway LLC");
-      expect(organization.hasMap).toBe(GOOGLE_CID);
-    }
+    expect(JSON.stringify(article)).toContain(BUSINESS_ID);
     expect(JSON.stringify(article)).not.toContain("share.google");
+    expect(JSON.stringify(article)).not.toContain("streetAddress");
 
     const stamped = applyBusinessIdentity({
-      "@type": "LocalBusiness",
-      name: "EZ Haulaway LLC",
-      sameAs: ["https://share.google/cf9FKoYXCi9K62j84"],
-    }) as { name: string; legalName: string; sameAs: string[]; hasMap: string };
-    expect(stamped.sameAs).toContain(GOOGLE_CID);
-    expect(stamped.sameAs).toEqual([...BUSINESS_SAME_AS]);
-    expect(stamped.sameAs.join(" ")).not.toContain("share.google");
-    expect(stamped.name).toBe("EZ Haulaway");
-    expect(stamped.legalName).toBe("EZ Haulaway LLC");
-    expect(stamped.hasMap).toBe(GOOGLE_CID);
+      "@type": "BlogPosting",
+      aggregateRating: { "@type": "AggregateRating", ratingValue: "5", reviewCount: 22 },
+      review: [{ "@type": "Review", reviewBody: "Great" }],
+      author: {
+        "@type": "LocalBusiness",
+        name: "EZ Haulaway LLC",
+        sameAs: ["https://share.google/cf9FKoYXCi9K62j84"],
+      },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1 Old Address",
+        addressLocality: "Parker",
+      },
+    });
+    expect(stamped).toEqual({
+      "@type": "BlogPosting",
+      author: { "@id": BUSINESS_ID },
+      address: { "@type": "PostalAddress", addressLocality: "Parker" },
+    });
+    expect(JSON.stringify(stamped)).not.toContain("share.google");
+    expect(JSON.stringify(stamped)).not.toContain("AggregateRating");
+    expect(JSON.stringify(stamped)).not.toContain("streetAddress");
 
     const llms = buildLlmsText(SNAPSHOT_GUIDE);
     for (const url of BUSINESS_SAME_AS) expect(llms).toContain(url);
@@ -108,6 +105,37 @@ describe("business profile structured data", () => {
     const priceRanges = blocks
       .map((block) => JSON.parse(block) as { priceRange?: string })
       .map((data) => data.priceRange);
-    expect(priceRanges).toEqual(["$120-$840", "$120-$840"]);
+    expect(priceRanges).toEqual(["$120-$840"]);
+  });
+});
+
+describe("one FAQPage per service page", () => {
+  it("keeps hot tub and mattress questions unique and emits one FAQPage", async () => {
+    const { serviceBySlug } = await import("@/content/services");
+    const { Route } = await import("@/routes/services.$slug");
+    const headFn = Route.options.head;
+    if (typeof headFn !== "function") throw new Error("service head is missing");
+    for (const slug of ["hot-tub-removal", "mattress-and-bulky-item-removal"] as const) {
+      const service = serviceBySlug(slug);
+      if (!service) throw new Error(`${slug} is missing`);
+      const questions = service.faqs.map(([question]) => question.trim().toLowerCase());
+      expect(new Set(questions).size, slug).toBe(questions.length);
+      const head = await headFn({
+        params: { slug },
+        loaderData: { service },
+      } as unknown as Parameters<typeof headFn>[0]);
+      const faqs = (head.scripts ?? [])
+        .map((script) => JSON.parse(String(script?.children ?? "null")) as { "@type"?: string; mainEntity?: { name: string }[] })
+        .filter((node) => node["@type"] === "FAQPage");
+      expect(faqs, slug).toHaveLength(1);
+      expect(faqs[0]?.mainEntity?.map((item) => item.name.trim().toLowerCase())).toEqual(questions);
+      const businesses = (head.scripts ?? [])
+        .map((script) => JSON.parse(String(script?.children ?? "null")) as { "@type"?: string; "@id"?: string })
+        .filter((node) => node["@type"] === "LocalBusiness");
+      expect(businesses, slug).toHaveLength(1);
+      expect(businesses[0]?.["@id"]).toBe(BUSINESS_ID);
+    }
+    const hotTub = serviceBySlug("hot-tub-removal");
+    expect(hotTub?.faqs.filter(([question]) => question === "How much does hot tub removal cost in Denver?")).toHaveLength(1);
   });
 });

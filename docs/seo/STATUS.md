@@ -1,5 +1,7 @@
 # SEO status
 
+Dec 10, 2026: Technical AI-search fixes are on `grok/ai-search-technical-fixes`, pending Claude's audit and Ben's merge yes. Not merged. Not published. `robots.txt` allows OAI-SearchBot, ChatGPT-User, and PerplexityBot and still lists both sitemaps. LocalBusiness JSON-LD uses one @id, `https://www.ezhaulawayllc.com/#localbusiness`. The homepage aggregateRating was removed. Repeated hot tub and mattress FAQ questions were dropped so each page has one FAQPage.
+
 Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.
 
 Snapshot as of Thursday, Nov 26, 2026, America/Denver. Facts below were checked against the live site, the GitHub repo, the public pricing API, and the work leading up to this file. Do not treat guesses as updates; mark unknowns as unknown and fix them in the next pass.
