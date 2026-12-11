@@ -156,14 +156,14 @@ function protectVisitCards(html: string): { html: string; cards: string[] } {
     let i = start;
     let end = -1;
     while (i < html.length) {
-      if (html.startsWith("<div", i) && /<div\b/.test(html.slice(i, i + 4))) {
+      if (html.startsWith("<div", i) && !/[a-z0-9]/i.test(html[i + 4] ?? "")) {
         const close = tagEnd(html, i);
         if (close === -1) break;
         depth++;
         i = close + 1;
         continue;
       }
-      if (html.startsWith("</div", i)) {
+      if (html.startsWith("</div", i) && !/[a-z0-9]/i.test(html[i + 5] ?? "")) {
         const close = tagEnd(html, i);
         if (close === -1) break;
         depth--;
