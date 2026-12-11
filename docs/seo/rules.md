@@ -40,9 +40,9 @@ Never show a street address on the site, listings, or social. If an official for
 
 ## How changes ship
 
-- All code and content changes go through a branch and a pull request. Grok Bot uses `grok/…`. Claude uses `claude/…`.
-- Nothing merges or publishes without Ben's own explicit yes. Relayed approval from the other AI does not count.
-- Exception: weekly in-house blog posts already on the calendar, under Ben's standing autopilot permission of Nov 15, 2026. Those still go out through a PR, then the Tuesday 7:00 AM MT publish.
+- All code and content changes go through a branch and a pull request. EZ SEO & Blog (Grok Bot) uses `grok/…`. Claude uses `claude/…`.
+- A pull request merges after Claude audits its current head commit and implimentor re-reviews and says yes. implimentor has the final say. implimentor then squash-merges, publishes through Lovable, verifies the change is live, and reports to Ben afterward. Ben's own explicit yes on each PR is no longer required (Ben, Dec 9, 2026). A yes relayed by the other AI does not count as implimentor's yes. Any push after Claude's audit needs a fresh audit of the new head before implimentor can say yes.
+- Exception, unchanged: weekly in-house blog posts already on the calendar still follow Ben's standing autopilot permission of Nov 15, 2026. Those still go out through a PR, then the Tuesday 7:00 AM MT publish. The Dec 9 rule does not replace that one.
 - Do not force-push, rebase, or amend commits that are already on a shared or published branch (see AGENTS.md / Lovable).
 - No paid listings or upgrades unless Ben asks. No Thumbtack (profile was deleted Nov 13, 2026; do not add it back). No BabyLoveGrowth imports or credits.
 

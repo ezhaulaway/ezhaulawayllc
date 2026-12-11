@@ -2,6 +2,8 @@
 
 Dec 10, 2026: Technical AI-search fixes are in [PR #62](https://github.com/ezhaulaway/ezhaulawayllc/pull/62) (`grok/ai-search-technical-fixes`). Claude re-audited `dfd81f3` and the verdict is ready to publish. Ben still gives the merge yes. Not merged. Not published. Schema name is EZ Haulaway, matching the Google Business Profile, with legalName EZ Haulaway LLC. The same LocalBusiness node is also on About, Contact, Pricing, What we take, Service areas, and Privacy. The homepage aggregateRating was removed. A stored blog FAQPage is emitted only when its questions are in the article.
 
+Dec 9, 2026: Ben Herrera changed who approves a merge and who publishes. His words: "A PR merges after Claude audits its current head commit and implimentor re-reviews and says yes; implimentor then merges, publishes through Lovable, and tells me afterward." His own explicit yes on each PR is no longer required. He set it up this way so implimentor, his final-gate bot, has the final say: it re-reviews after Claude's audit of the current head, says yes or no, squash-merges, publishes through Lovable, verifies the change is live, and tells him afterward. Any push after Claude's audit needs a fresh audit. The weekly blog autopilot is unchanged and still follows its own rule (standing permission of Nov 15, 2026: a PR, then Tuesday 7:00 AM MT). Voice, NAP, the street-address ban, pricing tokens, no Thumbtack, and the core-update caution are unchanged.
+
 Dec 9, 2026: The Dec 8 post `holiday-cleanouts-parker` was reworked with Ben's Dec 9 voice-interview answers, pending Ben's review.
 
 Snapshot as of Thursday, Nov 26, 2026, America/Denver. Facts below were checked against the live site, the GitHub repo, the public pricing API, and the work leading up to this file. Do not treat guesses as updates; mark unknowns as unknown and fix them in the next pass.
@@ -21,7 +23,7 @@ Ben's Nov 4 yard-waste URL, `/blog/yard-waste-brush-removal-cost-parker`, now 30
 
 ## Open pull requests
 
-As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md).
+As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md). "Ben gives the merge yes" in the table below is that Nov 30 rule. It was replaced on Dec 9, 2026. See the note at the top of this file.
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
