@@ -21,7 +21,7 @@ Use this everywhere, including schema, listings copy, and posts:
 - City: **Parker, CO 80134**
 - Slogan: **EZ in, junk out**
 
-Never show a street address on the site, listings, or social. If an official form requires one, the address to use is 14918 Delhi Ave, Parker, CO 80134. Carlson Dr is the old address; do not use it. Do not put the address or hours on Facebook.
+Never show EZ Haulaway's own street address on the site, listings, or social. This covers only EZ Haulaway's own business address. Public dump, recycling, and drop-off facility addresses are fine to show. If an official form requires one, the address to use is 14918 Delhi Ave, Parker, CO 80134. Carlson Dr is the old address; do not use it. Do not put the address or hours on Facebook.
 
 ## Voice and evidence
 

@@ -20,7 +20,8 @@ import { scheduledArticleJsonLd, scheduledFaqJsonLd } from "@/lib/blog-schema";
  * - content_html: the article body, starting with one <h1>. Prices are tokens only:
  *   [[min]] [[labor]] [[travel]] [[load:0-8]] [[item:mattress]] [[adj:freon]].
  *   They resolve from the crew app at render time. Never write a dollar amount.
- *   Never name a customer, give a customer's phone number, or put in a street address.
+ *   Never name a customer, give a customer's phone number, or put in EZ Haulaway's own street address.
+ *   Public dump, recycling, and drop-off facility addresses are fine.
  * - hero (optional): { src, alt, width, height }. Commit a 16:9 WebP under public/blog/<slug>/
  *   (about 1600×900, long edge 1600px or less, file about 200KB or less).
  *   src is the root path, such as "/blog/<slug>/hero.webp". It renders under the title on the
