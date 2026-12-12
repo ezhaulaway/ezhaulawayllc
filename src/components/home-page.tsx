@@ -565,7 +565,7 @@ export function HomePage() {
                       params={{ city: location.slug }}
                       className="transition-colors hover:text-foreground"
                     >
-                      {location.city}, CO
+                      {location.slug === "parker" ? "Parker junk removal" : `${location.city}, CO`}
                     </Link>
                   </li>
                 ))}

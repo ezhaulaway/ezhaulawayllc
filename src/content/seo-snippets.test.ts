@@ -15,6 +15,8 @@ import { Route as BlogRoute } from "@/routes/blog.$slug";
 import { Route as CityRoute } from "@/routes/service-areas.$city";
 import { Route as CityServiceRoute } from "@/routes/service-areas.$city_.$service";
 import { Route as ServiceRoute } from "@/routes/services.$slug";
+import { BUSINESS_ID, BUSINESS_SCHEMA } from "@/content/site";
+import { Route as HomeRoute } from "@/routes/index";
 import { Route as WhatWeTakeRoute } from "@/routes/what-we-take";
 
 function titleOf(head: {
@@ -56,16 +58,35 @@ describe("this week's search snippets", () => {
     const cityDescription = descriptionOf(cityHead);
     const serviceTitle = titleOf(serviceHead);
     const serviceDescription = descriptionOf(serviceHead);
+    const cityMeta = cityHead.meta ?? [];
 
     expect(cityTitle).toBe(
-      priceText("Furniture Removal Denver | Sofa Haul from [[min]]", SNAPSHOT_GUIDE),
+      priceText("Denver Furniture Removal Company | Office from [[min]]", SNAPSHOT_GUIDE),
     );
     expect(cityTitle.length).toBeLessThanOrEqual(60);
     expect(cityTitle).toContain("Denver");
-    expect(cityTitle).toContain("Sofa");
+    expect(cityTitle).toContain("Company");
+    expect(cityTitle).toContain("Office");
+    expect(cityDescription).toBe(
+      priceText(
+        "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
+        SNAPSHOT_GUIDE,
+      ),
+    );
     expect(cityDescription.length).toBeLessThanOrEqual(155);
-    expect(cityDescription).toContain("Denver");
+    expect(cityDescription).toContain("Homes and offices");
+    expect(cityDescription).toContain("sofas, sectionals, and office furniture");
+    expect(cityDescription).toContain("Free photo quote");
     expect(cityDescription).toContain(priceText("[[min]]", SNAPSHOT_GUIDE));
+    expect(cityDescription).not.toContain("[[");
+    expect(cityMeta.find((item) => item?.property === "og:title")?.content).toBe(cityTitle);
+    expect(cityMeta.find((item) => item?.name === "twitter:title")?.content).toBe(cityTitle);
+    expect(cityMeta.find((item) => item?.property === "og:description")?.content).toBe(
+      cityDescription,
+    );
+    expect(cityMeta.find((item) => item?.name === "twitter:description")?.content).toBe(
+      cityDescription,
+    );
 
     expect(serviceTitle).toBe("Furniture Removal Company | Sofa & Couch Haul");
     expect(serviceTitle.length).toBeLessThanOrEqual(60);
@@ -286,5 +307,140 @@ describe("Nov 30 search snippets", () => {
     expect(crumbs?.itemListElement?.at(-1)?.item).toBe(
       "https://www.ezhaulawayllc.com/blog/basement-cleanout-cost",
     );
+  });
+});
+
+describe("Parker city page, stage 1", () => {
+  it("owns the Parker title and meta and uses the shared LocalBusiness", async () => {
+    const headFn = CityRoute.options.head;
+    const homeHeadFn = HomeRoute.options.head;
+    if (typeof headFn !== "function" || typeof homeHeadFn !== "function") {
+      throw new Error("route head is missing");
+    }
+    const location = locationBySlug("parker");
+    if (!location) throw new Error("parker content is missing");
+    const head = await headFn({
+      params: { city: "parker" },
+      loaderData: { location, specialtyServices: [] },
+    } as unknown as Parameters<typeof headFn>[0]);
+    const meta = head.meta ?? [];
+    const title = titleOf(head);
+    const description = descriptionOf(head);
+    const renderedTitle = priceText(
+      "Junk Removal in Parker, CO | Family-Owned, From [[min]]",
+      SNAPSHOT_GUIDE,
+    );
+    const renderedDescription = priceText(
+      "Family-owned Parker crew. Pickups from [[min]]. Stonegate, Stroh Ranch, The Pinery, Mainstreet. Free photo quote, (720) 614-7223.",
+      SNAPSHOT_GUIDE,
+    );
+
+    expect(title).toBe(renderedTitle);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(cityHubTitle("Parker", "parker").length).toBeLessThanOrEqual(60);
+    expect(description).toBe(renderedDescription);
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(description).not.toContain("[[");
+    expect(description).toContain("Stonegate");
+    expect(description).toContain("Stroh Ranch");
+    expect(description).toContain("The Pinery");
+    expect(description).toContain("Mainstreet");
+    expect(meta.find((item) => item?.property === "og:title")?.content).toBe(title);
+    expect(meta.find((item) => item?.name === "twitter:title")?.content).toBe(title);
+    expect(meta.find((item) => item?.property === "og:description")?.content).toBe(description);
+    expect(meta.find((item) => item?.name === "twitter:description")?.content).toBe(description);
+
+    const homeHead = await homeHeadFn({ loaderData: undefined } as unknown as Parameters<
+      typeof homeHeadFn
+    >[0]);
+    expect(titleOf(homeHead)).toBe("Parker CO Junk Removal | Family-Owned | Free Photo Quote");
+
+    const nodes = (head.scripts ?? []).map(
+      (script) => JSON.parse(String(script?.children ?? "")) as Record<string, unknown>,
+    );
+    const graph = nodes.find((node) => Array.isArray(node["@graph"])) as
+      { "@graph": Array<Record<string, unknown>> } | undefined;
+    const service = graph?.["@graph"].find((node) => node["@type"] === "Service");
+    const businesses = nodes.flatMap((node) => {
+      const graphNodes = Array.isArray(node["@graph"])
+        ? (node["@graph"] as Array<Record<string, unknown>>)
+        : [];
+      return [
+        ...(node["@type"] === "LocalBusiness" ? [node] : []),
+        ...graphNodes.filter((item) => item["@type"] === "LocalBusiness"),
+      ];
+    });
+    expect(businesses).toEqual([BUSINESS_SCHEMA]);
+    expect(service?.["provider"]).toEqual({ "@id": BUSINESS_ID });
+    expect(BUSINESS_ID).toBe("https://www.ezhaulawayllc.com/#localbusiness");
+    expect(JSON.stringify(nodes)).not.toMatch(/Review|AggregateRating/);
+
+    const faq = nodes.find((node) => node["@type"] === "FAQPage") as {
+      mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    expect(faq?.mainEntity?.map((item) => item.name)).toEqual(
+      location.faqs?.map(([question]) => question),
+    );
+    expect(faq?.mainEntity?.map((item) => item.acceptedAnswer.text)).toEqual(
+      location.faqs?.map(([, answer]) => priceText(answer, SNAPSHOT_GUIDE)),
+    );
+    expect(JSON.stringify(faq)).not.toContain("[[");
+
+    const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList") as {
+      itemListElement?: Array<{ name?: string }>;
+    };
+    expect(crumbs?.itemListElement?.map((item) => item.name)).toEqual([
+      "Home",
+      "Service Areas",
+      "Parker",
+    ]);
+
+    const headings = location.content?.map((section) => section.heading) ?? [];
+    expect(headings).toEqual(
+      expect.arrayContaining([
+        "Parker Neighborhoods We Serve",
+        "A Real Parker Job: Basement Cleared in About 45 Minutes",
+        "A Cable Machine in Canterberry Crossing",
+        "Bulky Items and Parker HOAs",
+        "Why Parker Is Home for Us",
+        "Where a Parker Load Goes",
+      ]),
+    );
+    expect(headings).not.toContain("Junk Removal in Parker Without the Hassle");
+    const copy = JSON.stringify(location.content);
+    expect(copy).toContain("/pricing");
+    expect(copy).toContain("/instant-estimate");
+    const haul = location.content?.find((section) => section.heading === "What We Haul in Parker");
+    expect(haul?.paragraphs.join(" ")).not.toMatch(/Most of the Parker calls we get are/i);
+    expect(haul?.serviceLinks?.map((item) => item.slug)).toEqual(
+      expect.arrayContaining(["appliance-removal", "mattress-and-bulky-item-removal"]),
+    );
+    expect(copy).toContain("https://parkerco.gov/2081/Recycling");
+    expect(copy).toContain("Canterberry Crossing");
+    expect(copy).toContain("Mountain Man Nut & Fruit in Parker");
+    expect(copy).toContain("Starbucks at Parker Rd and Lincoln");
+    expect(copy).toContain("Salvation Army thrift store on Lincoln Meadows Parkway");
+    expect(copy).not.toMatch(/Goodwill|Dransfeldt|18349|11236/i);
+    const cable = location.content?.find((section) =>
+      section.heading.startsWith("A Cable Machine"),
+    );
+    expect(cable?.paragraphs.join(" ")).not.toMatch(/photo/i);
+    const basement = location.content?.find((section) =>
+      section.heading.startsWith("A Real Parker Job"),
+    );
+    expect(basement?.paragraphs.join(" ")).toMatch(/before and after photos of that basement/);
+
+    for (const slug of [
+      "castle-rock",
+      "castle-pines",
+      "lone-tree",
+      "highlands-ranch",
+      "franktown",
+      "elizabeth",
+      "aurora",
+    ]) {
+      expect(locationBySlug(slug)?.nearby, slug).toContain("parker");
+    }
   });
 });

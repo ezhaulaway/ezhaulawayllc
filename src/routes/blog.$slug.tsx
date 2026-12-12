@@ -14,6 +14,7 @@ import {
 } from "@/content/blog-links";
 import { BLOG_SLUG_REDIRECTS } from "@/content/redirects";
 import { getBlogPost } from "@/lib/blog.functions";
+import { cleanupBlogLinks } from "@/lib/blog-link-cleanup";
 import { cleanHtml, insertPostHero, optimizeBlogImages } from "@/lib/blog-html";
 import { removeVisitEzHaulawayCard } from "@/lib/blog-visit-card";
 import { fillBlogPriceJson, fillBlogPriceText } from "@/lib/blog-ez-prices";
@@ -184,7 +185,7 @@ function BlogPost() {
                 insertPostHero(
                   articleLeadHtml(
                     articleHeadingHtml(
-                      removeVisitEzHaulawayCard(cleanHtml(p.content_html ?? "")),
+                      removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(p.content_html ?? ""))),
                       p.title,
                       override?.syncHeading ? override.title : p.title,
                     ),

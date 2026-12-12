@@ -5,9 +5,9 @@
 export const CITY_HIGHLIGHTS: Record<string, readonly string[]> = {
   parker: [
     "Pickups start at [[min]].",
-    "Same-day and next-day appointments often available.",
+    "A Parker address does not add a distance fee.",
     "Free photo quotes, or a [free instant estimate](/instant-estimate).",
-    "Usable items are donated, and recyclables are recycled.",
+    "Usable items are resold or donated, and recyclables are recycled.",
   ],
   "castle-rock": [
     "Pickups start at [[min]].",
