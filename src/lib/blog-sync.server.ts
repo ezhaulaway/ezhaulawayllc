@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { cleanHtml } from "@/lib/blog-html";
+import { removeVisitEzHaulawayCard } from "@/lib/blog-visit-card";
 // BabyLoveGrowth → blg_articles sync. Server-only. Never import from client code.
 const BASE = "https://api.babylovegrowth.ai/api/integrations";
 const UA = "EZHaulawayBlogSync/1.0";
@@ -123,7 +124,9 @@ export async function runBlogSync() {
           meta_description: d.meta_description ? rewriteEzPriceText(String(d.meta_description), guide) : null,
           hero_image_url: (d.hero_image_url as string) ?? null,
           language_code: (d.languageCode as string) ?? (d.language_code as string) ?? null,
-          content_html: d.content_html ? rewriteEzPriceText(cleanHtml(String(d.content_html)), guide) : null,
+          content_html: d.content_html
+            ? rewriteEzPriceText(removeVisitEzHaulawayCard(cleanHtml(String(d.content_html))), guide)
+            : null,
           json_ld: (d.jsonLd != null
             ? normalizeArticleAuthors(rewriteEzPriceJson(d.jsonLd, guide))
             : null) as never,
