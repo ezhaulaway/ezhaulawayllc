@@ -93,7 +93,7 @@ const raw_locations: Location[] = [
       {
         heading: "What We Haul in Parker",
         paragraphs: [
-          "We carry items out of the garage, basement, backyard, or upstairs bedroom. You do not drag anything to the curb. Most of the Parker calls we get are [appliance removal](/services/appliance-removal) and [mattress removal](/services/mattress-and-bulky-item-removal). The usual loads are couches, sectionals, mattresses, and appliances, plus garage and basement cleanouts before a move or a listing.",
+          "We carry items out of the garage, basement, backyard, or upstairs bedroom. You do not drag anything to the curb. The usual loads are couches, sectionals, mattresses, and appliances, plus garage and basement cleanouts before a move or a listing.",
           "A small couch (2–3 seats) is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper couch is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A mattress is [[item:mattress]]. Once a refrigerator, freezer, washer, or dryer is unplugged and the water is off, we take it from the kitchen, basement, or garage. A full-size fridge or freezer is [[item:fridge-full]], and those units go to recyclers that handle the cooling gas.",
           "Hot tubs, sheds, decks, and fences are part of the same visit when you want them gone, not a second contractor. Yard debris means branches, brush, and storm mess that will not fit in the trash cart. We do not take wet paint, chemicals, solvents, asbestos, or fuels.",
         ],

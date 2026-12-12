@@ -392,8 +392,11 @@ describe("Parker city page, stage 1", () => {
     const copy = JSON.stringify(location.content);
     expect(copy).toContain("/pricing");
     expect(copy).toContain("/instant-estimate");
-    expect(copy).toContain("/services/appliance-removal");
-    expect(copy).toContain("/services/mattress-and-bulky-item-removal");
+    const haul = location.content?.find((section) => section.heading === "What We Haul in Parker");
+    expect(haul?.paragraphs.join(" ")).not.toMatch(/Most of the Parker calls we get are/i);
+    expect(haul?.serviceLinks?.map((item) => item.slug)).toEqual(
+      expect.arrayContaining(["appliance-removal", "mattress-and-bulky-item-removal"]),
+    );
     expect(copy).toContain("https://parkerco.gov/2081/Recycling");
     expect(copy).toContain("Canterberry Crossing");
     expect(copy).toContain("Mountain Man Nut & Fruit in Parker");
