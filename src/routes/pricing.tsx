@@ -20,10 +20,10 @@ const description =
 
 /** Visible accordion and FAQPage schema both read this list. */
 export const pricingFaqs = [
-  ["Why aren't exact prices listed here?", "Two jobs of the same size can be very different — a basement full of concrete is not the same work as a garage of cardboard. We'd rather quote your actual job than post a number that turns out to be wrong."],
+  ["Why is my price a range until you see it?", "Two jobs that fill the same space can be very different work. A basement of concrete is not a garage of cardboard. The prices on this page are our real list. We confirm your exact number from photos or on site before we load anything."],
   ["How do I get a real number?", "Text or send photos through the quote form. For most jobs we can give a close estimate from photos, then confirm it on site before we start."],
   ["Do you charge for the quote?", "No. Quotes are always free."],
-  ["What payment do you take?", "Talk to us when you book and we'll confirm what works for your job."],
+  ["What payment do you take?", "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done."],
   ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
 ] as const;
 

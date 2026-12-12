@@ -185,6 +185,14 @@ describe("pricing page FAQ schema", () => {
       pricingFaqs.map(([question, answer]) => [question, answer]),
     );
     expect(pricingFaqs.join(" ")).not.toMatch(/\$\d/);
+    expect(pricingFaqs).toContainEqual([
+      "What payment do you take?",
+      "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done.",
+    ]);
+    expect(pricingFaqs).toContainEqual([
+      "Why is my price a range until you see it?",
+      "Two jobs that fill the same space can be very different work. A basement of concrete is not a garage of cardboard. The prices on this page are our real list. We confirm your exact number from photos or on site before we load anything.",
+    ]);
   });
 });
 
