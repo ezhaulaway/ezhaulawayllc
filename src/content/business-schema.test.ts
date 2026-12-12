@@ -136,15 +136,71 @@ describe("one FAQPage per service page", () => {
     }
     const hotTub = serviceBySlug("hot-tub-removal");
     expect(hotTub?.faqs.filter(([question]) => question === "How much does hot tub removal cost in Denver?")).toHaveLength(1);
+    const electrical = hotTub?.faqs.filter(([question]) => /disconnect|electrical|power/i.test(question)) ?? [];
+    expect(electrical).toEqual([
+      [
+        "Do you disconnect the electrical?",
+        "No. The electrical disconnect has to be done by a licensed electrician before we arrive. You arrange that, or it is arranged separately. We do not do electrical work, and we do not open the panel.",
+      ],
+    ]);
+    const hotHead = await headFn({
+      params: { slug: "hot-tub-removal" },
+      loaderData: { service: hotTub },
+    } as unknown as Parameters<typeof headFn>[0]);
+    const hotFaq = (hotHead.scripts ?? [])
+      .map((script) => JSON.parse(String(script?.children ?? "null")) as {
+        "@type"?: string;
+        mainEntity?: { name?: string; acceptedAnswer?: { text?: string } }[];
+      })
+      .find((node) => node["@type"] === "FAQPage");
+    const hotAnswer = hotFaq?.mainEntity?.find((item) => item.name === "Do you disconnect the electrical?");
+    expect(hotAnswer?.acceptedAnswer?.text).toBe(electrical[0]?.[1]);
+    expect(hotFaq?.mainEntity?.some((item) => item.name === "Does the power need to be disconnected?")).toBe(false);
+  });
+});
+
+describe("pricing page FAQ schema", () => {
+  it("emits the visible pricing FAQ and the shared business node", async () => {
+    const { pricingFaqs, Route } = await import("@/routes/pricing");
+    const { faqPageJsonLd } = await import("@/lib/faq-schema");
+    const { SITE_URL } = await import("@/content/site");
+    const headFn = Route.options.head;
+    if (typeof headFn !== "function") throw new Error("pricing head is missing");
+    const head = await headFn({} as Parameters<typeof headFn>[0]);
+    const nodes = ((head.scripts ?? []) as Array<{ children?: unknown }>).map(
+      (script) => JSON.parse(String(script.children ?? "null")) as { "@type"?: string; "@id"?: string },
+    );
+    expect(nodes).toHaveLength(2);
+    expect(nodes[0]).toMatchObject({
+      "@type": "LocalBusiness",
+      "@id": BUSINESS_ID,
+      name: "EZ Haulaway",
+    });
+    expect(JSON.stringify(nodes[0])).not.toContain("streetAddress");
+    expect(nodes[1]).toEqual(faqPageJsonLd(pricingFaqs, `${SITE_URL}/pricing#faq`));
+    const questions = nodes[1] && "mainEntity" in nodes[1]
+      ? (nodes[1] as { mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }).mainEntity
+      : undefined;
+    expect(questions?.map((item) => [item.name, item.acceptedAnswer.text])).toEqual(
+      pricingFaqs.map(([question, answer]) => [question, answer]),
+    );
+    expect(pricingFaqs.join(" ")).not.toMatch(/\$\d/);
+    expect(pricingFaqs).toContainEqual([
+      "What payment do you take?",
+      "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done.",
+    ]);
+    expect(pricingFaqs).toContainEqual([
+      "Why is my price a range until you see it?",
+      "Two jobs that fill the same space can be very different work. A basement of concrete is not a garage of cardboard. The prices on this page are our real list. We confirm your exact number from photos or on site before we load anything.",
+    ]);
   });
 });
 
 describe("core pages share the business node", () => {
-  it("emits one LocalBusiness and nothing else on the six core pages", async () => {
+  it("emits one LocalBusiness and nothing else on the core pages without an FAQ", async () => {
     const routes = [
       ["about", "@/routes/about"],
       ["contact", "@/routes/contact"],
-      ["pricing", "@/routes/pricing"],
       ["what-we-take", "@/routes/what-we-take"],
       ["service-areas", "@/routes/service-areas.index"],
       ["privacy-policy", "@/routes/privacy-policy"],
