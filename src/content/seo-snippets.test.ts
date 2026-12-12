@@ -58,16 +58,35 @@ describe("this week's search snippets", () => {
     const cityDescription = descriptionOf(cityHead);
     const serviceTitle = titleOf(serviceHead);
     const serviceDescription = descriptionOf(serviceHead);
+    const cityMeta = cityHead.meta ?? [];
 
     expect(cityTitle).toBe(
-      priceText("Furniture Removal Denver | Sofa Haul from [[min]]", SNAPSHOT_GUIDE),
+      priceText("Denver Furniture Removal Company | Office from [[min]]", SNAPSHOT_GUIDE),
     );
     expect(cityTitle.length).toBeLessThanOrEqual(60);
     expect(cityTitle).toContain("Denver");
-    expect(cityTitle).toContain("Sofa");
+    expect(cityTitle).toContain("Company");
+    expect(cityTitle).toContain("Office");
+    expect(cityDescription).toBe(
+      priceText(
+        "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
+        SNAPSHOT_GUIDE,
+      ),
+    );
     expect(cityDescription.length).toBeLessThanOrEqual(155);
-    expect(cityDescription).toContain("Denver");
+    expect(cityDescription).toContain("Homes and offices");
+    expect(cityDescription).toContain("sofas, sectionals, and office furniture");
+    expect(cityDescription).toContain("Free photo quote");
     expect(cityDescription).toContain(priceText("[[min]]", SNAPSHOT_GUIDE));
+    expect(cityDescription).not.toContain("[[");
+    expect(cityMeta.find((item) => item?.property === "og:title")?.content).toBe(cityTitle);
+    expect(cityMeta.find((item) => item?.name === "twitter:title")?.content).toBe(cityTitle);
+    expect(cityMeta.find((item) => item?.property === "og:description")?.content).toBe(
+      cityDescription,
+    );
+    expect(cityMeta.find((item) => item?.name === "twitter:description")?.content).toBe(
+      cityDescription,
+    );
 
     expect(serviceTitle).toBe("Furniture Removal Company | Sofa & Couch Haul");
     expect(serviceTitle.length).toBeLessThanOrEqual(60);

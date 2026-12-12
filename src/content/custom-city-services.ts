@@ -251,9 +251,9 @@ const RAW_CUSTOM_PAGES: Record<
     ],
   },
   "denver/furniture-removal": {
-    title: "Furniture Removal Denver | Sofa Haul from [[min]]",
+    title: "Denver Furniture Removal Company | Office from [[min]]",
     description:
-      "Furniture and sofa removal in Denver, CO from [[min]]. We carry couches, sectionals, and office furniture out of apartments and offices. Free photo quote.",
+      "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
     intro: [
       "Need a sofa, a sectional, or a whole room of furniture out of a Denver home? We carry it from the room it sits in and haul it away the same visit. You point. We lift.",
       "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by trailer space instead, up to [[load:8]] for a full load. Item prices are not added on top of a trailer price.",

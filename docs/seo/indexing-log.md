@@ -16,7 +16,7 @@ EZ SEO & Blog told Ben that 12 URLs changed on Nov 23 and still needed a Google 
 | https://www.ezhaulawayllc.com/blog/do-you-tip-junk-haulers | Mon Nov 30, 2026, 8:33 AM MT ([PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`). Title and meta only. The opening already answered. | unknown | Not yet | URL was indexed Nov 26. This snippet is not rechecked. |
 | https://www.ezhaulawayllc.com/blog/basement-cleanout-cost | Mon Nov 30, 2026, 8:33 AM MT ([PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`). Title, meta, and one trailer-volume sentence. Prices stay on the render-time guide. | unknown | Not yet | URL was indexed Nov 26. This snippet is not rechecked. |
 | https://www.ezhaulawayllc.com/blog/electronics-recycling-denver | Tue Nov 24, 2026, 7:03 AM MT (PR #39) | 200 accepted Nov 24 | Not needed | yes (Nov 26) |
-| https://www.ezhaulawayllc.com/service-areas/denver/furniture-removal | Mon Nov 23, 2026 (PR #28, merged 10:01 AM MT) | unknown | Not needed | yes (Nov 26) |
+| https://www.ezhaulawayllc.com/service-areas/denver/furniture-removal | Not shipped. Title and meta in [PR #58](https://github.com/ezhaulaway/ezhaulawayllc/pull/58) (Dec 7, 2026). Previously shipped Nov 23 (PR #28). | unknown | Not yet; after the PR is live | yes (Nov 26). This edit is not live. |
 | https://www.ezhaulawayllc.com/services/furniture-removal | Mon Nov 23, 2026 (PR #28) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/centennial | Mon Nov 23, 2026 (PR #28) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/what-we-take | Mon Nov 23, 2026 (PR #28) | unknown | Not needed | yes (Nov 26) |
@@ -27,7 +27,7 @@ EZ SEO & Blog told Ben that 12 URLs changed on Nov 23 and still needed a Google 
 | https://www.ezhaulawayllc.com/service-areas/highlands-ranch | Mon Nov 23, 2026 (PR #35, description only) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/aurora | Mon Nov 23, 2026 (PR #35, description only) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/castle-pines | Mon Nov 23, 2026 (PR #35, description only) | unknown | Not needed | yes (Nov 26) |
-| https://www.ezhaulawayllc.com/ | Mon Nov 23, 2026 (PR #28 also updated the homepage price-range in schema to minimum–full trailer) | unknown | Not needed | yes (Nov 26) |
+| https://www.ezhaulawayllc.com/ | Mon Nov 23, 2026 (PR #28 also updated the homepage price-range in schema to minimum–full trailer). PR #58 no longer changes this URL: the review-count fallback was dropped after #62 removed the homepage aggregateRating. | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/parker | Mon Nov 23, 2026 (PR #28 schema price range) | unknown | Not needed | yes (Nov 26) |
 | https://www.ezhaulawayllc.com/service-areas/castle-rock | Mon Nov 23, 2026 (PR #28 schema price range) | unknown | Requested Nov 26 (Claude) | no: Discovered, not indexed (Nov 26) |
 | https://www.ezhaulawayllc.com/blog/christmas-tree-disposal | Mon Nov 16, 2026 (PR #27 rewrite) | unknown | Not needed | yes (Nov 26) |
