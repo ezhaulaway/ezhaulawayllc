@@ -20,5 +20,5 @@ Branch and safety rules:
 - Name branches `claude/…`.
 - Do not merge and do not publish. implimentor does that after Claude's audit of the current head and implimentor's yes. Never force-push or rewrite published history.
 - Never hardcode prices. Never edit the EZ Crew pricing source. Site copy uses `[[min]]` / `[[load:N]]` / `[[item:…]]` / `[[adj:id]]` tokens only.
-- Never add a street address, customer name, Thumbtack profile, or BabyLoveGrowth credit.
+- Never add EZ Haulaway's own street address, a customer name, a Thumbtack profile, or a BabyLoveGrowth credit. Public dump, recycling, and drop-off facility addresses are fine to show.
 - If a task is already covered by an open `grok/…` PR, comment or add a change request; do not open a competing PR for the same pages.
