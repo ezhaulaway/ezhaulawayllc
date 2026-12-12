@@ -6,14 +6,25 @@ function bold(text: string, k: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={k + i} className="font-semibold text-foreground">{part}</strong> : part));
 }
 
-/** Renders **bold** and internal [label](/path) links inside content strings. */
+/** Renders **bold**, internal [label](/path) links, and https links inside content strings. */
 export function rich(text: string) {
-  const parts = text.split(/\[([^\[\]]+)\]\((\/[^)\s]*)\)/g);
+  const parts = text.split(/\[([^\[\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g);
   const out: React.ReactNode[] = [];
   for (let i = 0; i < parts.length; i += 3) {
     out.push(...bold(parts[i] ?? "", `t${i}-`));
     if (i + 2 < parts.length) {
-      out.push(<a key={`l${i}`} href={parts[i + 2]} className="font-semibold text-primary hover:underline">{parts[i + 1]}</a>);
+      const href = parts[i + 2] ?? "";
+      const external = href.startsWith("https://");
+      out.push(
+        <a
+          key={`l${i}`}
+          href={href}
+          className="font-semibold text-primary hover:underline"
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {parts[i + 1]}
+        </a>,
+      );
     }
   }
   return out;

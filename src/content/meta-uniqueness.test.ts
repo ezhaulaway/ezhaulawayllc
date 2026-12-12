@@ -145,6 +145,7 @@ const CHANGED = [
   "/service-areas/aurora",
   "/service-areas/castle-pines",
   "/service-areas/monument",
+  "/service-areas/parker",
 ];
 
 describe("indexable titles and descriptions", () => {

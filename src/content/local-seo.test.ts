@@ -13,7 +13,9 @@ describe("city hub titles", () => {
   });
 
   it("uses the Parker title and a shorter fallback for long city names", () => {
-    expect(cityHubTitle("Parker", "parker")).toBe("Junk Removal in Parker, CO | Family-Owned Crew");
+    expect(cityHubTitle("Parker", "parker")).toBe(
+      "Junk Removal in Parker, CO | Family-Owned, From [[min]]",
+    );
     expect(cityHubTitle("Castle Pines", "castle-pines")).toBe(
       "Junk Removal in Castle Pines, CO | Same-Day When Available",
     );

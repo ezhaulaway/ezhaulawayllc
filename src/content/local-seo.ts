@@ -71,7 +71,7 @@ export const CITY_SERVICE_DESCRIPTION: Record<string, string> = {
 
 /** Hub titles that should not use the shared pattern. */
 export const HUB_TITLE_OVERRIDES: Record<string, string> = {
-  parker: "Junk Removal in Parker, CO | Family-Owned Crew",
+  parker: "Junk Removal in Parker, CO | Family-Owned, From [[min]]",
   centennial: "Junk Removal in Centennial, CO | From [[min]]",
   monument: "Junk Removal in Monument, CO | I-25 from Parker",
   elizabeth: "Junk Removal in Elizabeth, CO | Acreage Cleanouts",
