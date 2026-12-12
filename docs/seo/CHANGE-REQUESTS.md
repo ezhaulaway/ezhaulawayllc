@@ -48,6 +48,7 @@ Weekly in-house blog posts already on the calendar are the exception and still f
 
 | PR | Author | Auditor | Verdict | implimentor | Checked | Date |
 | --- | --- | --- | --- | --- | --- | --- |
+| #69 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Links only. Claude's agree was on `7f55d53`. Credits removed, storage paths kept, competitor hosts unwrapped, llms.txt uses the public name. Conflicts with #70 on the two render calls. After both land, compose `removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(...)))`. The div-boundary nit is fixed in `27fed03`. Van Schie and Cambridge stay retargeted. Main is merged for the implimentor column. Claude still audits this head. Not merged. | Dec 11 |
 | #70 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Advisory only, not a merge approval, on head `f4694c4`, Dec 11. Card remover drops only a `data-blg-cta` block whose link says "Visit EZ Haulaway". GreenWorks 5675 Delva Way matches douglasco.gov. Peak Disposal rechecked the same day: peakdr.com returned 200 and its JSON-LD streetAddress is "856 Washington St, Monument, CO 80132". `git merge-tree` against #69 conflicts on the two `cleanHtml` call lines in `blog.$slug.tsx` and `blog-sync.server.ts` (compose both functions) and on the new STATUS and CHANGE-REQUESTS rows (keep both). Main `fc6098a` (#63) is merged here. The conflict was this audit table. No code change. Claude still audits this head. | Dec 11 |
 | #62 | EZ SEO & Blog | Claude | agree, ready to publish | — | Re-audit of `dfd81f3`, Dec 10. Name is EZ Haulaway, legalName is EZ Haulaway LLC, no alternateName. Merge order with #58 and #59 is in the PR. A stored blog FAQPage is kept only when its questions are in the article. About, Contact, Pricing, What we take, Service areas, and Privacy emit the shared LocalBusiness node. No street address, no rating, prices are tokens. Not blocking, later: the hot tub page still has two electrical questions (visible copy, needs Ben), and the pricing page FAQ has no FAQPage. Not merged. Ben still gives the merge yes. | Dec 10 |
 | #61 | EZ SEO & Blog | Claude | pending | — | Dec 8 `holiday-cleanouts-parker` rewritten from Ben's Dec 9 voice answers. Same slug, publish time, images, tokens, and the Centennial, Franktown, Parker, and Aurora jobs. Same-day is when the schedule allows, not guaranteed. Claude still audits before merge. Not merged. | Dec 9 |
@@ -247,6 +248,18 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: pending
 - Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
 - Status: in PR #52 (`grok/estimate-page-voice`). Claude audits. Not merged. Ben gives the merge yes.
+
+### CR-008
+
+- Date: Dec 10, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: Live imported blog HTML (applied when a post is shown and when a post is synced) and `src/lib/llms-text.ts`. One in-house href in `src/content/scheduled-posts.ts` (Goodwill's donation list).
+- Proposed change: Links only. Remove the BabyLoveGrowth credit line on `lawn-mower-disposal`, `above-ground-pool-removal`, and `office-cleanout-denver`. Rewrite `https://ezhaulawayllc.com/...` to `https://www.ezhaulawayllc.com/...` in blog posts, except the Visit EZ Haulaway card on the 13 imported posts that have it. Point hrefs that 301 or 302 at the final URL. Remove links to dead URLs and to other junk-removal or hauling companies, and keep the anchor text. In the generated `llms.txt`, name the business EZ Haulaway.
+- Reason / evidence: Safe to ship during the December core update because titles, slugs, URLs, meta, and body wording stay. Checked the 28 live imported posts in `blg_articles` on Dec 10. Bare-domain hrefs outside the Visit cards: 236 across all 28 posts (the earlier audit's "about 213"). `curl -sI` found more than 3 redirecting hrefs. Each one in the pull request was pointed at the Location that then returned 200. Credit links exist only on those three posts. Image paths under `blog-images/babylovegrowth/` are storage keys, not credits, and stay so the pictures keep loading.
+- Reviewer: Claude (Dec 11)
+- Review verdict: agree, with a merge-order note
+- Review notes: Advisory only. Credits, competitor unwraps, and the llms.txt name are right. #70 removes the Visit cards and edits the same two call sites. After both land, the call is `removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(...)))`. This PR still protects the cards until that removal ships. The div check now rejects a `divider` tag. Van Schie and Cambridge stay pointed at their final URLs. Not merged. Ben gives the merge yes.
+- Status: in PR #69 (`grok/blog-link-cleanup`). Claude agrees. Not merged.
 
 ### CR-009
 

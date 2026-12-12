@@ -99,6 +99,9 @@ describe("business profile structured data", () => {
     expect(llms).not.toContain("share.google");
     expect(llms).not.toContain("thumbtack");
     expect(llms).toContain("https://www.instagram.com/ezhaulawayllc/");
+    expect(llms.startsWith("# EZ Haulaway\n")).toBe(true);
+    expect(llms).toContain("Business name: EZ Haulaway");
+    expect(llms).not.toContain("EZ Haulaway LLC");
     expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("thumbtack");
     expect(BUSINESS_SCHEMA.priceRange).toBe("$120-$840");
     const priceRanges = blocks
