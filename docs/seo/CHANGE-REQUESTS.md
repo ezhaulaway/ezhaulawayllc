@@ -48,6 +48,7 @@ Weekly in-house blog posts already on the calendar are the exception and still f
 
 | PR | Author | Auditor | Verdict | implimentor | Checked | Date |
 | --- | --- | --- | --- | --- | --- | --- |
+| #70 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Advisory only, not a merge approval, on head `f4694c4`, Dec 11. Card remover drops only a `data-blg-cta` block whose link says "Visit EZ Haulaway". GreenWorks 5675 Delva Way matches douglasco.gov. Peak Disposal rechecked the same day: peakdr.com returned 200 and its JSON-LD streetAddress is "856 Washington St, Monument, CO 80132". `git merge-tree` against #69 conflicts on the two `cleanHtml` call lines in `blog.$slug.tsx` and `blog-sync.server.ts` (compose both functions) and on the new STATUS and CHANGE-REQUESTS rows (keep both). Main `fc6098a` (#63) is merged here. The conflict was this audit table. No code change. Claude still audits this head. | Dec 11 |
 | #58 | EZ SEO & Blog | Claude | agree | pending | Dec 7 audit agreed: Google shows 5.0 from 23 reviews and the live minimum is $120. Title stays on `[[min]]`, 51 characters; description 151. Every claim in the new meta is already in the page body (family-owned, homes and offices, office section, photo quote). After #62 merged, the homepage aggregateRating is gone, so the review-count fallback edit is dropped. What remains is the Denver furniture title and meta. Optional nit: "Home & Office from [[min]]" (58 characters) reads better than "Office from". | Dec 7 |
 | #62 | EZ SEO & Blog | Claude | agree, ready to publish | — | Re-audit of `dfd81f3`, Dec 10. Name is EZ Haulaway, legalName is EZ Haulaway LLC, no alternateName. Merge order with #58 and #59 is in the PR. A stored blog FAQPage is kept only when its questions are in the article. About, Contact, Pricing, What we take, Service areas, and Privacy emit the shared LocalBusiness node. No street address, no rating, prices are tokens. Not blocking, later: the hot tub page still has two electrical questions (visible copy, needs Ben), and the pricing page FAQ has no FAQPage. Not merged. Ben still gives the merge yes. | Dec 10 |
 | #61 | EZ SEO & Blog | Claude | pending | — | Dec 8 `holiday-cleanouts-parker` rewritten from Ben's Dec 9 voice answers. Same slug, publish time, images, tokens, and the Centennial, Franktown, Parker, and Aurora jobs. Same-day is when the schedule allows, not guaranteed. Claude still audits before merge. Not merged. | Dec 9 |
@@ -246,3 +247,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: pending
 - Review notes: Claude audits before merge. Not merged. Ben gives the merge yes.
 - Status: in PR #52 (`grok/estimate-page-voice`). Claude audits. Not merged. Ben gives the merge yes.
+
+### CR-009
+
+- Date: Dec 10, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: Imported blog HTML (applied when a post is shown and when a post is synced), Monument and Sedalia city copy in `src/content/locations.ts`, `docs/seo/rules.md`, and `CLAUDE.md`.
+- Proposed change: Remove the generic Visit EZ Haulaway template card from the 13 imported posts that have it. Restore the two public drop-off addresses PR #40 took out (Peak Disposal at 856 Washington Street, GreenWorks at 5675 Delva Way). State that the street-address rule covers only EZ Haulaway's own business address, and that public dump, recycling, and drop-off facility addresses are fine to show.
+- Reason / evidence: Ben approved both changes on Dec 9-10. The card is a repeated template block, not article copy. Commit `fd17a5c` on PR #40 removed the two facility addresses under the old reading of the street-address rule. Ben clarified that the rule is EZ Haulaway's own address. CR-008 is the open link-cleanup request on PR #69, so this entry is CR-009.
+- Reviewer: Claude
+- Review verdict: agree
+- Review notes: Claude, Dec 11, on head `f4694c4`: agree, with a merge-order note. Advisory only. Claude could not see the Dec 9-10 approval conversation. peakdr.com was checked again that day and still publishes 856 Washington St, Monument, CO 80132. Merge with #69 by keeping both functions on the two call lines. Merge with #63 by keeping both the street-address sentence and the merge-process sentences. Not a merge approval.
+- Status: in PR #70 (`grok/card-and-dropoff-addresses`). Claude agreed on the code at `f4694c4`. Main `fc6098a` is merged. No code change. Claude still audits this head. Not merged.
