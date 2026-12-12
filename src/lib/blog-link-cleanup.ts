@@ -1,5 +1,5 @@
 // Link-target cleanup for imported blog HTML. Titles, slugs, and visible wording stay.
-// The Visit EZ Haulaway card (data-blg-cta whose button says that) is copied through unchanged.
+// The Visit EZ Haulaway card is removed by removeVisitEzHaulawayCard after this step.
 // Checked with curl -sI on Dec 10, 2026. Internal destinations are the Location headers.
 
 const CREDIT_PARAGRAPH =
@@ -125,76 +125,6 @@ function shouldUnwrap(url: string): boolean {
   return host === "latestcost.com" && barePath(parsed.pathname) === LATESTCOST_DEAD;
 }
 
-function tagEnd(html: string, start: number): number {
-  let quote = "";
-  for (let i = start; i < html.length; i++) {
-    const char = html[i] ?? "";
-    if (quote) {
-      if (char === quote) quote = "";
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      quote = char;
-      continue;
-    }
-    if (char === ">") return i;
-  }
-  return -1;
-}
-
-/** Balanced <div data-blg-cta> whose button text is "Visit EZ Haulaway". */
-function protectVisitCards(html: string): { html: string; cards: string[] } {
-  const cards: string[] = [];
-  let out = "";
-  let cursor = 0;
-  const marker = /<div\b[^>]*\bdata-blg-cta\b/gi;
-  let match: RegExpExecArray | null;
-  while ((match = marker.exec(html))) {
-    const start = match.index;
-    if (start < cursor) continue;
-    let depth = 0;
-    let i = start;
-    let end = -1;
-    while (i < html.length) {
-      if (html.startsWith("<div", i) && !/[a-z0-9]/i.test(html[i + 4] ?? "")) {
-        const close = tagEnd(html, i);
-        if (close === -1) break;
-        depth++;
-        i = close + 1;
-        continue;
-      }
-      if (html.startsWith("</div", i) && !/[a-z0-9]/i.test(html[i + 5] ?? "")) {
-        const close = tagEnd(html, i);
-        if (close === -1) break;
-        depth--;
-        i = close + 1;
-        if (depth === 0) {
-          end = i;
-          break;
-        }
-        continue;
-      }
-      i++;
-    }
-    if (end === -1) break;
-    const card = html.slice(start, end);
-    if (!/>Visit EZ Haulaway(?:<|\s)/.test(card)) {
-      marker.lastIndex = start + 1;
-      continue;
-    }
-    out += html.slice(cursor, start) + `\u0000EZVISIT${cards.length}\u0000`;
-    cards.push(card);
-    cursor = end;
-    marker.lastIndex = end;
-  }
-  out += html.slice(cursor);
-  return { html: out, cards };
-}
-
-function restoreVisitCards(html: string, cards: string[]): string {
-  return html.replace(/\u0000EZVISIT(\d+)\u0000/g, (_m, index: string) => cards[Number(index)] ?? "");
-}
-
 function rewriteAnchors(html: string): string {
   return html.replace(/<a\b([^>]*?)>([\s\S]*?)<\/a>/gi, (full, attrs: string, inner: string) => {
     const href = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs);
@@ -213,8 +143,5 @@ function rewriteAnchors(html: string): string {
 
 /** Rewrites bare-domain and redirect hrefs, and drops credit, dead, and competitor links. */
 export function cleanupBlogLinks(html: string): string {
-  const protectedCards = protectVisitCards(html);
-  let next = protectedCards.html.replace(CREDIT_PARAGRAPH, "").replace(CREDIT_ANCHOR, "");
-  next = rewriteAnchors(next);
-  return restoreVisitCards(next, protectedCards.cards);
+  return rewriteAnchors(html.replace(CREDIT_PARAGRAPH, "").replace(CREDIT_ANCHOR, ""));
 }

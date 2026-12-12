@@ -20,18 +20,12 @@ describe("cleanupBlogLinks", () => {
     );
   });
 
-  it("does not treat a divider tag as a div while protecting the visit card", () => {
-    const html = `${VISIT_CARD}<divider><a href="https://ezhaulawayllc.com/pricing">pricing</a></divider>`;
-    const out = cleanupBlogLinks(html);
-    expect(out.startsWith(VISIT_CARD)).toBe(true);
-    expect(out).toContain('href="https://www.ezhaulawayllc.com/pricing"');
-  });
-
-  it("leaves the Visit EZ Haulaway card byte for byte, including its apex href", () => {
+  it("rewrites the card href the same way as any other bare-domain link", () => {
     const html = `${VISIT_CARD}<p><a href="https://ezhaulawayllc.com/pricing">pricing</a></p>`;
     const out = cleanupBlogLinks(html);
-    expect(out.startsWith(VISIT_CARD)).toBe(true);
+    expect(out).toContain('href="https://www.ezhaulawayllc.com/"');
     expect(out).toContain('href="https://www.ezhaulawayllc.com/pricing"');
+    expect(out).toContain("Visit EZ Haulaway");
   });
 
   it("points a retired service path at the final URL in one hop", () => {
