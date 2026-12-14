@@ -20,9 +20,9 @@ import job3 from "@/assets/ben-job-3.webp.asset.json";
 import job4 from "@/assets/ben-job-4.webp.asset.json";
 import job9 from "@/assets/ben-job-9.webp.asset.json";
 
-const title = "About EZ Haulaway — Meet Ben & Our Family-Owned Crew";
+const title = "About EZ Haulaway — Meet Me & Our Family-Owned Crew";
 const description =
-  "Meet Ben and the family-owned EZ Haulaway crew. Learn how we work, why we donate and recycle first, and what real customers say about our hauling.";
+  "Meet me and the family-owned EZ Haulaway crew. Learn how we work, why we donate and recycle first, and what real customers say about our hauling.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/about")({
 });
 
 const values = [
-  { icon: Users, title: "Locally owned", text: "You're dealing with the owner, not a call center or a franchise script." },
+  { icon: Users, title: "Locally owned", text: "You're dealing with me, not a call center or a franchise script." },
   { icon: ShieldCheck, title: "Straight pricing", text: "You hear the number before we lift anything, and it doesn't change afterward." },
   { icon: HeartHandshake, title: "Respectful crews", text: "We watch your walls, doors, and floors, and we sweep up before we go." },
   { icon: Leaf, title: "Donate and recycle", text: "Usable items get a second life wherever we can find one instead of a landfill." },
@@ -66,7 +66,7 @@ function AboutPage() {
               src={benZoe720}
               srcSet={`${benZoe720} 720w, ${benZoe1080} 1080w`}
               sizes="(min-width: 1024px) 448px, (min-width: 480px) 448px, calc(100vw - 72px)"
-              alt="Ben and Zoe, the owners of EZ Haulaway, standing in front of their dump trailer and red pickup"
+              alt="Zoe and me standing in front of our dump trailer and red pickup"
               width={720}
               height={960}
               loading="lazy"
@@ -100,12 +100,12 @@ function AboutPage() {
             {[
               [crewPhoto.url, "EZ Haulaway crew member smiling in front of the red Ford truck and black dump trailer"],
               [ladderPhoto.url, "EZ Haulaway crew loading an old ladder into the dump trailer in a Parker neighborhood"],
-              [truckPhoto.url, "Ben loading a cabinet into the EZ Haulaway dump trailer with a dolly"],
-              [job3.url, "Ben of EZ Haulaway stepping off the tailgate of the red Ford truck in Parker, CO"],
-              [job4.url, "Ben carrying a bin of junk toward the black EZ Haulaway dump trailer"],
-              [job9.url, "Ben loading boxes from a wagon into the EZ Haulaway dump trailer"],
-              [crewTrailer1000, "Ben and Zoe sitting on the edge of a loaded EZ Haulaway dump trailer parked beside the red pickup", `${crewTrailer640} 640w, ${crewTrailer1000} 1000w`],
-              [basementBen1000, "Ben carrying a box through a basement during a cleanout", `${basementBen640} 640w, ${basementBen1000} 1000w`],
+              [truckPhoto.url, "Me loading a cabinet into the EZ Haulaway dump trailer with a dolly"],
+              [job3.url, "Me stepping off the tailgate of the red Ford truck in Parker, CO"],
+              [job4.url, "Me carrying a bin of junk toward the black EZ Haulaway dump trailer"],
+              [job9.url, "Me loading boxes from a wagon into the EZ Haulaway dump trailer"],
+              [crewTrailer1000, "Zoe and me sitting on the edge of a loaded EZ Haulaway dump trailer parked beside the red pickup", `${crewTrailer640} 640w, ${crewTrailer1000} 1000w`],
+              [basementBen1000, "Me carrying a box through a basement during a cleanout", `${basementBen640} 640w, ${basementBen1000} 1000w`],
             ].map(([src, alt, srcSet]) => (
               <img key={src} src={src} srcSet={srcSet} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" alt={alt} loading="lazy" width={1200} height={900} className="aspect-[4/3] w-full rounded-lg object-cover" />
             ))}

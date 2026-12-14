@@ -424,7 +424,7 @@ function CityPage() {
           <SectionHeader
             eyebrow={`Specialty removal in ${location.city}`}
             title={`Hot Tubs, Sheds, Decks & Heavy Items in ${location.city}, CO`}
-            text="These are the jobs most haulers turn down. Ben has roughly six years of construction and demolition experience, including more than 300 decks, so the tear-down and the haul happen in one visit."
+            text="These are the jobs most haulers turn down. I have roughly six years of construction and demolition experience, including more than 300 decks, so the tear-down and the haul happen in one visit."
           />
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {specialty.map((service) => (

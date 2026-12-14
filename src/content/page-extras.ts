@@ -21,15 +21,15 @@ const raw_pageExtras = {
       ["Donate, recycle, then dispose", "Every junk removal load is sorted before it heads to the landfill. Usable old furniture goes toward donation, and metal, appliances, and electronics are recycled whenever possible."],
       ["Same-day junk removal pickup", "Moving day, a closing date, or a rental turnover can't wait. We keep room for **same-day pickup** and next-day junk removal in Parker, Castle Rock, Lone Tree, Centennial, and Denver whenever the trailer is free."],
       ["Mattress, couch, and appliance pickup", "Most calls start with one item: mattress disposal, couch disposal, a refrigerator, a washer and dryer, or a treadmill. A **single-item pickup** starts at [[min]], and we carry it out of the house ourselves."],
-      ["Hot tubs, sheds, and decks other haulers skip", "Hot tub removal, shed tear-downs, deck demolition, and fence removal need tools and experience, not just a truck. Ben's construction background means these junk removal services get done in one visit across the Denver metro area."],
+      ["Hot tubs, sheds, and decks other haulers skip", "Hot tub removal, shed tear-downs, deck demolition, and fence removal need tools and experience, not just a truck. My construction background means these junk removal services get done in one visit across the Denver metro area."],
     ],
   },
   about: {
     eyebrow: "Our story",
     title: "A Family Business Built on Hard Work",
     blocks: [
-      ["Started in Parker, Colorado", "EZ Haulaway began with a simple idea: junk removal should be easy, honest, and done by people who care. Ben and Zoe built the business around showing up on time, communicating clearly, and treating every property like their own."],
-      ["Construction roots", "Ben's background in construction and demolition — including more than 300 decks — is why we can handle jobs other haulers turn down, like shed tear-downs, hot tub removal, and deck and fence demolition."],
+      ["Started in Parker, Colorado", "EZ Haulaway began with a simple idea: junk removal should be easy, honest, and done by people who care. Zoe and I built the business around showing up on time, communicating clearly, and treating every property like our own."],
+      ["Construction roots", "My background in construction and demolition — including more than 300 decks — is why we can handle jobs other haulers turn down, like shed tear-downs, hot tub removal, and deck and fence demolition."],
       ["Reputation over volume", "As a local family-owned company, our name is on every job. Most of our work comes from neighbors, repeat customers, and Google reviews, so we'd rather do each job right than rush to the next one."],
     ],
   },

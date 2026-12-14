@@ -21,7 +21,7 @@ export const deckRemoval: Service = {
   imageAlt: "Crew loading deck boards from a partially dismantled deck into the dump trailer",
   intro: [
     "Colorado sun, snow, and hail are hard on a deck. When the boards splinter or the frame feels soft, the tear-out is the first step toward a new deck, a patio, or just getting the yard back.",
-    "EZ Haulaway does deck removal and deck demolition across Parker, Castle Rock, Highlands Ranch, Aurora, and the rest of the south Denver metro. Ben has roughly six years of construction and demolition experience and has worked on more than 300 decks, so the structure comes apart in the order it went up. Every board leaves on our trailer.",
+    "EZ Haulaway does deck removal and deck demolition across Parker, Castle Rock, Highlands Ranch, Aurora, and the rest of the south Denver metro. I have roughly six years of construction and demolition experience and have worked on more than 300 decks, so the structure comes apart in the order it went up. Every board leaves on our trailer.",
   ],
   includes: [
     "Ground-level and elevated wood decks",

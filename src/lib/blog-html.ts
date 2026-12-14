@@ -30,7 +30,7 @@ export function blogImageSrcSet(
 const ARTICLE_SIZES = "(min-width: 768px) 728px, calc(100vw - 40px)";
 /** Shared crew photo was saved as ezhaulawayllc.jpg, so the alt was just that file name. */
 const BRANDED_CREW_ALT =
-  "Ben from EZ Haulaway standing with arms crossed in front of the black dump trailer";
+  "Me standing with arms crossed in front of the black dump trailer";
 
 function replaceGenericAlt(attrs: string): string {
   return attrs.replace(
