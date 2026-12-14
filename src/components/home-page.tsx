@@ -274,7 +274,7 @@ export function HomePage() {
                 decoding="async"
                 width={1200}
                 height={800}
-                alt="Me smiling in front of the red FX4 truck and black dump trailer in Parker, CO"
+                alt="Ben Herrera, owner of EZ Haulaway, smiling in front of the red FX4 truck and black dump trailer in Parker, CO"
                 fetchPriority="low"
                 className="aspect-[4/3] min-h-80 w-full rounded-lg border border-border object-cover"
               />
@@ -458,7 +458,7 @@ export function HomePage() {
               <SectionHeader eyebrow="Why EZ Haulaway" title="Hauling Services Done Right" text="When you invite a crew onto your property, dependable service and clear communication matter." />
               <img
                 src={benJobsiteAsset.url}
-                alt="Me giving a thumbs up in front of the dump trailer at a jobsite"
+                alt="Ben Herrera, owner of EZ Haulaway, giving a thumbs up in front of the dump trailer at a jobsite"
                 loading="lazy"
                 decoding="async"
                 width={1200}
@@ -492,7 +492,7 @@ export function HomePage() {
                 src={benZoe720}
                 srcSet={`${benZoe720} 720w, ${benZoe1080} 1080w`}
                 sizes="(min-width: 1024px) 512px, (min-width: 448px) 448px, calc(100vw - 64px)"
-                alt="Zoe and me standing in front of our dump trailer and red pickup"
+                alt="Ben Herrera and his wife, Zoe, standing in front of their dump trailer and red pickup"
                 loading="lazy"
                 decoding="async"
                 width={720}

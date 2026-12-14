@@ -174,7 +174,7 @@ function InstantEstimatePage() {
             <div className="mt-7 flex items-center gap-4 border-t border-secondary-foreground/15 pt-6">
               <img
                 src={benHeadshot}
-                alt="Me, owner of EZ Haulaway"
+                alt="Ben Herrera, owner of EZ Haulaway"
                 width={240}
                 height={240}
                 className="size-14 rounded-full border-2 border-primary object-cover"
@@ -193,14 +193,14 @@ function InstantEstimatePage() {
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               <img
                 {...responsiveImage(crewLoadingAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc(100vw - 40px)")}
-                alt="Me loading a cabinet on a dolly into the black dump trailer"
+                alt="Ben Herrera, owner of EZ Haulaway, loading a cabinet on a dolly into the black dump trailer"
                 width={540}
                 height={360}
                 className="col-span-2 aspect-[3/2] w-full rounded-lg border border-secondary-foreground/15 object-cover sm:col-span-1 sm:aspect-[4/3]"
                 loading="lazy"
               />
               <img {...responsiveImage(wagonAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 52px) / 2)")} alt="EZ Haulaway hauling a wagon of junk toward the red truck and trailer" width={540} height={360} className="aspect-[4/3] w-full rounded-lg border border-secondary-foreground/15 object-cover" loading="lazy" />
-              <img {...responsiveImage(dollyAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 52px) / 2)")} alt="Me wheeling a cabinet down a Parker driveway on a dolly" width={360} height={540} className="aspect-[4/3] w-full rounded-lg border border-secondary-foreground/15 object-cover" loading="lazy" />
+              <img {...responsiveImage(dollyAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 52px) / 2)")} alt="Ben Herrera, owner of EZ Haulaway, wheeling a cabinet down a Parker driveway on a dolly" width={360} height={540} className="aspect-[4/3] w-full rounded-lg border border-secondary-foreground/15 object-cover" loading="lazy" />
             </div>
           </div>
         </div>

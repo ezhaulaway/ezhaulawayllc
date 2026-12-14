@@ -66,7 +66,7 @@ function AboutPage() {
               src={benZoe720}
               srcSet={`${benZoe720} 720w, ${benZoe1080} 1080w`}
               sizes="(min-width: 1024px) 448px, (min-width: 480px) 448px, calc(100vw - 72px)"
-              alt="Zoe and me standing in front of our dump trailer and red pickup"
+              alt="Ben Herrera and his wife, Zoe, standing in front of their dump trailer and red pickup"
               width={720}
               height={960}
               loading="lazy"
@@ -100,12 +100,12 @@ function AboutPage() {
             {[
               [crewPhoto.url, "EZ Haulaway crew member smiling in front of the red Ford truck and black dump trailer"],
               [ladderPhoto.url, "EZ Haulaway crew loading an old ladder into the dump trailer in a Parker neighborhood"],
-              [truckPhoto.url, "Me loading a cabinet into the EZ Haulaway dump trailer with a dolly"],
-              [job3.url, "Me stepping off the tailgate of the red Ford truck in Parker, CO"],
-              [job4.url, "Me carrying a bin of junk toward the black EZ Haulaway dump trailer"],
-              [job9.url, "Me loading boxes from a wagon into the EZ Haulaway dump trailer"],
-              [crewTrailer1000, "Zoe and me sitting on the edge of a loaded EZ Haulaway dump trailer parked beside the red pickup", `${crewTrailer640} 640w, ${crewTrailer1000} 1000w`],
-              [basementBen1000, "Me carrying a box through a basement during a cleanout", `${basementBen640} 640w, ${basementBen1000} 1000w`],
+              [truckPhoto.url, "Ben Herrera, owner of EZ Haulaway, loading a cabinet into the EZ Haulaway dump trailer with a dolly"],
+              [job3.url, "Ben Herrera, owner of EZ Haulaway, stepping off the tailgate of the red Ford truck in Parker, CO"],
+              [job4.url, "Ben Herrera, owner of EZ Haulaway, carrying a bin of junk toward the black EZ Haulaway dump trailer"],
+              [job9.url, "Ben Herrera, owner of EZ Haulaway, loading boxes from a wagon into the EZ Haulaway dump trailer"],
+              [crewTrailer1000, "Ben Herrera and his wife, Zoe, sitting on the edge of a loaded EZ Haulaway dump trailer parked beside the red pickup", `${crewTrailer640} 640w, ${crewTrailer1000} 1000w`],
+              [basementBen1000, "Ben Herrera, owner of EZ Haulaway, carrying a box through a basement during a cleanout", `${basementBen640} 640w, ${basementBen1000} 1000w`],
             ].map(([src, alt, srcSet]) => (
               <img key={src} src={src} srcSet={srcSet} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" alt={alt} loading="lazy" width={1200} height={900} className="aspect-[4/3] w-full rounded-lg object-cover" />
             ))}

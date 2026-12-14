@@ -67,7 +67,7 @@ export function buildLlmsText(guide: PriceGuide): string {
 - Phone: ${PHONE_DISPLAY}
 - Hours: ${HOURS_TEXT} (Mountain Time)
 - Website: ${SITE_URL}
-- Owners: I'm Ben. I run this with my wife, Zoe (owner-operated, family business)
+- Owners: Ben Herrera and his wife, Zoe
 - Equipment: red pickup truck with a 16 ft x 8 ft x 3 ft two-axle dump trailer (about 14 cubic yards)
 - Price guide version: ${guide.version}
 - Price range: [[min]] minimum to [[load:8]] for a full trailer

@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { locationBySlug } from "@/content/locations";
 import { reviews } from "@/content/site";
 import { BLOG_AUTHOR_NAME, BLOG_BYLINE } from "@/lib/blog-schema";
+import { buildLlmsText } from "@/lib/llms-text";
+import { SNAPSHOT_GUIDE } from "@/lib/price-guide";
 
 const SRC = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -32,6 +34,15 @@ function pageCopy(source: string): string {
     .join("\n");
 }
 
+/** Alt text and llms.txt name Ben in plain facts. They are not spoken page copy. */
+function voiceCopy(path: string, source: string): string | null {
+  if (path.endsWith(`${join("lib", "llms-text.ts")}`)) return null;
+  return pageCopy(source)
+    .replace(/\balt\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g, "")
+    .replace(/\balt\s*=\s*\{("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\}/g, "")
+    .replace(/"(?:Ben Herrera|Ben and Zoe)[^"]*"/g, "");
+}
+
 describe("first-person voice", () => {
   it("keeps Ben's Parker story in his words", () => {
     const home = locationBySlug("parker")?.content?.find(
@@ -45,13 +56,47 @@ describe("first-person voice", () => {
   it("flags third-person Ben was / Ben is phrases in page copy", () => {
     const hits: string[] = [];
     for (const path of walk(SRC)) {
-      const copy = pageCopy(readFileSync(path, "utf8"));
+      const copy = voiceCopy(path, readFileSync(path, "utf8"));
+      if (copy == null) continue;
       for (const match of copy.matchAll(THIRD_PERSON)) {
         const line = copy.slice(0, match.index).split("\n").length;
         hits.push(`${path}:${line}: ${match[0]}`);
       }
     }
     expect(hits).toEqual([]);
+  });
+
+  it("names Ben in photo alt text and states the owners as plain facts", () => {
+    const alts = [
+      "Ben Herrera, owner of EZ Haulaway, smiling in front of the red FX4 truck and black dump trailer in Parker, CO",
+      "Ben Herrera, owner of EZ Haulaway, giving a thumbs up in front of the dump trailer at a jobsite",
+      "Ben Herrera and his wife, Zoe, standing in front of their dump trailer and red pickup",
+      "Ben Herrera, owner of EZ Haulaway, loading a cabinet into the EZ Haulaway dump trailer with a dolly",
+      "Ben Herrera, owner of EZ Haulaway, stepping off the tailgate of the red Ford truck in Parker, CO",
+      "Ben Herrera, owner of EZ Haulaway, carrying a bin of junk toward the black EZ Haulaway dump trailer",
+      "Ben Herrera, owner of EZ Haulaway, loading boxes from a wagon into the EZ Haulaway dump trailer",
+      "Ben Herrera and his wife, Zoe, sitting on the edge of a loaded EZ Haulaway dump trailer parked beside the red pickup",
+      "Ben Herrera, owner of EZ Haulaway, carrying a box through a basement during a cleanout",
+      'alt="Ben Herrera, owner of EZ Haulaway"',
+      "Ben Herrera, owner of EZ Haulaway, loading a cabinet on a dolly into the black dump trailer",
+      "Ben Herrera, owner of EZ Haulaway, wheeling a cabinet down a Parker driveway on a dolly",
+      "Ben Herrera, owner of EZ Haulaway, standing with arms crossed in front of the black dump trailer",
+    ];
+    const sources = [
+      "components/home-page.tsx",
+      "routes/about.tsx",
+      "routes/instant-estimate.tsx",
+      "lib/blog-html.ts",
+    ].map((file) => readFileSync(join(SRC, file), "utf8"));
+    const combined = sources.join("\n");
+    for (const alt of alts) expect(combined).toContain(alt);
+    expect(combined).not.toMatch(/alt="Me\b|"Me,? |"Zoe and me\b/);
+    expect(combined).not.toContain("Zoe Herrera");
+
+    const llms = buildLlmsText(SNAPSHOT_GUIDE);
+    expect(llms).toContain("- Owners: Ben Herrera and his wife, Zoe\n");
+    expect(llms).not.toContain("Zoe Herrera");
+    expect(llms).not.toContain("I'm Ben");
   });
 
   it("leaves the quoted review, the author name, and the byline alone", () => {
