@@ -16,6 +16,7 @@ Snapshot as of Thursday, Nov 26, 2026, America/Denver. Facts below were checked 
 
 | When (America/Denver) | What | Proof |
 | --- | --- | --- |
+| Tue Dec 1, 12:29 PM MT | Instant estimate range copy merged. The live page did not show "How we set your range" at the check right after the merge. Rechecked Dec 10, 2026: that heading is on the live page. | [PR #52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52), merge `72d6dc6`. |
 | Mon Nov 30, 8:33 AM MT | Search snippets for [do you tip junk haulers](https://www.ezhaulawayllc.com/blog/do-you-tip-junk-haulers) and [basement cleanout cost](https://www.ezhaulawayllc.com/blog/basement-cleanout-cost). Titles and metas only, plus one trailer-volume sentence on the basement post. | [PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`. |
 | Tue Nov 24, 7:03 AM MT | [Electronics Recycling in Denver and Douglas County](https://www.ezhaulawayllc.com/blog/electronics-recycling-denver) went live. Target keyword: electronics recycling denver. On `/blog` and in `/blog-sitemap.xml`. | [PR #39](https://github.com/ezhaulaway/ezhaulawayllc/pull/39), squash `4fb0d15`. |
 | Mon Nov 23, morning–evening | Search snippets and related site updates: Denver furniture, general furniture, Centennial, what-we-take, bed-frame and deck blog titles, hot tub description, four city descriptions, blog byline fix, phone-call click tracking, and the pricing-page trailer "what fits" work. | PRs [#28](https://github.com/ezhaulaway/ezhaulawayllc/pull/28), [#31](https://github.com/ezhaulaway/ezhaulawayllc/pull/31), [#35](https://github.com/ezhaulaway/ezhaulawayllc/pull/35), [#36](https://github.com/ezhaulaway/ezhaulawayllc/pull/36), [#37](https://github.com/ezhaulaway/ezhaulawayllc/pull/37), [#38](https://github.com/ezhaulaway/ezhaulawayllc/pull/38). |
@@ -27,13 +28,13 @@ Ben's Nov 4 yard-waste URL, `/blog/yard-waste-brush-removal-cost-parker`, now 30
 
 ## Open pull requests
 
-As of Nov 30, evening MT. On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md). "Ben gives the merge yes" in the table below is that Nov 30 rule. It was replaced on Dec 9, 2026. See the note at the top of this file.
+On Ben's go, #49, #40 and #50 merged and were published Nov 30 (#40 and #50 after EZ SEO & Blog and Claude audits). Every merged PR has an audit row in [CHANGE-REQUESTS.md](CHANGE-REQUESTS.md). "Ben gives the merge yes" in older rows is that Nov 30 rule. It was replaced on Dec 9, 2026. See the note at the top of this file. As of Dec 1, about 12:35 PM MT, Ben merged #52 at 12:29 PM MT (`72d6dc6`). #53 (donation post, 7:05 AM MT, `e996eea`) and #54 (instant-estimate photos, 12:29 PM MT, `cf9a3be`) were already merged in git. Their live pages were not rechecked in this pass. #51 later merged (`2b3ed8e`).
 
 | PR | Branch | What | Status |
 | --- | --- | --- | --- |
 | [#58](https://github.com/ezhaulaway/ezhaulawayllc/pull/58) | `grok/seo-2026-12-07` | Denver furniture title and meta. The review-count fallback was dropped after #62 removed the homepage aggregateRating. No new URLs. | Not merged. Claude re-audits this head. |
-| #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Open. Not merged. |
-| [#52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) | `grok/estimate-page-voice` | Instant estimate range copy (CR-007) | Open. Claude audits. Ben gives the merge yes. Not merged. |
+| #51 | `grok/pr-50-shipped-2026-11-30` | Docs only: record that the Nov 30 snippets shipped | Merged (`2b3ed8e`). |
+| [#55](https://github.com/ezhaulaway/ezhaulawayllc/pull/55) | `grok/estimate-shipped-2026-12-01` | Docs only: record that Ben merged the instant estimate copy | Open. Not merged. |
 
 PRs sometimes mentioned as still open are already merged: [#20](https://github.com/ezhaulaway/ezhaulawayllc/pull/20) (schema sameAs, Nov 10) and [#24](https://github.com/ezhaulaway/ezhaulawayllc/pull/24) (security hardening, Nov 18). No open follow-up "migration" PR was found.
 

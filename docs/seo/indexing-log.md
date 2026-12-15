@@ -13,6 +13,7 @@ EZ SEO & Blog told Ben that 12 URLs changed on Nov 23 and still needed a Google 
 
 | URL | Changed (America/Denver) | Bing IndexNow | Google request | Indexed? |
 | --- | --- | --- | --- | --- |
+| https://www.ezhaulawayllc.com/instant-estimate | Tue Dec 1, 2026, 12:29 PM MT. Range copy merged in [PR #52](https://github.com/ezhaulaway/ezhaulawayllc/pull/52) (`72d6dc6`). It was not on the live page right after the merge. Rechecked Dec 10, 2026: the page shows "How we set your range." | unknown | Not yet | unknown for this edit. The URL itself was already a live page. |
 | https://www.ezhaulawayllc.com/blog/do-you-tip-junk-haulers | Mon Nov 30, 2026, 8:33 AM MT ([PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`). Title and meta only. The opening already answered. | unknown | Not yet | URL was indexed Nov 26. This snippet is not rechecked. |
 | https://www.ezhaulawayllc.com/blog/basement-cleanout-cost | Mon Nov 30, 2026, 8:33 AM MT ([PR #50](https://github.com/ezhaulaway/ezhaulawayllc/pull/50), merge `d634174`). Title, meta, and one trailer-volume sentence. Prices stay on the render-time guide. | unknown | Not yet | URL was indexed Nov 26. This snippet is not rechecked. |
 | https://www.ezhaulawayllc.com/blog/electronics-recycling-denver | Tue Nov 24, 2026, 7:03 AM MT (PR #39) | 200 accepted Nov 24 | Not needed | yes (Nov 26) |
