@@ -747,6 +747,119 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       },
     ],
   },
+  {
+    slug: "photo-quote-how-to",
+    title: "How a Photo Quote Works: What Pictures to Send",
+    meta_description:
+      "Junk removal quote by photo: the 4 pictures I need, what to write with them, and how my instant estimate turns photos into a price in Parker and Denver.",
+    publish_at: "2026-12-15T14:00:00.000Z",
+    hero: {
+      src: "/blog/photo-quote-how-to/hero.webp",
+      alt: "Wide shot of a basement cleanout taken from the stairs, showing a filing cabinet, boxes, a trash can, shelving and a dog crate with an EZ Haulaway crew member walking past",
+      width: 1600,
+      height: 900,
+    },
+    content_html: `<h1>How a Photo Quote Works: What Pictures to Send</h1>
+<p>A junk removal quote by photo is pretty simple. You send me a few pictures of what's going, I figure out how much of my trailer it takes up, and you get a price without anybody driving out. What I want to see is one wide shot of the whole pile, another angle, close-ups of the big or heavy stuff, and the path out.</p>
+<p>Fastest way is our <a href="/instant-estimate">instant estimate</a>. Or just text the pictures to <a href="tel:+17206147223">(720) 614-7223</a>. Below is what to shoot, what to write with it, and how I come up with the number.</p>
+
+<h2>How does a junk removal quote by photo work?</h2>
+<p>I price by how much of my trailer your stuff fills. So the photos really only need to show me two things. How big the pile is, and what's in it. I match that to a load size on my price list, add anything that gets priced on its own, and send you a number. Loading, hauling and disposal are included.</p>
+<p>The trailer is a 16 by 8 foot dump trailer with 3 foot sides. It holds 14 cubic yards and I price it in eighths. Our minimum is [[min]]. A quarter trailer is [[load:2]], a half is [[load:4]], and a full trailer is [[load:8]]. The whole chart is on the <a href="/pricing">pricing page</a>.</p>
+<p>Some things get priced on top of trailer space. Fridges, freezers and anything else with Freon are [[adj:freon]] each. Concrete, dirt, rock, tile and shingles are heavy, so those are priced separately. That's why I need to see what's in the pile, not just how big it is.</p>
+
+<h2>What pictures should I send for a junk removal quote?</h2>
+<p>Send four pictures: a wide shot of everything that's going, another wide shot from a different side, a close-up of anything big, heavy or unusual, and one of the path from the pile to the driveway. Daylight is best, or turn the lights on. Four is also the most our instant estimate form takes.</p>
+<ol>
+<li><strong>The wide shot.</strong> Back up until the whole pile fits in one frame, with some floor, wall or garage door around it. This is the one I size the job from.</li>
+<li><strong>A second angle.</strong> Walk off to the side and take another one. Piles hide stuff behind the front row.</li>
+<li><strong>Close-ups of the big stuff.</strong> Appliances, mattresses, a piano, a hot tub, or anything heavy like concrete or tile. If it plugs in or has a compressor, I want to see it.</li>
+<li><strong>The way out.</strong> Stairs, a narrow hallway, a gate, a long walk across the yard. Stairs and tight corners make a job take longer. I'd rather know up front.</li>
+</ol>
+<p>The picture at the top of this post is a good wide shot. It's a basement cleanout we did, taken from the stairs. You can see the whole room, the stairs we'd be carrying everything up, and roughly how much is down there.</p>
+
+<h3>Why does a wide shot matter more than a close-up?</h3>
+<p>A close-up shows me one thing. A wide shot shows me how much there is, and that's what sets the price. If the picture is tight on one box, I have no idea if there are three more piles behind you. When people only send close-ups I end up texting back for a wider one. That just slows everything down.</p>
+<img src="/blog/photo-quote-how-to/too-close.webp" alt="Close-up of a cardboard box stuffed with tangled cords on a basement floor, too tight to show the rest of the pile" width="960" height="720">
+<p>Here's that same basement shot too close. It's a box of cords. That's about all I can tell you from it. The wide shot up top shows a filing cabinet, a trash can, shelving, boxes and a dog crate.</p>
+
+<h2>What should I write along with the photos?</h2>
+<p>A short list of what's going, how many of each, and anything a picture can't show. Stairs, a basement, how far the pile is from where the truck parks, what stays. A couple plain sentences is plenty. Basically the stuff that's in your head but never makes it into the frame.</p>
+<p>One of the clearest requests I got this fall came from the Hilltop area of Denver. They sent five photos and marked everything that was going in yellow: scrap lumber, trim, boards, panels and a wooden cabinet. The shelves and tools were staying. Some of it was in the garage and some was outside along the side of the garage, and they told me that. Doesn't get much clearer.</p>
+<p>A few other things worth writing down:</p>
+<ul>
+<li><strong>What the job actually is.</strong> I had a fence job west of Denver where the customer wanted five posts pulled and sent photos. I could see the posts fine. But I still had to ask before I priced it: "Quick question before I give you a price, are you wanting the concrete demoed fully out or just below grade?" Getting the footings all the way out is more work, and the photos couldn't tell me which one they wanted.</li>
+<li><strong>Counts.</strong> If you know it's 12 bags or 30 pallets, tell me. One construction cleanup this month was booked as about 8 to 10 bags of siding debris. We got there and it was 18. That debris was priced by the bag, so the count on site is what set the final number.</li>
+<li><strong>Anything we can't take.</strong> We don't haul paint, chemicals, solvents, asbestos or fuel. If any of that is in the pile, mention it. The full list is on our <a href="/what-we-take">what we take</a> page.</li>
+</ul>
+
+<h2>Do photos really beat a description?</h2>
+<p>Yes, most of the time. "A lot" or "a couple couches" means something different to everybody. A picture settles it. You don't have to send photos to use the instant estimate, and a good description works. The price is just closer when I can see it.</p>
+<p>One Parker request this fall just said "a lot of junk." A couple minutes later they texted me two photos: wood flooring scraps, some wire racks, a big trash can and a bag of debris on a garage floor. The estimate on file for that one is about an eighth of a trailer. A lot less than "a lot" sounds like.</p>
+<p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. That matters. On my price list a small couch is [[item:couch-small]] and a recliner or loveseat is [[item:recliner]].</p>
+
+<h2>Can I get a quote by photo for just one item?</h2>
+<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Single items have their own prices: a mattress is [[item:mattress]], a 2 to 3 seat couch is [[item:couch-small]], and a recliner or loveseat is [[item:recliner]].</p>
+<img src="/blog/photo-quote-how-to/single-item-sofa.webp" alt="Gray reclining sofa tipped onto a hand truck on a sidewalk outside a townhome, with an EZ Haulaway crew member bent over behind it" width="1600" height="900">
+<p>Get the whole piece in the frame, not just a cushion. In the picture above you can tell it's a three-seat reclining sofa, and you can even see the power cord. So I know it's a power recliner before I ever show up.</p>
+
+<h2>How fast will I get a price after I send photos?</h2>
+<p>Pretty fast. The instant estimate puts a price range on your screen, usually within a minute, and the request comes straight to me. When I'm quoting photos by text, lately it's been anywhere from a few minutes to a couple hours. Depends where I'm at that day.</p>
+<p>A few recent ones. On one I sent a price about three minutes after the photos came in. A web request with photos attached took about 40 minutes from request to price, and that included the fence question above. On a Sunday it took me a couple hours. If I need something else, I'll ask. My first text usually goes something like, "A couple photos of the dresser would help me lock in the exact price."</p>
+
+<h2>Can the price change when you show up?</h2>
+<p>It can, if what's there is different from what the photos showed. Before we load anything I walk it with you and confirm the price. If there's more than the pictures showed, you hear the new number first. And you can say no.</p>
+<p>The <a href="/instant-estimate">instant estimate</a> works the same way. When it gives you a range, the low number is the smaller load that fits your photos and what you typed, and it never goes under our [[min]] minimum. The high number leaves a little cushion for a bigger piece, a longer carry, or something the photo missed. The final price usually lands in the middle.</p>
+<p>What changes it most is stuff that wasn't in the pictures. A second pile in the side yard. Boxes that were behind the camera. A "couple of bags" that turns out to be 18. The more you show me, the less there is to change.</p>
+
+<h2>When is a photo not enough?</h2>
+<p>For a full house, a packed storage unit, or anything where I can't see the back of the room, I'd rather come look. I'll tell you once I see your pictures. Most single items, garages and piles quote fine from photos. It's the big, packed jobs where a walk-through saves us both a surprise.</p>
+<p>Earlier this month I met a storage facility manager in Parker and walked a full unit before I quoted it. Printers and computers, patio chairs, a headboard, a glass table, pallets, tires and a lot of boxes. I figured about three-quarters of a trailer. That's a lot to judge off one picture of an open door. If you're clearing out a whole house, our <a href="/services/house-and-estate-cleanouts">house and estate cleanout</a> page covers how those go.</p>
+
+<h2>What if I don't have time to take photos right now?</h2>
+<p>Send what you can now, even one picture, and add more later. A request with no photos can still get a ballpark. But "will text photos" tends to stall out. One wide shot from right where you're standing beats a perfect set that never gets sent.</p>
+<p>Between November 14 and 19, six people filled out my Facebook form and said they'd text photos later. None of those photos ever came in. That's why I'd rather have the pictures attached from the start.</p>
+
+<h2>Where do I send my photos?</h2>
+<p>Two ways. Use the <a href="/instant-estimate">instant estimate</a>: add your name, city and phone, attach up to four photos or describe what's going, and the range shows up on your screen. Or text the pictures to <a href="tel:+17206147223">(720) 614-7223</a>. Either way it comes to me. Photos you upload through the form stay private.</p>
+<p>Want to see the rest of how a job goes, from first text to swept floor? That's on our <a href="/how-it-works">how it works</a> page. If it's mostly a garage, check out <a href="/services/garage-cleanouts">garage cleanouts</a>. For one couch or chair, <a href="/services/furniture-removal">furniture removal</a>. And if you're getting ready for pickup day, I wrote up <a href="/blog/how-to-prepare-for-junk-removal">how to prepare for junk removal</a> too.</p>
+
+<h2>Ready to send a picture?</h2>
+<p>Stand back, get the whole pile in one shot, and send it. Get a free <a href="/instant-estimate">instant estimate</a> from your photos, or call or text <a href="tel:+17206147223">(720) 614-7223</a>. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. Local, insured and family-owned, right here in Parker. EZ in, junk out.</p>
+`,
+    faqs: [
+      {
+        question: "Can I get a junk removal quote by photo without a phone call?",
+        answer:
+          "Yes. Use the instant estimate on our site. Add your name, city and phone, attach up to four photos or describe what's going, and a price range shows up on your screen, usually within a minute. Or text photos to (720) 614-7223. No phone call needed.",
+      },
+      {
+        question: "How many photos should I send for a junk removal quote?",
+        answer:
+          "Four is plenty for most jobs. A wide shot of the whole pile, another angle, a close-up of anything big or heavy, and the path out to the driveway. For one item, one clear picture of the whole thing usually does it.",
+      },
+      {
+        question: "Is the price from my photos the final price?",
+        answer:
+          "Not exactly. The instant estimate is a ballpark, not a binding price. When it gives a range, the final price usually lands in the middle. Before we load anything I walk it with you and confirm the price. If there's more than the photos showed, you hear it first, and you can say no.",
+      },
+      {
+        question: "What if I don't have photos?",
+        answer:
+          "A description works too. List what's going, roughly how many of each, and if there are stairs or a basement. Photos just get the price closer. If you can send even one wide shot later, do it.",
+      },
+      {
+        question: "Does it cost anything to get a quote?",
+        answer:
+          "No. The instant estimate and quotes by text are free, and you don't have to book. Our minimum pickup is [[min]], and loading, hauling and disposal are included in the price.",
+      },
+      {
+        question: "What makes a photo quote go up?",
+        answer:
+          "Mostly stuff that wasn't in the pictures, like a second pile or boxes behind the camera. Freon appliances add [[adj:freon]] each. Heavy stuff like concrete, dirt, rock, tile or shingles is priced separately. And stairs and tight corners can make a job take longer.",
+      },
+    ],
+  },
 ];
 
 type Row = Database["public"]["Tables"]["blg_articles"]["Row"];
