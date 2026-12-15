@@ -138,7 +138,7 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "Who is EZ Haulaway?",
         paragraphs: [
-          `EZ Haulaway LLC is a family-owned junk removal and light demolition business run by Ben and Zoe out of Parker, Colorado. You are not getting a franchise call center — you talk to the people who show up. Call or text ${PHONE}.`,
+          `EZ Haulaway LLC is a family-owned junk removal and light demolition business. Zoe and I run it out of Parker, Colorado. You are not getting a franchise call center — you talk to the people who show up. Call or text ${PHONE}.`,
         ],
       },
       {
@@ -191,7 +191,7 @@ function FaqPage() {
         <div className="mx-auto max-w-3xl px-5 text-center lg:px-8">
           <h2 className="font-display text-2xl font-extrabold sm:text-3xl">Still have a question?</h2>
           <p className="mt-4 leading-8 text-muted-foreground">
-            Call or text and you'll talk to Ben directly. You can also see our{" "}
+            Call or text and you'll talk to me directly. You can also see our{" "}
             <Link to="/how-it-works" className="font-semibold text-primary underline underline-offset-4">
               step-by-step junk removal process
             </Link>{" "}

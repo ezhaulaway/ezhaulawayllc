@@ -37,7 +37,7 @@ describe("optimizeBlogImages", () => {
     const out = optimizeBlogImages(html);
     expect(out).not.toContain('alt="Ezhaulawayllc"');
     expect(out).toContain(
-      'alt="Ben from EZ Haulaway standing with arms crossed in front of the black dump trailer"',
+      'alt="Ben Herrera, owner of EZ Haulaway, standing with arms crossed in front of the black dump trailer"',
     );
   });
   it("resizes storage images and keeps alt text", () => {

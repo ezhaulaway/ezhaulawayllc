@@ -36,7 +36,7 @@ const raw_locations: Location[] = [
       PHONE_DISPLAY +
       ".",
     intro:
-      "Need junk removal in Parker? This is home base. EZ Haulaway is a family-owned crew, and a Parker job is in our own neighborhood. Call or text and you reach Ben and Zoe, the same people who put the truck on the schedule. EZ in, junk out.",
+      "Need junk removal in Parker? This is home base. EZ Haulaway is a family-owned crew, and a Parker job is in our own neighborhood. Call or text and you reach me and Zoe, the same people who put the truck on the schedule. EZ in, junk out.",
     local:
       "Share the street address, photos of what needs to go, and anything that changes the carry: stairs, a locked gate, a steep driveway, or a long walk from the backyard. Landmarks such as O’Brien Park, the PACE Center, or the historic 20 Mile House help describe the area. The address is what we use to plan the stop.",
     nearby: ["lone-tree", "castle-rock", "centennial", "franktown", "castle-pines", "sedalia", "elizabeth"],
@@ -158,7 +158,7 @@ const raw_locations: Location[] = [
       {
         heading: "Why Parker Is Home for Us",
         paragraphs: [
-          "Parker matters to us because Ben was born and raised here. His first job was at Mountain Man Nut & Fruit in Parker. He met Zoe at the Starbucks at Parker Rd and Lincoln. We like being part of this town and meeting the people who live here.",
+          "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeldt, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
         ],
       },
       {
@@ -296,7 +296,7 @@ const raw_locations: Location[] = [
       {
         heading: "Hot Tubs, Sheds, Decks and Fences",
         paragraphs: [
-          "Larger outdoor projects need more than a pickup truck. Our crew handles hot tub removal, shed removal, deck and fence tear-outs, and other light demolition with the haul-away included in the agreed scope. Ben’s construction and demolition experience helps us plan how a structure comes apart as well as how the debris leaves your property.",
+          "Larger outdoor projects need more than a pickup truck. Our crew handles hot tub removal, shed removal, deck and fence tear-outs, and other light demolition with the haul-away included in the agreed scope. My construction and demolition experience helps us plan how a structure comes apart as well as how the debris leaves your property.",
           "Send photos of the structure, its surroundings and the access route. Mention electrical connections, nearby landscaping or anything that must remain in place. We review the job before scheduling. A hot tub's electrical disconnect has to be done by a licensed electrician, arranged by you or arranged separately, before we cut. Whether it is an old backyard spa or damaged fence sections, the quote should cover the work you actually need.",
         ],
         serviceLinks: [
@@ -351,7 +351,7 @@ const raw_locations: Location[] = [
       {
         heading: "Why Castle Rock Chooses EZ Haulaway",
         paragraphs: [
-          "We are a **family-owned junk removal** company, owned by Ben and Zoe, and we are **licensed and insured**. You deal with the owners, not a call center. We give **upfront pricing** before loading, and we do all the lifting, so you never carry anything.",
+          "We are a **family-owned junk removal** company. Zoe and I own it, and we are **licensed and insured**. You deal with us, not a call center. We give **upfront pricing** before loading, and we do all the lifting, so you never carry anything.",
           "Our base in Parker means **fast junk removal in Castle Rock**. Same-day and next-day appointments often available. Pickups start at [[min]]. For an exact price, send a free photo quote or use the [free instant estimate](/instant-estimate).",
         ],
       },
@@ -577,7 +577,7 @@ const raw_locations: Location[] = [
       {
         heading: "Why Centennial Chooses Us",
         paragraphs: [
-          "We are a family-owned business based just down the road in Parker. Ben runs the jobs himself, which means the person who quotes your job is the same person who shows up to do it. We drive a red Ford F-250 and pull a 16-foot dump trailer, so we can fit in tight driveways and cul-de-sacs where bigger trucks can't.",
+          "We are a family-owned business based just down the road in Parker. I run the jobs myself, which means the person who quotes your job is the same person who shows up to do it. We drive a red Ford F-250 and pull a 16-foot dump trailer, so we can fit in tight driveways and cul-de-sacs where bigger trucks can't.",
           "We are licensed and insured, we show up on time, and we treat your home and yard with respect. Whether you need a single couch gone or a whole house cleared, you get the same honest pricing and careful work every time.",
         ],
       },
@@ -667,7 +667,7 @@ const raw_locations: Location[] = [
         heading: "Yard Debris, Hot Tubs and Remodel Waste",
         paragraphs: [
           "Big trees and established landscaping create plenty of **yard waste**. We haul branch piles, brush, old sod, landscape rock and storm cleanup. **Yard debris** from a weekend project or a full backyard redo goes in the trailer, and we load it ourselves.",
-          "We also remove old hot tubs, playsets, sheds and decks. Ben has torn out more than 300 decks, so the tear-down and the haul happen in one visit. Remodel waste like drywall, carpet, cabinets and scrap lumber goes too.",
+          "We also remove old hot tubs, playsets, sheds and decks. I have torn out more than 300 decks, so the tear-down and the haul happen in one visit. Remodel waste like drywall, carpet, cabinets and scrap lumber goes too.",
         ],
       },
       {
@@ -937,7 +937,7 @@ const raw_locations: Location[] = [
         heading: "Why Aurora Customers Choose Our Junk Removal Services",
         paragraphs: [
           "Our junk removal services are **full service** — you point, we lift. Customers call us for **garage cleanouts**, appliance pickups, and whole-home junk removal because one crew handles the stairs, the loading, the sweep-up, and the dump run. It is the easiest way to reclaim your **space** without spending a weekend of your **time** on it. We clear the room and hand the **space** back clean.",
-          `Getting a price is simple. Call or text ${PHONE_DISPLAY} — that **phone number** reaches Ben directly — or send photos through our instant estimate for a junk removal price range in minutes. Either way you get a firm number first, with **no hidden fees**.`,
+          `Getting a price is simple. Call or text ${PHONE_DISPLAY} — that **phone number** reaches me directly — or send photos through our instant estimate for a junk removal price range in minutes. Either way you get a firm number first, with **no hidden fees**.`,
         ],
       },
       {
@@ -997,7 +997,7 @@ const raw_locations: Location[] = [
       {
         heading: "Deck, Fence and Yard Debris Removal",
         paragraphs: [
-          "Many Littleton homes have decks and fences past their prime. Ben has taken out more than 300 decks, so we tear down the boards, framing and railings and haul it all off the same visit. Branches, brush and old landscaping go too.",
+          "Many Littleton homes have decks and fences past their prime. I have taken out more than 300 decks, so we tear down the boards, framing and railings and haul it all off the same visit. Branches, brush and old landscaping go too.",
         ],
         serviceLinks: [
           { slug: "deck-removal", label: "Littleton deck removal" },
@@ -1038,7 +1038,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Do you remove decks and fences?",
-            text: "Yes. Ben has taken out more than 300 decks. We tear it down, handle the loading and haul it off in the same visit.",
+            text: "Yes. I have taken out more than 300 decks. We tear it down, handle the loading and haul it off in the same visit.",
           },
           {
             title: "Can you clear a basement?",
@@ -1462,7 +1462,7 @@ const raw_locations: Location[] = [
         heading: "What Shows Up in a Franktown Garage",
         paragraphs: [
           "A recent Franktown call was a garage on acreage that needed room: a heavy treadmill that still worked, a large upholstered armchair, a 7-foot Christmas tree, and bags of carpet scraps. That is a normal mix out here, and a household tote will not take it.",
-          "Outdoor work is common too. We tear down and haul worn-out sheds, old fence, and yard debris, and Ben's construction and demolition background is what we use when the job is more than a simple pickup. Tear-down is quoted with the haul so you get one number.",
+          "Outdoor work is common too. We tear down and haul worn-out sheds, old fence, and yard debris, and my construction and demolition background is what we use when the job is more than a simple pickup. Tear-down is quoted with the haul so you get one number.",
         ],
         list: [
           {
@@ -1518,7 +1518,7 @@ const raw_locations: Location[] = [
         paragraphs: [
           "Our **junk removal services** cover everything from single item pickups to full home cleanouts. We carry your unwanted junk out of the garage, basement, backyard or upstairs bedroom, load it into our 16-foot dump trailer, and haul it away in the same visit. You never drag anything to the curb.",
           "Castle Pines is a short drive from our Parker shop, so scheduling is easy. Same-week pickup is common, and same day service is sometimes open when our route has room. Whatever your junk removal needs look like, one call or text gets you a free estimate and a clear arrival window.",
-          "We are a small, **professional team** — Ben and his family — not a call center. The people you talk to on the phone are the same people who show up, walk the job with you, and do the work.",
+          "We are a small, **professional team** — my family and me — not a call center. The people you talk to on the phone are the same people who show up, walk the job with you, and do the work.",
         ],
       },
       {

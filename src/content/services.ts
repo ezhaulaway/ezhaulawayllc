@@ -188,7 +188,7 @@ const raw_services: Service[] = [
       },
       {
         heading: "Real demolition experience behind the saw",
-        text: "Hot tub removal is really a small demolition job, and that is where Ben started — roughly six years of construction and demolition work, including more than 300 decks. That matters when a spa is wrapped in decking, bolted to a slab, or sitting inches from your siding.",
+        text: "Hot tub removal is really a small demolition job, and that is where I started — roughly six years of construction and demolition work, including more than 300 decks. That matters when a spa is wrapped in decking, bolted to a slab, or sitting inches from your siding.",
       },
       {
         heading: "What hot tub removal costs in the Denver metro",
@@ -217,7 +217,7 @@ const raw_services: Service[] = [
     imageAlt: "EZ Haulaway crew dismantling a wood structure beside the dump trailer",
     intro: [
       "Some demolition jobs are a whole structure with its own page: a deck, a fence, a shed, or a hot tub. Everything else that still fits a trailer and hand tools lives here.",
-      "Ben brings roughly six years of construction and demolition experience, including work on more than 300 decks. We show up with tools and a trailer, take the structure or the tear-out apart, and haul it the same visit. If the job needs an excavator, an engineer, or a licensed abatement crew, we will say so.",
+      "I bring roughly six years of construction and demolition experience, including work on more than 300 decks. We show up with tools and a trailer, take the structure or the tear-out apart, and haul it the same visit. If the job needs an excavator, an engineer, or a licensed abatement crew, we will say so.",
     ],
     includes: [
       "Playsets and swing sets",
@@ -613,7 +613,7 @@ const raw_services: Service[] = [
     imageAlt: "Crew dismantling an old backyard shed",
     intro: [
       "A shed that has gone soft, leaky, or full of mice is not something you want to take apart on a weekend. We handle the whole thing: tear down the structure, load every board, and haul it off the same visit.",
-      "EZ Haulaway does shed removal and backyard demolition across Denver, Parker, Castle Rock, Centennial, and Highlands Ranch. Wood, metal, vinyl, or plastic — if it is standing in your yard and you want it gone, it is a normal job for us. Ben brings roughly six years of construction and demolition experience, so the tear-down is planned, not improvised.",
+      "EZ Haulaway does shed removal and backyard demolition across Denver, Parker, Castle Rock, Centennial, and Highlands Ranch. Wood, metal, vinyl, or plastic — if it is standing in your yard and you want it gone, it is a normal job for us. I bring roughly six years of construction and demolition experience, so the tear-down is planned, not improvised.",
     ],
     includes: [
       "Wood and T1-11 backyard sheds",

@@ -92,7 +92,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
 "light-demolition": {
     sections: [
       { heading: "Tear-out and haul-away in one visit", text: "Most demolition companies won't touch a playset or a cabinet tear-out, and most junk haulers won't take the structure apart. We do both, then load the debris the same day. Decks, fences, sheds, and hot tubs are booked on their own pages so the scope is clear." },
-      { heading: "Real construction experience", text: "Ben has around six years of hands-on construction and demolition work, including more than 300 decks. That is why a ledger, a buried playset leg, or a cabinet run comes apart without a guess." },
+      { heading: "Real construction experience", text: "I have around six years of hands-on construction and demolition work, including more than 300 decks. That is why a ledger, a buried playset leg, or a cabinet run comes apart without a guess." },
     ],
     faqs: [
       ["Do you remove structural walls?", "No. We handle non-structural light demolition only. Load-bearing work needs a licensed contractor and an engineer."],
@@ -126,7 +126,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
   },
 "deck-removal": {
     sections: [
-      { heading: "Deck demolition across the Denver metro", text: "Ben has worked on more than 300 decks, so deck demolition in Denver, Parker, Castle Rock, Highlands Ranch, and Aurora is familiar ground. We take out boards, framing, stairs, and railings, then haul the lumber and hardware so the yard is clear." },
+      { heading: "Deck demolition across the Denver metro", text: "I have worked on more than 300 decks, so deck demolition in Denver, Parker, Castle Rock, Highlands Ranch, and Aurora is familiar ground. We take out boards, framing, stairs, and railings, then haul the lumber and hardware so the yard is clear." },
       { heading: "Footings", text: "Concrete footings can come out or be cut at grade. Post concrete is heavy, so it is part of the quote, not a surprise at the end. Say which you want when you send photos." },
     ],
     faqs: [
@@ -159,7 +159,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
   },
   "shed-removal": {
     sections: [
-      { heading: "Shed removal and backyard tear-downs in Colorado", text: "Shed removal in Denver and the south metro means more than hauling: we take the structure apart. Wood sheds, metal kits, plastic resin sheds, and playhouses all get dismantled, loaded, and hauled off, including the contents and the old flooring. Ben's construction and demolition background is why we can tear down a shed that a standard junk truck won't touch." },
+      { heading: "Shed removal and backyard tear-downs in Colorado", text: "Shed removal in Denver and the south metro means more than hauling: we take the structure apart. Wood sheds, metal kits, plastic resin sheds, and playhouses all get dismantled, loaded, and hauled off, including the contents and the old flooring. My construction and demolition background is why we can tear down a shed that a standard junk truck won't touch." },
       { heading: "Light demolition on the same visit", text: "While the trailer is on site, we can also handle small demolition projects — a rotting deck, a section of fence, a playset, or an old chicken coop — and clear the debris in the same trip instead of scheduling a second crew." },
     ],
     faqs: [

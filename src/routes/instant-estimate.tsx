@@ -73,7 +73,7 @@ const steps = [
     icon: Truck,
     number: "03",
     title: "We Confirm the Job",
-    text: "The request goes to Ben and the crew. They follow up with the actual quote, and you approve the price before anything is loaded.",
+    text: "The request goes to me and the crew. We follow up with the actual quote, and you approve the price before anything is loaded.",
   },
 ] as const;
 
@@ -174,14 +174,14 @@ function InstantEstimatePage() {
             <div className="mt-7 flex items-center gap-4 border-t border-secondary-foreground/15 pt-6">
               <img
                 src={benHeadshot}
-                alt="Ben, owner of EZ Haulaway"
+                alt="Ben Herrera, owner of EZ Haulaway"
                 width={240}
                 height={240}
                 className="size-14 rounded-full border-2 border-primary object-cover"
               />
               <div>
                 <p className="flex items-center gap-1 font-bold"><Star className="size-4 fill-primary text-primary" /> Real local service</p>
-                <p className="mt-1 text-sm text-secondary-foreground/65">Your request goes directly to Ben and the EZ Haulaway crew.</p>
+                <p className="mt-1 text-sm text-secondary-foreground/65">Your request goes directly to me and the EZ Haulaway crew.</p>
               </div>
             </div>
             </div>
@@ -193,14 +193,14 @@ function InstantEstimatePage() {
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               <img
                 {...responsiveImage(crewLoadingAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc(100vw - 40px)")}
-                alt="Ben from EZ Haulaway loading a cabinet on a dolly into the black dump trailer"
+                alt="Ben Herrera, owner of EZ Haulaway, loading a cabinet on a dolly into the black dump trailer"
                 width={540}
                 height={360}
                 className="col-span-2 aspect-[3/2] w-full rounded-lg border border-secondary-foreground/15 object-cover sm:col-span-1 sm:aspect-[4/3]"
                 loading="lazy"
               />
               <img {...responsiveImage(wagonAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 52px) / 2)")} alt="EZ Haulaway hauling a wagon of junk toward the red truck and trailer" width={540} height={360} className="aspect-[4/3] w-full rounded-lg border border-secondary-foreground/15 object-cover" loading="lazy" />
-              <img {...responsiveImage(dollyAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 52px) / 2)")} alt="Ben wheeling a cabinet down a Parker driveway on a dolly" width={360} height={540} className="aspect-[4/3] w-full rounded-lg border border-secondary-foreground/15 object-cover" loading="lazy" />
+              <img {...responsiveImage(dollyAsset.url, "(min-width: 1280px) 230px, (min-width: 1024px) 19vw, (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 52px) / 2)")} alt="Ben Herrera, owner of EZ Haulaway, wheeling a cabinet down a Parker driveway on a dolly" width={360} height={540} className="aspect-[4/3] w-full rounded-lg border border-secondary-foreground/15 object-cover" loading="lazy" />
             </div>
           </div>
         </div>
@@ -285,7 +285,7 @@ function InstantEstimatePage() {
           <p className="mt-6 text-sm text-muted-foreground">
             Prefer to talk to someone first, or have a unique commercial project?{" "}
             <Link to="/contact" className="font-semibold text-primary underline underline-offset-4">
-              Contact Ben and Zoe directly
+              Contact Zoe and me directly
             </Link>
             .
           </p>

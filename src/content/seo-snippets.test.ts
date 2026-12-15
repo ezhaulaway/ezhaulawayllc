@@ -11,6 +11,7 @@ import { cityHubTitle } from "@/content/local-seo";
 import { serviceBySlug } from "@/content/services";
 import { fillBlogPriceText } from "@/lib/blog-ez-prices";
 import { priceText, SNAPSHOT_GUIDE } from "@/lib/price-guide";
+import { setGuide } from "@/lib/price-store";
 import { Route as BlogRoute } from "@/routes/blog.$slug";
 import { Route as CityRoute } from "@/routes/service-areas.$city";
 import { Route as CityServiceRoute } from "@/routes/service-areas.$city_.$service";
@@ -418,10 +419,12 @@ describe("Parker city page, stage 1", () => {
     );
     expect(copy).toContain("https://parkerco.gov/2081/Recycling");
     expect(copy).toContain("Canterberry Crossing");
-    expect(copy).toContain("Mountain Man Nut & Fruit in Parker");
-    expect(copy).toContain("Starbucks at Parker Rd and Lincoln");
+    expect(copy).toContain(
+      "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeldt, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
+    );
+    expect(copy).not.toMatch(/\bBen was\b|\bHis first job\b|\bHe met Zoe\b/);
     expect(copy).toContain("Salvation Army thrift store on Lincoln Meadows Parkway");
-    expect(copy).not.toMatch(/Goodwill|Dransfeldt|18349|11236/i);
+    expect(copy).not.toMatch(/Goodwill|18349|11236/i);
     const cable = location.content?.find((section) =>
       section.heading.startsWith("A Cable Machine"),
     );
@@ -441,6 +444,50 @@ describe("Parker city page, stage 1", () => {
       "aurora",
     ]) {
       expect(locationBySlug(slug)?.nearby, slug).toContain("parker");
+    }
+  });
+});
+
+describe("Parker and Denver furniture prices", () => {
+  it("fills both titles and descriptions from the price guide, not a hard-coded $120", async () => {
+    const cityHeadFn = CityRoute.options.head;
+    const furnitureHeadFn = CityServiceRoute.options.head;
+    if (typeof cityHeadFn !== "function" || typeof furnitureHeadFn !== "function") {
+      throw new Error("route head is missing");
+    }
+    const shifted = structuredClone(SNAPSHOT_GUIDE);
+    shifted.minimum = 175;
+    setGuide(shifted);
+    try {
+      const parker = locationBySlug("parker");
+      const denver = locationBySlug("denver");
+      const service = serviceBySlug("furniture-removal");
+      const custom = customCityServices["denver/furniture-removal"];
+      if (!parker || !denver || !service || !custom) throw new Error("page content is missing");
+
+      const parkerHead = await cityHeadFn({
+        params: { city: "parker" },
+        loaderData: { location: parker, specialtyServices: [] },
+      } as unknown as Parameters<typeof cityHeadFn>[0]);
+      const furnitureHead = await furnitureHeadFn({
+        params: { city: "denver", service: "furniture-removal" },
+        loaderData: { location: denver, service, custom },
+      } as unknown as Parameters<typeof furnitureHeadFn>[0]);
+
+      const parkerTitle = titleOf(parkerHead);
+      const parkerDescription = descriptionOf(parkerHead);
+      const furnitureTitle = titleOf(furnitureHead);
+      const furnitureDescription = descriptionOf(furnitureHead);
+
+      for (const value of [parkerTitle, parkerDescription, furnitureTitle, furnitureDescription]) {
+        expect(value).toContain("$175");
+        expect(value).not.toContain("$120");
+        expect(value).not.toContain("[[");
+      }
+      expect(parkerTitle).toContain("From $175");
+      expect(furnitureTitle).toContain("from $175");
+    } finally {
+      setGuide(SNAPSHOT_GUIDE);
     }
   });
 });
