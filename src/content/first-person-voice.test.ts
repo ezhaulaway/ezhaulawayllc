@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { locationBySlug } from "@/content/locations";
+import { Route as AboutRoute } from "@/routes/about";
 import { reviews } from "@/content/site";
 import { BLOG_AUTHOR_NAME, BLOG_BYLINE } from "@/lib/blog-schema";
 import { buildLlmsText } from "@/lib/llms-text";
@@ -12,7 +13,7 @@ const SRC = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Third person about Ben in page copy. First person ("I'm Ben") and the name "Ben Herrera" do not match. */
 const THIRD_PERSON =
-  /\bBen (was|is|has|brings|spent|runs|started|met)\b|\bBen['’]s\b|\bHis first job\b|\bHe met Zoe\b|\b(owned|run) by Ben\b|\bMeet Ben\b|\bAbout Ben\b|\btalk to Ben\b|\breaches Ben\b|\bContact Ben\b|\bto Ben and\b|\bBen and Zoe\b|\bBen from EZ\b|\bBen, owner\b|\bBen of EZ\b|\bBen (loading|carrying|wheeling|sitting)\b/g;
+  /\bBen (was|is|has|brings|spent|runs|started|met)\b|\bBen['’]s\b|\bHis first job\b|\bHe met Zoe\b|\b(owned|run) by Ben\b|\bMeet Ben\b(?!\s+Herrera)|\bAbout Ben\b(?!\s+Herrera)|\btalk to Ben\b|\breaches Ben\b|\bContact Ben\b|\bto Ben and\b|\bBen and Zoe\b|\bBen from EZ\b|\bBen, owner\b|\bBen of EZ\b|\bBen (loading|carrying|wheeling|sitting)\b/g;
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -51,6 +52,21 @@ describe("first-person voice", () => {
     expect(home?.paragraphs).toEqual([
       "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeld, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
     ]);
+  });
+
+  it("names Ben Herrera on the About title and meta", async () => {
+    const headFn = AboutRoute.options.head;
+    if (typeof headFn !== "function") throw new Error("about head is missing");
+    const head = await headFn({ loaderData: undefined } as unknown as Parameters<typeof headFn>[0]);
+    const title = head.meta?.find((item) => item && "title" in item && item.title)?.title ?? "";
+    const description =
+      head.meta?.find((item) => item && "name" in item && item.name === "description")?.content ?? "";
+    expect(title).toBe("About EZ Haulaway — Meet Ben Herrera & Our Family Crew");
+    expect(description).toBe(
+      "I'm Ben Herrera. My wife Zoe and I run EZ Haulaway, a family-owned junk removal crew in Parker. See how we work, why we donate first, and what customers say.",
+    );
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(description.length).toBeLessThanOrEqual(160);
   });
 
   it("flags third-person Ben was / Ben is phrases in page copy", () => {

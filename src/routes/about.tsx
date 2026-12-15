@@ -20,9 +20,9 @@ import job3 from "@/assets/ben-job-3.webp.asset.json";
 import job4 from "@/assets/ben-job-4.webp.asset.json";
 import job9 from "@/assets/ben-job-9.webp.asset.json";
 
-const title = "About EZ Haulaway — Meet Me & Our Family-Owned Crew";
+const title = "About EZ Haulaway — Meet Ben Herrera & Our Family Crew";
 const description =
-  "Meet me and the family-owned EZ Haulaway crew. Learn how we work, why we donate and recycle first, and what real customers say about our hauling.";
+  "I'm Ben Herrera. My wife Zoe and I run EZ Haulaway, a family-owned junk removal crew in Parker. See how we work, why we donate first, and what customers say.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
