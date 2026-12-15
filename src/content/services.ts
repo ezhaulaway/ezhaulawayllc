@@ -76,7 +76,7 @@ const raw_services: Service[] = [
     sections: [
       {
         heading: "What furniture we take",
-        text: "If two people can carry it and it is not hazardous, we can usually take it. That includes living-room pieces, bedroom sets, dining sets, home-office furniture, and patio furniture. Built-in cabinets and anything that is part of the structure are a different job. Tell us if a piece is attached to the wall.\n\nMattresses and box springs have their own pickup. A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Pianos start at [[item:piano]]. If the only thing going is a mattress, the mattress page is the right place. If the mattress is leaving with a bedroom set, it can ride on the same trailer.",
+        text: "If two people can carry it and it is not hazardous, we can usually take it. That includes living-room pieces, bedroom sets, dining sets, home-office furniture, and patio furniture. Built-in cabinets and anything that is part of the structure are a different job. Tell us if a piece is attached to the wall.\n\nMattresses and box springs have their own pickup. A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Pianos are [[item:piano]]. If the only thing going is a mattress, the mattress page is the right place. If the mattress is leaving with a bedroom set, it can ride on the same trailer.",
         links: [{ slug: "mattress-and-bulky-item-removal", label: "Mattress and bulky-item removal" }],
       },
       {

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cityFaqs } from "@/content/city-faqs";
+import { services } from "@/content/services";
 import { locations } from "@/content/locations";
 import { LIVE_CITIES } from "@/content/live-pages";
 import { locations as navLocations } from "@/content/navigation";
@@ -174,6 +175,17 @@ describe("one price guide", () => {
     );
     expect(priceText("[[item:washer-dryer]]", SNAPSHOT_GUIDE)).toBe("$100 each");
     expect(priceText("[[item:piano]]", SNAPSHOT_GUIDE)).toBe("starting at $375");
+    const renderedCopy = walkFiles("src")
+      .map((path) => priceText(readFileSync(path, "utf8"), SNAPSHOT_GUIDE))
+      .join("\n");
+    expect(renderedCopy).not.toMatch(/starting at starting at/i);
+    expect(renderedCopy).not.toMatch(/\bstart at starting at\b/i);
+    const furniture = services.find((service) => service.slug === "furniture-removal");
+    const taken = furniture?.sections.find(
+      (section) => section.heading === "What furniture we take",
+    );
+    expect(taken?.text).toMatch(/Pianos are starting at \$[\d,]+\./);
+    expect(taken?.text).not.toMatch(/starting at starting at/i);
     expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).toBe("$150");
     expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).not.toContain("cushion");
     expect(
