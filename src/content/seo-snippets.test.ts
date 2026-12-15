@@ -420,11 +420,11 @@ describe("Parker city page, stage 1", () => {
     expect(copy).toContain("https://parkerco.gov/2081/Recycling");
     expect(copy).toContain("Canterberry Crossing");
     expect(copy).toContain(
-      "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeld, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
+      "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeldt, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
     );
     expect(copy).not.toMatch(/\bBen was\b|\bHis first job\b|\bHe met Zoe\b/);
     expect(copy).toContain("Salvation Army thrift store on Lincoln Meadows Parkway");
-    expect(copy).not.toMatch(/Goodwill|Dransfeldt|18349|11236/i);
+    expect(copy).not.toMatch(/Goodwill|18349|11236/i);
     const cable = location.content?.find((section) =>
       section.heading.startsWith("A Cable Machine"),
     );

@@ -158,7 +158,7 @@ const raw_locations: Location[] = [
       {
         heading: "Why Parker Is Home for Us",
         paragraphs: [
-          "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeld, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
+          "Parker matters to me because I was born and raised here. My first job was at Mountain Man Nut & Fruit on Dransfeldt, right in the middle of Parker, and I met my wife, Zoe, at the Starbucks off Parker and Lincoln. I love this town and the people in it, and I enjoy serving my community any way I can and meeting the awesome people who live here.",
         ],
       },
       {
