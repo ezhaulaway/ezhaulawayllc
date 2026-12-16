@@ -29,7 +29,7 @@ const raw_pageExtras = {
     title: "A Family Business Built on Hard Work",
     blocks: [
       ["Started in Parker, Colorado", "EZ Haulaway began with a simple idea: junk removal should be easy, honest, and done by people who care. Zoe and I built the business around showing up on time, communicating clearly, and treating every property like our own."],
-      ["Construction roots", "My background in construction and demolition — including more than 300 decks — is why we can handle jobs other haulers turn down, like shed tear-downs, hot tub removal, and deck and fence demolition."],
+      ["Construction roots", "My background in construction and demolition, including more than 300 decks, is why we can handle jobs other haulers turn down, like shed tear-downs, hot tub removal, and deck and fence demolition."],
       ["Reputation over volume", "As a local family-owned company, our name is on every job. Most of our work comes from neighbors, repeat customers, and Google reviews, so we'd rather do each job right than rush to the next one."],
     ],
   },

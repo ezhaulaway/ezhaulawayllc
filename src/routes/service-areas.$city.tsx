@@ -343,9 +343,11 @@ function CityPage() {
           </div>
           <ul className="mt-8 grid gap-3 text-sm font-semibold sm:grid-cols-2">
             <li className="rounded-lg border border-border bg-card px-5 py-4">
-              {OUTER_TOWN_SLUGS.has(location.slug)
-                ? "Often within a few days"
-                : "Same-day and next-day slots; a 48-hour wait is rare"}
+              {location.slug === "parker"
+                ? "Same-day and next-day slots when the schedule allows"
+                : OUTER_TOWN_SLUGS.has(location.slug)
+                  ? "Often within a few days"
+                  : "Same-day and next-day slots; a 48-hour wait is rare"}
             </li>
             <li className="rounded-lg border border-border bg-card px-5 py-4">
               Before and after photos on every job

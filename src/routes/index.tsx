@@ -9,7 +9,7 @@ import heroJob1200 from "@/assets/hero-job-1200.webp";
 
 const title = "Parker CO Junk Removal | Family-Owned | Free Photo Quote";
 const descriptionTemplate =
-  "Family-owned junk removal in Parker, CO from [[min]]. Same-day and next-day appointments often available. Free photo quotes. EZ in, junk out.";
+  "Family-owned junk removal in Parker, CO from [[min]]. Same-day and next-day appointments when the schedule allows. Free photo quotes. EZ in, junk out.";
 
 export const Route = createFileRoute("/")({
   head: () => {

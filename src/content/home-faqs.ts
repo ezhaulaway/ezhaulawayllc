@@ -12,7 +12,7 @@ export const homeFaqs = [
   ],
   [
     "How fast can you pick up junk in Parker?",
-    "We're based in Parker. Same-day and next-day appointments often available. Call or text and we'll give you the soonest time.",
+    "We're based in Parker. Same-day and next-day appointments when the schedule allows. Call or text and we'll give you the soonest time.",
   ],
   [
     "Where does my junk go?",
