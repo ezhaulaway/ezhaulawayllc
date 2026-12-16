@@ -7,6 +7,20 @@ import { listBlogPosts } from "@/lib/blog.functions";
 import { blogImageSrcSet, resizedBlogImage } from "@/lib/blog-html";
 import { fillBlogPriceText } from "@/lib/blog-ez-prices";
 import { usePriceGuide } from "@/hooks/use-price-guide";
+import { HOME_HERO_SIZES, responsiveImage } from "@/lib/home-images";
+import heroJob1200 from "@/assets/hero-job-1200.webp";
+
+const blogHero = responsiveImage(heroJob1200, "(min-width: 1280px) 560px, (min-width: 1024px) calc(47.5vw - 52px), calc(100vw - 40px)");
+
+/** The holiday cleanout post reused the photo-quote hero. The index card uses this post's own after photo. */
+const INDEX_CARD_IMAGE: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  "holiday-cleanouts-parker": {
+    src: "/blog/holiday-cleanouts-parker/basement-after.webp",
+    alt: "Empty finished basement corner with gray walls and light wood floors after a holiday cleanout",
+    width: 1200,
+    height: 900,
+  },
+};
 
 const postsQuery = queryOptions({ queryKey: ["blog", "list"], queryFn: () => listBlogPosts() });
 
@@ -48,6 +62,12 @@ function BlogIndex() {
         eyebrow="Blog"
         title="Junk Removal Tips & Local Hauling Advice"
         text="Straight answers on cleanouts, disposal and getting stuff out of your way across the Denver metro."
+        image={blogHero.src}
+        imageSrcSet={blogHero.srcSet}
+        imageSizes={blogHero.sizes ?? HOME_HERO_SIZES}
+        imageAlt="Ben Herrera, owner of EZ Haulaway, smiling in front of the red FX4 truck and black dump trailer in Parker, CO"
+        imageWidth={1200}
+        imageHeight={800}
       />
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -57,7 +77,11 @@ function BlogIndex() {
             </p>
           ) : (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((p) => (
+              {posts.map((p) => {
+                const cardImage = INDEX_CARD_IMAGE[p.slug];
+                const imageSrc = cardImage?.src ?? p.hero_image_url;
+                const imageAlt = cardImage?.alt ?? p.hero_image_alt ?? "";
+                return (
                 <Link
                   key={p.id}
                   to="/blog/$slug"
@@ -65,13 +89,15 @@ function BlogIndex() {
                   lang={p.language_code ?? undefined}
                   className="group overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg"
                 >
-                  {p.hero_image_url ? (
+                  {imageSrc ? (
                     <img
-                      src={resizedBlogImage(p.hero_image_url, 800) ?? p.hero_image_url}
-                      srcSet={blogImageSrcSet(p.hero_image_url) ?? undefined}
+                      src={resizedBlogImage(imageSrc, 800) ?? imageSrc}
+                      srcSet={blogImageSrcSet(imageSrc) ?? undefined}
                       sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                      alt={p.hero_image_alt ?? ""}
-                      {...(p.hero_image_width != null && p.hero_image_height != null
+                      alt={imageAlt}
+                      {...(cardImage
+                        ? { width: cardImage.width, height: cardImage.height }
+                        : p.hero_image_width != null && p.hero_image_height != null
                         ? { width: p.hero_image_width, height: p.hero_image_height }
                         : {})}
                       loading="lazy"
@@ -96,7 +122,8 @@ function BlogIndex() {
                     ) : null}
                   </div>
                 </Link>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

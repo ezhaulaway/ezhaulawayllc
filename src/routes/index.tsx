@@ -28,9 +28,8 @@ export const Route = createFileRoute("/")({
       ],
       links: [
         { rel: "canonical", href: `${SITE_URL}/` },
-        // The hero is beside the text on desktop and below the fold on a phone.
-        // Preload it only for the desktop layout so it does not compete with the mobile LCP text.
-        { ...heroPreload(heroJob1200, HOME_HERO_SIZES), media: "(min-width: 1024px)" },
+        // The hero photo sits with the headline on phones and beside it on desktop.
+        { ...heroPreload(heroJob1200, HOME_HERO_SIZES) },
       ],
       scripts: [
         {

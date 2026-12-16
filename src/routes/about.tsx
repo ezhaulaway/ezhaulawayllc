@@ -19,6 +19,10 @@ import truckPhoto from "@/assets/new-1537FC26.webp.asset.json";
 import job3 from "@/assets/ben-job-3.webp.asset.json";
 import job4 from "@/assets/ben-job-4.webp.asset.json";
 import job9 from "@/assets/ben-job-9.webp.asset.json";
+import { responsiveImage } from "@/lib/page-hero-images";
+import parkerCrew1200 from "@/assets/real-parker-crew-trailer-1200.webp";
+
+const aboutHero = responsiveImage(parkerCrew1200);
 
 const title = "About EZ Haulaway — Meet Ben Herrera & Our Family Crew";
 const description =
@@ -57,6 +61,12 @@ function AboutPage() {
         eyebrow="About us"
         title="A Local Crew That Shows Up and Does the Work"
         text="EZ Haulaway is a locally owned hauling company based in Parker, Colorado. When you call, you get real people who treat your property like their own."
+        image={aboutHero.src}
+        imageSrcSet={aboutHero.srcSet}
+        imageSizes={aboutHero.sizes}
+        imageAlt="Ben Herrera and Zoe standing beside the loaded dump trailer and red pickup on a Parker sidewalk"
+        imageWidth={1200}
+        imageHeight={900}
       />
 
       <section className="py-16 sm:py-24">

@@ -7,6 +7,10 @@ import { CtaBand, PageHero, PageShell, SectionHeader } from "@/components/site-c
 import { serviceAreaList } from "@/content/service-areas";
 import { PhoneLink } from "@/components/phone-link";
 import { PHONE, PHONE_DISPLAY, SITE_URL } from "@/content/site";
+import { responsiveImage } from "@/lib/page-hero-images";
+import crewOnTrailer1000 from "@/assets/real-crew-on-trailer-1000.webp";
+
+const faqHero = responsiveImage(crewOnTrailer1000);
 
 const title = "Junk Removal FAQ: Prices & Answers | EZ Haulaway";
 const description =
@@ -165,6 +169,12 @@ function FaqPage() {
         eyebrow="Frequently asked questions"
         title="Junk Removal Questions, Answered Straight"
         text="Real prices, real limits, and how the day actually goes. If your question isn't here, call or text us and ask."
+        image={faqHero.src}
+        imageSrcSet={faqHero.srcSet}
+        imageSizes={faqHero.sizes}
+        imageAlt="Ben Herrera and Zoe sitting on the edge of a loaded dump trailer hitched to the red pickup"
+        imageWidth={1000}
+        imageHeight={750}
       />
 
       {groups.map((group) => (

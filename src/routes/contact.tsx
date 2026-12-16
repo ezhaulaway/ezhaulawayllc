@@ -8,6 +8,10 @@ import { CtaBand, InlineQuoteForm, PageHero, PageShell, SectionHeader } from "@/
 import { PhoneLink } from "@/components/phone-link";
 import { PHONE, PHONE_DISPLAY, PHONE_TEL, SITE_URL, businessLinkedData } from "@/content/site";
 import { locations } from "@/content/locations";
+import { responsiveImage } from "@/lib/page-hero-images";
+import couch1280 from "@/assets/real-furniture-couch-1280.webp";
+
+const contactHero = responsiveImage(couch1280);
 
 const title = "Contact EZ Haulaway — Free Junk Removal Quotes";
 const description =
@@ -39,6 +43,12 @@ function ContactPage() {
         eyebrow="Contact"
         title="Tell Us About Your Junk"
         text="The fastest way to get a number is a photo. Text it over, or fill in the form and we'll get back to you."
+        image={contactHero.src}
+        imageSrcSet={contactHero.srcSet}
+        imageSizes={contactHero.sizes}
+        imageAlt="EZ Haulaway crew member tipping a reclining sofa onto a dolly outside a home"
+        imageWidth={1280}
+        imageHeight={960}
       />
 
       <section className="py-16 sm:py-24">
