@@ -103,11 +103,11 @@ function WhatWeTakePage() {
                   className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.72)_38%,rgba(0,0,0,0.35)_65%,rgba(0,0,0,0.12)_100%)] transition-opacity duration-300 group-hover:opacity-90"
+                  className="job-photo-scrim pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300 group-hover:opacity-90"
                   aria-hidden
                 />
-                <h2 className="text-xl font-bold text-white">{service.name}</h2>
-                <p className="mt-2 leading-6 text-white/85">{service.summary}</p>
+                <h2 className="job-photo-caption text-xl font-bold text-white">{service.name}</h2>
+                <p className="job-photo-caption mt-2 leading-6 text-white">{service.summary}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white">
                   See details <ArrowRight className="size-4" />
                 </span>

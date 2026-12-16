@@ -53,6 +53,10 @@ import hotTubHq from "@/assets/card-hot-tub-hq-1280.webp";
 import constructionHq from "@/assets/card-construction-hq-1280.webp";
 import garageHq from "@/assets/real-household-wagon-1280.webp";
 import estateHq from "@/assets/real-basement-panel-1000.webp";
+import basementBefore640 from "@/assets/real-basement-before-640.webp";
+import basementBefore960 from "@/assets/real-basement-before-960.webp";
+import basementAfter640 from "@/assets/real-basement-after-640.webp";
+import basementAfter960 from "@/assets/real-basement-after-960.webp";
 
 const cardSrcSet: Record<string, string> = {
   [furnitureAsset]: `${furnitureAsset} 640w, ${furnitureHq} 1280w`,
@@ -212,19 +216,37 @@ export function HomePage() {
 
       <main>
         <section className="border-b border-border bg-card">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:py-24">
-            <div className="min-w-0">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:gap-10 sm:py-14 lg:grid-cols-[0.95fr_1.05fr] lg:grid-rows-[auto_auto] lg:px-8 lg:py-20">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-foreground">
                 <MapPin className="size-3.5 text-primary" /> PARKER, CO · DENVER METRO
               </div>
-              <h1 className="mt-6 max-w-xl text-lg font-extrabold uppercase tracking-[0.08em] leading-tight text-foreground sm:text-xl lg:text-2xl">
+              <h1 className="mt-5 max-w-xl text-lg font-extrabold uppercase tracking-[0.08em] leading-tight text-foreground sm:mt-6 sm:text-xl lg:text-2xl">
                 Junk Removal in <span className="text-primary">Parker, CO</span>
               </h1>
               <h2 className="mt-3 max-w-2xl text-5xl font-extrabold leading-[1.05] text-foreground sm:text-6xl lg:text-7xl">
                 <span className="block">YOU POINT,</span>
                 <span className="block text-primary">WE HAUL.</span>
               </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+            </div>
+            <div className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <img
+                {...responsiveImage(heroJob1200, HOME_HERO_SIZES)}
+                loading="eager"
+                decoding="async"
+                width={1200}
+                height={800}
+                alt="Ben Herrera, owner of EZ Haulaway, smiling in front of the red FX4 truck and black dump trailer in Parker, CO"
+                fetchPriority="high"
+                className="aspect-[3/2] w-full rounded-lg border border-border object-cover lg:aspect-[4/3] lg:min-h-80"
+              />
+              <div className="absolute bottom-4 left-4 max-w-64 rounded-md bg-secondary p-4 text-secondary-foreground shadow-lg lg:-bottom-5 lg:left-[-1rem]">
+                <p className="font-display text-lg font-bold">We do the hauling.</p>
+                <p className="mt-1 text-sm text-secondary-foreground/75">You point. We load, haul, and clean up.</p>
+              </div>
+            </div>
+            <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+              <p className="max-w-xl text-lg leading-8 text-muted-foreground">
                 Family-owned junk removal in Parker. You point, we haul — EZ in, junk out. We carry out the furniture, appliances, and clutter, donate what is still usable, and recycle what we can.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -267,22 +289,6 @@ export function HomePage() {
               </p>
               </div>
             </div>
-            <div className="relative min-w-0">
-              <img
-                {...responsiveImage(heroJob1200, HOME_HERO_SIZES)}
-                loading="eager"
-                decoding="async"
-                width={1200}
-                height={800}
-                alt="Ben Herrera, owner of EZ Haulaway, smiling in front of the red FX4 truck and black dump trailer in Parker, CO"
-                fetchPriority="low"
-                className="aspect-[4/3] min-h-80 w-full rounded-lg border border-border object-cover"
-              />
-              <div className="absolute -bottom-5 left-4 max-w-64 rounded-md bg-secondary p-4 text-secondary-foreground shadow-lg sm:left-[-1rem]">
-                <p className="font-display text-lg font-bold">We do the hauling.</p>
-                <p className="mt-1 text-sm text-secondary-foreground/75">You point. We load, haul, and clean up.</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -290,19 +296,16 @@ export function HomePage() {
           <DeferredAiEstimator />
         </div>
 
-        <section aria-label="Why customers choose EZ Haulaway" className="border-b border-border bg-muted">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border px-5 py-4 sm:grid-cols-4 sm:divide-y-0 lg:px-8">
-            {trustSignals.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center justify-center gap-2 px-3 py-4 text-center text-sm font-bold">
-                <Icon className="size-4 text-primary" /> {label}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="fast-facts" aria-labelledby="fast-facts-heading" className="border-b border-border bg-card py-12">
+        <section id="fast-facts" aria-labelledby="fast-facts-heading" className="border-b border-border bg-muted py-8 sm:py-10">
           <div className="mx-auto max-w-4xl px-5 lg:px-8">
-            <h2 id="fast-facts-heading" className="text-2xl font-extrabold text-foreground">EZ Haulaway at a Glance</h2>
+            <ul aria-label="Why customers choose EZ Haulaway" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {trustSignals.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center justify-center gap-2 rounded-md border border-border bg-card px-2 py-2.5 text-center text-sm font-bold">
+                  <Icon className="size-4 shrink-0 text-primary" /> {label}
+                </li>
+              ))}
+            </ul>
+            <h2 id="fast-facts-heading" className="mt-6 text-2xl font-extrabold text-foreground">EZ Haulaway at a Glance</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
               EZ Haulaway LLC is a family-owned junk removal company based in Parker, Colorado, serving the Denver
               metro area. Pricing starts at {formatMoney(guide.minimum)}, with labor, loading, hauling, and disposal
@@ -310,16 +313,16 @@ export function HomePage() {
               <Link to="/instant-estimate" className="font-semibold text-primary hover:underline">free instant estimate</Link>.
               Our <strong className="text-foreground">junk removal services</strong> cover homes, businesses, and job sites. Call or text {PHONE}.
             </p>
-            <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
               {[
                 ["Based in", "Parker, CO"],
-                ["Service area", serviceAreaList()],
                 ["Pricing", `From ${formatMoney(guide.minimum)}`],
                 ["Specialties", "Hot tubs, sheds, decks & fences, mattresses, appliances, cleanouts"],
                 ["Quotes", "Free — text photos or use the AI estimate"],
                 ["Contact", `${PHONE} (call or text)`],
+                ["Service area", serviceAreaList()],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-md border border-border bg-muted p-4">
+                <div key={k} className={`rounded-md border border-border bg-card p-3 ${k === "Service area" ? "sm:col-span-2" : ""}`}>
                   <dt className="font-bold text-foreground">{k}</dt>
                   <dd className="mt-1 text-muted-foreground">{v}</dd>
                 </div>
@@ -328,7 +331,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="how-it-works" className="bg-secondary py-20 text-secondary-foreground sm:py-28">
+        <section id="how-it-works" className="bg-secondary py-14 text-secondary-foreground sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary-bright">EZ IN, EZ OUT</p>
             <h2 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">Three Steps. Then It’s Gone. EZ</h2>
@@ -351,7 +354,7 @@ export function HomePage() {
 
 
 
-        <section id="services" className="relative overflow-hidden py-20 sm:py-28">
+        <section id="services" className="relative overflow-hidden bg-background py-14 sm:py-20">
           <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionHeader eyebrow="What we haul" title="Junk Removal & Hauling Services" text="From one bulky item to a full cleanout, our local hauling services cover it — tell us what needs to go." />
@@ -373,12 +376,12 @@ export function HomePage() {
                     className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                   <div
-                    className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.72)_38%,rgba(0,0,0,0.35)_65%,rgba(0,0,0,0.12)_100%)] transition-opacity duration-300 group-hover:opacity-90"
+                    className="job-photo-scrim pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300 group-hover:opacity-90"
                     aria-hidden
                   />
                   <div className="grid size-11 place-items-center rounded-md bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm"><Icon className="size-5" /></div>
-                  <h3 className="mt-6 text-xl font-bold text-white">{title}</h3>
-                  <p className="mt-2 leading-6 text-white/85">{text}</p>
+                  <h3 className="job-photo-caption mt-6 text-xl font-bold text-white">{title}</h3>
+                  <p className="job-photo-caption mt-2 leading-6 text-white">{text}</p>
                 </Link>
               ))}
             </div>
@@ -404,14 +407,15 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="border-y border-border bg-card py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl px-5 lg:px-8">
+        <section className="border-y border-border bg-card py-14 sm:py-20">
+          <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+            <div>
             <SectionHeader
               eyebrow="The EZ Haulaway difference"
               title="From Cluttered to Clear — Without Lifting a Finger"
               text="Most people put off junk removal because they expect it to be a hassle. Here's what it actually looks like when you hire a local Parker crew that does it right."
             />
-            <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
+            <div className="mt-8 space-y-5 leading-7 text-muted-foreground">
               <p>
                 It starts with a photo or a quick call. You show us the garage that's been full for two years, the
                 hot tub that stopped working three summers ago, or the furniture that didn't make the move. We give
@@ -439,10 +443,41 @@ export function HomePage() {
                 space and your peace of mind back.
               </p>
             </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <figure>
+                <img
+                  src={basementBefore960}
+                  srcSet={`${basementBefore640} 640w, ${basementBefore960} 960w`}
+                  sizes="(min-width: 1024px) 280px, 46vw"
+                  alt="Basement corner filled with boxes, a dresser, cables, and a treadmill before junk removal"
+                  width={960}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/4] w-full rounded-lg border border-border object-cover"
+                />
+                <figcaption className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Before</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={basementAfter960}
+                  srcSet={`${basementAfter640} 640w, ${basementAfter960} 960w`}
+                  sizes="(min-width: 1024px) 280px, 46vw"
+                  alt="The same basement corner emptied, with bare floors and walls, after the junk was hauled away"
+                  width={960}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/4] w-full rounded-lg border border-border object-cover"
+                />
+                <figcaption className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">After</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
-        <section id="in-action" className="py-20 sm:py-28">
+        <section id="in-action" className="bg-background py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <SectionHeader center eyebrow="On the job" title="See EZ Haulaway in Action" text="See how quickly a cluttered space can become a clean one." />
           </div>
@@ -452,7 +487,7 @@ export function HomePage() {
         </section>
 
 
-        <section className="border-y border-border bg-muted py-20 sm:py-28">
+        <section className="border-y border-border bg-muted py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
             <div>
               <SectionHeader eyebrow="Why EZ Haulaway" title="Hauling Services Done Right" text="When you invite a crew onto your property, dependable service and clear communication matter." />
@@ -478,14 +513,14 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="reviews" className="py-20 sm:py-28">
+        <section id="reviews" className="bg-card py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <SectionHeader eyebrow="CUSTOMER REVIEWS" title="What Our Customers Say" text="Real 5-star reviews from EZ Haulaway customers on Google." />
             <DeferredReviews />
           </div>
         </section>
 
-        <section id="about" className="bg-card py-20 sm:py-28">
+        <section id="about" className="bg-background py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
             <div className="mx-auto w-full max-w-md rounded-lg border border-border bg-muted p-3 lg:max-w-lg">
               <img
@@ -513,7 +548,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="partners" className="py-20 sm:py-24">
+        <section id="partners" className="border-y border-border bg-card py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <SectionHeader
               eyebrow="Realtors, landlords & property managers"
@@ -548,7 +583,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="service-area" className="border-y border-border bg-muted py-20 sm:py-24">
+        <section id="service-area" className="bg-muted py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
             <SectionHeader eyebrow="Service area" title="Junk Removal & Hauling Services Across the Denver Metro" text="EZ Haulaway provides professional junk removal and hauling services throughout Parker and communities across the Denver metro area." />
             <div className="rounded-lg border border-border bg-card p-7">
@@ -573,18 +608,8 @@ export function HomePage() {
               <Link to="/service-areas" className="mt-6 inline-block text-sm font-bold text-primary">
                 View all service areas
               </Link>
-              <p className="mt-8 font-display font-bold text-foreground">Popular local pages</p>
-              <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-                {PRIORITY_CITIES.map((slug) => {
-                  const loc = locations.find((l) => l.slug === slug);
-                  return loc ? (
-                    <li key={slug}>
-                      <Link to="/service-areas/$city" params={{ city: slug }} className="font-semibold text-muted-foreground hover:text-foreground">
-                        Junk Removal in {loc.city}, CO
-                      </Link>
-                    </li>
-                  ) : null;
-                })}
+              <p className="mt-6 font-display font-bold text-foreground">Popular local pages</p>
+              <ul className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                 {PRIORITY_CITY_SERVICES.filter(([c, s]) => isLiveCityService(c, s)).map(([city, service]) => {
                   const loc = locations.find((l) => l.slug === city);
                   const svc = serviceData.find((x) => x.slug === service);
@@ -597,18 +622,54 @@ export function HomePage() {
                   ) : null;
                 })}
               </ul>
+              <details className="mt-4">
+                <summary className="cursor-pointer text-sm font-bold text-primary">City pages</summary>
+                <ul className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+                  {PRIORITY_CITIES.map((slug) => {
+                    const loc = locations.find((l) => l.slug === slug);
+                    return loc ? (
+                      <li key={slug}>
+                        <Link to="/service-areas/$city" params={{ city: slug }} className="font-semibold text-muted-foreground hover:text-foreground">
+                          Junk Removal in {loc.city}, CO
+                        </Link>
+                      </li>
+                    ) : null;
+                  })}
+                </ul>
+              </details>
             </div>
           </div>
         </section>
 
-        <section className="py-20 sm:py-28">
+        <section className="bg-card py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
             <SectionHeader eyebrow="Common questions" title="Good to Know Before We Go" text="Need an answer about your specific job? Call or text and we’ll talk it through." />
             <DeferredFaq faqs={homeFaqs} />
           </div>
         </section>
 
-        <ProseSection {...pageExtras.home} plainHeadings />
+        <ProseSection
+          {...pageExtras.home}
+          plainHeadings
+          photos={[
+            {
+              src: furnitureHq,
+              srcSet: `${furnitureAsset} 640w, ${furnitureHq} 1280w`,
+              sizes: "(min-width: 1024px) 240px, 46vw",
+              alt: "EZ Haulaway crew member wheeling a reclining sofa out on a dolly",
+              width: 1280,
+              height: 960,
+            },
+            {
+              src: garageHq,
+              srcSet: `${garageSrc} 640w, ${garageHq} 1280w`,
+              sizes: "(min-width: 1024px) 240px, 46vw",
+              alt: "EZ Haulaway crew member hauling a wagon of boxes to the dump trailer",
+              width: 1280,
+              height: 960,
+            },
+          ]}
+        />
 
         <section className="bg-primary py-16 text-primary-foreground sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">

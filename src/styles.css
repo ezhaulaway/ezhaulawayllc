@@ -220,6 +220,21 @@
   }
 }
 
+/* Scrim for photo cards. Dark only behind the caption so the job photo stays readable. */
+.job-photo-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.48) 18%,
+    rgba(0, 0, 0, 0.14) 40%,
+    rgba(0, 0, 0, 0) 64%
+  );
+}
+
+.job-photo-caption {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.85);
+}
+
 /* Thin white outline around the logo so it stays visible on dark backgrounds */
 @utility logo-outline {
   filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff)

@@ -13,6 +13,10 @@ import { eighthPrice } from "@/lib/price-guide";
 import { faqPageJsonLd } from "@/lib/faq-schema";
 import { priceText } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
+import { responsiveImage } from "@/lib/page-hero-images";
+import wagon1280 from "@/assets/real-household-wagon-1280.webp";
+
+const pricingHero = responsiveImage(wagon1280);
 
 const title = "Junk Removal Prices & Cost in Denver Metro | EZ Haulaway";
 const description =
@@ -85,6 +89,12 @@ function PricingPage() {
         eyebrow="Pricing"
         title="Junk Removal Pricing With No Surprise Fees"
         text="We price by how much space your items take in the trailer and the work involved in getting them there. You approve the number before anything is loaded."
+        image={pricingHero.src}
+        imageSrcSet={pricingHero.srcSet}
+        imageSizes={pricingHero.sizes}
+        imageAlt="EZ Haulaway crew member pulling a wagon of boxes and household junk toward the black dump trailer"
+        imageWidth={1280}
+        imageHeight={960}
       />
 
       <TrailerPricing />

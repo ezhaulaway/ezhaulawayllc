@@ -4,7 +4,7 @@ import { DeferredFaq } from "@/components/deferred-faq";
 import { DeferredSection } from "@/components/deferred-section";
 import { QuoteFormPreview } from "@/components/quote-form-preview";
 import { isLiveCityService } from "@/content/live-pages";
-import { type ReactNode, lazy, Suspense, useEffect } from "react";
+import { type ReactNode, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, MessageSquareText, Phone } from "lucide-react";
 import wordmarkSrc from "@/assets/ez-haulaway-wordmark-sm.webp";
@@ -274,7 +274,7 @@ export function SiteHeader() {
           </Button>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="dark" size="icon" aria-label="Open menu">
+              <Button variant="dark" size="icon" aria-label="Open menu" className="lg:hidden">
                 <Menu />
               </Button>
             </SheetTrigger>
@@ -370,42 +370,141 @@ export function SiteHeader() {
 const CHAMBER_ID = "mni-membership-639275773218557417";
 
 function ChamberBadge() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState<"pending" | "shown" | "hidden">("pending");
+
   useEffect(() => {
-    const w = window as unknown as { MNI?: { Widgets: { Member: new (id: string, o: object) => { create: () => void } } } };
-    const init = () => {
-      const el = document.getElementById(CHAMBER_ID);
-      if (!el || el.childElementCount || !w.MNI) return;
-      new w.MNI.Widgets.Member(CHAMBER_ID, {
-        member: 17087,
-        styleTemplate:
-          "#@id{text-align:center;position:relative}#@id .mn-widget-member-name,#@id .mn-widget-member-text{display:none!important}#@id .mn-widget-member-logo{width:44px;height:44px;aspect-ratio:1/1;object-fit:contain;margin:0 auto}#@id img{width:44px;height:44px;aspect-ratio:1/1;object-fit:contain}",
-      }).create();
-      el.querySelectorAll("img").forEach((img) => {
-        img.setAttribute("width", "200");
-        img.setAttribute("height", "200");
-      });
-    };
-    if (w.MNI) return init();
-    const el = document.getElementById(CHAMBER_ID);
+    const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
+    let stopped = false;
+    let mo: MutationObserver | undefined;
+    let timer: number | undefined;
+
+    const clearTimer = () => {
+      if (timer) window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const badgeImage = () => {
+      const img = el.querySelector("img");
+      if (!img) return null;
+      const src = img.getAttribute("src")?.trim() ?? "";
+      if (!src || src === "about:blank") return null;
+      return img;
+    };
+    const loadedBadge = () => {
+      const img = badgeImage();
+      return Boolean(img && img.complete && img.naturalWidth >= 24 && img.naturalHeight >= 24);
+    };
+    const reveal = () => {
+      const img = badgeImage();
+      if (stopped || !img) return;
+      if (loadedBadge()) {
+        stopped = true;
+        mo?.disconnect();
+        clearTimer();
+        el.removeAttribute("style");
+        setShown("shown");
+        return;
+      }
+      if (!img.complete) {
+        img.addEventListener("load", () => reveal(), { once: true });
+        img.addEventListener("error", () => giveUp(), { once: true });
+      }
+    };
+    const giveUp = () => {
+      if (stopped) return;
+      if (loadedBadge()) {
+        reveal();
+        return;
+      }
+      stopped = true;
+      mo?.disconnect();
+      clearTimer();
+      el.replaceChildren();
+      el.removeAttribute("style");
+      setShown("hidden");
+    };
+    const watch = () => {
+      mo?.disconnect();
+      mo = new MutationObserver(() => reveal());
+      mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+      clearTimer();
+      timer = window.setTimeout(giveUp, 6000);
+      reveal();
+    };
+    const init = () => {
+      const w = window as unknown as { MNI?: { Widgets: { Member: new (id: string, o: object) => { create: () => void } } } };
+      if (!w.MNI) {
+        giveUp();
+        return;
+      }
+      if (!el.childElementCount) {
+        try {
+          new w.MNI.Widgets.Member(CHAMBER_ID, {
+            member: 17087,
+            styleTemplate:
+              "#@id{text-align:center;position:relative}#@id .mn-widget-member-name,#@id .mn-widget-member-text{display:none!important}#@id .mn-widget-member-logo{width:44px;height:44px;aspect-ratio:1/1;object-fit:contain;margin:0 auto}#@id img{width:44px;height:44px;aspect-ratio:1/1;object-fit:contain}",
+          }).create();
+        } catch {
+          giveUp();
+          return;
+        }
+        el.querySelectorAll("img").forEach((img) => {
+          img.setAttribute("width", "200");
+          img.setAttribute("height", "200");
+        });
+      }
+      watch();
+    };
+    const start = () => {
+      const w = window as unknown as { MNI?: unknown };
+      if (w.MNI) {
+        init();
+        return;
+      }
       const s = document.createElement("script");
       s.src = "https://parkerchamberorcommerce.chambermaster.com/Content/Script/Member.js";
       s.async = true;
-      s.onload = init;
+      s.onload = () => init();
+      s.onerror = () => giveUp();
       document.body.appendChild(s);
+      clearTimer();
+      timer = window.setTimeout(giveUp, 8000);
+    };
+
+    const root = el.parentElement ?? el;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      io.disconnect();
+      start();
     }, { rootMargin: "400px" });
-    io.observe(el);
-    return () => io.disconnect();
+    io.observe(root);
+    return () => {
+      stopped = true;
+      io.disconnect();
+      mo?.disconnect();
+      clearTimer();
+    };
   }, []);
-  return <div id={CHAMBER_ID} className="flex h-20 w-[120px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-background px-3 py-1 text-xs text-foreground [&_.mn-widget-member-name]:hidden [&_.mn-widget-member-text]:hidden [&_img]:size-11 [&_img]:object-contain" />;
+
+  return (
+    <div
+      ref={ref}
+      id={CHAMBER_ID}
+      className={
+        shown === "shown"
+          ? "flex h-20 w-[120px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-background px-3 py-1 text-xs text-foreground [&_.mn-widget-member-name]:hidden [&_.mn-widget-member-text]:hidden [&_img]:size-11 [&_img]:object-contain"
+          : shown === "hidden"
+            ? "hidden"
+            : "pointer-events-none absolute h-20 w-[120px] overflow-hidden opacity-0"
+      }
+    />
+  );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="bg-secondary py-14 text-secondary-foreground">
+    <footer className="bg-secondary pt-14 pb-[calc(7rem+env(safe-area-inset-bottom))] text-secondary-foreground md:pb-14">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid gap-10 border-b border-secondary-foreground/15 pb-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -467,8 +566,8 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="flex flex-col-reverse items-start justify-between gap-4 pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-secondary-foreground/55">© 2026 EZ Haulaway LLC. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
+          <p className="text-sm text-secondary-foreground/80">© 2026 EZ Haulaway LLC. All rights reserved.</p>
+          <div className="relative flex flex-wrap items-center gap-4">
             <ChamberBadge />
             <a
               href="https://redrightbuyer.com/members"
@@ -499,7 +598,7 @@ export function SiteFooter() {
 
 export function MobileCtaBar() {
   return (
-    <div data-phone-region="mobile-sticky" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-border bg-background p-2 shadow-lg md:hidden">
+    <div data-phone-region="mobile-sticky" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-border bg-background px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg md:hidden">
       <Button asChild variant="outline">
         <PhoneLink location="mobile_sticky">
           <Phone /> Call / Text
@@ -516,16 +615,24 @@ export function PageHero({
   text,
   image,
   imageAlt,
+  imageSrcSet,
+  imageSizes,
+  imageWidth = 1200,
+  imageHeight = 900,
 }: {
   eyebrow: string;
   title: string;
   text: string;
   image?: string;
   imageAlt?: string;
+  imageSrcSet?: string | undefined;
+  imageSizes?: string | undefined;
+  imageWidth?: number;
+  imageHeight?: number;
 }) {
   return (
     <section className="border-b border-border bg-card">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+      <div className={`mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 lg:px-8 ${image ? "lg:grid-cols-[1.05fr_0.95fr]" : ""}`}>
         <div className="min-w-0">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary">{eyebrow}</p>
           <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.1] text-foreground sm:text-5xl">{title}</h1>
@@ -542,10 +649,14 @@ export function PageHero({
         {image ? (
           <img
             src={image}
+            srcSet={imageSrcSet}
+            sizes={imageSrcSet ? (imageSizes ?? "(min-width: 1280px) 560px, (min-width: 1024px) calc(47.5vw - 52px), calc(100vw - 40px)") : undefined}
             alt={imageAlt ?? ""}
-            width={1200}
-            height={900}
+            width={imageWidth}
+            height={imageHeight}
             decoding="async"
+            loading="eager"
+            fetchPriority="high"
             className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
           />
         ) : null}

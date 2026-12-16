@@ -17,6 +17,10 @@ import basementCarry640 from "@/assets/real-basement-carry-640.webp";
 import basementCarry1000 from "@/assets/real-basement-carry-1000.webp";
 import basementPanel640 from "@/assets/real-basement-panel-640.webp";
 import basementPanel1000 from "@/assets/real-basement-panel-1000.webp";
+import { responsiveImage } from "@/lib/page-hero-images";
+import basementBen1000 from "@/assets/real-basement-ben-1000.webp";
+
+const howHero = responsiveImage(basementBen1000);
 
 const title = "How Our Junk Removal Process Works | EZ Haulaway";
 const description =
@@ -101,6 +105,12 @@ function HowItWorksPage() {
         eyebrow="How it works"
         title="Six Simple Steps From Cluttered to Clear"
         text="No hidden fees, no waiting around for a four-hour window, no surprise add-ons when the trailer is already loaded."
+        image={howHero.src}
+        imageSrcSet={howHero.srcSet}
+        imageSizes={howHero.sizes}
+        imageAlt="Ben Herrera, owner of EZ Haulaway, carrying a box through a basement during a cleanout"
+        imageWidth={1000}
+        imageHeight={750}
       />
 
       <section className="py-16 sm:py-24">
