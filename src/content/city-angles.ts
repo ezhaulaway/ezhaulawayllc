@@ -5,7 +5,7 @@
  */
 export const CITY_ANGLES: Record<string, string> = {
   parker:
-    "Parker is home base, so quick turnarounds are easiest here. Whether it is a rental in Stonegate, Stroh Ranch, or Canterberry Crossing, a home being prepped for sale near The Pinery, or a property manager with several units, one call puts a crew on the schedule. Same-day and next-day appointments often available.",
+    "Parker is home base, so quick turnarounds are easiest here. Whether it is a rental in Stonegate, Stroh Ranch, or Canterberry Crossing, a home being prepped for sale near The Pinery, or a property manager with several units, one call puts a crew on the schedule. Same-day and next-day appointments when the schedule allows.",
   "castle-rock":
     "Castle Rock has a steady flow of move-outs, home sales, and rentals across The Meadows, Castlewood Ranch, Crystal Valley Ranch, and Plum Creek. Many of those properties sit inside HOAs that do not want junk left out. We clear what is left inside and out so the property is ready for the next owner or tenant.",
   centennial:

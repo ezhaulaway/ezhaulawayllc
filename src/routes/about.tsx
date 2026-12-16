@@ -60,7 +60,7 @@ function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="A Local Crew That Shows Up and Does the Work"
-        text="EZ Haulaway is a locally owned hauling company based in Parker, Colorado. When you call, you get real people who treat your property like their own."
+        text="I'm Ben Herrera. My wife Zoe and I run EZ Haulaway, a locally owned junk removal crew based in Parker, Colorado. When you call, you get us, and we treat your property like our own."
         image={aboutHero.src}
         imageSrcSet={aboutHero.srcSet}
         imageSizes={aboutHero.sizes}
@@ -88,11 +88,11 @@ function AboutPage() {
             <SectionHeader
               eyebrow="Who you're hiring"
               title="Built on Hard Work and Word of Mouth"
-              text="EZ Haulaway started with a trailer, a strong back, and a simple promise: show up when you say you will, quote honestly, and leave the space better than you found it."
+              text="We started with a trailer, a strong back, and a simple promise: show up when you say you will, quote honestly, and leave the space better than you found it."
             />
             <p className="mt-6 max-w-xl leading-8 text-muted-foreground">
               Most of our work comes from neighbors telling neighbors. That only happens if every job is done right, so
-              that's how we approach all of them — whether it's one mattress out of a spare room or an entire property
+              that's how we approach all of them, whether it's one mattress out of a spare room or an entire property
               cleared before a closing date.
             </p>
             <p className="mt-5 max-w-xl leading-8 text-muted-foreground">
@@ -213,13 +213,13 @@ function AboutPage() {
           <SectionHeader
             eyebrow="The experience"
             title="What Hiring EZ Haulaway Actually Feels Like"
-            text="Junk removal is a service most people only need once in a while — so it should be simple every single time."
+            text="Junk removal is a service most people only need once in a while, so it should be simple every single time."
           />
           <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
             <p>
               From the first call or text, you're talking to the people who will actually show up at your door.
               There's no call center, no runaround, and no franchise script. We ask a few questions, look at your
-              photos, and give you an honest price for your junk removal job — whether it's a single mattress in
+              photos, and give you an honest price for your junk removal job, whether it's a single mattress in
               Parker or a full estate cleanout in the Denver metro area.
             </p>
             <p>
@@ -230,7 +230,7 @@ function AboutPage() {
             </p>
             <p>
               That's the standard we hold every job to, because in a local business your reputation is everything.
-              Most of our work comes from neighbors telling neighbors — and that only happens when every customer
+              Most of our work comes from neighbors telling neighbors, and that only happens when every customer
               walks away feeling like the job was done right.
             </p>
           </div>

@@ -134,7 +134,7 @@ const trustSignals: Array<{ icon: LucideIcon; label: string }> = [
 ];
 
 const reasons: Array<{ icon: LucideIcon; title: string; text: string }> = [
-  { icon: Clock3, title: "Dependable Service", text: "Clear communication and reliable scheduling from a local team." },
+  { icon: Clock3, title: "Dependable Service", text: "Clear communication and reliable scheduling from a local crew." },
   { icon: MessageSquareText, title: "Straightforward Quotes", text: "A simple process that makes the job easy to understand." },
   { icon: ShieldCheck, title: "Respect for Your Property", text: "Careful removal and cleanup after the hauling is done." },
   { icon: Users, title: "Local & Family Owned", text: "Work with a real local business that cares about its reputation." },
@@ -267,7 +267,7 @@ export function HomePage() {
               <div className="mt-6 max-w-xl rounded-lg border border-border bg-card p-5 shadow-sm">
                 <ul className="grid gap-3 text-sm font-semibold leading-6 text-foreground sm:grid-cols-2">
                 <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-primary" /><span>Starting at {formatMoney(guide.minimum)}</span></li>
-                <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-primary" /><span>Same-day and next-day appointments often available</span></li>
+                <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-primary" /><span>Same-day and next-day appointments when the schedule allows</span></li>
                 <li className="flex items-start gap-2"><Check className="mt-1 size-4 shrink-0 text-primary" /><span>
                   <Link to="/instant-estimate" className="text-primary underline-offset-4 hover:underline">
                     Free instant estimate
@@ -625,7 +625,7 @@ export function HomePage() {
                 })}
               </ul>
               <details className="mt-4">
-                <summary className="cursor-pointer text-sm font-bold text-primary">City pages</summary>
+                <summary className="cursor-pointer text-sm font-bold text-primary">More cities</summary>
                 <ul className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                   {PRIORITY_CITIES.map((slug) => {
                     const loc = locations.find((l) => l.slug === slug);

@@ -488,7 +488,7 @@ const RAW_CUSTOM_PAGES: Record<
       "**Office electronics recycling**: Centennial businesses moving, upgrading or downsizing can clear out computers, monitors, printers and office furniture in one visit. We schedule around your hours to keep downtime low.",
       "**Big-screen and console TVs** are heavy and awkward, especially from a basement. We bring the hands and straps to get them up the stairs safely, without scratching walls or floors.",
       "Responsible disposal is the whole point. We sort old electronics from the rest of the load and take them to recycling outlets where metals, glass and circuit boards get recovered. Arapahoe County residents get the same careful handling whether it's one printer or a full office.",
-      "Why hire a crew for old electronics? A CRT TV can weigh over 150 pounds, and older office gear is bulky and sharp-edged. Our team handles the lifting and the drive so you don't risk your back or your car's upholstery. Most Centennial pickups take under an hour once we arrive.",
+      "Why hire a crew for old electronics? A CRT TV can weigh over 150 pounds, and older office gear is bulky and sharp-edged. Our crew handles the lifting and the drive so you don't risk your back or your car's upholstery. Most Centennial pickups take under an hour once we arrive.",
       "Our promise: **upfront pricing**, on-time arrival and a clean space when we leave. We're **licensed and insured** and based just down the road in Parker, so same-week pickup is common across Centennial and the rest of Arapahoe County.",
     ],
     faqs: [
