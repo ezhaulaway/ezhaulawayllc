@@ -379,9 +379,11 @@ export function HomePage() {
                     className="job-photo-scrim pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300 group-hover:opacity-90"
                     aria-hidden
                   />
-                  <div className="grid size-11 place-items-center rounded-md bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm"><Icon className="size-5" /></div>
-                  <h3 className="job-photo-caption mt-6 text-xl font-bold text-white">{title}</h3>
-                  <p className="job-photo-caption mt-2 leading-6 text-white">{text}</p>
+                  <div className="job-photo-icon grid size-11 place-items-center rounded-md text-white ring-1 ring-white/40 backdrop-blur-sm"><Icon className="size-5" /></div>
+                  <div className="job-photo-copy mt-6">
+                    <h3 className="job-photo-caption text-xl font-bold text-white">{title}</h3>
+                    <p className="job-photo-caption mt-2 leading-6 text-white">{text}</p>
+                  </div>
                 </Link>
               ))}
             </div>
