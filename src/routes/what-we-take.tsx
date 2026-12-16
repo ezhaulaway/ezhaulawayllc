@@ -106,8 +106,10 @@ function WhatWeTakePage() {
                   className="job-photo-scrim pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300 group-hover:opacity-90"
                   aria-hidden
                 />
-                <h2 className="job-photo-caption text-xl font-bold text-white">{service.name}</h2>
-                <p className="job-photo-caption mt-2 leading-6 text-white">{service.summary}</p>
+                <div className="job-photo-copy">
+                  <h2 className="job-photo-caption text-xl font-bold text-white">{service.name}</h2>
+                  <p className="job-photo-caption mt-2 leading-6 text-white">{service.summary}</p>
+                </div>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white">
                   See details <ArrowRight className="size-4" />
                 </span>

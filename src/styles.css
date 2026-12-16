@@ -220,7 +220,8 @@
   }
 }
 
-/* Scrim for photo cards. Dark only behind the caption so the job photo stays readable. */
+/* Scrim for photo cards. Dark only along the bottom so the job photo stays readable.
+   Icon and caption contrast come from the chip and plate below, not from covering the photo. */
 .job-photo-scrim {
   background: linear-gradient(
     to top,
@@ -233,6 +234,32 @@
 
 .job-photo-caption {
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.85);
+}
+
+/* White icon strokes need 3:1. A light wall behind the chip was about 1.5:1.
+   72% black stays at least 9:1 on white, and the photo still shows through the chip. */
+.job-photo-icon {
+  background-color: rgb(0 0 0 / 0.72);
+}
+
+/* Caption text needs 4.5:1 where the scrim has already faded and the photo is bright.
+   The plate is solid behind the words (62% black is about 6:1 on white) and fades out above them. */
+.job-photo-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.job-photo-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.85rem;
+  right: -0.85rem;
+  bottom: -0.4rem;
+  top: -1.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.62) 0.9rem);
+  pointer-events: none;
 }
 
 /* Thin white outline around the logo so it stays visible on dark backgrounds */
