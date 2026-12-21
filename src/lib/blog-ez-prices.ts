@@ -220,12 +220,6 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
         ? `If the furniture fills half a trailer, that’s ${half} plus ${formatMoney(pair)} for the pair, so ${formatMoney(halfAmount + pair)} total.`
         : `If the furniture fills half a trailer, that’s ${half} plus the washer and dryer prices, so call or text for a quote for the total.`,
     ],
-    [
-      /The jump from the minimum to 14 cubic yards is \$\d{1,3}(?:,\d{3})*/gi,
-      jump == null
-        ? "The jump from the minimum to 14 cubic yards is call or text for a quote"
-        : `The jump from the minimum to 14 cubic yards is ${formatMoney(jump)}`,
-    ],
     [/\$150 to \$175/g, min === eighth ? min : `${min} to ${eighth}`],
     [/\$275 to \$350/g, quarter === threeEighths ? quarter : `${quarter} to ${threeEighths}`],
     [/\$275 to \$450/g, `${quarter} to ${half}`],
@@ -308,6 +302,12 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     ],
   ];
   for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
+
+  out = out.replace(
+    /The jump from the minimum to (a full trailer|14 cubic yards) is \$\d{1,3}(?:,\d{3})*/gi,
+    (_match, target: string) =>
+      `The jump from the minimum to ${target} is ${formatMoney(jump)}`,
+  );
 
   out = replaceLoadLabels(out, guide);
   out = replaceFreonFees(out, guide);

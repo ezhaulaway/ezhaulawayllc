@@ -167,6 +167,7 @@ const schema = {
   properties: {
     load_size: {
       type: "string",
+      pattern: "^[1-9][0-9]*$",
       description: 'Whole cubic yards as a string, such as "1" through "14", or "15" and up.',
     },
     price_low: { type: "number" },

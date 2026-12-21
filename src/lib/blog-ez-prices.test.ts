@@ -269,6 +269,18 @@ describe("blog EZ price rewrite", () => {
     );
   });
 
+  it("rewrites the stored junk-removal jump from the minimum to a full trailer", () => {
+    const stored = "The jump from the minimum to a full trailer is $650";
+    const jump = Math.max(guide.minimum, 14 * guide.pricePerCubicYard) - guide.minimum;
+    expect(rewriteEzPriceText(stored, guide)).toBe(
+      `The jump from the minimum to a full trailer is ${formatMoney(jump)}`,
+    );
+    expect(formatMoney(jump)).toBe("$690");
+    expect(rewriteEzPriceText("The jump from the minimum to 14 cubic yards is $650", guide)).toBe(
+      `The jump from the minimum to 14 cubic yards is ${formatMoney(jump)}`,
+    );
+  });
+
   it("resolves price tokens before the stale-dollar rewrite", () => {
     expect(fillBlogPriceText("Brush piles in Parker.", guide)).toBe("Brush piles in Parker.");
     expect(fillBlogPriceText("Small piles start at [[min]].", guide)).toBe(
