@@ -126,7 +126,7 @@ export const BLOG_HEAD_OVERRIDES: Record<
   "basement-cleanout-cost": {
     title: "Average Basement Cleanout Cost: Typical Range",
     description:
-      "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full 14-yard trailer; a half trailer (about 7 cubic yards) is [[load:4]].",
+      "Average basement cleanout cost runs from [[min]] for a small load to [[yd:14]] for a full 14-yard trailer; about 7 cubic yards is [[yd:7]].",
     syncHeading: true,
   },
 };
@@ -136,8 +136,10 @@ export const BLOG_HEAD_OVERRIDES: Record<
  * Used when the synced opening does not already answer the query.
  */
 export const BLOG_LEADS: Record<string, string> = {
+  "junk-removal-cost":
+    "With our pricing, a junk removal quote in Denver is [[rate]] per cubic yard in whole yards with a [[min]] minimum, and it includes the labor, the loading, the haul-away and the cleanup, so we do the lifting and sweep up where your items were. What can cost extra is special handling: appliances with refrigerant carry a [[adj:freon]] Freon handling fee per unit, heavy materials like concrete or dirt are [[adj:heavy]] per cubic yard with a 2 cubic yard minimum, and pianos, hot tubs and extra labor are priced on their own. If something on site turns out different from your photos, we talk to you before we start, and the number you approve is the number you pay.",
   "basement-cleanout-cost":
-    "Average basement cleanout cost runs from [[min]] for a small load to [[load:8]] for a full 14-yard trailer; a half trailer (about 7 cubic yards) is [[load:4]].",
+    "Average basement cleanout cost runs from [[min]] for a small load to [[yd:14]] for 14 cubic yards; about 7 cubic yards is [[yd:7]]. I price basement cleanouts by volume at [[rate]] per cubic yard in whole yards with a [[min]] minimum, and that price includes the labor, loading, haul-away and cleanup. Nationally, one cost guide puts the average near $900 for a partly furnished basement, but two basements the same size can be very different, so send me a few photos and I'll give you a price for yours.",
 };
 
 function plainHeading(value: string): string {

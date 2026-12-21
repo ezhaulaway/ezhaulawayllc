@@ -57,9 +57,9 @@ const raw_pageExtras = {
     title: "What Typical Jobs Cost",
     blocks: [
       ["Single items", "One couch, mattress, or appliance usually falls near our [[min]] minimum. A small couch is [[item:couch-small]], a mattress is [[item:mattress]], a box spring is [[item:box-spring]], a full-size fridge or freezer is [[item:fridge-full]], and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
-      ["Garage and room cleanouts", "Most garage cleanouts and single-room cleanouts fill a quarter to a half trailer, roughly [[load:2]] to [[load:4]], depending on weight and access."],
-      ["Whole-house and large projects", "Estate cleanouts, remodel debris, and deck tear-outs can fill a full trailer — about [[load:8]] — or more than one load. A standard hot tub is [[item:hot-tub-standard]] and pianos are [[item:piano]]."],
-      ["Specialty removal and disposal pricing", "Some jobs are priced by the item instead of by trailer space: a standard hot tub is [[item:hot-tub-standard]], piano removal is [[item:piano]], mattress disposal [[item:mattress]], box spring [[item:box-spring]], a small couch is [[item:couch-small]], a full-size fridge or freezer is [[item:fridge-full]], and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
+      ["Garage and room cleanouts", "Most garage cleanouts and single-room cleanouts fill about 4 to 7 cubic yards, roughly [[yd:4]] to [[yd:7]], depending on weight and access."],
+      ["Whole-house and large projects", "Estate cleanouts, remodel debris, and deck tear-outs can fill about 14 cubic yards, [[yd:14]], or more than one load. A standard hot tub is [[item:hot-tub-standard]] and pianos are [[item:piano]]."],
+      ["Specialty removal and disposal pricing", "Some jobs are priced by the item instead of by volume: a standard hot tub is [[item:hot-tub-standard]], piano removal is [[item:piano]], mattress disposal [[item:mattress]], box spring [[item:box-spring]], a small couch is [[item:couch-small]], a full-size fridge or freezer is [[item:fridge-full]], and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
       ["Cheaper than a dumpster rental", "A dumpster in Denver sits in your driveway for a week and you still load it yourself. Our price includes the labor, the loading, the hauling, and the disposal fees, and the trailer leaves the same day."],
     ],
   },

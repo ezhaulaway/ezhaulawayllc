@@ -43,6 +43,7 @@ function stamp(base: PriceGuide): PriceGuide {
   guide.source = "snapshot";
   guide.minimum = 11111;
   guide.laborRate = 22222;
+  guide.pricePerCubicYard = 33333;
   for (const load of guide.loads) load.price = 30000 + load.eighths;
   guide.specialty.forEach((item, index) => {
     item.amount = 40000 + index;
@@ -66,7 +67,7 @@ function stamp(base: PriceGuide): PriceGuide {
   return guide;
 }
 
-const PRICE_TOKEN = /\[\[(?:min|labor|travel|load:[^\]]+|item:[^\]]+|adj:[^\]]+)\]\]/g;
+const PRICE_TOKEN = /\[\[(?:min|labor|rate|travel|yd:[^\]]+|load:[^\]]+|item:[^\]]+|adj:[^\]]+|heavy:min)\]\]/g;
 
 function renderedSite(guide: PriceGuide): string {
   setGuide(guide);
@@ -109,28 +110,30 @@ describe("one price guide", () => {
       loads: [...(snapshotJson as { loads: unknown[] }).loads].reverse(),
     };
     const guide = normalizeFeed(reversed, { live: true, source: "ez-crew" });
-    expect(guide?.loads.find((load) => load.eighths === 1)?.price).toBe(120);
+    expect(guide?.loads.find((load) => load.eighths === 1)?.price).toBe(150);
     expect(guide?.loads.find((load) => load.eighths === 2)?.label).toMatch(/1\/4/);
     expect(eighthPrice(guide!, 2)).toBe("$240");
     expect(eighthPrice(guide!, 1)).not.toBe(eighthPrice(guide!, 2));
   });
 
   it("uses the validated snapshot when the feed is missing, with no hand-kept ladder", () => {
-    expect(SNAPSHOT_GUIDE.minimum).toBe(120);
+    expect(SNAPSHOT_GUIDE.minimum).toBe(150);
+    expect(SNAPSHOT_GUIDE.pricePerCubicYard).toBe(60);
     expect(SNAPSHOT_GUIDE.loads.find((load) => load.eighths === 8)?.price).toBe(840);
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).toContain(
       "Fridge / Freezer (full size)",
     );
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Couch");
     expect(
-      priceText("[[min]] [[load:8]] [[item:Couch]] [[item:Hot tub]] [[adj:freon]]", SNAPSHOT_GUIDE),
-    ).toBe("$120 $840 call or text for a quote call or text for a quote $100");
+      priceText("[[min]] [[rate]] [[yd:3]] [[yd:7]] [[yd:14]] [[load:8]] [[heavy:min]] [[item:Couch]] [[item:Hot tub]] [[adj:freon]] [[adj:heavy]]", SNAPSHOT_GUIDE),
+    ).toBe("$150 $60 $180 $420 $840 $840 $200 call or text for a quote call or text for a quote $100 $100");
   });
 
   it("propagates one fixture through pages, schema text, llms, the estimator, and the pricing tool", () => {
     const text = renderedSite(fixture);
     expect(text).toContain(formatMoney(fixture.minimum));
-    expect(text).toContain(formatMoney(30008));
+    expect(text).toContain(formatMoney(33333));
+    expect(text).toContain(formatMoney(466662));
     expect(text).toContain("42 miles");
     expect(text).toContain(formatMoney(50077));
     expect(text).toContain(formatMoney(22222));
@@ -157,11 +160,15 @@ describe("one price guide", () => {
     const allowed = new Set<number>([
       fixture.minimum,
       fixture.laborRate,
+      fixture.pricePerCubicYard,
+      ...Array.from({ length: 14 }, (_, index) => Math.max(fixture.minimum, (index + 1) * fixture.pricePerCubicYard)),
+      (fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0) * 2,
       ...fixture.loads.map((load) => load.price),
       ...fixture.specialty.map((item) => item.amount ?? -1),
       ...fixture.adjustments.map((adjustment) => adjustment.amountNumber ?? -1),
       ...fixture.discounts.map((discount) => discount.amountNumber ?? -1),
       100, // promo threshold Ben still needs to confirm
+      120, // specialty item name: construction debris bags, min 4 bags / $120
       1_000_000,
       2_000_000,
     ]);
@@ -214,8 +221,8 @@ describe("one price guide", () => {
     const source = readFileSync("src/routes/instant-estimate.tsx", "utf8");
     const rendered = priceText(source, SNAPSHOT_GUIDE);
     expect(source).toContain("How we set your range");
-    expect(rendered).toContain("starts at our $120 minimum");
-    expect(rendered).toContain("does not go under our $120 minimum");
+    expect(rendered).toContain("starts at our $150 minimum");
+    expect(rendered).toContain("does not go under our $150 minimum");
     expect(rendered).toContain("leaves a cushion in the range");
     expect(rendered).toContain("usually lands in the middle");
     expect(rendered).toContain("a recliner or loveseat is $125");
@@ -243,7 +250,7 @@ describe("one price guide", () => {
     const answer = faq?.mainEntity?.find(
       (item) => item.name === "How do you set the low and high on the estimate?",
     )?.acceptedAnswer?.text;
-    expect(answer).toContain("$120");
+    expect(answer).toContain("$150");
     expect(answer).toContain("leaves a cushion in the range");
     expect(answer).toContain("About $60 a cushion");
     expect(answer).toContain("$500 to $600");

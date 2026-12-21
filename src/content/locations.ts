@@ -300,7 +300,7 @@ const raw_locations: Location[] = [
           "Send photos of the structure, its surroundings and the access route. Mention electrical connections, nearby landscaping or anything that must remain in place. We review the job before scheduling. A hot tub's electrical disconnect has to be done by a licensed electrician, arranged by you or arranged separately, before we cut. Whether it is an old backyard spa or damaged fence sections, the quote should cover the work you actually need.",
         ],
         serviceLinks: [
-          { slug: "hot-tub-removal", label: "Castle Rock hot tub removal" },
+          { slug: "hot-tub-removal", label: "hot tub removal in Castle Rock" },
           { slug: "shed-removal", label: "Castle Rock shed removal" },
           { slug: "deck-removal", label: "Castle Rock deck removal" },
           { slug: "fence-removal", label: "Fence removal" },
@@ -383,7 +383,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How much does junk removal cost in Monument?",
-        "We price by the space in our dump trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]], plus [[travel]]. Labor, loading, hauling, and disposal are included.",
+        "We price by the space in our dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], plus [[travel]]. Labor, loading, hauling, and disposal are included.",
       ],
       [
         "Can I just take it to Peak Disposal myself?",
@@ -441,7 +441,7 @@ const raw_locations: Location[] = [
       {
         heading: "Monument Junk Removal Pricing",
         paragraphs: [
-          "We price by how much space your items take in our dump trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling, and disposal are included. There is [[travel]]. Text photos to " +
+          "We price by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and disposal are included. There is [[travel]]. Text photos to " +
             PHONE_DISPLAY +
             " or use the [free instant estimate](/instant-estimate), and we confirm the full number before we load.",
         ],
@@ -516,7 +516,7 @@ const raw_locations: Location[] = [
       {
         heading: "Straight Pricing Before We Load Anything",
         paragraphs: [
-          "Our 16-foot by 8-foot dump trailer holds about 14 cubic yards — roughly the same as a small roll-off dumpster, except we do all the lifting and it leaves the same day. A minimum load starts at [[min]], a quarter trailer runs [[load:2]], half is [[load:4]], three-quarters is [[load:6]], and a completely full trailer is [[load:8]]. We quote the price on site before a single item goes on the trailer, and that number is what you pay — **no hidden fees**.",
+          "Our 16-foot by 8-foot dump trailer holds about 14 cubic yards — roughly the same as a small roll-off dumpster, except we do all the lifting and it leaves the same day. A minimum load starts at [[min]], about 4 cubic yards runs [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and 14 cubic yards is [[yd:14]]. We quote the price on site before a single item goes on the trailer, and that number is what you pay — **no hidden fees**.",
           "The full price chart is on our [pricing page](/pricing). For the list of what we haul and what we leave behind, see [what we haul away](/what-we-take).",
         ],
         closing:
@@ -541,7 +541,7 @@ const raw_locations: Location[] = [
         paragraphs: [
           "Centennial garages fill up fast. Between bikes the kids outgrew, a broken treadmill, shelving that never got organized, old lawn mowers, leftover building materials, and boxes from the last move, a two-car garage can end up holding zero cars. A garage cleanout is one of the most common reasons Centennial homeowners call us.",
           "We start by asking what stays. You can point at a few things to keep, or set aside a corner, and we clear the rest. Our crew loads everything into the trailer, separates metal and electronics for recycling, and sets usable items aside for donation. When we're done, we sweep the floor so you can actually see the concrete again.",
-          "Most garage cleanouts fit somewhere between a half trailer and a full trailer. If you aren't sure, send a few photos through the instant estimate and you'll get a price range before we ever drive over.",
+          "Most garage cleanouts fit somewhere between about 7 and 14 cubic yards. If you aren't sure, send a few photos through the instant estimate and you'll get a price range before we ever drive over.",
         ],
       },
       {
@@ -549,7 +549,7 @@ const raw_locations: Location[] = [
         paragraphs: [
           "Not every job is a full cleanout. Plenty of Centennial customers just need one or two big things gone: an old sectional after a new one arrives, a mattress and box spring after a bed upgrade, a refrigerator that stopped cooling, or a washer and dryer pair replaced during a laundry room remodel.",
           "We carry furniture out of any room, including upstairs bedrooms and finished basements. We take dressers, recliners, sleeper sofas, dining sets, desks, bookshelves, entertainment centers, and patio furniture. Mattresses of every size go too, along with bed frames and headboards. Appliances are hauled out with a dolly and straps and sent to metal recycling whenever possible.",
-          "Single items are priced individually, and multi-item jobs are priced by trailer space, so you never pay more than the load actually takes. You'll know the exact number before we lift anything.",
+          "Single items are priced individually, and multi-item jobs are priced by volume, so you never pay more than the load actually takes. You'll know the exact number before we lift anything.",
         ],
       },
       {
@@ -585,7 +585,7 @@ const raw_locations: Location[] = [
     faqs: [
       [
         "How much does junk removal cost in Centennial?",
-        "Pickups start at [[min]]. A half trailer is about [[load:4]] and a full trailer is about [[load:8]]. Labor, loading, hauling, and disposal are included. We confirm the price on site before anything goes on the trailer.",
+        "Pickups start at [[min]]. About 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and disposal are included. We confirm the price on site before anything goes on the trailer.",
       ],
       [
         "How do you get to Centennial from Parker?",
@@ -628,7 +628,7 @@ const raw_locations: Location[] = [
       {
         heading: "Reliable Junk Removal, The Quick Answer",
         paragraphs: [
-          "EZ Haulaway provides **Highlands Ranch junk removal** from a family-owned crew based in Parker. We carry junk out of your home, garage or yard and haul it away in one visit. Pricing is based on trailer space: [[min]] for a small load up to [[load:8]] for a full trailer, with labor and disposal included.",
+          "EZ Haulaway provides **Highlands Ranch junk removal** from a family-owned crew based in Parker. We carry junk out of your home, garage or yard and haul it away in one visit. Pricing is based on volume: [[min]] for a small load up to [[yd:14]] for 14 cubic yards, with labor and disposal included.",
           "Our **junk removal services** are built to be **hassle free**. You point at the **unwanted items**, and we do the **heavy lifting**, loading, hauling and sweep-up. It's reliable junk removal without a dumpster in the driveway.",
         ],
       },
@@ -660,7 +660,7 @@ const raw_locations: Location[] = [
         heading: "Basement, Attic and Garage Cleanouts",
         paragraphs: [
           "Finished basements are great until they become storage for every couch, crib and box from the last fifteen years. We carry everything up the stairs and out the door, protecting floors and walls along the way. **All the heavy lifting** is on us, so you never wrestle a sleeper sofa up a staircase.",
-          "Garage cleanouts are just as common. We clear old paint cans that are fully dried, broken shelving, bikes, lawn mowers, holiday decorations and boxes of unwanted items. Tell us what stays, and we take the rest. Most garage jobs fit between a half trailer at [[load:4]] and a full trailer at [[load:8]].",
+          "Garage cleanouts are just as common. We clear old paint cans that are fully dried, broken shelving, bikes, lawn mowers, holiday decorations and boxes of unwanted items. Tell us what stays, and we take the rest. Most garage jobs fit between about 7 cubic yards at [[yd:7]] and 14 cubic yards at [[yd:14]].",
         ],
       },
       {
@@ -737,7 +737,7 @@ const raw_locations: Location[] = [
       {
         heading: "Clear Pricing",
         paragraphs: [
-          "We price by trailer space with **no hidden fees or surprise charges**. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling and disposal are included in every quote.",
+          "We price by volume with **no hidden fees or surprise charges**. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling and disposal are included in every quote.",
           "For a fast quote, text us a few photos or use the instant estimate. A quick text is often the easiest way to get a quote, and we text back with a firm price. Same-week pickup is common for homes and businesses across the south Denver metro.",
         ],
       },
@@ -768,13 +768,13 @@ const raw_locations: Location[] = [
         paragraphs: [
           "EZ Haulaway is a local **junk removal company** serving Denver. Two of us show up with a 16-foot dump trailer, carry your junk out from wherever it sits, and **haul it away** the same visit. You get a price before we load anything — **upfront pricing** with no surprise fees at the end.",
           "Whether you need to **get rid of** one couch or clear out an entire house, the process is the same: point at what goes, we **handle the heavy lifting**, and we sweep up before we leave.",
-          "Prices are based on how much of the trailer you fill. A small load starts at [[min]] and a full trailer is [[load:8]]. Labor, loading, hauling and disposal are all included.",
+          "Prices are based on how many cubic yards you fill. A small load starts at [[min]] and 14 cubic yards is [[yd:14]]. Labor, loading, hauling and disposal are all included.",
         ],
       },
       {
         heading: "How Much Does Junk Removal Cost in Denver?",
         paragraphs: [
-          "You pay for space, not hours. Here's how our trailer pricing works in Denver:",
+          "You pay for space, not hours. Here's how our cubic-yard pricing works in Denver:",
         ],
         list: [
           {
@@ -782,20 +782,20 @@ const raw_locations: Location[] = [
             text: "[[min]] — one or two bulky items, like a couch or a mattress set.",
           },
           {
-            title: "Quarter trailer",
-            text: "[[load:2]] — a small room or a few pieces of furniture.",
+            title: "About 4 cubic yards",
+            text: "[[yd:4]] — a small room or a few pieces of furniture.",
           },
           {
-            title: "Half trailer",
-            text: "[[load:4]] — a one-car garage or a large basement corner.",
+            title: "About 7 cubic yards",
+            text: "[[yd:7]] — a one-car garage or a large basement corner.",
           },
           {
-            title: "Three-quarter trailer",
-            text: "[[load:6]] — most of an apartment or a big garage.",
+            title: "About 11 cubic yards",
+            text: "[[yd:11]] — most of an apartment or a big garage.",
           },
           {
-            title: "Full trailer",
-            text: "[[load:8]] — about 14 cubic yards, a full house or estate cleanout.",
+            title: "14 cubic yards",
+            text: "[[yd:14]] — about 14 cubic yards, a full house or estate cleanout.",
           },
         ],
         closing:
@@ -943,7 +943,7 @@ const raw_locations: Location[] = [
       {
         heading: "Aurora Junk Removal Pricing",
         paragraphs: [
-          "Aurora junk removal is priced by how much space your items take in our 16-foot dump trailer. Pickups start at [[min]], a half load is about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling, and dump fees are included, There is [[travel]]. Every customer gets the same **upfront junk removal pricing**, whether the job is one mattress or a full **garage**.",
+          "Aurora junk removal is priced by how much space your items take in our 16-foot dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are included, There is [[travel]]. Every customer gets the same **upfront junk removal pricing**, whether the job is one mattress or a full **garage**.",
         ],
         closing: `Call or text ${PHONE} for an Aurora junk removal slot, or send photos through our instant estimate for a price range in minutes.`,
       },
@@ -977,7 +977,7 @@ const raw_locations: Location[] = [
       {
         heading: "Affordable Junk Removal Pricing",
         paragraphs: [
-          "Our pricing is simple and affordable. You pay for the trailer space your junk fills, and loading, labor and dump fees are always included. Pickups start at [[min]], a half load is about [[load:4]], and a full trailer is about [[load:8]].",
+          "Our pricing is simple and affordable. You pay for the cubic yards your junk fills, and loading, labor and dump fees are always included. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]].",
           "Clear pricing means the quote we give is the price you pay. Most jobs in the area can be booked the same week.",
         ],
       },
@@ -1034,7 +1034,7 @@ const raw_locations: Location[] = [
         list: [
           {
             title: "How does your pricing work?",
-            text: "We price by trailer space, with loading and disposal included. Pickups start at [[min]], a half load is about [[load:4]], and a full trailer is about [[load:8]].",
+            text: "We price by volume, with loading and disposal included. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]].",
           },
           {
             title: "Do you remove decks and fences?",
@@ -1110,7 +1110,7 @@ const raw_locations: Location[] = [
       {
         heading: "Upfront Pricing",
         paragraphs: [
-          "We price by how much space your junk takes in our trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling and dump fees are all included — **no hidden fees** and no surprise charges at the door.",
+          "We price by how many cubic yards your junk takes. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling and dump fees are all included — **no hidden fees** and no surprise charges at the door.",
           "Want a number now? Book online with our free instant estimate and you'll see a price in about a minute. We're a short drive from our Parker base, so same-week pickup is common.",
         ],
       },
@@ -1133,7 +1133,7 @@ const raw_locations: Location[] = [
         heading: "Light Demolition and Commercial Hauling",
         paragraphs: [
           "Englewood has a lot of homes from the 1940s and 1950s, and many are being updated. We handle light demolition like tearing out old sheds, wood fences, carpet, and small decks, then haul the construction debris away in the same visit. Contractors and small businesses use our junk removal services for drywall, tile, cabinets, and scrap lumber when a dumpster won't fit on the lot.",
-          "Every Englewood job gets **one upfront price** based on how much trailer space the load uses. A minimum pickup starts at [[min]], a half trailer is [[load:4]], and a full trailer is [[load:8]]. Labor, loading, hauling, and disposal fees are all included, so the whole job stays stress free.",
+          "Every Englewood job gets **one upfront price** based on how many cubic yards the load uses. A minimum pickup starts at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and disposal fees are all included, so the whole job stays stress free.",
         ],
       },
     ],
@@ -1193,7 +1193,7 @@ const raw_locations: Location[] = [
       {
         heading: "Upfront Pricing for Lakewood Junk Removal",
         paragraphs: [
-          "We price by trailer space. A minimum pickup starts at **[[min]]**, a half trailer runs about **[[load:4]]**, and a **full trailer** is about **[[load:8]]**. Labor, loading and disposal are always included — **no hidden fees**.",
+          "We price by volume. A minimum pickup starts at **[[min]]**, about 7 cubic yards is **[[yd:7]]**, and **14 cubic yards** is about **[[yd:14]]**. Labor, loading and disposal are always included — **no hidden fees**.",
           "Send a photo through our **free instant estimate** for a price in about a minute, or call or text for a firm quote. We show up in the window we give you.",
         ],
       },
@@ -1216,7 +1216,7 @@ const raw_locations: Location[] = [
         heading: "Garage, Yard, and Rental Cleanouts in Lakewood",
         paragraphs: [
           "Lakewood has a big mix of owners and renters, so **rental turnovers** and **move-out cleanouts** are a regular part of our week. Landlords call us for old mattresses, couches, and appliances left behind, while homeowners book **garage cleanouts**, **yard debris removal**, and old hot tub or **shed removal** in the backyard.",
-          "We sort every load. Usable items go to **donation**, metal and appliances go to **recycling**, and the rest goes to a licensed disposal site. A **minimum pickup** starts at [[min]], and a full trailer of junk is [[load:8]] with disposal included.",
+          "We sort every load. Usable items go to **donation**, metal and appliances go to **recycling**, and the rest goes to a licensed disposal site. A **minimum pickup** starts at [[min]], and 14 cubic yards of junk is [[yd:14]] with disposal included.",
         ],
       },
       {
@@ -1246,7 +1246,7 @@ const raw_locations: Location[] = [
         paragraphs: [
           "Our **junk removal Lakewood** customers call us for every kind of job. Whatever your **junk removal needs** are, our crew handles **all the loading**, hauling and cleanup. We take **unwanted junk**, **unwanted items** and **unwanted furniture** from garages, basements, sheds and back yards.",
           "**Furniture removal** is one of our most common jobs — couches, sectionals, dressers and recliners carried out from any room. We also help with **construction debris** from small remodels and **yard waste** like branches, sod and old landscaping. Moving soon? Our junk removal pairs well with **moving services**: clear what you don't want before the movers arrive, and the move costs less.",
-          "For **junk removal Lakewood** homeowners can count on, get **free estimates** by text or through our instant estimate. **Free estimates** come with no pressure, and our junk removal services are priced by trailer space — pickups start at [[min]]. Whatever your junk removal needs, we make **junk removal Lakewood** simple.",
+          "For **junk removal Lakewood** homeowners can count on, get **free estimates** by text or through our instant estimate. **Free estimates** come with no pressure, and our junk removal services are priced by volume — pickups start at [[min]]. Whatever your junk removal needs, we make **junk removal Lakewood** simple.",
         ],
       },
     ],
@@ -1271,7 +1271,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How much does junk removal cost in Elizabeth?",
-        "Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]], with labor, loading, hauling, and disposal included. A quarter-trailer living-room load is about [[load:2]]. Send photos for a preliminary estimate.",
+        "Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included. A living-room load of about 4 cubic yards is [[yd:4]]. Send photos for a preliminary estimate.",
       ],
       [
         "Can you dump my brush at the town brush pile?",
@@ -1297,7 +1297,7 @@ const raw_locations: Location[] = [
       {
         heading: "What We Actually Get Called For in Elizabeth",
         paragraphs: [
-          "The work is a mix of household cleanouts and acreage piles. We have priced Elizabeth jobs that were carpet and pad pulled from several rooms, plus a stack of empty flooring boxes, and living-room loads of couches and a recliner that fill about a quarter trailer (about [[load:2]]). Larger property jobs can take more than one load.",
+          "The work is a mix of household cleanouts and acreage piles. We have priced Elizabeth jobs that were carpet and pad pulled from several rooms, plus a stack of empty flooring boxes, and living-room loads of couches and a recliner that fill about 4 cubic yards (about [[yd:4]]). Larger property jobs can take more than one load.",
           "If you have brush, the Town of Elizabeth keeps a resident-only brush and limb drop-off. You have to show proof of residency and a water bill, and contractors are not allowed to dump there. We cannot use that pile for you. We load the brush ourselves and haul it away.",
         ],
         list: [
@@ -1328,7 +1328,7 @@ const raw_locations: Location[] = [
       {
         heading: "Elizabeth Junk Removal Pricing",
         paragraphs: [
-          "We price by how much space your items take in our dump trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling, and disposal are included. Acreage cleanouts can take more than one load, so send photos and we will quote the whole job before we start. There is [[travel]] only when the address itself is more than 30 miles from Parker.",
+          "We price by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and disposal are included. Acreage cleanouts can take more than one load, so send photos and we will quote the whole job before we start. There is [[travel]] only when the address itself is more than 30 miles from Parker.",
         ],
       },
     ],
@@ -1353,7 +1353,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How much does junk removal cost in Kiowa?",
-        "Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]], with labor, loading, hauling, and disposal included. A packed house or mobile home can take more than one load.",
+        "Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included. A packed house or mobile home can take more than one load.",
       ],
       [
         "Can you empty an old mobile home or a whole house?",
@@ -1410,7 +1410,7 @@ const raw_locations: Location[] = [
       {
         heading: "Kiowa Junk Removal Pricing",
         paragraphs: [
-          "We price by how much space the load takes in our dump trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling, and disposal are included. A ranch or whole-home cleanout can take more than one load, so send photos of the house, the outbuildings, and the driveway and we will quote the whole job before we start. In-town Kiowa does not add a travel fee. There is [[travel]] only when the address is more than 30 miles from Parker.",
+          "We price by how many cubic yards the load takes. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and disposal are included. A ranch or whole-home cleanout can take more than one load, so send photos of the house, the outbuildings, and the driveway and we will quote the whole job before we start. In-town Kiowa does not add a travel fee. There is [[travel]] only when the address is more than 30 miles from Parker.",
         ],
       },
     ],
@@ -1493,7 +1493,7 @@ const raw_locations: Location[] = [
       {
         heading: "Franktown Junk Removal Pricing",
         paragraphs: [
-          "Pricing is based on the space your items take in our dump trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]], with labor, loading, hauling, and disposal included. Franktown itself does not add a travel fee. Tear-down work is quoted with the haul. Send photos for a preliminary estimate, or use the [free instant estimate](/instant-estimate).",
+          "Pricing is based on the space your items take in our dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included. Franktown itself does not add a travel fee. Tear-down work is quoted with the haul. Send photos for a preliminary estimate, or use the [free instant estimate](/instant-estimate).",
         ],
       },
     ],
@@ -1559,7 +1559,7 @@ const raw_locations: Location[] = [
       {
         heading: "Upfront, Transparent Pricing",
         paragraphs: [
-          "We believe in **upfront pricing** with **no hidden fees**. You pay for how much space your items take in the trailer, not how long we're there. Pickups start at [[min]], a half trailer runs about [[load:4]], and a full trailer is about [[load:8]]. Labor, loading, hauling, and dump fees are all included.",
+          "We believe in **upfront pricing** with **no hidden fees**. You pay for how much space your items take in the trailer, not how long we're there. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are all included.",
           "Get a free quote by text with a few photos, or book online with our instant estimate. We confirm the price on site before anything is loaded, and that number is what you pay. Transparent pricing is how we earn repeat customers across Castle Pines.",
         ],
       },
@@ -1612,7 +1612,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How much does junk removal cost in Sedalia?",
-        "Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]], with labor, loading, hauling, and disposal included.",
+        "Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included.",
       ],
     ],
     content: [
@@ -1667,7 +1667,7 @@ const raw_locations: Location[] = [
       {
         heading: "Sedalia Junk Removal Pricing",
         paragraphs: [
-          "We price by how much space your items take in our dump trailer. Pickups start at [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]], with labor, loading, hauling, and disposal included. Most Sedalia-town addresses have no travel fee. A Perry Park address can include [[travel]] if it is more than 30 miles from Parker, and we will say so on the quote. Send photos and we will quote the whole job before we start.",
+          "We price by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included. Most Sedalia-town addresses have no travel fee. A Perry Park address can include [[travel]] if it is more than 30 miles from Parker, and we will say so on the quote. Send photos and we will quote the whole job before we start.",
         ],
       },
     ],

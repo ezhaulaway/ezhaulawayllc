@@ -243,6 +243,27 @@ function AboutPage() {
         { kind: "page", to: "/pricing", label: "Our Pricing", text: "Straight trailer-space pricing with no surprise fees." },
         { kind: "page", to: "/service-areas", label: "Service Areas", text: "Parker, Castle Rock, Denver, and the surrounding metro." },
       ]} />
+      <section className="border-t border-border py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <SectionHeader eyebrow="Trust" title="Is EZ Haulaway legit?" />
+          <p className="mt-6 leading-8 text-muted-foreground">
+            Yes. I'm Ben Herrera, and EZ Haulaway LLC is our family-owned junk removal and hauling company based in
+            Parker, Colorado. We carry $1,000,000 per occurrence in general liability insurance, we're listed with the
+            Parker Area Chamber of Commerce, BBB, Facebook and Google Maps, and we answer at (720) 614-7223 Monday
+            through Saturday, 7 AM to 7 PM. We confirm your price from photos before anything is loaded.{" "}
+            <a
+              href={GOOGLE_PROFILE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              Read our Google reviews
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
       <HelpfulGuides path="/about" />
       <CtaBand />
     </PageShell>

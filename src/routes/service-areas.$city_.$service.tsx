@@ -45,7 +45,7 @@ function cityServiceFaqs(
       : [
           [
             `How much does ${lower} cost in ${city}?`,
-            `We price by how much space it takes in our 16-foot trailer, starting at a [[min]] minimum, and certain heavy items are priced individually. Text photos to ${PHONE} and we'll give you a price before any work starts. There is [[travel]].`,
+            `We price by how many cubic yards it takes, starting at a [[min]] minimum, and certain heavy items are priced individually. Text photos to ${PHONE} and we'll give you a price before any work starts. There is [[travel]].`,
           ],
           [
             `How soon can you do ${lower} in ${city}?`,
@@ -239,6 +239,13 @@ function CityServicePage() {
               </span>
             </div>
             <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] sm:text-5xl">{`${name} in ${city}, CO`}</h1>
+            {location.slug === "castle-rock" && service.slug === "hot-tub-removal" ? (
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+                Who hauls away an old hot tub near Castle Rock, CO? We do. EZ Haulaway is a family-owned crew based in
+                Parker, and we cut up the spa, carry it out and haul it away, including the deck or pad it sits on. Text
+                a photo to {PHONE_DISPLAY} and we confirm your price before anything is loaded.
+              </p>
+            ) : null}
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               Need {lower} in {city}? {service.summary}
             </p>

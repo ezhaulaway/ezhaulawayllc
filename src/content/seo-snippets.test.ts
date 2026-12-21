@@ -238,10 +238,10 @@ describe("Nov 30 search snippets", () => {
     expect(description.length).toBeGreaterThanOrEqual(120);
     expect(description.length).toBeLessThanOrEqual(155);
     expect(description).toContain(priceText("[[min]]", SNAPSHOT_GUIDE));
-    expect(description).toContain(priceText("[[load:4]]", SNAPSHOT_GUIDE));
-    expect(description).toContain(priceText("[[load:8]]", SNAPSHOT_GUIDE));
+    expect(description).toContain(priceText("[[yd:7]]", SNAPSHOT_GUIDE));
+    expect(description).toContain(priceText("[[yd:14]]", SNAPSHOT_GUIDE));
     expect(description).toContain("full 14-yard trailer");
-    expect(description).toContain("half trailer (about 7 cubic yards)");
+    expect(description).toContain("about 7 cubic yards");
     expect(description.toLowerCase()).not.toContain("half-full basement");
     expect(description.toLowerCase()).not.toContain("half full");
     expect(description).not.toContain("[[");
@@ -264,11 +264,13 @@ describe("Nov 30 search snippets", () => {
       ),
     ).toBe(true);
     expect(html).toContain(
-      `from ${priceText("[[min]]", SNAPSHOT_GUIDE)} for a small load to ${priceText("[[load:8]]", SNAPSHOT_GUIDE)} for a full 14-yard trailer`,
+      `from ${priceText("[[min]]", SNAPSHOT_GUIDE)} for a small load to ${priceText("[[yd:14]]", SNAPSHOT_GUIDE)} for 14 cubic yards`,
     );
     expect(html).toContain(
-      `a half trailer (about 7 cubic yards) is ${priceText("[[load:4]]", SNAPSHOT_GUIDE)}`,
+      `about 7 cubic yards is ${priceText("[[yd:7]]", SNAPSHOT_GUIDE)}`,
     );
+    expect(html).toContain("average near $900");
+    expect(html).toContain("I price basement cleanouts by volume");
     expect(html.toLowerCase()).not.toContain("half-full basement");
     expect(html.toLowerCase()).not.toContain("half full");
     expect(html).toContain(

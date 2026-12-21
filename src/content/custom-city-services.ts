@@ -60,7 +60,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Furniture removal in Castle Rock, CO from [[min]]. Couches, sectionals, dressers, recliners and office furniture carried out and hauled away. Free estimates.",
     intro: [
       "Need **furniture removal in Castle Rock**? EZ Haulaway carries out couches, sectionals, recliners, dressers, beds, tables and desks from any room in your home — upstairs bedrooms, finished basements and garages included. You point, we lift, load and haul.",
-      "Single-item pickups start at [[min]]. Multiple pieces are priced by how much trailer space they fill: about [[load:4]] for a half load and [[load:8]] for a full load. Mix furniture with boxes, mattresses or garage junk and it all goes on one quote.",
+      "Single-item pickups start at [[min]]. Multiple pieces are priced by whole cubic yards: about [[yd:7]] for 7 cubic yards and [[yd:14]] for a full load. Mix furniture with boxes, mattresses or garage junk and it all goes on one quote.",
       "We check furniture for **donation** before anything goes to the landfill. Sofas, tables and dressers in good shape can go to local thrift and donation centers, while broken pieces are sorted for wood and metal recycling where possible.",
     ],
     localHeading: "Furniture Pickup Across Castle Rock",
@@ -110,7 +110,7 @@ const RAW_CUSTOM_PAGES: Record<
       {
         heading: "How Our Furniture Removal Pricing Works",
         paragraphs: [
-          "Single pieces are priced individually, starting at [[min]]. When you have several items, we price by how much space they take in our 16-foot dump trailer: about [[load:4]] for a half load and about [[load:8]] for a full load. The price includes carrying, loading, hauling, disposal fees and a quick sweep.",
+          "Single pieces are priced individually, starting at [[min]]. When you have several items, we price by how much space they take in our 16-foot dump trailer: about [[yd:7]] for 7 cubic yards and about [[yd:14]] for a full load. The price includes carrying, loading, hauling, disposal fees and a quick sweep.",
           "Send photos for a **free furniture removal estimate**, or use the instant estimate on our site. We confirm the final price in person before we lift anything, so there are no surprise charges.",
         ],
       },
@@ -118,7 +118,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does furniture removal cost in Castle Rock?",
-        "A single piece starts at [[min]]. Larger jobs are priced by trailer space — around [[load:4]] for a half load and [[load:8]] for a full load. We confirm the price on-site before loading.",
+        "A single piece starts at [[min]]. Larger jobs are priced by volume — around [[yd:7]] for 7 cubic yards and [[yd:14]] for a full load. We confirm the price on-site before loading.",
       ],
       [
         "Do I need to bring the furniture outside?",
@@ -137,7 +137,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Appliance removal in Castle Rock, CO. Refrigerators, freezers, washers, dryers, stoves and water heaters hauled away and recycled. Free estimates.",
     intro: [
       "Need **appliance removal in Castle Rock**? We haul away refrigerators, freezers, washers, dryers, dishwashers, stoves, microwaves and water heaters — from kitchens, laundry rooms, basements and garages.",
-      "Appliances are heavy, awkward and often tucked into tight laundry closets. Our crew uses an appliance dolly and straps, protects floors and door frames, and handles the stairs. Single appliances start at [[min]], and multiple appliances or extra junk are priced by trailer space, about [[load:4]] for a half load.",
+      "Appliances are heavy, awkward and often tucked into tight laundry closets. Our crew uses an appliance dolly and straps, protects floors and door frames, and handles the stairs. Single appliances start at [[min]], and multiple appliances or extra junk are priced by volume, about [[yd:7]] for 7 cubic yards.",
       "Most appliances are mostly steel, so we take them to **scrap metal recycling** instead of the landfill. Refrigerators and freezers contain refrigerant that must be handled by a certified recycler, and we deliver them to facilities that accept them.",
     ],
     localHeading: "Appliance Pickup for Castle Rock Homes",
@@ -183,7 +183,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does appliance removal cost in Castle Rock?",
-        "One appliance starts at [[min]]. Several appliances or appliances mixed with other junk are priced by trailer space, about [[load:4]] for a half load.",
+        "One appliance starts at [[min]]. Several appliances or appliances mixed with other junk are priced by volume, about [[yd:7]] for 7 cubic yards.",
       ],
       [
         "Do you take refrigerators and freezers?",
@@ -197,10 +197,10 @@ const RAW_CUSTOM_PAGES: Record<
   },
   "parker/shed-removal": {
     description:
-      "Shed removal and tear-down in Parker, CO from [[load:4]]. We demolish and haul old sheds, wood, metal or plastic, and leave the spot clean. Free quotes.",
+      "Shed removal and tear-down in Parker, CO from [[yd:7]]. We demolish and haul old sheds, wood, metal or plastic, and leave the spot clean. Free quotes.",
     intro: [
       "We're based right here in Parker, so shed removal is practically our hometown specialty. From leaning metal sheds in older Parker neighborhoods to rotting wood sheds out toward Pinery and Stonegate, we tear them down, load every scrap into our trailer, and rake the spot clean.",
-      "Most Parker shed removals run [[load:4]] to [[load:8]] depending on size, construction and what's still stored inside. If the shed is full of old tools, paint cans and junk, we clear that out first and price it with the load — one visit, one price, nothing left behind.",
+      "Most Parker shed removals run [[yd:7]] to [[yd:14]] depending on size, construction and what's still stored inside. If the shed is full of old tools, paint cans and junk, we clear that out first and price it with the load — one visit, one price, nothing left behind.",
       "Concrete footings and anchor posts are no problem. Post concrete gets priced with the load, and footings that can't come out cleanly can be cut at grade so you can sod or landscape right over the spot.",
     ],
     localHeading: "Parker's Local Shed Tear-Down Crew",
@@ -211,7 +211,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does shed removal cost in Parker?",
-        `Most Parker shed tear-downs run [[load:4]] to [[load:8]]. A small metal shed with easy access sits at the low end; a large wood shed full of stored junk sits at the high end. Text photos to ${PHONE} and we'll give you a firm price.`,
+        `Most Parker shed tear-downs run [[yd:7]] to [[yd:14]]. A small metal shed with easy access sits at the low end; a large wood shed full of stored junk sits at the high end. Text photos to ${PHONE} and we'll give you a firm price.`,
       ],
       [
         "Do you haul away what was inside the shed too?",
@@ -256,7 +256,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
     intro: [
       "Need a sofa, a sectional, or a whole room of furniture out of a Denver home? We carry it from the room it sits in and haul it away the same visit. You point. We lift.",
-      "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by trailer space instead, up to [[load:8]] for a full load. Item prices are not added on top of a trailer price.",
+      "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by volume instead, up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a trailer price.",
       "Only an old mattress or box spring? That job has its own page: [mattress removal in Denver](/service-areas/denver/mattress-and-bulky-item-removal). If the mattress is leaving with the bedroom set, it can ride on the same trailer.",
     ],
     localHeading: "Furniture pickup across Denver",
@@ -276,7 +276,7 @@ const RAW_CUSTOM_PAGES: Record<
         heading: "Office furniture and cubicle removal",
         paragraphs: [
           "Desks, cubicle panels, conference tables, filing cabinets, and stacks of chairs come out of offices in Cherry Creek, downtown, and the Denver Tech Center. We can start early or finish after the workday so people are not stepping around the trailer.",
-          "A few pieces are priced like a household pickup. A full suite is priced by how much of the trailer it fills, starting at [[min]]. For a lease-end move-out or a whole floor, see [commercial junk removal in Denver](/services/commercial-junk-removal). That page covers office cleanouts, including electronics that have to be recycled rather than thrown out.",
+          "A few pieces are priced like a household pickup. A full suite is priced by how many cubic yards it fills, starting at [[min]]. For a lease-end move-out or a whole floor, see [commercial junk removal in Denver](/services/commercial-junk-removal). That page covers office cleanouts, including electronics that have to be recycled rather than thrown out.",
         ],
       },
       {
@@ -296,7 +296,7 @@ const RAW_CUSTOM_PAGES: Record<
       {
         heading: "How Denver furniture removal pricing works",
         paragraphs: [
-          "One or two pieces use the item list. A small couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper is [[item:sleeper-couch]], a large sectional is [[item:sectional-large]], and a dresser is [[item:dresser]]. A roomful is priced by trailer space: [[load:2]] for a quarter, [[load:4]] for a half, and [[load:8]] for a full 16-foot trailer, about 14 cubic yards. Item prices are not added on top of a load price.",
+          "One or two pieces use the item list. A small couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper is [[item:sleeper-couch]], a large sectional is [[item:sectional-large]], and a dresser is [[item:dresser]]. A roomful is priced by volume: [[yd:4]] for about 4 cubic yards, [[yd:7]] for about 7 cubic yards, and [[yd:14]] for 14 cubic yards. Item prices are not added on top of a load price.",
           "Labor, loading, hauling, and disposal are included. There is no automatic stair fee. If a carry is hard enough to add labor, that rate is [[labor]] per hour per crew member, and we tell you before we lift. The full chart is on our [pricing page](/pricing). Send photos for a free quote, or use the [free instant estimate](/instant-estimate).",
         ],
       },
@@ -304,7 +304,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does furniture removal cost in Denver?",
-        "A small couch is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A single piece falls under our [[min]] minimum. A roomful is priced by trailer space, up to [[load:8]] for a full load. Item prices are not added on top of a load price. Text photos to " +
+        "A small couch is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A single piece falls under our [[min]] minimum. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a load price. Text photos to " +
           PHONE +
           " for a firm number before any work starts.",
       ],
@@ -318,7 +318,7 @@ const RAW_CUSTOM_PAGES: Record<
       ],
       [
         "Do you remove office furniture and cubicles in Denver?",
-        "Yes. Desks, cubicle panels, conference tables, filing cabinets, and chairs come out in the same visit. A few pieces are priced like a home pickup. A full office is priced by trailer space, starting at [[min]].",
+        "Yes. Desks, cubicle panels, conference tables, filing cabinets, and chairs come out in the same visit. A few pieces are priced like a home pickup. A full office is priced by volume, starting at [[min]].",
       ],
       [
         "Do I have to put the couch on the curb?",
@@ -345,7 +345,7 @@ const RAW_CUSTOM_PAGES: Record<
         paragraphs: [
           "Need **large item pickup in Denver**? Beyond mattresses, we pick up treadmills, pianos, hot tubs, appliances and playsets. Household furniture has its own page: [Furniture Removal Denver](/service-areas/denver/furniture-removal). If two people can carry it and it isn't hazardous, we can usually take it.",
           "Denver's city large-item collection only takes what you set out at the curb or alley, on a set schedule. We come inside, carry the item out and haul it away, often the same week you call.",
-          "One big item usually falls under our [[min]] minimum. Treadmills are about [[item:treadmill]] and pianos are [[item:piano]]. Several large items are priced together by trailer space, up to [[load:8]] for a full load.",
+          "One big item usually falls under our [[min]] minimum. Treadmills are about [[item:treadmill]] and pianos are [[item:piano]]. Several large items are priced together by volume, up to [[yd:14]] for 14 cubic yards.",
         ],
         subsections: [
           {
@@ -362,7 +362,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **mattress removal in Denver**? We pick up old mattresses, box springs, bed frames and other bulky items from any room in your home — bedroom, basement or third-floor walkup — and haul them away in one visit. No dragging a mattress to the curb, no renting a truck.",
       "Our two-person crew does **all the heavy lifting**. We carry the mattress down the stairs, through the hallway and out to our 16-foot trailer, then sweep up before we leave. You just show us what goes.",
-      "A mattress is **[[item:mattress]]** and a box spring is **[[item:box-spring]]**. Add more items and the job is priced by trailer space, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
+      "A mattress is **[[item:mattress]]** and a box spring is **[[item:box-spring]]**. Add more items and the job is priced by volume, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
     ],
     localHeading:
       "Mattress Disposal, Box Spring Removal and Bulky Item Pickup Across the Denver Metro Area",
@@ -378,7 +378,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Why not just leave it in the alley? Denver's large-item program has limits on what and when, and a mattress left out in rain or snow gets heavy, moldy and impossible to donate. Booking a **mattress pickup** keeps it out of the alley and off your to-do list.",
       "Bed bug concerns or a stained mattress? Let us know when you book. We wrap and load it carefully so nothing touches the rest of your home, and it goes straight to disposal instead of donation.",
       "Property managers and landlords: we clear **multiple mattresses** from rentals, Airbnbs and student housing in one trip, with one invoice and photos when the job is done.",
-      "Hotels, senior living and furniture stores swapping out beds can book **bulk mattress removal** too. Larger jobs are priced by trailer space, from **[[load:2]]** for a quarter trailer up to **[[load:8]]** for a full load.",
+      "Hotels, senior living and furniture stores swapping out beds can book **bulk mattress removal** too. Larger jobs are priced by volume, from **[[yd:4]]** for about 4 cubic yards up to **[[yd:14]]** for 14 cubic yards.",
       "**Alley and street parking in Denver.** Many Denver homes have alley-access garages, and streets in neighborhoods like Baker, Cheesman Park and Congress Park fill up fast. We plan where the trailer goes before we arrive, use the alley when we can, and keep the load moving so we're not blocking neighbors or garbage trucks.",
       "**High-rise and condo pickups.** Downtown, Cherry Creek and Union Station buildings often require elevator reservations, loading dock times and certificate of insurance paperwork. Let us know the building rules when you book. We work within your reserved time, pad the elevator if needed, and carry the mattress straight through to the trailer.",
       "**Student moves and dorm changeouts.** Around the University of Denver and Auraria campus, end-of-semester moves leave behind a lot of twin XL mattresses, futons and cheap bed frames. We clear rentals and student housing quickly so landlords can clean and re-lease before the next term.",
@@ -395,7 +395,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does mattress removal cost in Denver?",
-        "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Larger jobs are priced by trailer space starting at our [[min]] minimum. Text photos to " +
+        "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Larger jobs are priced by volume starting at our [[min]] minimum. Text photos to " +
           PHONE +
           " for a firm price.",
       ],
@@ -421,7 +421,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **mattress removal in Aurora**? We pick up old mattresses, box springs, bed frames and other bulky items from any room in your home — upstairs bedroom, basement or apartment — and haul everything away in one visit. No dragging it to the curb and no truck rental.",
       "Our **family-owned crew** does **all the heavy lifting**. We carry the mattress down the stairs, out the door and onto our 16-foot trailer, then sweep up before we go. You just show us what goes.",
-      "A mattress is **[[item:mattress]]** and a box spring is **[[item:box-spring]]**. Add more items and the job is priced by trailer space, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
+      "A mattress is **[[item:mattress]]** and a box spring is **[[item:box-spring]]**. Add more items and the job is priced by volume, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
       "Looking for mattress removal Aurora residents can book fast? Call or text " +
         PHONE +
         " or send a photo through our **free instant estimate** for a price in about a minute.",
@@ -433,11 +433,11 @@ const RAW_CUSTOM_PAGES: Record<
       "**Mattress recycling** matters. Mattresses take up a lot of landfill space, so we send them for recycling when we can, and clean, usable mattresses go to **donation** partners that accept them.",
       "Why not leave it out with the trash? Most Aurora trash haulers and HOAs limit bulky items, and a mattress left outside in rain or snow gets heavy and moldy fast. A scheduled **mattress pickup** keeps it off the curb and out of HOA trouble.",
       "Beyond mattresses, our **bulky item removal** covers treadmills ([[item:treadmill]]), pianos ([[item:piano]]), a small couch at [[item:couch-small]], a large sectional at [[item:sectional-large]], recliners, dressers, armoires and exercise equipment — anything too big or heavy to handle yourself.",
-      "**Landlords and property managers**: we clear multiple mattresses and furniture from rentals and tenant turnovers in one trip, with one invoice. Bigger jobs are priced by trailer space, from **[[load:2]]** for a quarter trailer up to **[[load:8]]** for a full load.",
+      "**Landlords and property managers**: we clear multiple mattresses and furniture from rentals and tenant turnovers in one trip, with one invoice. Bigger jobs are priced by volume, from **[[yd:4]]** for about 4 cubic yards up to **[[yd:14]]** for 14 cubic yards.",
       "**Bed frames and headboards.** Metal bed frames, wooden platform bed frames, bunk bed frames, daybeds, trundles and headboards all go too. We bring the tools to take bed frames apart in the room, so they fit down the stairs without scraping walls.",
       "**Adjustable bases and heavy beds.** Power adjustable bases, split-king frames and memory foam mattresses can weigh well over 100 pounds. We unplug them, break them down when possible, and carry them out with two people so nothing gets dropped on the stairs or scraped against a wall.",
       "**House vs. apartment pickup.** In Aurora single-family homes, we usually back the trailer up to the driveway and carry the mattress straight out the front door. In apartments and condos along Havana, Iliff and the I-225 corridor, we plan for elevators, stairwells and parking rules before we arrive, and we work quickly so we don't block other residents.",
-      "**Moving, upgrading or clearing a rental?** Mattress removal often comes with other jobs. Aurora families getting ready to move, couples upgrading to a king, and landlords turning over a unit can bundle mattresses with couches, dressers, bed frames and other unwanted items in one visit. Bundled junk removal is priced by trailer space, so you save versus booking separate pickups.",
+      "**Moving, upgrading or clearing a rental?** Mattress removal often comes with other jobs. Aurora families getting ready to move, couples upgrading to a king, and landlords turning over a unit can bundle mattresses with couches, dressers, bed frames and other unwanted items in one visit. Bundled junk removal is priced by volume, so you save versus booking separate pickups.",
       "**What happens after pickup.** We separate mattresses from the rest of the load. When a recycler accepts them, steel springs, foam and wood get recovered instead of buried. Clean, usable mattresses go to donation centers that accept mattresses. Stained, damaged or bed bug mattresses are wrapped and sent straight to disposal.",
       "**Mattress disposal vs. drop off sites.** Your own city may list drop off sites for bulky items, but many drop off sites don't accept mattresses, and you still need a truck to get there. Donation centers often refuse used mattresses too. Our mattress disposal service skips all of that: we come to you, load it, and handle the drop-off.",
       "**More than mattresses.** Our junk removal crew also hauls unwanted items from the same home — old furniture, garage clutter, yard debris and light construction debris from a bedroom remodel. We don't take hazardous waste like paint, chemicals or propane tanks, but we can point you to Aurora's hazardous waste drop-off options.",
@@ -447,7 +447,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does mattress removal cost in Aurora?",
-        "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Larger jobs are priced by trailer space starting at our [[min]] minimum. Text photos to " +
+        "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Larger jobs are priced by volume starting at our [[min]] minimum. Text photos to " +
           PHONE +
           " for a firm price.",
       ],
@@ -473,7 +473,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **electronic disposal in Centennial**? We pick up old TVs, computers, monitors, printers, stereo gear, game consoles and boxes of cords from your home, garage or office — and take them to proper **electronics recycling** instead of the landfill.",
       "Colorado bans most electronics from landfills, so you can't just put an old TV or computer in the trash. Our family-owned crew does **all the heavy lifting**, carries it out from any room, and handles the drop-off for you.",
-      "Small electronics pickups fall under our [[min]] minimum. Bigger loads are priced by trailer space, and we can take other junk on the same trip. Labor and hauling are included — **no hidden fees**.",
+      "Small electronics pickups fall under our [[min]] minimum. Bigger loads are priced by volume, and we can take other junk on the same trip. Labor and hauling are included — **no hidden fees**.",
       "Searching for electronic disposal Centennial homes and offices can book this week? Call or text " +
         PHONE +
         " or send a photo through our free instant estimate.",
@@ -494,7 +494,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does electronic disposal cost in Centennial?",
-        "A small pickup falls under our [[min]] minimum. Larger loads are priced by trailer space, and you'll get a firm price before we load anything. Text photos to " +
+        "A small pickup falls under our [[min]] minimum. Larger loads are priced by volume, and you'll get a firm price before we load anything. Text photos to " +
           PHONE +
           ".",
       ],
@@ -524,7 +524,7 @@ const RAW_CUSTOM_PAGES: Record<
     ],
     localHeading: "Old Appliance Pickup Anywhere in Denver",
     localText: [
-      "Replacing a kitchen or laundry set? We can take the old appliances plus any other junk from the remodel in the same trip, priced by trailer space.",
+      "Replacing a kitchen or laundry set? We can take the old appliances plus any other junk from the remodel in the same trip, priced by volume.",
       "Denver homes make appliances hard to move. Bungalow basements in Washington Park and Platt Park have steep, narrow stairs. Capitol Hill walkups have tight landings. Alley garages in Highland and Berkeley hold old garage fridges and chest freezers. We plan the route out before we lift.",
       "Appliances go to metal recycling whenever possible instead of the landfill. Send a photo through the instant estimate for a quick price.",
     ],
@@ -584,7 +584,7 @@ const RAW_CUSTOM_PAGES: Record<
       "We pick up appliances in Stonegate, Pradera, Idyllwilde, Clarke Farms, The Pinery, Canterberry Crossing and every Parker neighborhood in between. Walkout basements, second-floor laundry rooms and three-car garages full of old freezers are routine.",
       "**Fridge removal** is the job we get most. Empty the food, unplug it a day early and shut off the ice-maker line. We handle the dolly, stairs and loading.",
       "**Appliance disposal** done right means **appliance recycling**. Fridges and freezers go to recyclers that recover the refrigerant, and other appliances go to scrap metal recycling instead of the landfill.",
-      "Remodeling a kitchen or laundry room? Add the old cabinets, countertops and boxes to the same trip. Bigger loads are priced by trailer space, from [[load:2]] for a quarter load to [[load:8]] for a full load.",
+      "Remodeling a kitchen or laundry room? Add the old cabinets, countertops and boxes to the same trip. Bigger loads are priced by volume, from [[yd:4]] for about 4 cubic yards to [[yd:14]] for 14 cubic yards.",
     ],
     faqs: [
       [

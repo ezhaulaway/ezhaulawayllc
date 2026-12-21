@@ -78,6 +78,8 @@ export type Discount = {
 export type PriceGuide = {
   minimum: number;
   laborRate: number;
+  /** Dollars per whole cubic yard. Volume jobs use this with the minimum. */
+  pricePerCubicYard: number;
   loads: LoadLevel[];
   adjustments: Adjustment[];
   discounts: Discount[];
@@ -86,6 +88,13 @@ export type PriceGuide = {
   version: string;
   source: "ez-crew" | "snapshot";
 };
+
+/** Standard dump-trailer capacity used as a visual size reference, not a price unit. */
+export const TRAILER_CUBIC_YARDS = 14;
+/** Heavy materials are priced on their own, with this whole-yard minimum. */
+export const HEAVY_MINIMUM_YARDS = 2;
+/** Legacy trailer-eighth tokens map onto these whole-yard volumes. */
+const EIGHTHS_TO_YARDS = [2, 2, 4, 6, 7, 9, 11, 13, 14] as const;
 
 export type TravelFee = {
   amount: number;
@@ -171,18 +180,8 @@ function versionFor(raw: Record<string, unknown>, body: unknown): string {
  * Array position is never used as a price. A partial or contradictory payload
  * is rejected so the caller can keep a single earlier guide.
  */
-export function normalizeFeed(
-  raw: unknown,
-  meta: { live: boolean; source: PriceGuide["source"] },
-): PriceGuide | null {
-  if (!raw || typeof raw !== "object") return null;
-  const record = raw as Record<string, unknown>;
-  const minimum = finiteNumber(record["minimum"]);
-  const laborRate = finiteNumber(record["laborRate"]);
-  if (minimum == null || minimum <= 0 || laborRate == null || laborRate <= 0) return null;
-
-  const rawLoads = Array.isArray(record["loads"]) ? record["loads"] : null;
-  if (!rawLoads || rawLoads.length === 0) return null;
+function parseLoads(rawLoads: unknown): LoadLevel[] | null {
+  if (!Array.isArray(rawLoads) || rawLoads.length === 0) return null;
   const loads: LoadLevel[] = [];
   for (const entry of rawLoads) {
     if (!entry || typeof entry !== "object") return null;
@@ -212,6 +211,47 @@ export function normalizeFeed(
     });
   }
   loads.sort((a, b) => a.eighths - b.eighths);
+  return loads;
+}
+
+function rateFromLoads(loads: LoadLevel[]): number | null {
+  const full = loads.find((load) => load.eighths === 8);
+  if (!full || full.price <= 0) return null;
+  const rate = full.price / TRAILER_CUBIC_YARDS;
+  return Number.isInteger(rate) && rate > 0 ? rate : null;
+}
+
+/** Compatibility ladder so [[load:N]] still resolves when the feed only sends a per-yard rate. */
+function loadsFromRate(minimum: number, rate: number): LoadLevel[] {
+  return EIGHTHS_TO_YARDS.map((yards, eighths) => ({
+    eighths,
+    label: eighths === 0 ? "Minimum / small load" : `${yards} cubic yards`,
+    shortLabel: SHORT[eighths] || String(eighths),
+    volume: eighths === 0 ? "1-2 yd³" : `${yards} yd³`,
+    price: Math.max(minimum, yards * rate),
+  }));
+}
+
+export function normalizeFeed(
+  raw: unknown,
+  meta: { live: boolean; source: PriceGuide["source"] },
+): PriceGuide | null {
+  if (!raw || typeof raw !== "object") return null;
+  const record = raw as Record<string, unknown>;
+  const minimum = finiteNumber(record["minimum"]);
+  const laborRate = finiteNumber(record["laborRate"]);
+  if (minimum == null || minimum <= 0 || laborRate == null || laborRate <= 0) return null;
+
+  const parsedLoads = parseLoads(record["loads"]);
+  const explicitRate = finiteNumber(record["pricePerCubicYard"]);
+  const pricePerCubicYard =
+    explicitRate != null && explicitRate > 0
+      ? explicitRate
+      : parsedLoads
+        ? rateFromLoads(parsedLoads)
+        : null;
+  if (pricePerCubicYard == null || pricePerCubicYard <= 0) return null;
+  const loads = parsedLoads ?? loadsFromRate(minimum, pricePerCubicYard);
 
   const specialty: SpecialtyItem[] = [];
   const rawSpecialty = Array.isArray(record["specialty"]) ? record["specialty"] : [];
@@ -231,7 +271,7 @@ export function normalizeFeed(
   const discounts = readCharges(record["discounts"])?.filter((discount) => !isRetiredDiscount(discount));
   if (!adjustments || !discounts) return null;
 
-  const body = { minimum, laborRate, loads, adjustments, discounts, specialty };
+  const body = { minimum, laborRate, pricePerCubicYard, loads, adjustments, discounts, specialty };
   return {
     ...body,
     live: meta.live,
@@ -272,7 +312,34 @@ export function loadByEighths(guide: PriceGuide, eighths: number): LoadLevel | u
 
 export function eighthPrice(guide: PriceGuide, eighths: number): string {
   const load = loadByEighths(guide, eighths);
-  return load ? formatMoney(load.price) : QUOTE_ONLY;
+  if (load) return formatMoney(load.price);
+  const yards = EIGHTHS_TO_YARDS[eighths];
+  return yards == null ? QUOTE_ONLY : yardPrice(guide, yards);
+}
+
+/** Whole cubic yards only. 1-2 yd³ stay at the minimum; 3 yd³ is 3 × the rate. */
+export function yardAmount(guide: PriceGuide, yards: number): number | null {
+  if (!Number.isInteger(yards) || yards < 1) return null;
+  return Math.max(guide.minimum, yards * guide.pricePerCubicYard);
+}
+
+export function yardPrice(guide: PriceGuide, yards: number): string {
+  const amount = yardAmount(guide, yards);
+  return amount == null ? QUOTE_ONLY : formatMoney(amount);
+}
+
+export function heavyAmount(guide: PriceGuide): number | null {
+  return guide.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? null;
+}
+
+export function heavyMinAmount(guide: PriceGuide): number | null {
+  const rate = heavyAmount(guide);
+  return rate == null ? null : rate * HEAVY_MINIMUM_YARDS;
+}
+
+export function heavyMinPrice(guide: PriceGuide): string {
+  const amount = heavyMinAmount(guide);
+  return amount == null ? QUOTE_ONLY : formatMoney(amount);
 }
 
 export function travelFee(guide: PriceGuide): TravelFee | null {
@@ -319,10 +386,20 @@ export function resolveToken(token: string, guide: PriceGuide): string {
   const arg = rest.join(":").trim();
   if (kind === "min") return formatMoney(guide.minimum);
   if (kind === "labor") return formatMoney(guide.laborRate);
+  if (kind === "rate") return formatMoney(guide.pricePerCubicYard);
   if (kind === "travel") return travelPhrase(guide);
+  if (kind === "yd") {
+    if (!/^\d+$/.test(arg)) return QUOTE_ONLY;
+    return yardPrice(guide, Number(arg));
+  }
+  if (kind === "heavy" && arg === "min") return heavyMinPrice(guide);
   if (kind === "load") {
     if (!/^\d+$/.test(arg)) return QUOTE_ONLY;
-    return eighthPrice(guide, Number(arg));
+    const eighths = Number(arg);
+    if (eighths === 0) return formatMoney(guide.minimum);
+    const yards = EIGHTHS_TO_YARDS[eighths];
+    if (yards != null) return yardPrice(guide, yards);
+    return eighthPrice(guide, eighths);
   }
   if (kind === "item") {
     const found = specialtyForKey(guide, arg);
@@ -352,6 +429,7 @@ export function publicPricing(guide: PriceGuide) {
     live: guide.live,
     minimum: guide.minimum,
     laborRate: guide.laborRate,
+    pricePerCubicYard: guide.pricePerCubicYard,
     loads: guide.loads.map((load) => ({
       eighths: load.eighths,
       label: load.label,
@@ -380,11 +458,8 @@ export function publicPricing(guide: PriceGuide) {
 }
 
 export function buildEstimatorInstructions(guide: PriceGuide): string {
-  const loads = guide.loads
-    .map(
-      (load) =>
-        `- ${load.label}${load.volume ? ` (${load.volume})` : ""}: ${formatMoney(load.price)}`,
-    )
+  const yards = Array.from({ length: TRAILER_CUBIC_YARDS }, (_, index) => index + 1)
+    .map((count) => `- ${count} cubic yard${count === 1 ? "" : "s"}: ${yardPrice(guide, count)}`)
     .join("\n");
   const specialty = guide.specialty
     .map((item) => {
@@ -404,21 +479,25 @@ export function buildEstimatorInstructions(guide: PriceGuide): string {
       return shown.amount ? `${shown.label}: ${shown.amount}` : shown.label;
     })
     .join("; ");
+  const heavy = heavyAmount(guide);
+  const heavyMin = heavyMinAmount(guide);
 
   return `You are the estimating assistant for EZ Haulaway, a junk removal company based in Parker, Colorado.
 
 PRICE GUIDE VERSION: ${guide.version}
 Use only the prices in this guide. If an item is not listed, tell the customer to call or text for a quote. Do not invent a price, a range, or an uncertainty spread. When a published price is a single number, set price_low and price_high to that same number.
 
-TRAILER: 16' x 8' x 3' dump trailer, about 14 cubic yards.
+VOLUME: Price ordinary junk by whole cubic yards only. Round up to the next whole cubic yard. Do not use half yards or trailer fractions. A 16' x 8' x 3' dump trailer holds about ${TRAILER_CUBIC_YARDS} cubic yards, which is a size reference only.
 
-TRAILER LOAD PRICING (includes standard labor, loading, hauling, and disposal):
-${loads}
-- More than one trailer load: multiply the full-trailer price by the number of loads and use load_size "multiple_loads".
+WHOLE-YARD PRICING at ${formatMoney(guide.pricePerCubicYard)} per cubic yard (includes standard labor, loading, hauling, and disposal). 1 or 2 cubic yards stay at the ${formatMoney(guide.minimum)} minimum:
+${yards}
+- More than ${TRAILER_CUBIC_YARDS} cubic yards: price each extra whole yard at ${formatMoney(guide.pricePerCubicYard)} and use load_size "15" or the whole-yard count as a string such as "16".
 
-ALL-INCLUSIVE RULE: Trailer load prices already include labor, loading, hauling, and disposal for everything that fits in the load. NEVER add furniture or single-item prices on top of a trailer load price.
+ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price.
 
-ONLY ADD-ONS ALLOWED ON TOP OF A LOAD PRICE: the adjustments listed below (including Freon and heavy materials) and hot tub flat rates. Nothing else may be added to a load price.
+ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: the adjustments listed below (including Freon and heavy materials) and hot tub flat rates. Nothing else may be added to a volume price.
+
+HEAVY MATERIALS: ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}, ${HEAVY_MINIMUM_YARDS} cubic yard minimum${heavyMin == null ? "" : ` (${formatMoney(heavyMin)})`}, priced on their own.
 
 MINIMUM: ${formatMoney(guide.minimum)}. Never quote below the minimum.
 LABOR: ${formatMoney(guide.laborRate)} per hour per crew member may be added only for difficult access, disassembly, oversized or heavy items, or extended loading time. Mention it when those conditions are visible.
@@ -428,8 +507,8 @@ TRAVEL: ${travelPhrase(guide)}.
 ADJUSTMENTS: ${adjustments || "none"}.
 DISCOUNTS: ${discounts || "none"}. Apply a discount only when the description clearly matches that discount.
 
-SPECIALTY / SINGLE-ITEM PRICING (use these INSTEAD OF trailer pricing only when the job is just a few of these items; put each one in special_items with this price):
+SPECIALTY / SINGLE-ITEM PRICING (use these INSTEAD OF volume pricing only when the job is just a few of these items; put each one in special_items with this price):
 ${specialty || "none published"}.
 
-METHOD: Estimate volume from the photos and description and pick the closest fill level. Be honest about uncertainty by lowering confidence, not by inventing a dollar spread. Keep summary to 2-3 sentences, at most 12 items, at most 4 prep tips. Plain friendly language. This is a preliminary estimate; the final price is approved before work begins.`;
+METHOD: Estimate volume from the photos and description in whole cubic yards (1, 2, 3, ... ${TRAILER_CUBIC_YARDS}+). Set load_size to that whole-yard count as a string ("1" through "14", or "15" and up). Be honest about uncertainty by lowering confidence, not by inventing a dollar spread. Keep summary to 2-3 sentences, at most 12 items, at most 4 prep tips. Plain friendly language. This is a preliminary estimate; the final price is approved before work begins.`;
 }

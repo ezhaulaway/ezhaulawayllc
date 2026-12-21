@@ -1,85 +1,86 @@
 {
-  "minimum": 120,
+  "minimum": 150,
+  "pricePerCubicYard": 60,
   "laborRate": 50,
   "loads": [
     {
-      "label": "Minimum / small load",
-      "price": 120,
-      "volume": "Small pickup",
       "eighths": 0,
-      "shortLabel": "Min"
+      "label": "Minimum / small load",
+      "shortLabel": "Min",
+      "volume": "Small pickup",
+      "price": 150
     },
     {
-      "label": "1/8 trailer",
-      "price": 120,
-      "volume": "1.75 yd\u00b3",
       "eighths": 1,
-      "shortLabel": "\u215b"
+      "label": "1/8 trailer",
+      "shortLabel": "⅛",
+      "volume": "1.75 yd³",
+      "price": 150
     },
     {
-      "label": "1/4 trailer",
-      "price": 240,
-      "volume": "3.5 yd\u00b3",
       "eighths": 2,
-      "shortLabel": "\u00bc"
+      "label": "1/4 trailer",
+      "shortLabel": "¼",
+      "volume": "3.5 yd³",
+      "price": 240
     },
     {
-      "label": "3/8 trailer",
-      "price": 360,
-      "volume": "5.25 yd\u00b3",
       "eighths": 3,
-      "shortLabel": "\u215c"
+      "label": "3/8 trailer",
+      "shortLabel": "⅜",
+      "volume": "5.25 yd³",
+      "price": 360
     },
     {
-      "label": "1/2 trailer",
-      "price": 420,
-      "volume": "7.0 yd\u00b3",
       "eighths": 4,
-      "shortLabel": "\u00bd"
+      "label": "1/2 trailer",
+      "shortLabel": "½",
+      "volume": "7.0 yd³",
+      "price": 420
     },
     {
-      "label": "5/8 trailer",
-      "price": 540,
-      "volume": "8.75 yd\u00b3",
       "eighths": 5,
-      "shortLabel": "\u215d"
+      "label": "5/8 trailer",
+      "shortLabel": "⅝",
+      "volume": "8.75 yd³",
+      "price": 540
     },
     {
-      "label": "3/4 trailer",
-      "price": 660,
-      "volume": "10.5 yd\u00b3",
       "eighths": 6,
-      "shortLabel": "\u00be"
+      "label": "3/4 trailer",
+      "shortLabel": "¾",
+      "volume": "10.5 yd³",
+      "price": 660
     },
     {
-      "label": "7/8 trailer",
-      "price": 780,
-      "volume": "12.25 yd\u00b3",
       "eighths": 7,
-      "shortLabel": "\u215e"
+      "label": "7/8 trailer",
+      "shortLabel": "⅞",
+      "volume": "12.25 yd³",
+      "price": 780
     },
     {
-      "label": "Full trailer",
-      "price": 840,
-      "volume": "14 yd\u00b3",
       "eighths": 8,
-      "shortLabel": "Full"
+      "label": "Full trailer",
+      "shortLabel": "Full",
+      "volume": "14 yd³",
+      "price": 840
     }
   ],
   "adjustments": [
     {
       "id": "freon",
-      "label": "Freon appliance (fridge, freezer, AC, dehumidifier) \u2014 per unit",
+      "label": "Freon appliance (fridge, freezer, AC, dehumidifier) — per unit",
       "amount": 100
     },
     {
       "id": "heavy",
-      "label": "Heavy materials (concrete, dirt, rock, tile, shingles) \u2014 per cubic yard, 2 yd\u00b3 minimum, priced on their own",
-      "amount": 225
+      "label": "Heavy materials (concrete, dirt, rock, tile, shingles) — per cubic yard, 2 yd³ minimum, priced on their own",
+      "amount": 100
     },
     {
       "id": "9737cd7e-dced-478c-afc6-48acdf775769",
-      "label": "Distance fee \u2014 job more than 30 miles from Parker",
+      "label": "Distance fee — job more than 30 miles from Parker",
       "amount": 50
     }
   ],
@@ -90,11 +91,6 @@
       "amount": 50
     },
     {
-      "id": "dde5fe81-1e9a-4a27-ab86-bfa0e006cbf6",
-      "label": "Free tv/computer removal",
-      "amount": 0
-    },
-    {
       "id": "e5338475-21f3-4353-9dc4-15b1423f71c9",
       "label": "Military Discount",
       "amount": 25
@@ -102,15 +98,15 @@
   ],
   "specialty": [
     {
-      "item": "Hot tub \u2014 small (2\u20133 person), flat rate",
+      "item": "Hot tub — small (2–3 person), flat rate",
       "price": 400
     },
     {
-      "item": "Hot tub \u2014 standard (4\u20136 person), flat rate",
+      "item": "Hot tub — standard (4–6 person), flat rate",
       "price": 500
     },
     {
-      "item": "Hot tub \u2014 large (7+ person / swim spa), flat rate",
+      "item": "Hot tub — large (7+ person / swim spa), flat rate",
       "price": 700
     },
     {
@@ -168,7 +164,19 @@
     {
       "item": "Sectional couch large (6+ seats)",
       "price": 350
+    },
+    {
+      "item": "Wood pallet",
+      "price": 5
+    },
+    {
+      "item": "Leaf bag (regular)",
+      "price": 15
+    },
+    {
+      "item": "Construction debris bags — heavy (concrete siding, shingles, tile; not yard waste; min 4 bags / $120)",
+      "price": 30
     }
   ],
-  "updatedAt": "2026-10-30T19:51:18.158506+00:00"
+  "updatedAt": "2026-12-21T05:06:20.370338+00:00"
 }

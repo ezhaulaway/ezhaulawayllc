@@ -1,8 +1,8 @@
 import {
-  eighthPrice,
   formatMoney,
   ITEM_CATALOG,
   priceText,
+  yardPrice,
   type PriceGuide,
 } from "@/lib/price-guide";
 
@@ -54,7 +54,8 @@ function replaceLoadLabels(input: string, guide: PriceGuide): string {
       `(${pattern})((?:\\s*</t[dh]>\\s*<t[dh][^>]*>|\\s+is|\\s+at)?\\s*)\\$\\s?\\d{1,3}(?:,\\d{3})*`,
       "gi",
     );
-    const price = eighthPrice(guide, eighths);
+    const yards = [2, 2, 4, 6, 7, 9, 11, 13, 14][eighths] ?? 2;
+    const price = eighths === 0 ? formatMoney(guide.minimum) : yardPrice(guide, yards);
     out = out.replace(re, (_match, label: string, gap: string) => `${label}${gap}${price}`);
   }
   return out;
@@ -73,15 +74,15 @@ function plainCell(value: string): string {
 
 function priceForRowLabel(label: string, guide: PriceGuide): string | null {
   const text = label.replace(/\s+/g, " ").trim();
-  if (/^minimum\s*\/\s*small load$/i.test(text)) return eighthPrice(guide, 0);
-  if (/^1\/8 trailer$/i.test(text)) return eighthPrice(guide, 1);
-  if (/^1\/4 trailer$/i.test(text)) return eighthPrice(guide, 2);
-  if (/^3\/8 trailer$/i.test(text)) return eighthPrice(guide, 3);
-  if (/^1\/2 trailer$/i.test(text)) return eighthPrice(guide, 4);
-  if (/^5\/8 trailer$/i.test(text)) return eighthPrice(guide, 5);
-  if (/^3\/4 trailer$/i.test(text)) return eighthPrice(guide, 6);
-  if (/^7\/8 trailer$/i.test(text)) return eighthPrice(guide, 7);
-  if (/^full trailer$/i.test(text)) return eighthPrice(guide, 8);
+  if (/^minimum\s*\/\s*small load$/i.test(text)) return formatMoney(guide.minimum);
+  if (/^1\/8 trailer$/i.test(text)) return yardPrice(guide, 2);
+  if (/^1\/4 trailer$/i.test(text)) return yardPrice(guide, 4);
+  if (/^3\/8 trailer$/i.test(text)) return yardPrice(guide, 6);
+  if (/^1\/2 trailer$/i.test(text)) return yardPrice(guide, 7);
+  if (/^5\/8 trailer$/i.test(text)) return yardPrice(guide, 9);
+  if (/^3\/4 trailer$/i.test(text)) return yardPrice(guide, 11);
+  if (/^7\/8 trailer$/i.test(text)) return yardPrice(guide, 13);
+  if (/^full trailer$/i.test(text)) return yardPrice(guide, 14);
   if (/^couches?(\s+removal)?$/i.test(text)) return couchWords(guide);
   if (/^mattress(?:es)?(\s+removal)?$/i.test(text)) return itemWords(guide, "mattress");
   if (/^washer or dryer(\s+removal)?$/i.test(text)) return itemWords(guide, "washer-dryer");
@@ -122,13 +123,14 @@ function replaceFreonFees(input: string, guide: PriceGuide): string {
 }
 
 export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
-  const min = eighthPrice(guide, 0);
-  const eighth = eighthPrice(guide, 1);
-  const quarter = eighthPrice(guide, 2);
-  const threeEighths = eighthPrice(guide, 3);
-  const half = eighthPrice(guide, 4);
-  const threeQuarter = eighthPrice(guide, 6);
-  const full = eighthPrice(guide, 8);
+  const min = formatMoney(guide.minimum);
+  const eighth = yardPrice(guide, 2);
+  const quarter = yardPrice(guide, 4);
+  const threeEighths = yardPrice(guide, 6);
+  const half = yardPrice(guide, 7);
+  const threeQuarter = yardPrice(guide, 11);
+  const full = yardPrice(guide, 14);
+  const rate = formatMoney(guide.pricePerCubicYard);
   const mattress = itemWords(guide, "mattress");
   const washer = itemWords(guide, "washer-dryer");
   const fridge = itemWords(guide, "fridge-full");
@@ -137,11 +139,11 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   const freon = freonAmount(guide);
   const freonWords = freon == null ? "call or text for a quote" : formatMoney(freon);
   const washerEach = itemAmount(guide, "washer-dryer");
-  const halfAmount = guide.loads.find((load) => load.eighths === 4)?.price ?? null;
+  const halfAmount = Math.max(guide.minimum, 7 * guide.pricePerCubicYard);
   const pair = washerEach == null ? null : washerEach * 2;
-  const spread = guide.loads.find((load) => load.eighths === 8)?.price;
+  const spread = Math.max(guide.minimum, 14 * guide.pricePerCubicYard);
   const minimum = guide.minimum;
-  const jump = spread == null ? null : spread - minimum;
+  const jump = spread - minimum;
 
   let out = rewritePriceTables(input, guide);
 
@@ -219,10 +221,10 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
         : `If the furniture fills half a trailer, that’s ${half} plus the washer and dryer prices, so call or text for a quote for the total.`,
     ],
     [
-      /The jump from the minimum to a full trailer is \$\d{1,3}(?:,\d{3})*/gi,
+      /The jump from the minimum to 14 cubic yards is \$\d{1,3}(?:,\d{3})*/gi,
       jump == null
-        ? "The jump from the minimum to a full trailer is call or text for a quote"
-        : `The jump from the minimum to a full trailer is ${formatMoney(jump)}`,
+        ? "The jump from the minimum to 14 cubic yards is call or text for a quote"
+        : `The jump from the minimum to 14 cubic yards is ${formatMoney(jump)}`,
     ],
     [/\$150 to \$175/g, min === eighth ? min : `${min} to ${eighth}`],
     [/\$275 to \$350/g, quarter === threeEighths ? quarter : `${quarter} to ${threeEighths}`],
@@ -234,8 +236,8 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
       `Hauling costs start at ${min} for a minimum or small load, rise to ${quarter} for a quarter trailer, and reach ${full} for a full trailer`,
     ],
     [
-      /A minimum or small load is \$\d{1,3}(?:,\d{3})*, a quarter trailer is \$\d{1,3}(?:,\d{3})*, and a full trailer is \$\d{1,3}(?:,\d{3})*/gi,
-      `A minimum or small load is ${min}, a quarter trailer is ${quarter}, and a full trailer is ${full}`,
+      /A minimum or small load is \$\d{1,3}(?:,\d{3})*, about 4 cubic yards is \$\d{1,3}(?:,\d{3})*, and 14 cubic yards is \$\d{1,3}(?:,\d{3})*/gi,
+      `A minimum or small load is ${min}, about 4 cubic yards is ${quarter}, and 14 cubic yards is ${full}`,
     ],
     [
       /Our prices are per trailer load: \$\d{1,3}(?:,\d{3})* for a minimum load, \$\d{1,3}(?:,\d{3})* for a quarter trailer, \$\d{1,3}(?:,\d{3})* for a half trailer and \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
@@ -268,7 +270,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     ],
     [
       /Our loads start at \$\d{1,3}(?:,\d{3})* and run to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
-      `Our loads start at ${min} and run to ${full} for a full trailer`,
+      `Our loads start at ${min} and run to ${full} for 14 cubic yards`,
     ],
     [
       /A treadmill on its own is \$\d{1,3}(?:,\d{3})*, which is the same as our minimum load/gi,
@@ -309,6 +311,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
 
   out = replaceLoadLabels(out, guide);
   out = replaceFreonFees(out, guide);
+  out = rewritePerYardSentences(out, guide, { min, rate, quarter, half, full });
 
   out = out.replace(
     /(mattress(?:es)?(?:\s+removal)?)(\s*(?:<\/td>\s*<td[^>]*>|\s+is|\s+are|\s+for|\s+at|\s*\())\s*\$100(?!\s*(?:to|–|-)\s*\$)/gi,
@@ -359,6 +362,96 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     },
   );
 
+  return out;
+}
+
+function rewritePerYardSentences(
+  input: string,
+  guide: PriceGuide,
+  prices: { min: string; rate: string; quarter: string; half: string; full: string },
+): string {
+  const { min, rate, quarter, half, full } = prices;
+  const volume = `${rate} per cubic yard in whole yards with a ${min} minimum`;
+  let out = input;
+  const phrases: [RegExp, string][] = [
+    [
+      /from \$1[25]0 for a minimum load to \$840 for a full trailer/gi,
+      `from ${min} for a minimum pickup to ${full} for 14 cubic yards`,
+    ],
+    [
+      /Our published rates run from \$1[25]0 for a minimum load to \$840 for a full trailer/gi,
+      `Our published rates run from ${min} for a minimum pickup to ${full} for 14 cubic yards`,
+    ],
+    [
+      /can fall under the \$1[25]0 minimum or the \$1[257]0 one-eighth trailer tier/gi,
+      `can fall under the ${min} minimum`,
+    ],
+    [
+      /from \$1[25]0 to \$840 per full trailer/gi,
+      `from ${min} to ${full} for 14 cubic yards`,
+    ],
+    [
+      /\$1[25]0 minimum, \$240 for a 1\/4 trailer, \$420 for a 1\/2 trailer, \$840 for a full trailer/gi,
+      `${min} minimum, ${quarter} for about 4 cubic yards, ${half} for about 7 cubic yards, ${full} for 14 cubic yards`,
+    ],
+    [
+      /prices run from \$1[25]0 for a minimum load to \$840 for a full trailer/gi,
+      `prices run from ${min} for a minimum pickup to ${full} for 14 cubic yards`,
+    ],
+    [
+      /from \$1[25]0 for a small load to \$840 for a full trailer/gi,
+      `from ${min} for a small load to ${full} for 14 cubic yards`,
+    ],
+    [
+      /Larger gyms are priced by trailer load: \$1[25]0 minimum, \$240 for a quarter trailer, \$420 for a half and \$840 for a full trailer/gi,
+      `Larger gyms are priced by volume: ${min} minimum, ${quarter} for about 4 cubic yards, ${half} for about 7 cubic yards and ${full} for 14 cubic yards`,
+    ],
+    [
+      /starting at \$1[25]0 for a small load and \$1[25]0 for a 1\/8 trailer/gi,
+      `starting at ${min} for a small load`,
+    ],
+    [
+      /Our published loads run from \$1[25]0 for a minimum load to \$840 for a full trailer/gi,
+      `Our published loads run from ${min} for a minimum pickup to ${full} for 14 cubic yards`,
+    ],
+    [
+      /loads from \$1[25]0 for a minimum load up to \$840 for a full trailer/gi,
+      `from ${min} for a minimum pickup up to ${full} for 14 cubic yards`,
+    ],
+    [
+      /Our Denver-area pricing is by trailer load: \$1[25]0 minimum, \$240 for a 1\/4 trailer, \$420 for a 1\/2 trailer, \$840 for a full trailer/gi,
+      `Our Denver-area pricing is ${volume}`,
+    ],
+    [
+      /pricing starts at a \$1[25]0 minimum and goes up by trailer fraction to \$840 for a full trailer/gi,
+      `pricing starts at a ${min} minimum and goes up by whole cubic yards to ${full} for 14 cubic yards`,
+    ],
+    [/\$150 to \$120/g, min],
+    [/\$120 to \$150/g, min],
+  ];
+  for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
+
+  out = out.replace(/\$120(?!\d)/g, (match, offset: number, whole: string) => {
+    const window = whole.slice(Math.max(0, offset - 80), Math.min(whole.length, offset + 80));
+    if (/national|guide|homeowners pay|angi|near me|typical|average|fence|dump fee/i.test(window)) {
+      return match;
+    }
+    if (/minimum|small load|pickup|ez haulaway|our |published|trailer/i.test(window)) return min;
+    return match;
+  });
+
+  out = out.replace(
+    /(\$\d{1,3}(?:,\d{3})*)\s+to\s+(\$\d{1,3}(?:,\d{3})*)/g,
+    (match, left: string, right: string, offset: number, whole: string) => {
+      const a = Number(left.replace(/[$,]/g, ""));
+      const b = Number(right.replace(/[$,]/g, ""));
+      if (!(a >= b)) return match;
+      const window = whole.slice(Math.max(0, offset - 90), Math.min(whole.length, offset + 90));
+      if (!/ez haulaway|our |published|minimum|trailer|cubic yard|pickup/i.test(window)) return match;
+      if (/national|guide reports|homeowners pay|angi/i.test(window)) return match;
+      return a === Number(min.replace(/[$,]/g, "")) ? min : `${min} to ${full}`;
+    },
+  );
   return out;
 }
 

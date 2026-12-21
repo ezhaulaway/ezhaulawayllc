@@ -25,18 +25,29 @@ const inputSchema = z.object({
     .default([]),
 });
 
-const LOAD_TEXT: Record<string, string> = {
-  minimum: "Minimum / small load",
-  eighth: "About 1/8 trailer",
-  quarter: "About 1/4 trailer",
-  three_eighths: "About 3/8 trailer",
-  half: "About 1/2 trailer",
-  five_eighths: "About 5/8 trailer",
-  three_quarters: "About 3/4 trailer",
-  seven_eighths: "About 7/8 trailer",
-  full: "About a full trailer",
-  multiple_loads: "More than one trailer",
+const LEGACY_LOAD_TEXT: Record<string, string> = {
+  minimum: "1 cubic yard",
+  eighth: "2 cubic yards",
+  quarter: "4 cubic yards",
+  three_eighths: "6 cubic yards",
+  half: "7 cubic yards",
+  five_eighths: "9 cubic yards",
+  three_quarters: "11 cubic yards",
+  seven_eighths: "13 cubic yards",
+  full: "14 cubic yards",
+  multiple_loads: "More than 14 cubic yards",
 };
+
+export function loadSizeLabel(loadSize: string): string {
+  if (LEGACY_LOAD_TEXT[loadSize]) return LEGACY_LOAD_TEXT[loadSize]!;
+  const yards = Number(loadSize);
+  if (Number.isInteger(yards) && yards >= 1) {
+    return yards === 1 ? "1 cubic yard" : `${yards} cubic yards`;
+  }
+  return loadSize;
+}
+
+const LOAD_SIZE = /^(?:[1-9]|[12]\d|30)$/;
 
 type StoredEstimate = {
   load_size: string | null;
@@ -130,17 +141,8 @@ async function recordLead(
 }
 
 export type AiEstimate = {
-  load_size:
-    | "minimum"
-    | "eighth"
-    | "quarter"
-    | "three_eighths"
-    | "half"
-    | "five_eighths"
-    | "three_quarters"
-    | "seven_eighths"
-    | "full"
-    | "multiple_loads";
+  /** Whole cubic yards as a string, such as "3" or "14". */
+  load_size: string;
   price_low: number;
   price_high: number;
   summary: string;
@@ -162,10 +164,7 @@ const schema = {
   properties: {
     load_size: {
       type: "string",
-      enum: [
-        "minimum", "eighth", "quarter", "three_eighths", "half",
-        "five_eighths", "three_quarters", "seven_eighths", "full", "multiple_loads",
-      ],
+      description: "Whole cubic yards as a string, from 1 to 30.",
     },
     price_low: { type: "number" },
     price_high: { type: "number" },
@@ -318,7 +317,7 @@ async function logEstimateEvent(
         country: str(cf["country"]) ?? h("cf-ipcountry"),
         description: data.description,
         photo_count: data.images.length,
-        load_size: LOAD_TEXT[estimate.load_size] ?? estimate.load_size,
+        load_size: loadSizeLabel(estimate.load_size),
         price_low: Math.round(estimate.price_low),
         price_high: Math.round(estimate.price_high),
         items_identified: estimate.items_identified ?? [],
@@ -352,10 +351,7 @@ function tokenSecret(): string | null {
 }
 
 const estimateSchema = z.object({
-  load_size: z.enum([
-    "minimum", "eighth", "quarter", "three_eighths", "half",
-    "five_eighths", "three_quarters", "seven_eighths", "full", "multiple_loads",
-  ]),
+  load_size: z.string().regex(LOAD_SIZE),
   price_low: z.number().finite().nonnegative(),
   price_high: z.number().finite().nonnegative(),
   // Trimmed to the same limits the lock-in step accepts, so a long answer never blocks a lead.

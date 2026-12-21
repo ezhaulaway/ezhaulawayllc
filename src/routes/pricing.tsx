@@ -9,7 +9,7 @@ import { TrailerPricing } from "@/components/trailer-pricing";
 import { WhatFits } from "@/components/what-fits";
 import { DeferredAiEstimator } from "@/components/deferred-ai-estimator";
 import { PHONE, SITE_URL, businessLinkedData } from "@/content/site";
-import { eighthPrice } from "@/lib/price-guide";
+import { TRAILER_CUBIC_YARDS, yardAmount, formatMoney } from "@/lib/price-guide";
 import { faqPageJsonLd } from "@/lib/faq-schema";
 import { priceText } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
@@ -20,7 +20,7 @@ const pricingHero = responsiveImage(wagon1280);
 
 const title = "Junk Removal Prices & Cost in Denver Metro | EZ Haulaway";
 const description =
-  `What junk removal costs in Parker, Denver and nearby. All-inclusive pricing by trailer load, free photo quotes and no surprise fees. Call ${PHONE}.`;
+  `What junk removal costs in Parker, Denver and nearby. All-inclusive pricing by cubic yard, free photo quotes and no surprise fees. Call ${PHONE}.`;
 
 /** Visible accordion and FAQPage schema both read this list. */
 export const pricingFaqs = [
@@ -29,6 +29,8 @@ export const pricingFaqs = [
   ["Do you charge for the quote?", "No. Quotes are always free."],
   ["What payment do you take?", "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done."],
   ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
+  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Single items like a mattress, couch or hot tub have flat prices. Heavy materials like concrete or dirt are [[adj:heavy]] per cubic yard with a 2 cubic yard minimum."],
+  ["How much does junk removal cost in Parker, CO?", "Junk removal in Parker starts at our [[min]] minimum. I price by volume at [[rate]] per cubic yard in whole yards, so 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Text photos and I confirm the price before we start."],
 ] as const;
 
 export const Route = createFileRoute("/pricing")({
@@ -60,7 +62,7 @@ const principles = [
   { icon: Receipt, title: "Free quotes", text: "Send photos for a ballpark, or we confirm the price on site. Either way, quoting costs nothing." },
   { icon: BadgeCheck, title: "All inclusive", text: "Labor, loading, hauling, and disposal fees are in the number we give you." },
   { icon: ShieldCheck, title: "No surprise fees", text: "The price you approve before we start is the price at the end of the job." },
-  { icon: Truck, title: "Priced by volume", text: "You pay for the space your items take in the trailer, not for a fixed truckload you didn't fill." },
+  { icon: Truck, title: "Priced by volume", text: "You pay for whole cubic yards, not for a fixed truckload you didn't fill." },
 ];
 
 const factors = [
@@ -82,13 +84,14 @@ const included = [
 
 function PricingPage() {
   const guide = usePriceGuide();
-  const { loads: LOAD_LEVELS, minimum: MINIMUM_CHARGE, laborRate: LABOR_RATE, specialty: SPECIALTY_ITEMS } = guide;
+  const { specialty: SPECIALTY_ITEMS } = guide;
+  const yardRows = Array.from({ length: TRAILER_CUBIC_YARDS }, (_, index) => index + 1);
   return (
     <PageShell>
       <PageHero
         eyebrow="Pricing"
         title="Junk Removal Pricing With No Surprise Fees"
-        text="We price by how much space your items take in the trailer and the work involved in getting them there. You approve the number before anything is loaded."
+        text="I price by whole cubic yards and the work involved in getting your items to the trailer. You approve the number before anything is loaded."
         image={pricingHero.src}
         imageSrcSet={pricingHero.srcSet}
         imageSizes={pricingHero.sizes}
@@ -96,6 +99,16 @@ function PricingPage() {
         imageWidth={1280}
         imageHeight={960}
       />
+
+      <section className="border-b border-border py-12 sm:py-16">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <p className="text-lg leading-8 text-muted-foreground">
+            {priceText(
+              "I price junk removal by volume at [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]] minimum. Every quote includes the labor, loading, haul-away and cleanup, and single items like a mattress, couch or hot tub have flat prices. Text me a few photos and I'll give you a firm price before we start.",
+            )}
+          </p>
+        </div>
+      </section>
 
       <TrailerPricing />
       <WhatFits />
@@ -105,36 +118,38 @@ function PricingPage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeader
             eyebrow="Price list"
-            title="Trailer Load & Specialty Item Pricing"
-            text={`Straight from our printed price guide. Prices include standard labor, loading, hauling, and disposal. Additional labor of $${LABOR_RATE}/hour per crew member may apply for difficult access, disassembly, oversized or heavy items, or extended loading time.`}
+            title="Cubic Yard & Specialty Item Pricing"
+            text={`Straight from our printed price guide. Prices include standard labor, loading, hauling, and disposal. Additional labor of ${priceText("[[labor]]")}/hour per crew member may apply for difficult access, disassembly, oversized or heavy items, or extended loading time.`}
             center
           />
 
           <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="overflow-hidden rounded-lg border border-border">
               <h3 className="bg-secondary px-5 py-3 text-sm font-extrabold uppercase tracking-[0.14em] text-card">
-                Trailer load pricing
+                Volume pricing
               </h3>
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted text-left">
-                    <th className="px-5 py-2 font-bold">Fill level</th>
-                    <th className="px-3 py-2 font-bold">Volume</th>
+                    <th className="px-5 py-2 font-bold">Volume</th>
+                    <th className="px-3 py-2 font-bold">Size reference</th>
                     <th className="px-5 py-2 text-right font-bold">Price</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {LOAD_LEVELS.map((level) => (
-                    <tr key={level.eighths} className="border-b border-border last:border-b-0">
-                      <td className="px-5 py-2 font-semibold">{level.eighths === 0 ? "Minimum / small load" : level.label}</td>
-                      <td className="px-3 py-2 text-muted-foreground">{level.volume}</td>
-                      <td className="px-5 py-2 text-right font-extrabold text-primary">${level.price}</td>
+                  {yardRows.map((yards) => (
+                    <tr key={yards} className="border-b border-border last:border-b-0">
+                      <td className="px-5 py-2 font-semibold">{yards} cubic yard{yards === 1 ? "" : "s"}</td>
+                      <td className="px-3 py-2 text-muted-foreground">
+                        {yards <= 2 ? "Minimum pickup" : yards === 7 ? "About half a 14-yard trailer" : yards === 14 ? "Full 14-yard trailer" : `${yards} yd³`}
+                      </td>
+                      <td className="px-5 py-2 text-right font-extrabold text-primary">{formatMoney(yardAmount(guide, yards) ?? guide.minimum)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <p className="border-t border-border bg-muted px-5 py-3 text-xs leading-5 text-muted-foreground">
-                Minimum service charge ${MINIMUM_CHARGE}. Pricing may vary based on material, weight, and access — call for an exact quote.
+                {priceText("[[rate]]")} per cubic yard, rounded to whole yards. Minimum service charge {priceText("[[min]]")}. Heavy materials are {priceText("[[adj:heavy]]")} per cubic yard with a 2 cubic yard minimum of {priceText("[[heavy:min]]")}. Pricing may vary based on material, weight, and access. Call for an exact quote.
               </p>
             </div>
 
@@ -154,7 +169,7 @@ function PricingPage() {
                 ))}
               </ul>
               <p className="bg-muted px-5 py-3 text-xs leading-5 text-muted-foreground">
-                Specialty items are priced individually instead of by trailer space. Don't see your item? Send us a photo and we'll
+                Specialty items are priced individually instead of by volume. Don't see your item? Send us a photo and we'll
                 price it.
               </p>
             </div>
@@ -228,15 +243,15 @@ function PricingPage() {
           />
           <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
             {[
-              `Most **junk removal costs** in the Denver metro area are based on **trailer volume** — how much space your items take up. Our **16-foot dump trailer** holds about 14 cubic yards. A small pickup starts at **$${MINIMUM_CHARGE}**, and a **full trailer is ${eighthPrice(guide, 8)}**. You only pay for the space you use.`,
-              `**Weight matters too.** Concrete, dirt, tile, roofing, and other **heavy materials** cost more to dump at the transfer station than furniture or cardboard, so heavy loads are priced by weight and volume. We tell you this before we load, not after.`,
+              `Most **junk removal costs** in the Denver metro area are based on **volume**, how much space your items take up. I price at **[[rate]] per cubic yard**, rounded to whole yards, with a **[[min]] minimum**. About 7 cubic yards is half of our 14-yard dump trailer, and 14 cubic yards is a full trailer at **[[yd:14]]**. You only pay for the space you use.`,
+              `**Weight matters too.** Concrete, dirt, tile, roofing, and other **heavy materials** cost more to dump at the transfer station than furniture or cardboard, so heavy loads are **[[adj:heavy]] per cubic yard** with a 2 cubic yard minimum of **[[heavy:min]]**, priced on their own. We tell you this before we load, not after.`,
               `**Single items vs. full cleanouts.** If you only have one couch, mattress, or appliance, **single-item pricing** is usually the cheapest option. For garages, basements, and **estate cleanouts**, volume pricing gives you the best value per item.`,
-              `**What's always included:** the crew, **all labor and loading**, hauling, **disposal fees**, and sweeping up. Extra labor at $${LABOR_RATE}/hour per crew member only applies to unusual jobs like difficult access or disassembly, and you hear about it up front.`,
+              `**What's always included:** the crew, **all labor and loading**, hauling, **disposal fees**, and sweeping up. Extra labor at [[labor]]/hour per crew member only applies to unusual jobs like difficult access or disassembly, and you hear about it up front.`,
               `**Why transparent pricing matters.** Some **junk removal companies** quote low on the phone, then add fuel, stair, or dump surcharges on site. We do the opposite: **no hidden fees**, **free quotes**, and a price you approve before anything goes in the trailer.`,
               `**What drives your junk removal cost?** Four things: **how much space** the load fills, **what the material is**, **how hard it is to reach**, and **whether anything needs taking apart**. A couch in the garage costs less than the same couch in a third-floor walkup. The **junk removal cost** you see in our quote already covers all four.`,
-              `**How to compare junk removal companies.** Ask every hauler the same questions: Is disposal included? Is any travel fee stated before you book? Do you charge extra for stairs? Is the quote **in writing before loading**? With us, disposal is included, there is [[travel]], we do not add a stair charge, and the quote is in writing before loading. Many national **junk removal companies** charge by the truck and add fees at the end; we price by the eighth of a trailer and stick to it.`,
+              `**How to compare junk removal companies.** Ask every hauler the same questions: Is disposal included? Is any travel fee stated before you book? Do you charge extra for stairs? Is the quote **in writing before loading**? With us, disposal is included, there is [[travel]], we do not add a stair charge, and the quote is in writing before loading. Many national **junk removal companies** charge by the truck and add fees at the end; we price by whole cubic yards and stick to it.`,
               `**Ways to lower your junk removal cost.** **Group items into one visit** instead of booking several small pickups. **Bring things to the garage** if it's easy and safe. **Separate heavy materials** like dirt or concrete so we can price them right. And **send photos first** — our free instant estimate shows a price range in about a minute.`,
-              `**Truck load vs. trailer load.** Many junk haulers quote by the truck load, so a "full truck" price can be confusing when your pile only fills part of the truck. A truck load price only helps you if you actually fill the full truck. We break every load into eighths, so you see exactly how much truck space and trailer space your items use. An eighth of a trailer is ${eighthPrice(guide, 1)}, a quarter load is ${eighthPrice(guide, 2)}, and a full truck-sized trailer load is ${eighthPrice(guide, 8)}.`,
+              `**Truck load vs. cubic yards.** Many junk haulers quote by the truck load, so a "full truck" price can be confusing when your pile only fills part of the truck. I price by whole cubic yards instead. One or two cubic yards stay at the [[min]] minimum, 7 cubic yards is [[yd:7]], and a full 14-yard trailer is [[yd:14]].`,
               `**Removal cost by job type.** The removal cost for a single recliner is very different from the removal cost for a whole basement. Our junk removal services cover both, and the removal cost always includes labor, hauling and disposal. Other removal services may quote the haul and then add the dump fee later — we never do.`,
               `**Avoiding extra fees.** Before you hire anyone, ask about extra fees for stairs, distance, fuel, or weekend pickups. Many junk removal companies add extra fees once the truck shows up. With us, the only way the price changes is if the load is bigger than the photos showed, and you approve that before we load.`,
               `**How to save money on junk removal.** The easiest way to save money is to book everything at once — one full truck costs less than three small trips. Our removal services also include donation sorting, which keeps usable items out of the dump and keeps your junk removal price down.`,

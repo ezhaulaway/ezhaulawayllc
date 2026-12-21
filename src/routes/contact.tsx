@@ -122,7 +122,7 @@ function ContactPage() {
               <Link to="/instant-estimate" className="font-semibold text-primary underline underline-offset-4">
                 online instant junk removal estimate tool
               </Link>{" "}
-              to calculate pricing by trailer space in about a minute.
+              to calculate pricing by cubic yard in about a minute.
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ function ContactPage() {
       <ProseSection {...pageExtras["contact"]} />
       <NextSteps steps={[
         { kind: "page", to: "/instant-estimate", label: "Instant Estimate", text: "Prefer not to wait? Get a price range in about a minute." },
-        { kind: "page", to: "/pricing", label: "Our Pricing", text: "See how we price by trailer space and labor." },
+        { kind: "page", to: "/pricing", label: "Our Pricing", text: "See how we price by cubic yard and labor." },
         { kind: "page", to: "/about", label: "Meet the Crew", text: "Learn who shows up at your door." },
       ]} />
       <CtaBand />

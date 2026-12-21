@@ -108,7 +108,7 @@ const raw_BUSINESS_SCHEMA = {
   telephone: PHONE_DISPLAY,
   image: `${SITE_URL}/apple-touch-icon.png`,
   logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png` },
-  priceRange: "[[min]]-[[load:8]]",
+  priceRange: "[[min]]-[[yd:14]]",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Parker",

@@ -286,7 +286,7 @@ describe("indexable titles and descriptions", () => {
       "/service-areas/aurora",
       "/service-areas/castle-pines",
     ]) {
-      expect(byPath.get(path)!.description).toContain("from $120");
+      expect(byPath.get(path)!.description).toContain("from $150");
     }
     expect(byPath.get("/service-areas/lone-tree")!.description).not.toMatch(
       /same-day pickup available/i,
@@ -300,7 +300,7 @@ describe("indexable titles and descriptions", () => {
     expect(byPath.get("/blog/bed-frame-disposal")!.description).toMatch(/donation/i);
     expect(byPath.get("/blog/bed-frame-disposal")!.description).toMatch(/drop-off/i);
     expect(byPath.get("/blog/bed-frame-disposal")!.description).toMatch(/haul-away/i);
-    expect(byPath.get("/blog/deck-removal-cost")!.description).toContain("from $120");
+    expect(byPath.get("/blog/deck-removal-cost")!.description).toContain("from $150");
     expect(byPath.get("/blog/deck-removal-cost")!.description).not.toMatch(
       /\$1,000|\$7,000|\$4 to \$15/,
     );
