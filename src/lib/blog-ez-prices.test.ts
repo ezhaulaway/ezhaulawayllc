@@ -148,12 +148,21 @@ describe("blog EZ price rewrite", () => {
       "We price by trailer space. Our published loads run from $120 for a minimum load to $840 for a full trailer, and a photo gets you a quote.",
       "With us, pricing starts at a $120 minimum and goes up by trailer fraction to $840 for a full trailer.",
       "Our published rates run from $150 to $120.",
+      "You send us a picture, we tell you where the pile fits on the scale from $120 to $840, and the crew does the lifting, loading and cleanup.",
     ];
     const out = rewriteEzPriceText(samples.join("\n"), guide);
     expect(out).not.toContain("$120");
     expect(out).not.toContain("$150 to $120");
+    expect(out).toContain("fits on the scale from $150 to $840");
     expect(out).toContain("$150");
     expect(out).toContain("$840");
+  });
+
+  it("leaves a competitor $120 minimum and an equal dollar range alone", () => {
+    expect(rewriteEzPriceText("Brand X's minimum is $120.", guide)).toBe("Brand X's minimum is $120.");
+    expect(rewriteEzPriceText("Our published range is $500 to $500.", guide)).toBe(
+      "Our published range is $500 to $500.",
+    );
   });
 
   it("resolves price tokens before the stale-dollar rewrite", () => {

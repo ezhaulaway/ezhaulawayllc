@@ -148,7 +148,7 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "Is EZ Haulaway legit?",
         paragraphs: [
-          `Yes. I'm Ben Herrera, and EZ Haulaway LLC is our family-owned junk removal and hauling company based in Parker, Colorado. We carry $1,000,000 per occurrence in general liability insurance, we're listed with the Parker Area Chamber of Commerce, BBB, Facebook and Google Maps, and we answer at (720) 614-7223 Monday through Saturday, 7 AM to 7 PM. We confirm your price from photos before anything is loaded. Read our Google reviews at ${GOOGLE_PROFILE_URL}.`,
+          "Yes. I'm Ben Herrera, and EZ Haulaway LLC is our family-owned junk removal and hauling company based in Parker, Colorado. We carry $1,000,000 per occurrence in general liability insurance, we're listed with the Parker Area Chamber of Commerce, BBB, Facebook and Google Maps, and we answer at (720) 614-7223 Monday through Saturday, 7 AM to 7 PM. We confirm your price from photos before anything is loaded. Read our Google reviews.",
         ],
       },
       {
@@ -193,9 +193,9 @@ function FaqPage() {
                   <h3 className="font-display text-xl font-extrabold leading-snug sm:text-2xl">{item.question}</h3>
                   {item.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="mt-4 leading-8 text-muted-foreground">
-                      {paragraph.includes(GOOGLE_PROFILE_URL) ? (
+                      {item.question === "Is EZ Haulaway legit?" ? (
                         <>
-                          {paragraph.replace(` Read our Google reviews at ${GOOGLE_PROFILE_URL}.`, " ")}
+                          {paragraph.replace(/ Read our Google reviews\.$/, " ")}
                           <a
                             href={GOOGLE_PROFILE_URL}
                             target="_blank"

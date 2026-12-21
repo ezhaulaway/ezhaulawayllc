@@ -428,15 +428,29 @@ function rewritePerYardSentences(
     ],
     [/\$150 to \$120/g, min],
     [/\$120 to \$150/g, min],
+    [
+      /fits on the scale from \$1[25]0 to \$840/gi,
+      `fits on the scale from ${min} to ${full}`,
+    ],
   ];
   for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
 
   out = out.replace(/\$120(?!\d)/g, (match, offset: number, whole: string) => {
-    const window = whole.slice(Math.max(0, offset - 80), Math.min(whole.length, offset + 80));
+    const window = whole.slice(Math.max(0, offset - 120), Math.min(whole.length, offset + 120));
     if (/national|guide|homeowners pay|angi|near me|typical|average|fence|dump fee/i.test(window)) {
       return match;
     }
-    if (/minimum|small load|pickup|ez haulaway|our |published|trailer/i.test(window)) return min;
+    if (
+      /brand\s+[a-z0-9]|competitor|junk king|1-800|college hunks|loadup|parker junk|jolly junk|altitude hauling|another company|other compan/i.test(
+        window,
+      ) &&
+      !/ez haulaway/i.test(window)
+    ) {
+      return match;
+    }
+    if (/minimum|small load|pickup|ez haulaway|our |published|trailer|scale from/i.test(window)) {
+      return min;
+    }
     return match;
   });
 
@@ -445,7 +459,7 @@ function rewritePerYardSentences(
     (match, left: string, right: string, offset: number, whole: string) => {
       const a = Number(left.replace(/[$,]/g, ""));
       const b = Number(right.replace(/[$,]/g, ""));
-      if (!(a >= b)) return match;
+      if (!(a > b)) return match;
       const window = whole.slice(Math.max(0, offset - 90), Math.min(whole.length, offset + 90));
       if (!/ez haulaway|our |published|minimum|trailer|cubic yard|pickup/i.test(window)) return match;
       if (/national|guide reports|homeowners pay|angi/i.test(window)) return match;

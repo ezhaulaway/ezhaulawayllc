@@ -35,7 +35,6 @@ export function TrailerPricing() {
   const [warm, setWarm] = useState(false);
   const fill = fillIndexForYards(yards);
   const price = yardAmount(guide, yards) ?? guide.minimum;
-  const heavy = guide.adjustments.find((adjustment) => adjustment.id === "heavy");
 
   return (
     <section className="border-b border-border bg-muted py-16 sm:py-24">
@@ -148,12 +147,6 @@ export function TrailerPricing() {
                 minimum.
               </p>
             </div>
-            {heavy && (
-              <p className="mt-5 text-sm leading-6 text-muted-foreground">
-                Heavy materials like concrete or dirt are {priceText("[[adj:heavy]]", guide)} per cubic yard, with a 2
-                cubic yard minimum of {priceText("[[heavy:min]]", guide)}, priced on their own.
-              </p>
-            )}
             {guide.adjustments.length > 0 && (
               <ul className="mt-5 space-y-1 text-sm">
                 {guide.adjustments.map((a) => (

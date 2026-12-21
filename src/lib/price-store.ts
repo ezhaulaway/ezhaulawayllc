@@ -5,7 +5,7 @@ import { priceText as renderPriceText, SNAPSHOT_GUIDE, type PriceGuide } from "@
  * client refresh replace it with the crew-app guide. Until that arrives, text
  * uses the validated snapshot, not a hand-kept price list.
  *
- * Tokens: [[min]] [[labor]] [[rate]] [[yd:N]] [[yd:N]] [[item:mattress]] [[adj:freon]] [[heavy:min]] [[travel]]
+ * Tokens: [[min]] [[labor]] [[rate]] [[yd:N]] [[item:mattress]] [[adj:freon]] [[heavy:min]] [[travel]]
  */
 let current: PriceGuide = SNAPSHOT_GUIDE;
 const listeners = new Set<() => void>();

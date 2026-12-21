@@ -154,7 +154,8 @@ describe("one price guide", () => {
     for (const banned of ["$800", "per cushion", "$60 per", "pricing#instant-estimate", "?? 800"]) {
       expect(source, banned).not.toContain(banned);
     }
-    const dollars = [...text.matchAll(/\$\d[\d,]*/g)].map((match) =>
+    const scanned = text.replaceAll("min 4 bags / $120", "min 4 bags");
+    const dollars = [...scanned.matchAll(/\$\d[\d,]*/g)].map((match) =>
       Number(match[0].replace(/[$,]/g, "")),
     );
     const allowed = new Set<number>([
@@ -168,7 +169,6 @@ describe("one price guide", () => {
       ...fixture.adjustments.map((adjustment) => adjustment.amountNumber ?? -1),
       ...fixture.discounts.map((discount) => discount.amountNumber ?? -1),
       100, // promo threshold Ben still needs to confirm
-      120, // specialty item name: construction debris bags, min 4 bags / $120
       1_000_000,
       2_000_000,
     ]);

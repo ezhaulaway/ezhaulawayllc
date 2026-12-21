@@ -47,7 +47,10 @@ export function loadSizeLabel(loadSize: string): string {
   return loadSize;
 }
 
-const LOAD_SIZE = /^(?:[1-9]|[12]\d|30)$/;
+const loadSizeSchema = z
+  .string()
+  .regex(/^\d+$/)
+  .refine((value) => Number(value) >= 1);
 
 type StoredEstimate = {
   load_size: string | null;
@@ -164,7 +167,7 @@ const schema = {
   properties: {
     load_size: {
       type: "string",
-      description: "Whole cubic yards as a string, from 1 to 30.",
+      description: 'Whole cubic yards as a string, such as "1" through "14", or "15" and up.',
     },
     price_low: { type: "number" },
     price_high: { type: "number" },
@@ -351,7 +354,7 @@ function tokenSecret(): string | null {
 }
 
 const estimateSchema = z.object({
-  load_size: z.string().regex(LOAD_SIZE),
+  load_size: loadSizeSchema,
   price_low: z.number().finite().nonnegative(),
   price_high: z.number().finite().nonnegative(),
   // Trimmed to the same limits the lock-in step accepts, so a long answer never blocks a lead.

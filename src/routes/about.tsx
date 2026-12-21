@@ -240,7 +240,7 @@ function AboutPage() {
       <ProseSection {...pageExtras["about"]} />
       <NextSteps steps={[
         { kind: "page", to: "/how-it-works", label: "How It Works", text: "Our six-step hauling process, from photos to a swept floor." },
-        { kind: "page", to: "/pricing", label: "Our Pricing", text: "Straight trailer-space pricing with no surprise fees." },
+        { kind: "page", to: "/pricing", label: "Our Pricing", text: "Straight per-yard pricing with no surprise fees." },
         { kind: "page", to: "/service-areas", label: "Service Areas", text: "Parker, Castle Rock, Denver, and the surrounding metro." },
       ]} />
       <section className="border-t border-border py-16 sm:py-20">
