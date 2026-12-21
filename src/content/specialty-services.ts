@@ -10,7 +10,7 @@ export const dumpsterRentalAlternative: Service = {
   metaTitle: "Dumpster Rental Alternative Parker, CO | EZ Haulaway",
   metaDescription: "Dumpster rental or junk removal? Compare the two in Parker, Castle Rock and Denver. We load and haul it, and you pay only for the space used.",
   cityPages: false,
-  summary: "Skip the roll-off. We load, haul and clean up — you pay only for the trailer space you use.",
+  summary: "Skip the roll-off. We load, haul and clean up — you pay only for the cubic yards you use.",
   image: dumpsterAltAsset.url,
   imageAlt: "Crew loading household junk from a cart into the dump trailer",
   intro: [
@@ -44,8 +44,8 @@ export const dumpsterRentalAlternative: Service = {
     },
     {
       heading: "Paying for the whole container vs paying for space used",
-      text: "If you only fill half of a 10 yard or 20 yard dumpster, you still pay for the full container. Our junk removal pricing is based on how much of our trailer your items take up.\n\nOur current minimum is **[[min]]**, a quarter trailer is about **[[load:2]]**, a half trailer about **[[load:4]]**, and a full trailer about **[[load:8]]**. We confirm the price before loading, so you know the cost before anything is hauled.\n\nThat simple model is a large part of how customers **save money** compared with renting a container they never fill.",
-      links: [{ slug: "garage-cleanouts", label: "Garage cleanouts priced by trailer space" }],
+      text: "If you only fill half of a 10 yard or 20 yard dumpster, you still pay for the full container. Our junk removal pricing is based on how many cubic yards your items take up.\n\nOur current minimum is **[[min]]**, about 4 cubic yards is **[[yd:4]]**, about 7 cubic yards is **[[yd:7]]**, and 14 cubic yards is **[[yd:14]]**. We confirm the price before loading, so you know the cost before anything is hauled.\n\nThat simple model is a large part of how customers **save money** compared with renting a container they never fill.",
+      links: [{ slug: "garage-cleanouts", label: "Garage cleanouts priced by volume" }],
     },
     {
       heading: "Dumpster sizes compared with our dump trailer",
@@ -83,11 +83,11 @@ export const dumpsterRentalAlternative: Service = {
     },
   ],
   faqs: [
-    ["Is junk removal cheaper than renting a dumpster?", "It depends on the project. For a one-day cleanout, junk removal is often comparable or cheaper once you count your own labor, the rental period and restricted-item fees. For a multi-week renovation, a roll-off dumpster may cost less. Our pricing starts at [[min]] and is based on trailer space used."],
+    ["Is junk removal cheaper than renting a dumpster?", "It depends on the project. For a one-day cleanout, junk removal is often comparable or cheaper once you count your own labor, the rental period and restricted-item fees. For a multi-week renovation, a roll-off dumpster may cost less. Our pricing starts at [[min]] and is based on volume used."],
     ["What size dumpster do I need for a garage cleanout?", "Many garage cleanouts fit in a 10 yard or 15 yard dumpster. Our 16-foot dump trailer holds roughly 14 to 16 cubic yards, so most garage cleanouts fit in one load — and we do the loading."],
     ["What fees are added to dumpster rental prices?", "Common extras include weight overages, overflow fees, extra rental days, permit costs and item fees for mattresses, tires or appliances. Ask for the full fee list before booking."],
     ["Do I need a permit or HOA approval for a dumpster?", "Often, yes. Many HOAs restrict containers in driveways and cities may require a permit for street placement. Check with your HOA and city. Junk removal avoids a container being left on your property."],
-    ["What if I only fill part of the container?", "With a dumpster rental you usually pay for the full container. With us, you pay for the trailer space your items actually use."],
+    ["What if I only fill part of the container?", "With a dumpster rental you usually pay for the full container. With us, you pay for the cubic yards your items actually use."],
     ["Can you take mattresses and appliances that dumpsters will not?", "Yes. We regularly haul mattresses, refrigerators, washers, dryers and other appliances along with furniture and household junk."],
     ["What can't go in a dumpster or your trailer?", "Hazardous materials, medical waste, chemicals, paint solvents and asbestos are not accepted by most dumpster companies or by us."],
     ["How fast can you come?", "Send photos and your address through the estimate form or call us. We will confirm availability and a pickup time that works for you."],
@@ -144,7 +144,7 @@ export const hoarderCleanout: Service = {
     },
     {
       heading: "Pricing for clutter and hoarder cleanouts",
-      text: "We believe in **upfront pricing**. Hoarder cleanouts are priced by how much trailer space the material takes, plus any extra labor for difficult access or heavy sorting.\n\nOur minimum is **[[min]]** and a full trailer is about **[[load:8]]**. Larger homes may need several loads. We give you a preliminary estimate from photos and confirm the price before loading begins, so there are no surprises.",
+      text: "We believe in **upfront pricing**. Hoarder cleanouts are priced by how many cubic yards the material takes, plus any extra labor for difficult access or heavy sorting.\n\nOur minimum is **[[min]]** and 14 cubic yards is **[[yd:14]]**. Larger homes may need several loads. We give you a preliminary estimate from photos and confirm the price before loading begins, so there are no surprises.",
     },
     {
       heading: "Health hazards: what we do and do not handle",
@@ -165,7 +165,7 @@ export const hoarderCleanout: Service = {
     ["Do you do biohazard cleaning?", "No. We remove clutter and household items. Biohazard, mold and pest work needs a licensed specialist."],
     ["How long does a hoarding cleanup take?", "It depends on the home. A single room may take a few hours; a whole house may take several visits. We plan the schedule with you."],
     ["What happens to usable items?", "Items in good condition are set aside for donation when possible; metal and appliances are recycled when possible."],
-    ["How much does a hoarder cleanout cost?", "Pricing is based on trailer space used, starting at [[min]] with a full trailer around [[load:8]]. Send photos for a preliminary estimate."],
+    ["How much does a hoarder cleanout cost?", "Pricing is based on whole cubic yards, starting at [[min]] with 14 cubic yards around [[yd:14]]. Send photos for a preliminary estimate."],
   ],
   related: ["house-and-estate-cleanouts", "garage-cleanouts", "storage-unit-cleanout", "dumpster-rental-alternative"],
 };
@@ -213,7 +213,7 @@ export const storageUnitCleanout: Service = {
     },
     {
       heading: "Storage unit cleanout cost",
-      text: "We offer **upfront pricing** based on how much trailer space the contents take. Our minimum is **[[min]]**, a half trailer is about **[[load:4]]** and a full trailer about **[[load:8]]**.\n\nSend photos for a **free estimate**, and we confirm the price on site before we load.",
+      text: "We offer **upfront pricing** based on how many cubic yards the contents take. Our minimum is **[[min]]**, about 7 cubic yards is **[[yd:7]]** and 14 cubic yards is **[[yd:14]]**.\n\nSend photos for a **free estimate**, and we confirm the price on site before we load.",
     },
     {
       heading: "Donations and responsible disposal",
@@ -237,7 +237,7 @@ export const storageUnitCleanout: Service = {
     ["Do I need to be there for the storage unit cleanout?", "Someone needs to provide access and confirm what stays. If the facility allows it, we can coordinate access with you in advance."],
     ["Can you clean out a unit in one trip?", "Most standard units clear in one visit. Very full or large units may need a second load, which we plan in advance."],
     ["Do you donate usable items?", "Items in good condition are set aside for local donation centers when possible."],
-    ["What does a storage unit cleanout cost?", "Pricing starts at [[min]] and is based on trailer space used. Send a photo for a preliminary estimate."],
+    ["What does a storage unit cleanout cost?", "Pricing starts at [[min]] and is based on volume used. Send a photo for a preliminary estimate."],
   ],
   related: ["hoarder-cleanout", "house-and-estate-cleanouts", "furniture-removal", "dumpster-rental-alternative"],
 };

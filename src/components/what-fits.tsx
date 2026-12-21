@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePriceGuide } from "@/hooks/use-price-guide";
-import { loadByEighths, priceText } from "@/lib/price-guide";
+import { priceText, TRAILER_CUBIC_YARDS } from "@/lib/price-guide";
 import animYard from "@/assets/load-anim-yard.webp";
 import stillYard from "@/assets/load-still-yard.webp";
 import animCouch from "@/assets/load-anim-couch.webp";
@@ -21,7 +21,7 @@ const cards = [
     still: stillYard,
     alt: "Our dump trailer filling one eighth at a time, starting from a single cubic yard",
     title: "What a cubic yard is",
-    text: "A cubic yard is a cube 3 feet on each side. Our trailer holds about [[yards]] of them, and we price in eighths of the trailer.",
+    text: "A cubic yard is a cube 3 feet on each side. Our trailer holds about [[yards]] of them, and I price by whole cubic yards at [[rate]] per yard.",
   },
   {
     anim: animCouch,
@@ -42,14 +42,14 @@ const cards = [
     still: stillJunk,
     alt: "Boxes, bags and small furniture filling a quarter of the trailer",
     title: "A typical household pickup",
-    text: "Boxes, bags and a few pieces of furniture usually fill about a quarter of the trailer: [[quarter-volume]] for [[load:2]].",
+    text: "Boxes, bags and a few pieces of furniture usually fill about 4 cubic yards: [[yd:4]].",
   },
   {
     anim: animFull,
     still: stillFull,
     alt: "The trailer filled front to back with furniture, boxes and bags",
     title: "A full trailer",
-    text: "A whole-house or garage cleanout can fill the trailer front to back: about [[yards]] cubic yards for [[load:8]].",
+    text: "A whole-house or garage cleanout can fill the trailer front to back: about [[yards]] cubic yards for [[yd:14]].",
   },
 ];
 
@@ -96,15 +96,8 @@ function LoadAnimation({ anim, still, alt }: { anim: string; still: string; alt:
 
 export function WhatFits() {
   const guide = usePriceGuide();
-  const quarter = loadByEighths(guide, 2);
-  const full = loadByEighths(guide, 8);
   const fill = (text: string) =>
-    priceText(
-      text
-        .replace("[[quarter-volume]]", quarter ? quarter.volume.replace("yd³", "cubic yards") : "about a quarter of the trailer")
-        .replace("[[yards]]", full ? full.volume.replace(" yd³", "") : "14"),
-      guide,
-    );
+    priceText(text.replace("[[yards]]", String(TRAILER_CUBIC_YARDS)), guide);
   return (
     <section className="border-b border-border py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">

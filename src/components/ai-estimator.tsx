@@ -6,32 +6,34 @@ import { Button } from "@/components/ui/button";
 import { AiEstimatorIntro } from "@/components/ai-estimator-intro";
 import { generateAiEstimate, submitEstimateLead, type AiEstimate } from "@/lib/ai-estimate.functions";
 
-const LOAD_LABEL: Record<AiEstimate["load_size"], string> = {
-  minimum: "Minimum / small load",
-  eighth: "About ⅛ trailer",
-  quarter: "About ¼ trailer",
-  three_eighths: "About ⅜ trailer",
-  half: "About ½ trailer",
-  five_eighths: "About ⅝ trailer",
-  three_quarters: "About ¾ trailer",
-  seven_eighths: "About ⅞ trailer",
-  full: "About a full trailer",
-  multiple_loads: "More than one trailer",
+const LEGACY_YARDS: Record<string, number> = {
+  minimum: 1,
+  eighth: 2,
+  quarter: 4,
+  three_eighths: 6,
+  half: 7,
+  five_eighths: 9,
+  three_quarters: 11,
+  seven_eighths: 13,
+  full: 14,
+  multiple_loads: 15,
 };
 
-/** How full the mini trailer graphic should look, 0–1. */
-const LOAD_FILL: Record<AiEstimate["load_size"], number> = {
-  minimum: 0.08,
-  eighth: 0.125,
-  quarter: 0.25,
-  three_eighths: 0.375,
-  half: 0.5,
-  five_eighths: 0.625,
-  three_quarters: 0.75,
-  seven_eighths: 0.875,
-  full: 1,
-  multiple_loads: 1,
-};
+function yardsFromLoadSize(loadSize: string): number {
+  if (LEGACY_YARDS[loadSize] != null) return LEGACY_YARDS[loadSize]!;
+  const yards = Number(loadSize);
+  return Number.isInteger(yards) && yards >= 1 ? yards : 1;
+}
+
+function loadLabel(loadSize: string): string {
+  const yards = yardsFromLoadSize(loadSize);
+  if (yards > 14) return `${yards} cubic yards, more than one trailer`;
+  return yards === 1 ? "1 cubic yard" : `${yards} cubic yards`;
+}
+
+function loadFill(loadSize: string): number {
+  return Math.min(1, yardsFromLoadSize(loadSize) / 14);
+}
 
 /** Mini side-view dump trailer with junk filling from the rear. */
 function TrailerGauge({ fill, label }: { fill: number; label: string }) {
@@ -289,8 +291,8 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
               <div>
                 {/* Price + trailer gauge */}
                 <div className="rounded-lg border border-primary/40 bg-background p-4 text-center">
-                  <TrailerGauge fill={LOAD_FILL[estimate.load_size]} label={`Trailer graphic showing ${LOAD_LABEL[estimate.load_size].toLowerCase()}`} />
-                  <p className="mt-2 text-xs font-bold uppercase tracking-wide text-primary">{LOAD_LABEL[estimate.load_size]}</p>
+                  <TrailerGauge fill={loadFill(estimate.load_size)} label={`Trailer graphic showing ${loadLabel(estimate.load_size).toLowerCase()}`} />
+                  <p className="mt-2 text-xs font-bold uppercase tracking-wide text-primary">{loadLabel(estimate.load_size)}</p>
                   <p className="mt-1 font-display text-4xl font-extrabold">
                     {Math.round(estimate.price_low) === Math.round(estimate.price_high)
                       ? `$${Math.round(estimate.price_low)}`

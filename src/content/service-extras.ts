@@ -7,7 +7,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       { heading: "Responsible appliance disposal", text: "Refrigerators and freezers contain refrigerants that need proper handling, and most appliances hold recyclable steel and copper. We route working units toward donation when possible and send the rest to facilities that recycle the metal instead of burying it in a landfill." },
       { heading: "Fridge removal made simple", text: "**Fridge removal** is our most common appliance call. Full-size, side-by-side, French door, garage beer fridges, mini fridges and chest freezers all go. Empty the food, unplug it a day early so it can defrost, and shut off the ice-maker water line. We handle the dolly, the stairs and the haul away. Fridges and freezers carry a [[adj:freon]] handling fee for the refrigerant." },
       { heading: "Appliance recycling, not the landfill", text: "**Appliance recycling** keeps tons of steel, copper and aluminum in use. We take fridges and freezers to recyclers that recover the refrigerant first, and other appliances to scrap metal recyclers. Washers, dryers, stoves, dishwashers and water heaters are mostly metal, so very little of an appliance ends up buried." },
-      { heading: "Your appliance disposal options", text: "Most trash pickup won't take appliances. Some retailers haul the old unit only when they deliver a new one, and usually only from the curb. Scrap yards take metal, but you need a truck and helpers. Our **appliance disposal** service comes inside, carries it out and handles the drop-off. One appliance falls under our [[min]] minimum, and bigger loads are priced by trailer space." },
+      { heading: "Your appliance disposal options", text: "Most trash pickup won't take appliances. Some retailers haul the old unit only when they deliver a new one, and usually only from the curb. Scrap yards take metal, but you need a truck and helpers. Our **appliance disposal** service comes inside, carries it out and handles the drop-off. One appliance falls under our [[min]] minimum, and bigger loads are priced by volume." },
     ],
     faqs: [
       ["Do I need to empty the fridge first?", "Yes, please empty food and remove loose shelves if you can. We'll take care of the rest, including carrying it out of the kitchen or basement."],
@@ -23,7 +23,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       { heading: "Office junk removal service", text: "Our **office junk removal service** clears **desks, office chairs, conference tables, filing cabinets** and bookshelves from suites of any size. We take apart **cubicles and modular workstations** on site, carry everything out, and haul it away. One room or a whole floor goes on a single upfront quote." },
       { heading: "Office electronics and e-waste", text: "Old computers, monitors, printers, phones and boxes of cables pile up in storage rooms. We sort **office e-waste** from the rest of the load and send it to recycling. Please wipe or pull hard drives before pickup so your business data stays protected." },
       { heading: "Office moves, closures and lease-end cleanouts", text: "Moving, downsizing or closing an office? We clear what the movers won't take and what isn't worth moving. Tell us about loading docks, freight elevators, parking and building rules when you book, and we'll plan around them. Early mornings, evenings and weekends keep your team working." },
-      { heading: "Office cleanout pricing", text: "Commercial jobs are priced by trailer space, starting at [[min]]. A half load is about [[load:4]] and a full load about [[load:8]], with labor, loading, hauling and disposal included. Send photos or a walkthrough video for a **free office junk removal quote**." },
+      { heading: "Office cleanout pricing", text: "Commercial jobs are priced by volume, starting at [[min]]. A half load is about [[yd:7]] and a full load about [[yd:14]], with labor, loading, hauling and disposal included. Send photos or a walkthrough video for a **free office junk removal quote**." },
     ],
     faqs: [
       ["Can you work after business hours?", "Often, yes. Tell us your schedule and we'll do our best to fit the job in when it causes the least disruption."],
@@ -67,7 +67,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
 "garage-cleanouts": {
     sections: [
       { heading: "Get your parking spot back", text: "Most garage cleanouts in Parker and Highlands Ranch start the same way: boxes from the last move, broken bikes, old paint cans, and furniture nobody wanted inside. We sort, load, and haul it all in a single visit, then sweep up so you can finally park inside again — just in time for Colorado winters." },
-      { heading: "You decide what stays", text: "We work alongside you, not around you. Point out what goes and what stays, and we'll handle the heavy lifting. Most garage cleanouts fall between a quarter and a half trailer load, roughly [[load:2]] to [[load:4]]." },
+      { heading: "You decide what stays", text: "We work alongside you, not around you. Point out what goes and what stays, and we'll handle the heavy lifting. Most garage cleanouts fall between about 4 and 7 cubic yards, roughly [[yd:4]] to [[yd:7]]." },
     ],
     faqs: [
       ["How long does a garage cleanout take?", "Most take one to three hours depending on the size of the garage and how much is going."],
@@ -79,14 +79,14 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       { heading: "Handled with patience and respect", text: "Estate cleanouts often come at an emotional time. Our family-owned crew works carefully and at your pace, setting aside keepsakes, paperwork, and anything you want to hold onto while clearing the rest of the home in Parker, Castle Rock, or anywhere in the Denver metro area." },
       { heading: "After an estate sale", text: "When an estate sale ends, what did not sell still has to go: leftover furniture, boxes, appliances, electronics and household items. We clear what is left, load it, sweep and haul it away, so the home can be listed, rented or handed over. Tell us what stays with the family or the estate sale company and what goes." },
       { heading: "Pre-listing cleanouts and listing prep", text: "Realtors and sellers often need a house, garage or basement emptied before photos or a showing. Give us the date and we will tell you honestly whether we can meet it. We sweep and blow off after loading, and property managers and agents can ask about before and after photos for their file." },
-      { heading: "Estate cleanout pricing", text: "Estate and house cleanouts are priced by how much space the items take in our 14-cubic-yard dump trailer, not by the hour. Our minimum is [[min]], a half trailer is about [[load:4]] and a full trailer about [[load:8]]. Whole houses can take several loads, so we quote the full scope up front. Send photos or a walkthrough video for a preliminary estimate." },
+      { heading: "Estate cleanout pricing", text: "Estate and house cleanouts are priced by how many cubic yards the items take, not by the hour. Our minimum is [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Whole houses can take several loads, so we quote the full scope up front. Send photos or a walkthrough video for a preliminary estimate." },
       { heading: "Move-outs, foreclosures, and hoarding situations", text: "Whole-house cleanouts can involve every room, the basement, the garage, and the yard. We quote the full scope up front, bring the crew size the job needs, and sort donations and recycling along the way so the property is ready to list, sell, or move into." },
     ],
     faqs: [
       ["Can you work with realtors or family out of state?", "Yes. We can coordinate with a realtor, executor, or family member remotely using photos and phone updates."],
       ["Will you donate usable items?", "Whenever possible, usable furniture and household goods are set aside for donation instead of the landfill."],
       ["Can you clear a house after an estate sale?", "Yes. We haul what is left after the sale, from furniture and boxes to appliances and household items, then sweep and blow off the area."],
-      ["How much does an estate cleanout cost?", "Pricing is based on trailer space used: a minimum of [[min]], about [[load:4]] for a half trailer and about [[load:8]] for a full one. Whole houses can need several loads, and we give you the full number before we start."],
+      ["How much does an estate cleanout cost?", "Pricing is based on whole cubic yards: a minimum of [[min]], about [[yd:7]] for 7 cubic yards and about [[yd:14]] for 14 cubic yards. Whole houses can need several loads, and we give you the full number before we start."],
     ],
   },
 "light-demolition": {
@@ -150,7 +150,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       { heading: "How to get ready for mattress pickup", text: "Strip the sheets and mattress cover. If the bed frame is staying, leave it. If it's going, we can take it apart for you. That's it — you don't need to bag it or carry it downstairs." },
     ],
     faqs: [
-      ["How much does mattress disposal cost in Denver?", "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. If they're part of a bigger load, we price the whole load by trailer space instead."],
+      ["How much does mattress disposal cost in Denver?", "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. If they're part of a bigger load, we price the whole load by volume instead."],
       ["Can you take just one mattress?", "Yes. A single mattress pickup usually falls near our [[min]] minimum, and we'll carry it out for you."],
       ["Does Denver trash pickup take mattresses?", "Usually not with regular trash. Denver's large-item pickup is limited and scheduled weeks out. We can often come the same week."],
       ["Can you take a mattress from an upstairs bedroom or apartment?", "Yes. We carry it down the stairs and out the door. Third-floor walkups and tight stairwells are no problem."],
@@ -163,7 +163,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       { heading: "Light demolition on the same visit", text: "While the trailer is on site, we can also handle small demolition projects — a rotting deck, a section of fence, a playset, or an old chicken coop — and clear the debris in the same trip instead of scheduling a second crew." },
     ],
     faqs: [
-      ["How much does shed removal cost?", "Most sheds land between a half and a full trailer load, roughly [[load:4]] to [[load:8]], depending on size, materials, and what's still inside."],
+      ["How much does shed removal cost?", "Most sheds land between about 7 and 14 cubic yards, roughly [[yd:7]] to [[yd:14]], depending on size, materials, and what's still inside."],
       ["Do you remove the shed floor and base?", "Yes. We take the floor and skids, and we'll tell you up front if a concrete pad needs a separate plan."],
     ],
   }

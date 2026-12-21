@@ -58,7 +58,7 @@ export const rentalCleanout: Service = {
     },
     {
       heading: "What it costs",
-      text: "Pricing follows trailer space, not the clock. Our minimum is [[min]], a half trailer is about [[load:4]], and a full trailer is about [[load:8]]. A unit with a few pieces and some bags is often a small load. A packed house can take more than one load, and we quote the whole job up front. Send photos for a preliminary number.",
+      text: "Pricing follows volume, not the clock. Our minimum is [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. A unit with a few pieces and some bags is often a small load. A packed house can take more than one load, and we quote the whole job up front. Send photos for a preliminary number.",
     },
     {
       heading: "What we do not take",

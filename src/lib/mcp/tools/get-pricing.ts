@@ -5,7 +5,7 @@ import { loadPriceGuide } from "@/lib/pricing.functions";
 export default defineTool({
   name: "get_pricing",
   title: "Get pricing",
-  description: "Get EZ Haulaway's current junk removal price guide: minimum, labor rate, trailer load prices, travel fee, discounts and specialty items. Every number comes from one EZ Crew guide.",
+  description: "Get EZ Haulaway's current junk removal price guide: minimum, labor rate, cubic-yard prices, travel fee, discounts and specialty items. Every number comes from one EZ Crew guide.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
   handler: async () => {

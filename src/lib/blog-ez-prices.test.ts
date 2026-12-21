@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillBlogPriceText, rewriteEzPriceText } from "@/lib/blog-ez-prices";
+import { fillBlogPriceJson, fillBlogPriceText, rewriteEzPriceText } from "@/lib/blog-ez-prices";
 import { formatMoney, SNAPSHOT_GUIDE } from "@/lib/price-guide";
 
 const guide = SNAPSHOT_GUIDE;
@@ -17,8 +17,8 @@ describe("blog EZ price rewrite", () => {
       "Additional labor is $50 per hour per crew member.",
     ].join(" ");
     const out = rewriteEzPriceText(input, guide);
-    expect(out).toContain("from $120 for a minimum load to $840 for a full trailer");
-    expect(out).toContain("<td>$120</td>");
+    expect(out).toContain("from $150 for a minimum pickup to $840 for 14 cubic yards");
+    expect(out).toContain("<td>$150</td>");
     expect(out).not.toContain("$60 per cushion");
     expect(out).not.toContain("$450 to $850");
     expect(out).toContain("$500 flat rate");
@@ -26,6 +26,7 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("$100");
     expect(out).not.toContain("$75");
     expect(out).not.toContain("$800");
+    expect(out).not.toContain("$120");
   });
 
   it("updates a minimum quoted as 'at $150' and leaves specialty item prices", () => {
@@ -33,12 +34,11 @@ describe("blog EZ price rewrite", () => {
       'A 2–3 seat couch is $150. If you also have a couple of boxes and a lamp, the minimum load at $150 would cover the boxes and lamp. A mattress is $150. Our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them for $100 each.';
     const out = rewriteEzPriceText(input, guide);
     expect(out).toContain("A 2–3 seat couch is $150.");
-    expect(out).toContain("the minimum load at $120");
+    expect(out).toContain("the minimum load at $150");
     expect(out).toContain("A mattress is $150.");
     expect(out).toContain(
       '<a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them for $150 each',
     );
-    expect(out).not.toContain("minimum load at $150");
     expect(out).not.toContain("for $100 each");
   });
 
@@ -52,16 +52,16 @@ describe("blog EZ price rewrite", () => {
       "Fence removal has a minimum charge of roughly $150 to $400 on short runs.",
     ].join(" ");
     const out = rewriteEzPriceText(input, guide);
-    expect(out).toContain("starts at $120 for a minimum load");
-    expect(out).toContain('<a href="/pricing">$120, a quarter trailer is $240');
+    expect(out).toContain("starts at $150 for a minimum load");
+    expect(out).toContain('<a href="/pricing">$150, a quarter trailer is $240');
     expect(out).toContain(
-      "$120 minimum, $240 for a quarter trailer, $420 for a half and $840 for a full trailer",
+      "$150 minimum, $240 for about 4 cubic yards, $420 for about 7 cubic yards and $840 for 14 cubic yards",
     );
-    expect(out).toContain("Our loads start at $120 and run to $840 for a full trailer");
-    expect(out).toContain("A treadmill on its own is $150. The minimum for a pickup is $120");
+    expect(out).toContain("Our loads start at $150 and run to $840 for 14 cubic yards");
+    expect(out).toContain("A treadmill on its own is $150. The minimum for a pickup is $150");
     expect(out).toContain("minimum charge of roughly $150 to $400");
-    expect(out).not.toContain("starts at $150 for a minimum");
     expect(out).not.toContain("$800 for a full trailer");
+    expect(out).not.toContain("$120");
   });
 
   it("updates basement load prices without eating the comma after the amount", () => {
@@ -113,14 +113,14 @@ describe("blog EZ price rewrite", () => {
       "puts a quarter truckload at $150 to $275, a half truckload at $250 to $400 and a full truckload at $600 to $800",
     ];
     const out = rewriteEzPriceText(samples.join("\n"), guide);
-    expect(out).toContain("A minimum load costs $120, and a quarter trailer is $240.");
-    expect(out).toContain("Our pricing starts at $120.");
+    expect(out).toContain("A minimum load costs $150, and a quarter trailer is $240.");
+    expect(out).toContain("Our pricing starts at $150.");
     expect(out).toContain(
-      "Pricing is by trailer load: $120 minimum, $120 for an eighth of a trailer, $420 for a half, $840 for a full trailer.",
+      "Pricing is by trailer load: $150 minimum, $150 for an eighth of a trailer, $420 for a half, $840 for a full trailer.",
     );
     expect(out).toContain("Mattress removal with us is $150.");
     expect(out).toContain("At our published rates that is $240 to $840.");
-    expect(out).toContain("the $120 minimum or the $120 one-eighth trailer tier.");
+    expect(out).toContain("the $150 minimum");
     expect(out).toContain("the $150 mattress price, $150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
     expect(out).toContain("half-trailer range, which is $420.");
@@ -133,12 +133,161 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("$175");
     expect(out).not.toContain("$180");
     expect(out).not.toContain("$275 to $800");
+    expect(out).not.toContain("$120");
+    expect(out).not.toContain("$150 to $120");
+  });
+
+  it("rewrites the imported $120 and backwards-range sentences from the live posts", () => {
+    const samples = [
+      "In the Denver area, EZ Haulaway prices by trailer load, from $120 for a minimum load to $840 for a full trailer, and you can send a photo to get a quote before anyone drives out.",
+      "A small job, such as a few bags, a chair and a bookcase, can fall under the $120 minimum or the $120 one-eighth trailer tier.",
+      "At our rates the job is priced by trailer load, from $120 to $840 per full trailer, plus item fees for things like mattresses and appliances.",
+      "Our Denver-area pricing is per trailer load: $120 minimum, $240 for a 1/4 trailer, $420 for a 1/2 trailer, $840 for a full trailer.",
+      "In the Denver metro area, we price by trailer load, from $120 for a minimum load to $840 for a full trailer, with labor, loading, haul-away and cleanup included.",
+      "A mixed gym of racks, benches, weights and cardio machines is priced by how much trailer space it fills, from $120 for a small load to $840 for a full trailer.",
+      "We price by trailer space. Our published loads run from $120 for a minimum load to $840 for a full trailer, and a photo gets you a quote.",
+      "With us, pricing starts at a $120 minimum and goes up by trailer fraction to $840 for a full trailer.",
+      "Our published rates run from $150 to $120.",
+      "You send us a picture, we tell you where the pile fits on the scale from $120 to $840, and the crew does the lifting, loading and cleanup.",
+    ];
+    const out = rewriteEzPriceText(samples.join("\n"), guide);
+    expect(out).not.toContain("$120");
+    expect(out).not.toContain("$150 to $120");
+    expect(out).toContain("fits on the scale from $150 to $840");
+    expect(out).toContain("$150");
+    expect(out).toContain("$840");
+  });
+
+  it("leaves a competitor $120 minimum and an equal dollar range alone", () => {
+    expect(rewriteEzPriceText("Brand X's minimum is $120.", guide)).toBe("Brand X's minimum is $120.");
+    expect(rewriteEzPriceText("Our published range is $500 to $500.", guide)).toBe(
+      "Our published range is $500 to $500.",
+    );
+  });
+
+  it("rewrites the leftover $120 sentences on the seven imported posts", () => {
+    const min = formatMoney(guide.minimum);
+    const junkCard =
+      "What junk removal costs in 2026: national ranges, Denver-area trailer-load prices from $120 to $840, item fees, and how to get an exact quote.";
+    const deckSchema =
+      "Deck removal cost depends on size, height, material, and access. Denver-area haul-away of the debris is priced from $120, with loading included.";
+    const basementSchema =
+      "Average basement cleanout cost runs from $120 for a small load to $840 for a full 14-yard trailer; a half trailer (about 7 cubic yards) is $420.";
+    const estateBody =
+      "Small loads start at $120, half a trailer is about $420 and a full trailer is about $840. Loading, hauling and dump fees are in that number.";
+    const estateClose = "Small jobs start at $120.";
+    const estateFaq =
+      "We price by trailer space. Small loads start at $120, half a trailer is about $420 and a full trailer is about $840, with loading, hauling and dump fees included.";
+    const fenceBody =
+      "In the Denver area, we price fence haul-away by the space it fills in our trailer, starting at $120, and you can get a quote from a photo.";
+    const kitchenBody = "Haulaway starts at $120.";
+    const donationFaq = "A 2 to 3 seat couch is $150, and jobs start at $120.";
+
+    expect(fillBlogPriceText(junkCard, guide)).toBe(
+      junkCard.replace("prices from $120 to $840", `prices from ${min} to $840`),
+    );
+    expect(fillBlogPriceText("Denver-area trailer-load prices from $120 to $840", guide)).toBe(
+      `Denver-area trailer-load prices from ${min} to $840`,
+    );
+    expect(fillBlogPriceText(deckSchema, guide)).toContain(`priced from ${min}`);
+    expect(fillBlogPriceText(deckSchema, guide)).not.toContain("$120");
+    expect(fillBlogPriceText(basementSchema, guide)).toContain(`from ${min} for a small load`);
+    expect(fillBlogPriceText(basementSchema, guide)).not.toContain("$120");
+    expect(fillBlogPriceText(estateBody, guide)).toContain(`Small loads start at ${min}`);
+    expect(fillBlogPriceText(estateBody, guide)).toContain("dump fees");
+    expect(fillBlogPriceText(estateBody, guide)).not.toContain("$120");
+    expect(fillBlogPriceText(estateClose, guide)).toBe(`Small jobs start at ${min}.`);
+    expect(fillBlogPriceText(estateFaq, guide)).toContain(`Small loads start at ${min}`);
+    expect(fillBlogPriceText(estateFaq, guide)).not.toContain("$120");
+    expect(fillBlogPriceText(fenceBody, guide)).toContain(`starting at ${min}`);
+    expect(fillBlogPriceText(fenceBody, guide)).not.toContain("$120");
+    expect(fillBlogPriceText(kitchenBody, guide)).toBe(`Haulaway starts at ${min}.`);
+    expect(fillBlogPriceText(donationFaq, guide)).toContain(`jobs start at ${min}`);
+    expect(fillBlogPriceText(donationFaq, guide)).not.toContain("$120");
+
+    const junkPosting = fillBlogPriceJson(
+      { "@type": "BlogPosting", description: junkCard },
+      guide,
+    ) as { description: string };
+    expect(junkPosting.description).toContain(`prices from ${min} to $840`);
+    expect(junkPosting.description).not.toContain("$120");
+
+    const deckPosting = fillBlogPriceJson(
+      { "@type": "BlogPosting", description: deckSchema },
+      guide,
+    ) as { description: string };
+    expect(deckPosting.description).toContain(`priced from ${min}`);
+    expect(deckPosting.description).not.toContain("$120");
+
+    const basementPosting = fillBlogPriceJson(
+      { "@type": "BlogPosting", description: basementSchema },
+      guide,
+    ) as { description: string };
+    expect(basementPosting.description).toContain(`from ${min} for a small load`);
+    expect(basementPosting.description).not.toContain("$120");
+
+    const estateFaqPage = fillBlogPriceJson(
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How much does an estate cleanout cost in Parker?",
+            acceptedAnswer: { "@type": "Answer", text: estateFaq },
+          },
+        ],
+      },
+      guide,
+    ) as { mainEntity: Array<{ acceptedAnswer: { text: string } }> };
+    expect(estateFaqPage.mainEntity[0]?.acceptedAnswer.text).toContain(`Small loads start at ${min}`);
+    expect(estateFaqPage.mainEntity[0]?.acceptedAnswer.text).not.toContain("$120");
+
+    const donationFaqPage = fillBlogPriceJson(
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Do you charge less if my furniture gets donated?",
+            acceptedAnswer: { "@type": "Answer", text: donationFaq },
+          },
+        ],
+      },
+      guide,
+    ) as { mainEntity: Array<{ acceptedAnswer: { text: string } }> };
+    expect(donationFaqPage.mainEntity[0]?.acceptedAnswer.text).toContain(`jobs start at ${min}`);
+    expect(donationFaqPage.mainEntity[0]?.acceptedAnswer.text).not.toContain("$120");
+  });
+
+  it("leaves the yard-waste $120 to $300 source price and competitor $120 mentions alone", () => {
+    const yardWaste = "Leaf-only cleanup | $120 to $300 | Design Transition Studio";
+    expect(rewriteEzPriceText(yardWaste, guide)).toBe(yardWaste);
+    expect(fillBlogPriceText(yardWaste, guide)).toBe(yardWaste);
+    expect(rewriteEzPriceText("Brand X's minimum is $120.", guide)).toBe("Brand X's minimum is $120.");
+    expect(rewriteEzPriceText("Junk King starts at $120 for a small load.", guide)).toBe(
+      "Junk King starts at $120 for a small load.",
+    );
+  });
+
+  it("rewrites the stored junk-removal jump from the minimum to a full trailer", () => {
+    const stored = "The jump from the minimum to a full trailer is $650";
+    const jump = Math.max(guide.minimum, 14 * guide.pricePerCubicYard) - guide.minimum;
+    expect(rewriteEzPriceText(stored, guide)).toBe(
+      `The jump from the minimum to a full trailer is ${formatMoney(jump)}`,
+    );
+    expect(formatMoney(jump)).toBe("$690");
+    expect(rewriteEzPriceText("The jump from the minimum to 14 cubic yards is $650", guide)).toBe(
+      `The jump from the minimum to 14 cubic yards is ${formatMoney(jump)}`,
+    );
   });
 
   it("resolves price tokens before the stale-dollar rewrite", () => {
     expect(fillBlogPriceText("Brush piles in Parker.", guide)).toBe("Brush piles in Parker.");
     expect(fillBlogPriceText("Small piles start at [[min]].", guide)).toBe(
       `Small piles start at ${formatMoney(guide.minimum)}.`,
+    );
+    expect(fillBlogPriceText("Volume is [[rate]] per cubic yard.", guide)).toBe(
+      "Volume is $60 per cubic yard.",
     );
   });
 });

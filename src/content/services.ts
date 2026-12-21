@@ -85,7 +85,7 @@ const raw_services: Service[] = [
       },
       {
         heading: "How furniture removal pricing works",
-        text: "A few pieces are priced from the published item list. A small couch (2–3 seats) is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper couch is [[item:sleeper-couch]], a large sectional is [[item:sectional-large]], and a dresser is [[item:dresser]].\n\nA roomful is priced by trailer space instead, from a [[min]] minimum up to [[load:8]] for a full 16-foot trailer. A quarter trailer is [[load:2]] and a half trailer is [[load:4]]. We do not add the item prices on top of a trailer-load price. Labor, loading, hauling, and disposal are included. Extra labor for a hard carry, when it applies, is [[labor]] per hour per crew member.\n\nSend photos from a couple of angles, plus the floor the furniture is on. You get a number before we schedule, and we confirm it on site before anything is lifted.",
+        text: "A few pieces are priced from the published item list. A small couch (2–3 seats) is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper couch is [[item:sleeper-couch]], a large sectional is [[item:sectional-large]], and a dresser is [[item:dresser]].\n\nA roomful is priced by volume instead, from a [[min]] minimum up to [[yd:14]] for 14 cubic yards. About 4 cubic yards is [[yd:4]] and about 7 cubic yards is [[yd:7]]. We do not add the item prices on top of a trailer-load price. Labor, loading, hauling, and disposal are included. Extra labor for a hard carry, when it applies, is [[labor]] per hour per crew member.\n\nSend photos from a couple of angles, plus the floor the furniture is on. You get a number before we schedule, and we confirm it on site before anything is lifted.",
       },
       {
         heading: "How to prepare for pickup",
@@ -100,18 +100,18 @@ const raw_services: Service[] = [
       },
       {
         heading: "Office furniture",
-        text: "Desks, cubicles, conference tables, filing cabinets, and chairs come out the same way home furniture does. Office loads are priced by trailer space, starting at [[min]]. We can schedule around the workday for a single office, a tenant turnover, or a lease-end move-out. Larger commercial jobs have their own page.",
+        text: "Desks, cubicles, conference tables, filing cabinets, and chairs come out the same way home furniture does. Office loads are priced by volume, starting at [[min]]. We can schedule around the workday for a single office, a tenant turnover, or a lease-end move-out. Larger commercial jobs have their own page.",
         links: [{ slug: "commercial-junk-removal", label: "Commercial junk removal" }],
       },
     ],
     faqs: [
       ["What furniture do you take?", "Couches, sectionals, recliners, sleeper sofas, dressers, tables, chairs, bed frames, bookshelves, entertainment centers, patio furniture, and office furniture. If it is built in or hazardous, ask us before you book."],
       ["Do I need to move the furniture outside first?", "No. Leave it where it sits. Our crew carries it out, including down stairs and through tight hallways."],
-      ["How much does furniture removal cost?", "A small couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper is [[item:sleeper-couch]], a large sectional is [[item:sectional-large]], and a dresser is [[item:dresser]]. A roomful is priced by trailer space, from [[min]] up to [[load:8]] for a full trailer. Item prices are not added on top of a load price. A photo quote gives you the number before we schedule."],
+      ["How much does furniture removal cost?", "A small couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a sleeper is [[item:sleeper-couch]], a large sectional is [[item:sectional-large]], and a dresser is [[item:dresser]]. A roomful is priced by volume, from [[min]] up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a load price. A photo quote gives you the number before we schedule."],
       ["Do you donate or recycle furniture?", "Clean, sturdy pieces go to donation when a partner will accept them. Metal frames and springs go to recycling when a yard will take them. Stained, torn, or broken furniture usually goes to a licensed disposal site. Tell us the condition so we do not plan on a donation that will be turned away."],
       ["How should I prepare?", "Empty drawers, clear a path, and tell us about stairs or a tight doorway. You do not need to disassemble anything or move it to the curb. If a piece will not fit through a door, we take it apart on site."],
       ["Will you take a sleeper sofa or a sectional apart?", "Yes. Sleepers and large sectionals are heavy and often will not clear a doorway in one piece. We break them down and carry them out."],
-      ["Do you remove office furniture?", "Yes. Desks, cubicles, conference tables, filing cabinets, and chairs go in the same visit, from one office to a tenant turnover. The load is priced by trailer space, starting at [[min]]."],
+      ["Do you remove office furniture?", "Yes. Desks, cubicles, conference tables, filing cabinets, and chairs go in the same visit, from one office to a tenant turnover. The load is priced by volume, starting at [[min]]."],
       ["Which areas do you serve?", "Parker, Denver, Castle Rock, Centennial, Highlands Ranch, Lone Tree, Aurora, Littleton, Englewood, Lakewood, and the surrounding metro. The service areas page has the full list."],
     ],
     related: ["mattress-and-bulky-item-removal", "house-and-estate-cleanouts", "commercial-junk-removal"],
@@ -193,6 +193,7 @@ const raw_services: Service[] = [
       {
         heading: "What hot tub removal costs in the Denver metro",
         text: "A standard hot tub (4–6 people) is [[item:hot-tub-standard]]. Smaller and larger spas are [[item:hot-tub-small]] and [[item:hot-tub-large]]. The price also depends on size, access, and whether decking comes out with it. Send a couple of photos from your phone and we will give you a firm number before we ever show up — no on-site upsell.",
+        links: [{ slug: "hot-tub-removal", city: "castle-rock", label: "hot tub removal in Castle Rock" }],
       },
     ],
     faqs: [
@@ -537,7 +538,7 @@ const raw_services: Service[] = [
       },
       {
         heading: "What single-item pickup costs",
-        text: "Single items are priced individually rather than by trailer space: a mattress runs [[item:mattress]], a box spring [[item:box-spring]], and a treadmill [[item:treadmill]], with a [[min]] minimum on any visit. Upright pianos are [[item:piano]]. You know the number before we arrive.",
+        text: "Single items are priced individually rather than by volume: a mattress runs [[item:mattress]], a box spring [[item:box-spring]], and a treadmill [[item:treadmill]], with a [[min]] minimum on any visit. Upright pianos are [[item:piano]]. You know the number before we arrive.",
       },
       {
         heading: "Heavy and awkward is the specialty",
@@ -556,7 +557,7 @@ const raw_services: Service[] = [
     faqs: [
       ["How much does mattress disposal cost in Denver?", "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]], with a [[min]] minimum per visit. If you have both, or a few other items going at the same time, it is usually the same trip and better value."],
       ["Do I have to put the mattress at the curb?", "No. We carry it out from wherever it is — bedroom, basement, or an upstairs apartment."],
-      ["Is there a minimum charge?", "Yes, [[min]] covers a visit. Anything beyond that is priced by the item or by trailer space, whichever is cheaper for you."],
+      ["Is there a minimum charge?", "Yes, [[min]] covers a visit. Anything beyond that is priced by the item or by volume, whichever is cheaper for you."],
       ["Can you take a piano?", "Upright pianos are [[item:piano]]. Grand pianos depend on access — send photos first."],
       ["Do you take trampolines and above-ground pools?", "Yes, including disassembly on site."],
       ["What happens to an old mattress?", "Mattresses are taken to the appropriate disposal or recycling facility rather than dumped."],

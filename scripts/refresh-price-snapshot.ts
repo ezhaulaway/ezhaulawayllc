@@ -22,5 +22,5 @@ writeFileSync(
   `${JSON.stringify(raw, null, 2)}\n`,
 );
 console.log(
-  `snapshot ${guide.version} minimum ${guide.minimum} full ${guide.loads.find((load) => load.eighths === 8)?.price ?? "missing"}`,
+  `snapshot ${guide.version} minimum ${guide.minimum} rate ${guide.pricePerCubicYard} full ${guide.loads.find((load) => load.eighths === 8)?.price ?? "missing"}`,
 );

@@ -103,11 +103,11 @@ describe("business profile structured data", () => {
     expect(llms).toContain("Business name: EZ Haulaway");
     expect(llms).not.toContain("EZ Haulaway LLC");
     expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("thumbtack");
-    expect(BUSINESS_SCHEMA.priceRange).toBe("$120-$840");
+    expect(BUSINESS_SCHEMA.priceRange).toBe("$150-$840");
     const priceRanges = blocks
       .map((block) => JSON.parse(block) as { priceRange?: string })
       .map((data) => data.priceRange);
-    expect(priceRanges).toEqual(["$120-$840"]);
+    expect(priceRanges).toEqual(["$150-$840"]);
   });
 });
 
@@ -184,8 +184,9 @@ describe("pricing page FAQ schema", () => {
     const questions = nodes[1] && "mainEntity" in nodes[1]
       ? (nodes[1] as { mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }).mainEntity
       : undefined;
+    const { priceText } = await import("@/lib/price-store");
     expect(questions?.map((item) => [item.name, item.acceptedAnswer.text])).toEqual(
-      pricingFaqs.map(([question, answer]) => [question, answer]),
+      pricingFaqs.map(([question, answer]) => [priceText(question), priceText(answer)]),
     );
     expect(pricingFaqs.join(" ")).not.toMatch(/\$\d/);
     expect(pricingFaqs).toContainEqual([

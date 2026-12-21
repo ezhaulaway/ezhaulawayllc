@@ -36,7 +36,7 @@ const faqs: Array<[string, string]> = [
   ],
   [
     "Can I get a junk removal estimate by photo?",
-    "Yes. Photos from two or more angles help us estimate trailer space and identify larger items. If you do not have a photo, a detailed description works too.",
+    "Yes. Photos from two or more angles help us estimate cubic yards and identify larger items. If you do not have a photo, a detailed description works too.",
   ],
   [
     "Is the instant estimate really free?",
@@ -260,7 +260,7 @@ function InstantEstimatePage() {
           <div className="mt-8 grid gap-6 leading-7 text-muted-foreground sm:grid-cols-2">
             <p>
               The estimator compares the items visible in your photos and the details you type with EZ Haulaway&apos;s
-              current trailer-load and specialty-item pricing. Those prices come from the same guide our crew uses,
+              current cubic-yard and specialty-item pricing. Those prices come from the same guide our crew uses,
               helping the website and crew stay in sync when pricing changes.
             </p>
             <p>
@@ -275,7 +275,7 @@ function InstantEstimatePage() {
             </p>
             <p>
               This free junk removal estimate is available across Parker, Castle Rock, and the Denver metro. For a full
-              explanation of load sizes and included service, visit our <Link to="/pricing" className="font-semibold text-primary underline underline-offset-4">junk removal pricing page</Link>.
+              explanation of cubic-yard pricing and included service, visit our <Link to="/pricing" className="font-semibold text-primary underline underline-offset-4">junk removal pricing page</Link>.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -307,7 +307,7 @@ function InstantEstimatePage() {
             </p>
             <p>
               {priceText(
-                "A standard sofa haul is the example I give people. A recliner or a two-seater couch is a minimum pickup. On our price list, a recliner or loveseat is [[item:recliner]] and a small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load can run about $500 to $600, and sometimes more. My rule of thumb for couches is about $60 a cushion. Those last two numbers are rough examples from jobs I see. They are not lines on the price list. A large sectional on the list is [[item:sectional-large]]. If the couch is going out with a roomful of other junk, we price the trailer space, and we do not add that rule of thumb on top of the load price.",
+                "A standard sofa haul is the example I give people. A recliner or a two-seater couch is a minimum pickup. On our price list, a recliner or loveseat is [[item:recliner]] and a small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load can run about $500 to $600, and sometimes more. My rule of thumb for couches is about $60 a cushion. Those last two numbers are rough examples from jobs I see. They are not lines on the price list. A large sectional on the list is [[item:sectional-large]]. If the couch is going out with a roomful of other junk, we price the cubic yards, and we do not add that rule of thumb on top of the volume price.",
               )}
             </p>
             <p>

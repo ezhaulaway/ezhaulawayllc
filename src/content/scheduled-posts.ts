@@ -18,7 +18,7 @@ import { scheduledArticleJsonLd, scheduledFaqJsonLd } from "@/lib/blog-schema";
  *   for example "2026-11-16T14:00:00.000Z". Mountain Daylight Time (summer) is 13:00 UTC,
  *   for example "2026-07-16T13:00:00.000Z".
  * - content_html: the article body, starting with one <h1>. Prices are tokens only:
- *   [[min]] [[labor]] [[travel]] [[load:0-8]] [[item:mattress]] [[adj:freon]].
+ *   [[min]] [[labor]] [[travel]] [[yd:N]] [[item:mattress]] [[adj:freon]].
  *   They resolve from the crew app at render time. Never write a dollar amount.
  *   Never name a customer, give a customer's phone number, or put in EZ Haulaway's own street address.
  *   Public dump, recycling, and drop-off facility addresses are fine.
@@ -134,7 +134,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <h2>Can someone pick up my Christmas tree for me?</h2>
 <p>Yes. We haul away real, flocked and artificial trees from homes in Parker, Castle Rock, Highlands Ranch, Centennial, Aurora, Denver and the rest of the south metro. We do the carrying and loading, and we recycle or donate what we can. One tree is a minimum load, [[min]].</p>
 <img src="/blog/christmas-tree-disposal/haul-away-trailer.webp" alt="EZ Haulaway red pickup truck and loaded black dump trailer parked on a south Denver metro street" width="1600" height="900">
-<p>If the tree is already out at the curb, ask about our curbside discount. Most people add a few other things, like the broken patio chair or the boxes from all those gifts. Our price is based on how much of the trailer you fill, so a quarter trailer of mixed stuff runs about [[load:2]]. That covers labor, loading, hauling and disposal. You can see the full breakdown on our <a href="/pricing">pricing page</a>.</p>
+<p>If the tree is already out at the curb, ask about our curbside discount. Most people add a few other things, like the broken patio chair or the boxes from all those gifts. Our price is based on how many cubic yards you fill, so about 4 cubic yards of mixed stuff runs about [[yd:4]]. That covers labor, loading, hauling and disposal. You can see the full breakdown on our <a href="/pricing">pricing page</a>.</p>
 <p>We are family-owned, insured, and based right here in Parker. If you need <a href="/service-areas/parker">junk removal in Parker</a>, that's home. If your tree came with a pile of branches or yard cleanup, our <a href="/services/yard-and-landscaping-debris">yard and landscaping debris removal</a> takes care of that in the same trip.</p>
 <h2>Need it gone?</h2>
 <p>Call or text us at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a photo and we'll text back a free quote, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. EZ in, junk out.</p>`,
@@ -172,7 +172,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "How much does Christmas tree pickup cost?",
         answer:
-          "A single tree is a minimum load for us, [[min]]. If you add other junk, the price is based on how much of the trailer it fills, and a quarter trailer runs about [[load:2]]. Ask about our curbside discount if the tree is already at the curb.",
+          "A single tree is a minimum load for us, [[min]]. If you add other junk, the price is based on how many cubic yards it fills, and about 4 cubic yards runs about [[yd:4]]. Ask about our curbside discount if the tree is already at the curb.",
       },
     ],
   },
@@ -216,7 +216,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Use the walk-through. Colorado's standard contract gives buyers the right, with reasonable notice, to walk through the property before closing and check that it matches the contract. Open every closet, cabinet, storage room and the garage. If stuff is still there, say so before you sign, not after you have the keys.</p>
 <p>If you find things at the walk-through, your agent has more options then than later. They can ask the seller to clear it before closing, write a removal deadline into the contract's additional provisions, or ask for money held back at closing to cover the haul-off. A verbal "we'll come back for it" is easy to forget once the seller's truck is gone.</p>
 <h2>How much does it cost to haul away what the previous owner left?</h2>
-<p>We price by how much space the items take in our 14-cubic-yard dump trailer, not by the hour. Small loads start at our [[min]] minimum. A quarter trailer is about [[load:2]], a half trailer is about [[load:4]] and a full trailer is about [[load:8]]. That covers the labor, loading, hauling and disposal fees. See the full breakdown on our <a href="/pricing">pricing page</a>.</p>
+<p>We price by how many cubic yards the items take, not by the hour. Small loads start at our [[min]] minimum. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. That covers the labor, loading, hauling and disposal fees. See the full breakdown on our <a href="/pricing">pricing page</a>.</p>
 <p>A few things in the garage is often a small load. A furnished basement is more. Send photos through our <a href="/instant-estimate">instant estimate</a> and you'll know the number before we show up.</p>
 <h2>What if the seller left paint, chemicals or a full house?</h2>
 <p>Leftover paint cans and garage chemicals are common, and they're one thing we can't take. Paint, solvents, chemicals, fuel, oil and propane tanks need a licensed disposal facility. We'll haul everything else around them. If you aren't sure about an item, text us a photo and we'll tell you straight.</p>
@@ -254,7 +254,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "How much does it cost to remove what the seller left behind?",
         answer:
-          "We price by how much of our trailer it fills. Small loads start at [[min]], a quarter trailer is about [[load:2]], a half trailer about [[load:4]] and a full trailer about [[load:8]]. That includes labor, loading, hauling and disposal. Send photos for a firm quote.",
+          "We price by how many cubic yards it fills. Small loads start at [[min]], about 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. That includes labor, loading, hauling and disposal. Send photos for a firm quote.",
       },
       {
         question: "Will you take paint and chemicals the previous owner left?",
@@ -272,7 +272,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     slug: "kitchen-cabinet-removal-cost",
     title: "Kitchen Cabinet Removal Cost: Tear-Out and Haul-Away",
     meta_description:
-      "Kitchen cabinet removal cost in Parker and the south Denver metro: tear-out and haul-away priced by trailer space, ReStore donation rules and lead paint.",
+      "Kitchen cabinet removal cost in Parker and the south Denver metro: tear-out and haul-away priced by volume, ReStore donation rules and lead paint.",
     publish_at: "2026-11-20T14:00:00.000Z",
     hero: {
       src: "/blog/kitchen-cabinet-removal-cost/hero.webp",
@@ -281,10 +281,10 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       height: 900,
     },
     content_html: `<h1>Kitchen Cabinet Removal Cost: Tear-Out and Haul-Away</h1>
-<p>Kitchen cabinet removal cost with us comes down to two things. How much of my trailer the old cabinets and debris take up, and how much tear-out work there is if we're the ones pulling them off the wall. Haulaway starts at [[min]]. A quarter trailer runs about [[load:2]] and a half about [[load:4]], and loading, hauling and dump fees are all in there. If there's tear-out, I add that time to the quote so you get one number before we start.</p>
+<p>Kitchen cabinet removal cost with us comes down to two things. How much of my trailer the old cabinets and debris take up, and how much tear-out work there is if we're the ones pulling them off the wall. Haulaway starts at [[min]]. About 4 cubic yards runs about [[yd:4]] and about 7 cubic yards is [[yd:7]], and loading, hauling and dump fees are all in there. If there's tear-out, I add that time to the quote so you get one number before we start.</p>
 <p>I'm Ben, I own EZ Haulaway here in Parker. I spent about six years in construction before this, and part of that was leading a deck crew. Pulling a run of cabinets off a wall is normal work for me.</p>
 <h2>How much does kitchen cabinet removal cost?</h2>
-<p>We price by trailer space, not by the linear foot. Our 16-foot dump trailer holds about 14 cubic yards. Small loads start at [[min]]. A quarter trailer is about [[load:2]], half is about [[load:4]], three-quarters about [[load:6]] and a full trailer about [[load:8]]. Loading, hauling and disposal are included.</p>
+<p>We price by volume, not by the linear foot. Our 16-foot dump trailer holds about 14 cubic yards. Small loads start at [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]] and 14 cubic yards is [[yd:14]]. Loading, hauling and disposal are included.</p>
 <p>Tear-out is separate. If we're the ones taking the cabinets down, that's extra labor at [[labor]] per hour per crew member. I put it in the quote up front. Totally understand if you'd rather pull them yourself and save on labor. Then it's just the haulaway.</p>
 <p>National guides like Angi price cabinet removal by the linear foot or by the hour, then tell you to budget for debris removal on top of that. With us it's one total. Send me a couple photos and I'll get you a number, and we lock in the exact price on site before anything comes off the wall. Full breakdown's on our <a href="/pricing">pricing page</a>.</p>
 <p>Here's a real one. A customer sent screenshots of a remodel pile with wood, old cabinets, drywall, some checkerboard tile and a set of stairs. Plus two toilets and a dishwasher. Just from the photos I figured it at a half to five-eighths of the trailer.</p>
@@ -350,7 +350,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "How much does it cost to remove kitchen cabinets?",
         answer:
-          "We price the haulaway by how much of our 14-cubic-yard trailer the job fills. Small loads start at [[min]], a quarter trailer is about [[load:2]], half about [[load:4]] and a full trailer about [[load:8]]. If we do the tear-out, that's extra labor at [[labor]] per hour per crew member, and it's in the quote up front.",
+          "We price the haulaway by how much of our 14-cubic-yard trailer the job fills. Small loads start at [[min]], about 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. If we do the tear-out, that's extra labor at [[labor]] per hour per crew member, and it's in the quote up front.",
       },
       {
         question: "Will Habitat for Humanity take my old kitchen cabinets?",
@@ -373,7 +373,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     slug: "estate-cleanout-cost",
     title: "Estate Cleanout Cost in Parker and the South Metro",
     meta_description:
-      "Estate cleanout cost in Parker and the south Denver metro, priced by trailer space. What drives the price, what to donate first and how to get a quote.",
+      "Estate cleanout cost in Parker and the south Denver metro, priced by volume. What drives the price, what to donate first and how to get a quote.",
     publish_at: "2026-11-22T14:00:00.000Z",
     hero: {
       src: "/blog/estate-cleanout-cost/hero.webp",
@@ -382,11 +382,11 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       height: 900,
     },
     content_html: `<h1>Estate Cleanout Cost in Parker and the South Metro</h1>
-<p>Estate cleanout cost with us depends on one thing more than anything: how much of my trailer the stuff fills. Small loads start at [[min]], half a trailer is about [[load:4]] and a full trailer is about [[load:8]]. Loading, hauling and dump fees are in that number. A full house with a garage and basement can take more than one load, so send me photos and I'll give you a real number before we start.</p>
+<p>Estate cleanout cost with us depends on one thing more than anything: how much of my trailer the stuff fills. Small loads start at [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Loading, hauling and dump fees are in that number. A full house with a garage and basement can take more than one load, so send me photos and I'll give you a real number before we start.</p>
 <p>I'm Ben. I own EZ Haulaway here in Parker, and my wife helps me run it. We're local, insured and family-owned. Estate jobs are different from a couch pickup. It's somebody's whole life in that house, so I try to keep it simple for the family.</p>
 
 <h2>How much does an estate cleanout cost?</h2>
-<p>We don't charge by the room or by the square foot. We charge by trailer space. A quarter trailer runs about [[load:2]], half about [[load:4]], three-quarters about [[load:6]] and a full trailer about [[load:8]]. That covers the carrying, loading, the drive and the landfill. If the house needs more than one full load, each extra load is priced the same way, and you hear the total before anything moves.</p>
+<p>We don't charge by the room or by the square foot. We charge by volume. About 4 cubic yards runs about [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]] and 14 cubic yards is [[yd:14]]. That covers the carrying, loading, the drive and the landfill. If the house needs more than one full load, each extra load is priced the same way, and you hear the total before anything moves.</p>
 <p>For reference, our biggest junk jobs so far each filled most or all of the trailer. That includes a job at an old double-wide in Kiowa and others in Parker, Highlands Ranch, Aurora and Centennial. Those six were the big ones out of about 40 jobs since we opened in June. A packed house with a full garage and basement can go past one load.</p>
 <p>Want to see every price? It's all on our <a href="/pricing">pricing page</a>, and you can get a ballpark in a couple minutes on the <a href="/instant-estimate">instant estimate</a>.</p>
 
@@ -428,7 +428,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "How much does an estate cleanout cost in Parker?",
         answer:
-          "We price by trailer space. Small loads start at [[min]], half a trailer is about [[load:4]] and a full trailer is about [[load:8]], with loading, hauling and dump fees included. A full house with a garage and basement can need more than one load. Send photos and I'll give you the total before we start.",
+          "We price by volume. Small loads start at [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]], with loading, hauling and dump fees included. A full house with a garage and basement can need more than one load. Send photos and I'll give you the total before we start.",
       },
       {
         question: "Is an estate cleanout cheaper if I donate things first?",
@@ -496,7 +496,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Back in September we drove up to the mountains to pick up one TV. Just the one. So yes, we'll come out for a single TV.</p>
 <h2>How much does electronics pickup cost?</h2>
 <p>Our jobs start at [[min]], and that covers loading, hauling and disposal. A trip for just one TV is that minimum. Most people have more than one thing to get rid of, so the TVs get quoted with the rest of the load. There's also [[travel]].</p>
-<p>Bigger jobs go by how much of the trailer you fill. Half a trailer is about [[load:4]] and a full trailer is about [[load:8]]. Old tube TVs are heavy and awkward, and a lot of services turn them down. We take them.</p>
+<p>Bigger jobs go by how many cubic yards you fill. Half a trailer is about [[yd:7]] and 14 cubic yards is [[yd:14]]. Old tube TVs are heavy and awkward, and a lot of services turn them down. We take them.</p>
 <p>Fastest way to a price is to send me a couple photos and your city. I'll lock in the exact price and give you our soonest availability. You can also run it through our <a href="/instant-estimate">instant estimate</a>, and the whole price list is on our <a href="/pricing">pricing page</a>.</p>
 <h2>Should I wipe my computer or phone before recycling it?</h2>
 <p>Yes. Wipe it or pull the drive before it leaves your house. Denver's recycling page says deleting your personal files and resetting to factory settings is generally enough for laptops, computers and phones. We don't wipe data. So if a drive has anything sensitive on it, take it out or destroy it before we show up.</p>
@@ -612,7 +612,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Dropping it off yourself is free, so if you have a truck and the piece is in good shape, that's the cheapest way. If we haul it, the price is the same whether it ends up donated, resold or at the landfill. You don't get a discount for donating, and it doesn't cost extra either.</p>
 <p>Straight from me:</p>
 <blockquote><p>"We charge the same whether we donate it or bring it to the landfill. Our prices include our services to come out and haul it away, the fuel costs, and all of that included."</p></blockquote>
-<p>Our current single-item prices: a 2 to 3 seat couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a dresser is [[item:dresser]], a sleeper couch is [[item:sleeper-couch]] and a large sectional is [[item:sectional-large]]. Jobs start at our [[min]] minimum. Bigger loads are priced by how much of the trailer they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
+<p>Our current single-item prices: a 2 to 3 seat couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a dresser is [[item:dresser]], a sleeper couch is [[item:sleeper-couch]] and a large sectional is [[item:sectional-large]]. Jobs start at our [[min]] minimum. Bigger loads are priced by how many cubic yards they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
 <p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. A 3-seat couch in Parker was our standard couch price. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
 <h2>What do you do with a mattress nobody will take?</h2>
 <p>Most charities won't take mattresses, so plan for one separately. If you live in Denver and have city trash service, Large Item Pickup comes every nine weeks and takes mattresses that are bagged and wrapped. Outside the city, a hauler is usually the easiest way.</p>
@@ -687,7 +687,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Back in November a homeowner in Aurora asked us to get two 84-inch sofas and a 65-inch rear-projection TV out "before Saturday." Text photos to <a href="tel:+17206147223">(720) 614-7223</a> or use the <a href="/instant-estimate">instant estimate</a>, and I'll tell you the first day we can come.</p>
 
 <h2>How much does holiday junk removal cost?</h2>
-<p>We price by how much of the trailer your stuff fills, and holiday jobs cost the same as any other week. Our minimum is [[min]]. A quarter trailer is [[load:2]], a half trailer is [[load:4]], three-quarters is [[load:6]], and a full 14-cubic-yard trailer is [[load:8]]. Loading, hauling, and disposal are included.</p>
+<p>We price by how many cubic yards your stuff fills, and holiday jobs cost the same as any other week. Our minimum is [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and a full 14-cubic-yard trailer is [[yd:14]]. Loading, hauling, and disposal are included.</p>
 <p>Sizes from our own jobs:</p>
 <ul>
 <li>A single recliner or a couple of small pieces is a minimum pickup. A recliner on its own is [[item:recliner]].</li>
@@ -728,7 +728,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "Does holiday junk removal cost more in December?",
         answer:
-          "No. We price by how much of the trailer your stuff fills, same as any other month. The minimum is [[min]], a half trailer is [[load:4]], and a full trailer is [[load:8]], with loading, hauling and disposal included.",
+          "No. We price by how many cubic yards your stuff fills, same as any other month. The minimum is [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with loading, hauling and disposal included.",
       },
       {
         question: "Will you take an artificial Christmas tree and old decorations?",
@@ -764,9 +764,9 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Fastest way is our <a href="/instant-estimate">instant estimate</a>. Or just text the pictures to <a href="tel:+17206147223">(720) 614-7223</a>. Below is what to shoot, what to write with it, and how I come up with the number.</p>
 
 <h2>How does a junk removal quote by photo work?</h2>
-<p>I price by how much of my trailer your stuff fills. So the photos really only need to show me two things. How big the pile is, and what's in it. I match that to a load size on my price list, add anything that gets priced on its own, and send you a number. Loading, hauling and disposal are included.</p>
-<p>The trailer is a 16 by 8 foot dump trailer with 3 foot sides. It holds 14 cubic yards and I price it in eighths. Our minimum is [[min]]. A quarter trailer is [[load:2]], a half is [[load:4]], and a full trailer is [[load:8]]. The whole chart is on the <a href="/pricing">pricing page</a>.</p>
-<p>Some things get priced on top of trailer space. Fridges, freezers and anything else with Freon are [[adj:freon]] each. Concrete, dirt, rock, tile and shingles are heavy, so those are priced separately. That's why I need to see what's in the pile, not just how big it is.</p>
+<p>I price by whole cubic yards your stuff fills. So the photos really only need to show me two things. How big the pile is, and what's in it. I match that to a load size on my price list, add anything that gets priced on its own, and send you a number. Loading, hauling and disposal are included.</p>
+<p>The trailer is a 16 by 8 foot dump trailer with 3 foot sides. It holds 14 cubic yards and I price it by whole cubic yards. Our minimum is [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. The whole chart is on the <a href="/pricing">pricing page</a>.</p>
+<p>Some things get priced on top of volume. Fridges, freezers and anything else with Freon are [[adj:freon]] each. Concrete, dirt, rock, tile and shingles are heavy, so those are priced separately. That's why I need to see what's in the pile, not just how big it is.</p>
 
 <h2>What pictures should I send for a junk removal quote?</h2>
 <p>Send four pictures: a wide shot of everything that's going, another wide shot from a different side, a close-up of anything big, heavy or unusual, and one of the path from the pile to the driveway. Daylight is best, or turn the lights on. Four is also the most our instant estimate form takes.</p>

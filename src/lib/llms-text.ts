@@ -14,7 +14,6 @@ import {
   SITE_URL,
 } from "@/content/site";
 import {
-  eighthPrice,
   formatDiscount,
   formatItemPrice,
   formatMoney,
@@ -26,11 +25,8 @@ import {
 
 /** Public facts for AI assistants. Every dollar amount is filled from the guide passed in. */
 export function buildLlmsText(guide: PriceGuide): string {
-  const loads = guide.loads
-    .map(
-      (load) =>
-        `- ${load.label}${load.volume ? ` (${load.volume})` : ""}: ${formatMoney(load.price)}`,
-    )
+  const yards = Array.from({ length: 14 }, (_, index) => index + 1)
+    .map((count) => `- ${count} cubic yard${count === 1 ? "" : "s"}: ${priceText(`[[yd:${count}]]`, guide)}`)
     .join("\n");
   const specialty = guide.specialty
     .map((item) => {
@@ -70,7 +66,8 @@ export function buildLlmsText(guide: PriceGuide): string {
 - Owners: Ben Herrera and his wife, Zoe
 - Equipment: red pickup truck with a 16 ft x 8 ft x 3 ft two-axle dump trailer (about 14 cubic yards)
 - Price guide version: ${guide.version}
-- Price range: [[min]] minimum to [[load:8]] for a full trailer
+- Price range: [[min]] minimum to [[yd:14]] for 14 cubic yards
+- Volume rate: [[rate]] per cubic yard, rounded to whole yards
 - Travel: [[travel]]
 - Service model: the crew does the lifting, loading, sweeping, and disposal.
 - Disposal: metal is recycled, usable items are donated when possible, and the rest goes to the proper facility.
@@ -88,11 +85,12 @@ Items that are not in the guide are ${"call or text for a quote"}.
 
 ## Pricing
 
-Pricing is based on how much space the junk takes in the trailer. This is price guide ${guide.version}.
+Pricing is [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]] minimum. About 7 cubic yards is half of a 14-yard trailer. This is price guide ${guide.version}.
 
-${loads}
+${yards}
 - Labor, when extra labor applies: [[labor]] per hour per crew member
-- Full trailer: ${eighthPrice(guide, 8)}
+- Full 14-yard trailer: [[yd:14]]
+- Heavy materials: [[adj:heavy]] per cubic yard, 2 cubic yard minimum ([[heavy:min]])
 
 Adjustments:
 ${adjustments || "- none published"}
