@@ -432,12 +432,45 @@ function rewritePerYardSentences(
       /fits on the scale from \$1[25]0 to \$840/gi,
       `fits on the scale from ${min} to ${full}`,
     ],
+    [
+      /prices from \$1[25]0 to \$840/gi,
+      `prices from ${min} to ${full}`,
+    ],
+    [/priced from \$1[25]0(?!\s*(?:to|–|-)\s*\$)/gi, `priced from ${min}`],
+    [
+      /from \$1[25]0 for a small load to \$840 for a full 14-yard trailer/gi,
+      `from ${min} for a small load to ${full} for a full 14-yard trailer`,
+    ],
+    [/Small loads start at \$1[25]0/gi, `Small loads start at ${min}`],
+    [/Small jobs start at \$1[25]0/gi, `Small jobs start at ${min}`],
+    [/Haulaway starts at \$1[25]0/gi, `Haulaway starts at ${min}`],
+    [/jobs start at \$1[25]0/gi, `jobs start at ${min}`],
   ];
   for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
 
+  out = out.replace(
+    /starting at \$1[25]0(?!\s*(?:to|–|-)\s*\$)/gi,
+    (match, offset: number, whole: string) => {
+      const window = whole.slice(Math.max(0, offset - 120), Math.min(whole.length, offset + 80));
+      if (/per foot|per ft|fence length|homeowners pay|according to|guide reports/i.test(window)) {
+        return match;
+      }
+      if (!/trailer|haul|our |published|ez haulaway|denver/i.test(window)) return match;
+      return `starting at ${min}`;
+    },
+  );
+
   out = out.replace(/\$120(?!\d)/g, (match, offset: number, whole: string) => {
     const window = whole.slice(Math.max(0, offset - 120), Math.min(whole.length, offset + 120));
-    if (/national|guide|homeowners pay|angi|near me|typical|average|fence|dump fee/i.test(window)) {
+    if (/\$120\s+to\s+\$300/.test(window)) return match;
+    const before = whole.slice(Math.max(0, offset - 24), offset);
+    const ezStartingPrice =
+      /(?:start(?:s|ing)? at|priced from|prices from)\s*$/i.test(before) &&
+      /small load|small job|haulaway|jobs |trailer|our |denver|ez haulaway|published/i.test(window);
+    if (
+      !ezStartingPrice &&
+      /national|guide|homeowners pay|angi|near me|typical|average|fence|dump fee/i.test(window)
+    ) {
       return match;
     }
     if (

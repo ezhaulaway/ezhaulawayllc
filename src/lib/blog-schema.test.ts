@@ -8,6 +8,7 @@ import {
   normalizeArticleAuthors,
   onePostFaqPage,
 } from "@/lib/blog-schema";
+import { formatMoney, SNAPSHOT_GUIDE } from "@/lib/price-guide";
 
 describe("blog authorship", () => {
   it("credits Ben Herrera and does not attach a made-up bio", () => {
@@ -121,6 +122,118 @@ describe("imported blog post head", () => {
       .find((script) => script.includes("BlogPosting"));
     expect(article).toContain('"name":"Ben Herrera"');
     expect(article).not.toContain('"name":"Ben"');
+  });
+});
+
+describe("imported blog leftover $120 schema", () => {
+  const min = formatMoney(SNAPSHOT_GUIDE.minimum);
+
+  it("rewrites BlogPosting descriptions and FAQPage answers that still say $120", async () => {
+    const headFn = BlogRoute.options.head;
+    if (typeof headFn !== "function") throw new Error("blog head is missing");
+    const junkDescription =
+      "What junk removal costs in 2026: national ranges, Denver-area trailer-load prices from $120 to $840, item fees, and how to get an exact quote.";
+    const head = await headFn({
+      loaderData: {
+        id: 88,
+        slug: "junk-removal-cost",
+        previous_slugs: [],
+        title: "Junk Removal Cost: What You'll Pay in Denver in 2026",
+        meta_description: junkDescription,
+        hero_image_url: null,
+        content_html:
+          "<p>Junk removal cost. Do you charge less if my furniture gets donated?</p>",
+        json_ld: {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: "Junk Removal Cost",
+          description: junkDescription,
+        },
+        faq_json_ld: {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "Do you charge less if my furniture gets donated?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "A 2 to 3 seat couch is $150, and jobs start at $120.",
+              },
+            },
+          ],
+        },
+        language_code: "en",
+        article_created_at: "2026-10-24T00:00:00+00:00",
+        article_updated_at: "2026-10-25T00:00:00+00:00",
+        synced_at: "2026-10-25T00:00:00+00:00",
+        hero_image_alt: null,
+        hero_image_width: null,
+        hero_image_height: null,
+        faqs: null,
+      },
+    } as unknown as Parameters<typeof headFn>[0]);
+    const description = (head.meta ?? []).find(
+      (item) => item && "name" in item && item.name === "description",
+    );
+    const og = (head.meta ?? []).find(
+      (item) => item && "property" in item && item.property === "og:description",
+    );
+    expect(description && "content" in description ? description.content : "").toContain(
+      `prices from ${min} to $840`,
+    );
+    expect(og && "content" in og ? og.content : "").not.toContain("$120");
+    const scripts = (head.scripts ?? []).map((script) => String(script?.children ?? "")).join("\n");
+    expect(scripts).toContain(`prices from ${min} to $840`);
+    expect(scripts).toContain(`jobs start at ${min}`);
+    expect(scripts).not.toContain("$120");
+  });
+
+  it("rewrites stored deck and basement BlogPosting descriptions", async () => {
+    const headFn = BlogRoute.options.head;
+    if (typeof headFn !== "function") throw new Error("blog head is missing");
+    for (const [slug, description, expected] of [
+      [
+        "deck-removal-cost",
+        "Deck removal cost depends on size, height, material, and access. Denver-area haul-away of the debris is priced from $120, with loading included.",
+        `priced from ${min}`,
+      ],
+      [
+        "basement-cleanout-cost",
+        "Average basement cleanout cost runs from $120 for a small load to $840 for a full 14-yard trailer; a half trailer (about 7 cubic yards) is $420.",
+        `from ${min} for a small load`,
+      ],
+    ] as const) {
+      const head = await headFn({
+        loaderData: {
+          id: 89,
+          slug,
+          previous_slugs: [],
+          title: slug,
+          meta_description: description,
+          hero_image_url: null,
+          content_html: "<p>Cost.</p>",
+          json_ld: {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: slug,
+            description,
+          },
+          faq_json_ld: null,
+          language_code: "en",
+          article_created_at: "2026-10-22T00:00:00+00:00",
+          article_updated_at: "2026-10-22T00:00:00+00:00",
+          synced_at: "2026-10-22T00:00:00+00:00",
+          hero_image_alt: null,
+          hero_image_width: null,
+          hero_image_height: null,
+          faqs: null,
+        },
+      } as unknown as Parameters<typeof headFn>[0]);
+      const scripts = (head.scripts ?? []).map((script) => String(script?.children ?? "")).join("\n");
+      expect(scripts).toContain(expected);
+      expect(scripts).not.toContain("$120");
+    }
   });
 });
 
