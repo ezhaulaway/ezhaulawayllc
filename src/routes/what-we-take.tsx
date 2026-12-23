@@ -40,6 +40,20 @@ const notTaken = [
   "Fuel, oil, and propane tanks",
 ];
 
+const taken = [
+  "Furniture",
+  "Appliances",
+  "Mattresses and box springs",
+  "Electronics and e-waste",
+  "Hot tubs",
+  "Sheds, decks, and fences",
+  "Yard and landscaping debris",
+  "Sod and lawn",
+  "Construction debris",
+  "Cleanouts",
+  "Wood pallets",
+];
+
 function WhatWeTakePage() {
   return (
     <PageShell>
@@ -50,6 +64,52 @@ function WhatWeTakePage() {
         image={cleanoutAsset.url}
         imageAlt="EZ Haulaway crew moving a wheeled bin beside the black dump trailer"
       />
+
+      <section className="border-b border-border py-12 sm:py-16">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <p className="text-lg leading-8 text-muted-foreground">
+            We haul furniture, appliances, debris, and cleanouts in Parker and the Denver metro, from
+            a single mattress to a whole property. We can't take paint, solvents, and chemicals;
+            asbestos and hazardous materials; medical or biological waste; or fuel, oil, and propane
+            tanks.
+          </p>
+          <div className="mt-10 overflow-hidden rounded-lg border border-border">
+            <table className="w-full text-sm">
+              <caption className="border-b border-border bg-muted px-5 py-3 text-left text-sm font-bold text-foreground">
+                What we take and what we can't take
+              </caption>
+              <thead>
+                <tr className="border-b border-border bg-muted text-left">
+                  <th scope="col" className="px-5 py-2 font-bold">
+                    Item
+                  </th>
+                  <th scope="col" className="px-5 py-2 font-bold">
+                    We take it?
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {taken.map((item) => (
+                  <tr key={item} className="border-b border-border">
+                    <th scope="row" className="px-5 py-2 text-left font-semibold">
+                      {item}
+                    </th>
+                    <td className="px-5 py-2 text-muted-foreground">Yes</td>
+                  </tr>
+                ))}
+                {notTaken.map((item) => (
+                  <tr key={item} className="border-b border-border last:border-b-0">
+                    <th scope="row" className="px-5 py-2 text-left font-semibold">
+                      {item}
+                    </th>
+                    <td className="px-5 py-2 text-muted-foreground">No</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
       <section className="border-b border-border bg-card py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
