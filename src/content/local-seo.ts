@@ -78,6 +78,7 @@ export const HUB_TITLE_OVERRIDES: Record<string, string> = {
   sedalia: "Junk Removal in Sedalia, CO | Near the Landfill",
   franktown: "Junk Removal in Franktown, CO | Short Run from Parker",
   kiowa: "Junk Removal in Kiowa, CO | Elbert County Seat",
+  littleton: "Littleton Junk Removal, Priced From Photos | EZ Haulaway",
 };
 
 /**

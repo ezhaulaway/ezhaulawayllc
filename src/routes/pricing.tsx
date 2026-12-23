@@ -8,7 +8,7 @@ import { CtaBand, FaqAccordion, InlineQuoteForm, PageHero, PageShell, SectionHea
 import { TrailerPricing } from "@/components/trailer-pricing";
 import { WhatFits } from "@/components/what-fits";
 import { DeferredAiEstimator } from "@/components/deferred-ai-estimator";
-import { PHONE, SITE_URL, businessLinkedData } from "@/content/site";
+import { PHONE_DISPLAY, SITE_URL, businessLinkedData } from "@/content/site";
 import { TRAILER_CUBIC_YARDS, yardAmount, formatMoney } from "@/lib/price-guide";
 import { faqPageJsonLd } from "@/lib/faq-schema";
 import { priceText } from "@/lib/price-store";
@@ -18,9 +18,9 @@ import wagon1280 from "@/assets/real-household-wagon-1280.webp";
 
 const pricingHero = responsiveImage(wagon1280);
 
-const title = "Junk Removal Prices & Cost in Denver Metro | EZ Haulaway";
+const title = "Junk Removal Prices and Cost in Parker | EZ Haulaway";
 const description =
-  `What junk removal costs in Parker, Denver and nearby. All-inclusive pricing by cubic yard, free photo quotes and no surprise fees. Call ${PHONE}.`;
+  `Junk removal prices and cost in Parker, Denver and nearby. All-inclusive cubic yard pricing, free photo quotes, and no surprise fees. Call ${PHONE_DISPLAY}.`;
 
 /** Visible accordion and FAQPage schema both read this list. */
 export const pricingFaqs = [
