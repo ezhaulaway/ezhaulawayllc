@@ -35,7 +35,7 @@ export const sodAndLawnRemoval: Service = {
     },
     {
       heading: "What changes the price",
-      text: "We do not publish a per-square-foot rate. The number follows the job:\n\nHow many square feet, and how thick and wet the sod is. Wet sod weighs more, so the trailer fills sooner.\n\nAccess. A gate, a slope, or a long carry from the back corner adds time.\n\nSprinklers and shallow lines we have to work around.\n\nWhether landscape rock, edging, or an old timber border comes out with the grass.\n\nSend a photo and a rough size. A small haul still falls under our [[min]] minimum. Larger lawns are quoted from the area and the number of trailer loads, not from an hourly guess on site.",
+      text: "We do not publish a per-square-foot rate. The number follows the job:\n\nHow many square feet, and how thick and wet the sod is. Wet sod weighs more, so the trailer fills sooner.\n\nAccess. A gate, a slope, or a long carry from the back corner adds time.\n\nSprinklers and shallow lines we have to work around.\n\nWhether landscape rock, edging, or an old timber border comes out with the grass.\n\nSend a photo and a rough size. A small haul still falls under our [[min]] minimum. Larger lawns are quoted from the area and the number of cubic yards, not from an hourly guess on site.",
     },
     {
       heading: "Sprinklers, utilities, and what to do first",
@@ -43,7 +43,7 @@ export const sodAndLawnRemoval: Service = {
     },
     {
       heading: "Landscape rock removal",
-      text: "Hauling out river rock, pea gravel, or a failed rock bed is a different weight problem from grass. Rock is priced by weight and volume, and a pile that looks small can be a full load. Send photos and a rough depth.\n\nBringing new rock, mulch, or topsoil in is a separate service. We can do the haul-away and the small delivery as two parts of one quote when you want both.",
+      text: "Hauling out river rock, pea gravel, or a failed rock bed is a different weight problem from grass. Rock is priced by weight and volume, and a pile that looks small can still be a large haul. Send photos and a rough depth.\n\nBringing new rock, mulch, or topsoil in is a separate service. We can do the haul-away and the small delivery as two parts of one quote when you want both.",
       links: [
         { slug: "dirt-rock-mulch-delivery", label: "Dirt, rock, and mulch delivery" },
         { slug: "yard-and-landscaping-debris", label: "Brush, limbs, and storm debris" },
@@ -61,7 +61,7 @@ export const sodAndLawnRemoval: Service = {
   faqs: [
     ["How much does sod removal cost?", "It depends on the square footage, how wet and thick the sod is, access, and whether rock comes out too. We do not publish a per-square-foot price. Send the size and a photo for a firm quote."],
     ["How do you remove a lawn?", "With a rented sod cutter and hand tools. We cut a thin layer, stack or roll it, and haul it. We do not grade the soil underneath."],
-    ["How long does lawn removal take?", "A modest section is often a few hours. A large or wet lawn can take more than one trailer load. We will tell you from the photos."],
+    ["How long does lawn removal take?", "A modest section is often a few hours. A large or wet lawn can take more than one trip. We will tell you from the photos."],
     ["Can I keep the sod?", "Yes, if you say so before we cut. Most old lawns are not worth replanting, and those leave with us."],
     ["Does the lawn need to be dry?", "Drier sod is lighter and easier. We can still cut a damp lawn. Very wet sod weighs more, and that can add a load. We would rather tell you that up front."],
     ["What about sprinklers?", "Point them out. We cut around heads we can see. We do not repair irrigation. Call 811 before we dig so buried lines are marked."],

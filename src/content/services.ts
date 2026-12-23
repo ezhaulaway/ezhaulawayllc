@@ -504,7 +504,7 @@ const raw_services: Service[] = [
       ["How fast can you start a whole-house cleanout?", "A multi-load job usually starts within a day or two. Smaller jobs can often be done sooner, and we will tell you honestly whether we can meet a closing date."],
       ["Can you invoice my company or law firm?", "Yes. We can invoice businesses, attorneys and property managers."],
       ["Will I get before and after photos?", "Yes. We take them on every job, and we can send them to you, your agent or the executor."],
-      ["Is a whole-house cleanout one visit?", "Often, but large properties take more than one trailer load. We quote the whole job up front, so the price does not change as loads go out."],
+      ["Is a whole-house cleanout one visit?", "Often, but large properties take more than one trip. We quote the whole job up front, so the price does not change as loads go out."],
     ],
     related: ["rental-cleanout-and-make-ready", "hoarder-cleanout", "garage-cleanouts", "commercial-junk-removal"],
   },
@@ -639,7 +639,7 @@ const raw_services: Service[] = [
       },
       {
         heading: "What shed removal costs around here",
-        text: "Shed removal is priced by the size of the structure, what is still inside it, and whether a slab comes out with it. Most standard backyard sheds are a single trailer load. Send a photo with a rough size and we will give you a firm number up front instead of a range.",
+        text: "Shed removal is priced by the size of the structure, what is still inside it, and whether a slab comes out with it. Most standard backyard sheds fit in one trip. Send a photo with a rough size and we will give you a firm number up front instead of a range.",
       },
     ],
     faqs: [

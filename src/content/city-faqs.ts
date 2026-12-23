@@ -7,7 +7,7 @@ export function cityFaqs(city: string): Array<[string, string]> {
     ],
     [
       `How much does junk removal cost in ${city}?`,
-      "We price by the space your items take in our dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]], with labor, loading, hauling and disposal included. Send photos for a preliminary estimate.",
+      "We price by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]], with labor, loading, hauling and disposal included. Send photos for a preliminary estimate.",
     ],
     [
       "How fast can you get here?",

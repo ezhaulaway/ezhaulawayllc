@@ -62,6 +62,16 @@ function replaceLoadLabels(input: string, guide: PriceGuide): string {
   return out;
 }
 
+function replaceKeepingLeadCase(input: string, pattern: RegExp, replacement: string): string {
+  return input.replace(pattern, (match) => {
+    const first = match[0] ?? "";
+    if (first && first === first.toLowerCase() && /[A-Za-z]/.test(first)) {
+      return replacement[0]!.toLowerCase() + replacement.slice(1);
+    }
+    return replacement;
+  });
+}
+
 function replacePhrase(input: string, pattern: RegExp, replacement: string): string {
   return input.replace(pattern, (match) => {
     const source = match[0] ?? "";
@@ -395,6 +405,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
 function rewriteTrailerWording(input: string, guide: PriceGuide): string {
   const threeQuarter = yardPrice(guide, 11);
   const min = formatMoney(guide.minimum);
+  const escapedMin = min.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   let out = input;
   const phrases: [RegExp, string][] = [
     [
@@ -446,7 +457,7 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
     [/how our trailer tiers map/gi, "how our cubic-yard prices map"],
     [/our trailer pricing as published/gi, "our cubic-yard pricing as published"],
     [/as a share of a trailer/gi, "by volume"],
-    [/a small trailer share/gi, "a small volume charge"],
+    [/a small trailer share/gi, "a volume price"],
     [/They fill part of a trailer, and you pay for the part they fill/gi, "They fill some cubic yards, and you pay for those yards"],
     [/the share of a trailer or truck your items fill/gi, "how many cubic yards your items fill"],
     [
@@ -555,14 +566,82 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
       /We price by the space the items take in our trailer/gi,
       "We price by how many cubic yards the items take",
     ],
-    [/falls in the quarter to half trailer range/gi, "falls in the range of about 4 to 7 cubic yards"],
-    [/in the range of about 4 to 7 cubic yards range/gi, "in the range of about 4 to 7 cubic yards"],
+    [/falls in the quarter to half trailer range/gi, "is about 4 to 7 cubic yards"],
+    [/in the range of about 4 to 7 cubic yards range/gi, "about 4 to 7 cubic yards"],
+    [/often falls in the range of about 4 to 7 cubic yards/gi, "is often about 4 to 7 cubic yards"],
+    [/falls in the range of about 4 to 7 cubic yards/gi, "is about 4 to 7 cubic yards"],
+    [/might land in the range of about 7 cubic yards/gi, "might be about 7 cubic yards"],
+    [/(?:falls|lands?) in the range of about 7 cubic yards/gi, "is about 7 cubic yards"],
+    [/in the range of about 7 cubic yards/gi, "about 7 cubic yards"],
+    [/a small volume charge/gi, "a volume price"],
+    [new RegExp(`,?\\s*with loads from (?=${escapedMin}\\b)`, "gi"), ", from "],
+    [new RegExp(`from ${escapedMin} for a minimum load up to`, "gi"), `from ${min} for a minimum pickup up to`],
+    [/how much of the trailer the pile fills/gi, "how many cubic yards the pile fills"],
+    [
+      /How many cubic yards, or how much of a trailer, the pile fills/gi,
+      "How many cubic yards the pile fills",
+    ],
+    [/how much of a trailer, the pile fills/gi, "how many cubic yards the pile fills"],
+    [/no two sheds fill the same amount of trailer/gi, "no two sheds take the same number of cubic yards"],
+    [/can take a much larger share of the trailer(?![\w'’]|\s+bed\b)/gi, "can take many more cubic yards"],
+    [/fills more of the trailer(?![\w'’]|\s+bed\b)/gi, "takes more cubic yards"],
+    [/fills more of a trailer(?![\w'’]|\s+bed\b)/gi, "takes more cubic yards"],
+    [/A single trailer load is usually cheaper than several separate small pickups/gi, "One combined pickup is usually cheaper than several separate small pickups"],
+    [/can share one trailer load/gi, "can share one pickup"],
+    [
+      new RegExp(`Our published loads run from ${escapedMin} for a minimum load`, "gi"),
+      `Our published prices run from ${min} for a minimum pickup`,
+    ],
+    [/often more trailer loads to haul everything away/gi, "often more than one trip to haul everything away"],
+    [/like a second trailer load/gi, "like a second trip"],
+    [/an extra trailer load/gi, "an extra trip"],
+    [/tight access, trailer loads,/gi, "tight access, extra trips,"],
+    [/fit trailer loads efficiently/gi, "fit the haul efficiently"],
+    [/takes more of the trailer(?![\w'’]|\s+bed\b)/gi, "takes more cubic yards"],
     [/>Full trailer</g, ">14 cubic yards<"],
     [/\ba about /g, "about "],
     [/\bA about /g, "About "],
   ];
   for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
   out = rewritePricedFractions(out);
+  return collapseRepeatedMinimumYards(out, guide);
+}
+
+/** 1 and 2 cubic yards currently share the minimum, so do not print that price twice. */
+function collapseRepeatedMinimumYards(input: string, guide: PriceGuide): string {
+  const min = formatMoney(guide.minimum);
+  const two = yardPrice(guide, 2);
+  if (min !== two) return input;
+  const escaped = min.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let out = input;
+  out = out.replace(
+    new RegExp(
+      `starts at ${escaped} for a minimum or small load, ${escaped} for 2 cubic yards, `,
+      "gi",
+    ),
+    `starts at a ${min} minimum, `,
+  );
+  out = replaceKeepingLeadCase(
+    out,
+    new RegExp(`A minimum or small load is ${escaped}, and 2 cubic yards is ${escaped}`, "gi"),
+    `A minimum pickup, including 2 cubic yards, is ${min}`,
+  );
+  out = replaceKeepingLeadCase(
+    out,
+    new RegExp(`The minimum load is ${escaped} and 2 cubic yards is ${escaped}`, "gi"),
+    `The minimum pickup, including 2 cubic yards, is ${min}`,
+  );
+  out = out.replace(
+    new RegExp(
+      `((?:The|the) minimum pickup, including 2 cubic yards, is ${escaped}), and both are listed`,
+      "g",
+    ),
+    "$1, and it is listed",
+  );
+  out = out.replace(
+    new RegExp(`${escaped} minimum, ${escaped} for 2 cubic yards, `, "gi"),
+    `${min} minimum, `,
+  );
   return out;
 }
 

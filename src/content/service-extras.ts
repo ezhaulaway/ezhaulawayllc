@@ -23,7 +23,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       { heading: "Office junk removal service", text: "Our **office junk removal service** clears **desks, office chairs, conference tables, filing cabinets** and bookshelves from suites of any size. We take apart **cubicles and modular workstations** on site, carry everything out, and haul it away. One room or a whole floor goes on a single upfront quote." },
       { heading: "Office electronics and e-waste", text: "Old computers, monitors, printers, phones and boxes of cables pile up in storage rooms. We sort **office e-waste** from the rest of the load and send it to recycling. Please wipe or pull hard drives before pickup so your business data stays protected." },
       { heading: "Office moves, closures and lease-end cleanouts", text: "Moving, downsizing or closing an office? We clear what the movers won't take and what isn't worth moving. Tell us about loading docks, freight elevators, parking and building rules when you book, and we'll plan around them. Early mornings, evenings and weekends keep your team working." },
-      { heading: "Office cleanout pricing", text: "Commercial jobs are priced by volume, starting at [[min]]. A half load is about [[yd:7]] and a full load about [[yd:14]], with labor, loading, hauling and disposal included. Send photos or a walkthrough video for a **free office junk removal quote**." },
+      { heading: "Office cleanout pricing", text: "Commercial jobs are priced by volume, starting at [[min]]. About 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]], with labor, loading, hauling and disposal included. Send photos or a walkthrough video for a **free office junk removal quote**." },
     ],
     faqs: [
       ["Can you work after business hours?", "Often, yes. Tell us your schedule and we'll do our best to fit the job in when it causes the least disruption."],
@@ -102,7 +102,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
 "yard-and-landscaping-debris": {
     sections: [
       { heading: "Storm cleanup, branches, and brush", text: "Colorado hail, wind, and spring snow leave broken branches and limbs across yards in Parker, Castle Rock, and Elizabeth. We haul branches, brush, railroad ties, and bagged leaves. Sod and landscape rock that still have to be cut or dug out are on the sod page. A small load of new material coming in is on the dirt, rock, and mulch page." },
-      { heading: "Acreage and rural properties", text: "Larger lots in Franktown, Elizabeth, and Sedalia often collect years of scrap fencing, old lumber, and brush piles. Our 16-foot dump trailer is built for these bigger outdoor cleanups, and we price by how much space the load takes." },
+      { heading: "Acreage and rural properties", text: "Larger lots in Franktown, Elizabeth, and Sedalia often collect years of scrap fencing, old lumber, and brush piles. Our 16-foot dump trailer is built for these bigger outdoor cleanups, and we price by how many cubic yards the load takes." },
     ],
     faqs: [
       ["Do you take a pile of dirt or rock that is already loose?", "Yes, in amounts the trailer can legally carry. Because they are heavy, we price them by weight and volume. Delivery of new material is a different page."],

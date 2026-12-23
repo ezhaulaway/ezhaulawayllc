@@ -421,7 +421,7 @@ export function HomePage() {
               <p>
                 It starts with a photo or a quick call. You show us the garage that's been full for two years, the
                 hot tub that stopped working three summers ago, or the furniture that didn't make the move. We give
-                you a straightforward price based on how much space your items take in our trailer — and that number
+                you a straightforward price based on how many cubic yards your items take, and that number
                 doesn't change once we start loading.
               </p>
               <p>

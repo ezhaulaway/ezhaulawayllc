@@ -60,7 +60,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Furniture removal in Castle Rock, CO from [[min]]. Couches, sectionals, dressers, recliners and office furniture carried out and hauled away. Free estimates.",
     intro: [
       "Need **furniture removal in Castle Rock**? EZ Haulaway carries out couches, sectionals, recliners, dressers, beds, tables and desks from any room in your home — upstairs bedrooms, finished basements and garages included. You point, we lift, load and haul.",
-      "Single-item pickups start at [[min]]. Multiple pieces are priced by whole cubic yards: about [[yd:7]] for 7 cubic yards and [[yd:14]] for a full load. Mix furniture with boxes, mattresses or garage junk and it all goes on one quote.",
+      "Single-item pickups start at [[min]]. Multiple pieces are priced by whole cubic yards: about [[yd:7]] for 7 cubic yards and [[yd:14]] for 14 cubic yards. Mix furniture with boxes, mattresses or garage junk and it all goes on one quote.",
       "We check furniture for **donation** before anything goes to the landfill. Sofas, tables and dressers in good shape can go to local thrift and donation centers, while broken pieces are sorted for wood and metal recycling where possible.",
     ],
     localHeading: "Furniture Pickup Across Castle Rock",
@@ -110,7 +110,7 @@ const RAW_CUSTOM_PAGES: Record<
       {
         heading: "How Our Furniture Removal Pricing Works",
         paragraphs: [
-          "Single pieces are priced individually, starting at [[min]]. When you have several items, we price by how much space they take in our 16-foot dump trailer: about [[yd:7]] for 7 cubic yards and about [[yd:14]] for a full load. The price includes carrying, loading, hauling, disposal fees and a quick sweep.",
+          "Single pieces are priced individually, starting at [[min]]. When you have several items, we price by how many cubic yards they take: about [[yd:7]] for 7 cubic yards and about [[yd:14]] for 14 cubic yards. The price includes carrying, loading, hauling, disposal fees and a quick sweep.",
           "Send photos for a **free furniture removal estimate**, or use the instant estimate on our site. We confirm the final price in person before we lift anything, so there are no surprise charges.",
         ],
       },
@@ -118,7 +118,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does furniture removal cost in Castle Rock?",
-        "A single piece starts at [[min]]. Larger jobs are priced by volume — around [[yd:7]] for 7 cubic yards and [[yd:14]] for a full load. We confirm the price on-site before loading.",
+        "A single piece starts at [[min]]. Larger jobs are priced by volume, around [[yd:7]] for 7 cubic yards and [[yd:14]] for 14 cubic yards. We confirm the price on-site before loading.",
       ],
       [
         "Do I need to bring the furniture outside?",
@@ -256,7 +256,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
     intro: [
       "Need a sofa, a sectional, or a whole room of furniture out of a Denver home? We carry it from the room it sits in and haul it away the same visit. You point. We lift.",
-      "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by volume instead, up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a trailer price.",
+      "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by volume instead, up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a volume price.",
       "Only an old mattress or box spring? That job has its own page: [mattress removal in Denver](/service-areas/denver/mattress-and-bulky-item-removal). If the mattress is leaving with the bedroom set, it can ride on the same trailer.",
     ],
     localHeading: "Furniture pickup across Denver",

@@ -493,3 +493,19 @@ describe("Parker and Denver furniture prices", () => {
     }
   });
 });
+
+describe("trailer wording follow-up copy", () => {
+  it("fixes the Aurora travel-fee sentence and the Denver furniture volume line", () => {
+    const aurora = locationBySlug("aurora")?.content?.find(
+      (section) => section.heading === "Aurora Junk Removal Pricing",
+    );
+    expect(aurora?.paragraphs.join(" ")).toContain(
+      "Labor, loading, hauling, and dump fees are included. There is a $50 travel fee for jobs more than 30 miles from Parker.",
+    );
+    expect(aurora?.paragraphs.join(" ")).not.toContain("included, There is");
+
+    const denverFurniture = customCityServices["denver/furniture-removal"]?.intro.join(" ") ?? "";
+    expect(denverFurniture).toContain("Item prices are not added on top of a volume price.");
+    expect(denverFurniture).not.toContain("trailer price");
+  });
+});
