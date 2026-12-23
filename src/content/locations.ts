@@ -957,7 +957,7 @@ const raw_locations: Location[] = [
     h1: "Junk Removal Littleton CO",
     metaTitle: "Junk Removal Littleton CO | Local Junk Haulers | EZ Haulaway",
     metaDescription:
-      "Junk removal Littleton CO: furniture removal, deck tear-outs, basement cleanouts and yard debris hauled away. Eco friendly, upfront pricing. Free quotes.",
+      "Need junk hauled in Littleton? Send a few photos and get a straight price from a family crew out of Parker. Mon–Sat 7am–7pm, (720) 614-7223.",
     intro:
       "Littleton mixes long-established neighborhoods with newer development, and both keep our trailer full.",
     local:

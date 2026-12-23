@@ -54,7 +54,7 @@ async function headFor(row: BlogArticle) {
 }
 
 const withMedia: ScheduledPost = {
-  slug: "christmas-tree-disposal",
+  slug: "scheduled-post-head-fixture",
   title: "Christmas Tree Disposal in Parker",
   meta_description: "A Christmas tree pickup in Parker starts at [[min]].",
   publish_at: "2026-12-16T14:00:00.000Z",

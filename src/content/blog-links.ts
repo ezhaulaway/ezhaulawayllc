@@ -129,6 +129,16 @@ export const BLOG_HEAD_OVERRIDES: Record<
       "Average basement cleanout cost runs from [[min]] for a small load to [[yd:14]] for a full 14-yard trailer; about 7 cubic yards is [[yd:7]].",
     syncHeading: true,
   },
+  "christmas-tree-disposal": {
+    title: "Christmas Tree Disposal in Parker and Denver | EZ Haulaway",
+    description:
+      "Christmas tree disposal in Parker, Douglas County and Denver: free drop-off sites, flocked and artificial tree rules, and pickup if you want it hauled.",
+  },
+  "lawn-mower-disposal": {
+    title: "Lawn Mower Disposal: Drain Gas and Oil First | EZ Haulaway",
+    description:
+      "Lawn mower disposal: drain the gas and oil, remove the battery, then recycle it, donate a working mower, or book a local hauler for pickup.",
+  },
 };
 
 /**
