@@ -427,6 +427,7 @@ describe("blog EZ price rewrite", () => {
         "The published pricing starts at $150 for a minimum or small load, $175 for 1/8 of a trailer, $275 for 1/4, $350 for 3/8, and $450 for 1/2. A full trailer is $800.",
         "A minimum or small load is $150, and a 1/8 trailer is $175.",
         "The minimum load is $150 and 2 cubic yards is $150, and both are listed on our pricing page.",
+        "How many cubic yards, or how much of a trailer, the pile fills.",
         "Pricing is by trailer load: $150 minimum, $175 for an eighth of a trailer, $450 for a half, $840 for a full trailer.",
         "We price by the space the items take in our trailer, with loads from $150 for a minimum load up to $840 for a full trailer.",
         "a basement might land in the half-trailer range, which is $450.",
@@ -448,7 +449,11 @@ describe("blog EZ price rewrite", () => {
       "The published pricing starts at a $150 minimum, $240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards.",
     );
     expect(out).toContain("A minimum pickup, including 2 cubic yards, is $150.");
-    expect(out).toContain("The minimum pickup, including 2 cubic yards, is $150");
+    expect(out).toContain(
+      "The minimum pickup, including 2 cubic yards, is $150, and it is listed on our pricing page.",
+    );
+    expect(out).toContain("How many cubic yards the pile fills.");
+    expect(out).not.toContain("cubic yards, or how many cubic yards");
     expect(out).toContain("Pricing is by volume: $150 minimum, $420 for about 7 cubic yards, $840 for 14 cubic yards.");
     expect(out).toContain(
       "We price by how many cubic yards the items take, from $150 for a minimum pickup up to $840 for 14 cubic yards.",
@@ -514,6 +519,31 @@ describe("blog EZ price rewrite", () => {
     expect(
       rewriteEzPriceText("Ask for the chart, because the minimum load is $150 and 2 cubic yards is $150.", guide),
     ).toBe("Ask for the chart, because the minimum pickup, including 2 cubic yards, is $150.");
+    expect(
+      rewriteEzPriceText(
+        "The minimum load is $150 and 2 cubic yards is $150, and both are listed on our pricing page.",
+        guide,
+      ),
+    ).toBe(
+      "The minimum pickup, including 2 cubic yards, is $150, and it is listed on our pricing page.",
+    );
+    expect(
+      rewriteEzPriceText(
+        "Ask first, because the minimum load is $150 and 2 cubic yards is $150, and both are listed on our pricing page.",
+        guide,
+      ),
+    ).toBe(
+      "Ask first, because the minimum pickup, including 2 cubic yards, is $150, and it is listed on our pricing page.",
+    );
+    expect(rewriteEzPriceText("Two prices are listed, and both are listed on the page.", guide)).toBe(
+      "Two prices are listed, and both are listed on the page.",
+    );
+    const dirt = rewriteEzPriceText(
+      "Volume. How many cubic yards, or how much of a trailer, the pile fills.",
+      guide,
+    );
+    expect(dirt).toBe("Volume. How many cubic yards the pile fills.");
+    expect(dirt).not.toContain("cubic yards, or how many cubic yards");
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {

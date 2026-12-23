@@ -577,6 +577,10 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
     [new RegExp(`,?\\s*with loads from (?=${escapedMin}\\b)`, "gi"), ", from "],
     [new RegExp(`from ${escapedMin} for a minimum load up to`, "gi"), `from ${min} for a minimum pickup up to`],
     [/how much of the trailer the pile fills/gi, "how many cubic yards the pile fills"],
+    [
+      /How many cubic yards, or how much of a trailer, the pile fills/gi,
+      "How many cubic yards the pile fills",
+    ],
     [/how much of a trailer, the pile fills/gi, "how many cubic yards the pile fills"],
     [/no two sheds fill the same amount of trailer/gi, "no two sheds take the same number of cubic yards"],
     [/can take a much larger share of the trailer(?![\w'’]|\s+bed\b)/gi, "can take many more cubic yards"],
@@ -626,6 +630,13 @@ function collapseRepeatedMinimumYards(input: string, guide: PriceGuide): string 
     out,
     new RegExp(`The minimum load is ${escaped} and 2 cubic yards is ${escaped}`, "gi"),
     `The minimum pickup, including 2 cubic yards, is ${min}`,
+  );
+  out = out.replace(
+    new RegExp(
+      `((?:The|the) minimum pickup, including 2 cubic yards, is ${escaped}), and both are listed`,
+      "g",
+    ),
+    "$1, and it is listed",
   );
   out = out.replace(
     new RegExp(`${escaped} minimum, ${escaped} for 2 cubic yards, `, "gi"),
