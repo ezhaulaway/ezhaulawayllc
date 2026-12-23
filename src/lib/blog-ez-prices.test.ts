@@ -383,6 +383,44 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("$150 for 2 cubic yards");
   });
 
+  it("rewrites the awkward cubic-yard phrases without changing their prices or sentence case", () => {
+    const out = rewriteEzPriceText(
+      [
+        "EZ Haulaway prices fence haul-away by the space it fills in the trailer, and you can request a quote.",
+        "In the Denver area, we price fence haul-away by the space it fills in our trailer, starting at $150.",
+        "With us a pile of limbs is priced by the trailer fraction it fills.",
+        "With us, a limb pile is quoted by the fraction of the trailer it fills.",
+        "Because we price by the amount of space your items take in the trailer, a pool table costs less.",
+        "We price by the space the items take in our trailer, with loads from $150.",
+        "Volume. The amount of space everything takes up in the trailer is the main factor.",
+        "Our published pricing starts at $150 for a minimum or small load, $175 for 1/8 of a trailer, $275 for 1/4, $350 for 3/8, and $450 for 1/2. A full trailer is $800.",
+        "we can price it as one trailer load or by item, depending on which is simpler for you.",
+        "Our pricing page shows every trailer load and item price.",
+        "send us a photo of the pile so we can match it to a trailer fraction.",
+      ].join(" "),
+      guide,
+    );
+    expect(out).toContain("prices fence haul-away by how many cubic yards it fills");
+    expect(out).toContain("we price fence haul-away by how many cubic yards it fills");
+    expect(out).toContain("priced by how many cubic yards it fills");
+    expect(out).toContain("quoted by how many cubic yards it fills");
+    expect(out).toContain("we price by how many cubic yards your items take");
+    expect(out).toContain("We price by how many cubic yards the items take");
+    expect(out).toContain("How many cubic yards everything takes is the main factor.");
+    expect(out).toContain("$240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards");
+    expect(out).toContain("price it as one volume-based load or by item");
+    expect(out).toContain("shows every volume price and item price");
+    expect(out).toContain("match it to how many cubic yards the pile fills");
+    expect(out).not.toContain("by the cubic yards it fills");
+    expect(out).not.toContain("by the cubic yards your items take");
+    expect(out).not.toContain("by the cubic yards the items take");
+    expect(out).not.toContain("The cubic yards everything takes");
+    expect(out).not.toContain("$420 for 7. 14 cubic yards is $840");
+    expect(out).not.toContain("one volume or by item");
+    expect(out).not.toContain("every volume and item price");
+    expect(out).not.toContain("cubic-yard volume");
+  });
+
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
     const samples = [
       "We parked the full trailer at the dump.",
