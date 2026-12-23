@@ -281,7 +281,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       height: 900,
     },
     content_html: `<h1>Kitchen Cabinet Removal Cost: Tear-Out and Haul-Away</h1>
-<p>Kitchen cabinet removal cost with us comes down to two things. How much of my trailer the old cabinets and debris take up, and how much tear-out work there is if we're the ones pulling them off the wall. Haulaway starts at [[min]]. About 4 cubic yards runs about [[yd:4]] and about 7 cubic yards is [[yd:7]], and loading, hauling and dump fees are all in there. If there's tear-out, I add that time to the quote so you get one number before we start.</p>
+<p>Kitchen cabinet removal cost with us comes down to two things. How many cubic yards the old cabinets and debris take, and how much tear-out work there is if we're the ones pulling them off the wall. Haulaway starts at [[min]]. About 4 cubic yards runs about [[yd:4]] and about 7 cubic yards is [[yd:7]], and loading, hauling and dump fees are all in there. If there's tear-out, I add that time to the quote so you get one number before we start.</p>
 <p>I'm Ben, I own EZ Haulaway here in Parker. I spent about six years in construction before this, and part of that was leading a deck crew. Pulling a run of cabinets off a wall is normal work for me.</p>
 <h2>How much does kitchen cabinet removal cost?</h2>
 <p>We price by volume, not by the linear foot. Our 16-foot dump trailer holds about 14 cubic yards. Small loads start at [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]] and 14 cubic yards is [[yd:14]]. Loading, hauling and disposal are included.</p>
@@ -350,7 +350,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "How much does it cost to remove kitchen cabinets?",
         answer:
-          "We price the haulaway by how much of our 14-cubic-yard trailer the job fills. Small loads start at [[min]], about 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. If we do the tear-out, that's extra labor at [[labor]] per hour per crew member, and it's in the quote up front.",
+          "We price the haulaway by how many cubic yards the job fills. Small loads start at [[min]], about 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. If we do the tear-out, that's extra labor at [[labor]] per hour per crew member, and it's in the quote up front.",
       },
       {
         question: "Will Habitat for Humanity take my old kitchen cabinets?",
@@ -382,7 +382,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       height: 900,
     },
     content_html: `<h1>Estate Cleanout Cost in Parker and the South Metro</h1>
-<p>Estate cleanout cost with us depends on one thing more than anything: how much of my trailer the stuff fills. Small loads start at [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Loading, hauling and dump fees are in that number. A full house with a garage and basement can take more than one load, so send me photos and I'll give you a real number before we start.</p>
+<p>Estate cleanout cost with us depends on one thing more than anything: how many cubic yards the stuff fills. Small loads start at [[min]], about 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Loading, hauling and dump fees are in that number. A full house with a garage and basement can take more than one load, so send me photos and I'll give you a real number before we start.</p>
 <p>I'm Ben. I own EZ Haulaway here in Parker, and my wife helps me run it. We're local, insured and family-owned. Estate jobs are different from a couch pickup. It's somebody's whole life in that house, so I try to keep it simple for the family.</p>
 
 <h2>How much does an estate cleanout cost?</h2>
@@ -496,7 +496,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Back in September we drove up to the mountains to pick up one TV. Just the one. So yes, we'll come out for a single TV.</p>
 <h2>How much does electronics pickup cost?</h2>
 <p>Our jobs start at [[min]], and that covers loading, hauling and disposal. A trip for just one TV is that minimum. Most people have more than one thing to get rid of, so the TVs get quoted with the rest of the load. There's also [[travel]].</p>
-<p>Bigger jobs go by how many cubic yards you fill. Half a trailer is about [[yd:7]] and 14 cubic yards is [[yd:14]]. Old tube TVs are heavy and awkward, and a lot of services turn them down. We take them.</p>
+<p>Bigger jobs go by how many cubic yards you fill. About 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Old tube TVs are heavy and awkward, and a lot of services turn them down. We take them.</p>
 <p>Fastest way to a price is to send me a couple photos and your city. I'll lock in the exact price and give you our soonest availability. You can also run it through our <a href="/instant-estimate">instant estimate</a>, and the whole price list is on our <a href="/pricing">pricing page</a>.</p>
 <h2>Should I wipe my computer or phone before recycling it?</h2>
 <p>Yes. Wipe it or pull the drive before it leaves your house. Denver's recycling page says deleting your personal files and resetting to factory settings is generally enough for laptops, computers and phones. We don't wipe data. So if a drive has anything sensitive on it, take it out or destroy it before we show up.</p>
@@ -760,7 +760,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       height: 900,
     },
     content_html: `<h1>How a Photo Quote Works: What Pictures to Send</h1>
-<p>A junk removal quote by photo is pretty simple. You send me a few pictures of what's going, I figure out how much of my trailer it takes up, and you get a price without anybody driving out. What I want to see is one wide shot of the whole pile, another angle, close-ups of the big or heavy stuff, and the path out.</p>
+<p>A junk removal quote by photo is pretty simple. You send me a few pictures of what's going, I figure out how many cubic yards it takes, and you get a price without anybody driving out. What I want to see is one wide shot of the whole pile, another angle, close-ups of the big or heavy stuff, and the path out.</p>
 <p>Fastest way is our <a href="/instant-estimate">instant estimate</a>. Or just text the pictures to <a href="tel:+17206147223">(720) 614-7223</a>. Below is what to shoot, what to write with it, and how I come up with the number.</p>
 
 <h2>How does a junk removal quote by photo work?</h2>

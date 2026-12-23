@@ -123,10 +123,11 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("the $150 minimum");
     expect(out).toContain("the $150 mattress price, $150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
-    expect(out).toContain("about 7 cubic yards, which is $420.");
+    expect(out).toContain("range of about 7 cubic yards, which is $420.");
     expect(out).toContain("Mattress removal: $150");
     expect(out).toContain("Washer or dryer: $100 each");
-    expect(out).toContain("commonly a 7 cubic yards ($420).");
+    expect(out).toContain("commonly 7 cubic yards ($420).");
+    expect(out).not.toContain("commonly a 7 cubic yards");
     expect(out).toContain("a $420 job of about 7 cubic yards");
     expect(out).toContain("quarter truckload at $150 to $275");
     expect(out).toContain("full truckload at $600 to $800");
@@ -317,5 +318,29 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("trailer-load pricing");
     expect(out).not.toContain("$650");
     expect(out).not.toContain("$100");
+  });
+
+  it("updates the yard-waste trailer-fraction list prices and keeps the wording readable", () => {
+    const stored =
+      "Our Denver-area pricing is by trailer load: $150 minimum, $275 for a 1/4 trailer, $450 for a 1/2 trailer, $840 for a full trailer.";
+    const out = rewriteEzPriceText(stored, guide);
+    expect(out).toContain("$150 minimum, $240 for about 4 cubic yards, $420 for about 7 cubic yards, $840 for 14 cubic yards");
+    expect(out).not.toContain("$275");
+    expect(out).not.toContain("$450");
+    expect(out).not.toContain("a 4 cubic yards");
+    expect(out).not.toContain("1/4 trailer");
+  });
+
+  it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
+    const samples = [
+      "We parked the full trailer at the dump.",
+      "We hauled it to a full trailer yard.",
+      "A half trailer of concrete weighs way more than a half trailer of couches.",
+      "<tr><td>Mattresses (national average)</td><td>$50 to $150</td></tr>",
+      "<tr><td>Mattress and box spring</td><td>$200</td></tr>",
+    ];
+    for (const sample of samples) {
+      expect(rewriteEzPriceText(sample, guide)).toBe(sample);
+    }
   });
 });
