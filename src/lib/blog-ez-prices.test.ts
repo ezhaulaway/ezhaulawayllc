@@ -407,7 +407,7 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("we price by how many cubic yards your items take");
     expect(out).toContain("We price by how many cubic yards the items take");
     expect(out).toContain("How many cubic yards everything takes is the main factor.");
-    expect(out).toContain("$240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards");
+    expect(out).toContain("starts at a $150 minimum, $240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards");
     expect(out).toContain("price it as one volume-based load or by item");
     expect(out).toContain("shows every volume price and item price");
     expect(out).toContain("match it to how many cubic yards the pile fills");
@@ -445,7 +445,7 @@ describe("blog EZ price rewrite", () => {
       guide,
     );
     expect(out).toContain(
-      "The published pricing starts at $150, $240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards.",
+      "The published pricing starts at a $150 minimum, $240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards.",
     );
     expect(out).toContain("A minimum pickup, including 2 cubic yards, is $150.");
     expect(out).toContain("The minimum pickup, including 2 cubic yards, is $150");
@@ -475,6 +475,45 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("in the range of about");
     expect(out).not.toContain("loads from $150");
     expect(out).not.toContain("1/8");
+  });
+
+  it("keeps audit follow-up rewrites narrow and grammatical", () => {
+    expect(rewriteEzPriceText("A basement falls in the half-trailer range, which is $450.", guide)).toBe(
+      "A basement is about 7 cubic yards, which is $420.",
+    );
+    expect(rewriteEzPriceText("A garage lands in the half-trailer range, which is $450.", guide)).toBe(
+      "A garage is about 7 cubic yards, which is $420.",
+    );
+    expect(
+      rewriteEzPriceText("We price by the space the items take in our trailer, with loads from $150.", guide),
+    ).toBe("We price by how many cubic yards the items take, from $150.");
+    expect(rewriteEzPriceText("We deal with loads from contractors on remodel jobs.", guide)).toBe(
+      "We deal with loads from contractors on remodel jobs.",
+    );
+    expect(rewriteEzPriceText("Brand X, with loads from $199, quotes by the truck.", guide)).toBe(
+      "Brand X, with loads from $199, quotes by the truck.",
+    );
+    expect(rewriteEzPriceText("A packed load fills more of the trailer's weight limit.", guide)).toBe(
+      "A packed load fills more of the trailer's weight limit.",
+    );
+    expect(rewriteEzPriceText("Boards fill more of a trailer bed than boxes do.", guide)).toBe(
+      "Boards fill more of a trailer bed than boxes do.",
+    );
+    expect(rewriteEzPriceText("Concrete takes more of the trailer bed than couches.", guide)).toBe(
+      "Concrete takes more of the trailer bed than couches.",
+    );
+    expect(rewriteEzPriceText("A hot tub fills more of the trailer.", guide)).toBe(
+      "A hot tub takes more cubic yards.",
+    );
+    expect(
+      rewriteEzPriceText(
+        "A small pickup works, so a minimum or small load is $150, and 2 cubic yards is $150.",
+        guide,
+      ),
+    ).toBe("A small pickup works, so a minimum pickup, including 2 cubic yards, is $150.");
+    expect(
+      rewriteEzPriceText("Ask for the chart, because the minimum load is $150 and 2 cubic yards is $150.", guide),
+    ).toBe("Ask for the chart, because the minimum pickup, including 2 cubic yards, is $150.");
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {

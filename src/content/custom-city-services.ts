@@ -256,7 +256,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
     intro: [
       "Need a sofa, a sectional, or a whole room of furniture out of a Denver home? We carry it from the room it sits in and haul it away the same visit. You point. We lift.",
-      "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by volume instead, up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a trailer price.",
+      "A single couch or chair falls under our [[min]] minimum. A small couch (2–3 seats) is [[item:couch-small]], a sleeper is [[item:sleeper-couch]], and a large sectional is [[item:sectional-large]]. A roomful is priced by volume instead, up to [[yd:14]] for 14 cubic yards. Item prices are not added on top of a volume price.",
       "Only an old mattress or box spring? That job has its own page: [mattress removal in Denver](/service-areas/denver/mattress-and-bulky-item-removal). If the mattress is leaving with the bedroom set, it can ride on the same trailer.",
     ],
     localHeading: "Furniture pickup across Denver",

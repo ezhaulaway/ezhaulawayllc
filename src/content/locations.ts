@@ -943,7 +943,7 @@ const raw_locations: Location[] = [
       {
         heading: "Aurora Junk Removal Pricing",
         paragraphs: [
-          "Aurora junk removal is priced by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are included, There is [[travel]]. Every customer gets the same **upfront junk removal pricing**, whether the job is one mattress or a full **garage**.",
+          "Aurora junk removal is priced by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are included. There is [[travel]]. Every customer gets the same **upfront junk removal pricing**, whether the job is one mattress or a full **garage**.",
         ],
         closing: `Call or text ${PHONE} for an Aurora junk removal slot, or send photos through our instant estimate for a price range in minutes.`,
       },

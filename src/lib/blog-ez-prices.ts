@@ -62,6 +62,16 @@ function replaceLoadLabels(input: string, guide: PriceGuide): string {
   return out;
 }
 
+function replaceKeepingLeadCase(input: string, pattern: RegExp, replacement: string): string {
+  return input.replace(pattern, (match) => {
+    const first = match[0] ?? "";
+    if (first && first === first.toLowerCase() && /[A-Za-z]/.test(first)) {
+      return replacement[0]!.toLowerCase() + replacement.slice(1);
+    }
+    return replacement;
+  });
+}
+
 function replacePhrase(input: string, pattern: RegExp, replacement: string): string {
   return input.replace(pattern, (match) => {
     const source = match[0] ?? "";
@@ -561,16 +571,17 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
     [/often falls in the range of about 4 to 7 cubic yards/gi, "is often about 4 to 7 cubic yards"],
     [/falls in the range of about 4 to 7 cubic yards/gi, "is about 4 to 7 cubic yards"],
     [/might land in the range of about 7 cubic yards/gi, "might be about 7 cubic yards"],
+    [/(?:falls|lands?) in the range of about 7 cubic yards/gi, "is about 7 cubic yards"],
     [/in the range of about 7 cubic yards/gi, "about 7 cubic yards"],
     [/a small volume charge/gi, "a volume price"],
-    [/with loads from /gi, "from "],
+    [new RegExp(`,?\\s*with loads from (?=${escapedMin}\\b)`, "gi"), ", from "],
     [new RegExp(`from ${escapedMin} for a minimum load up to`, "gi"), `from ${min} for a minimum pickup up to`],
     [/how much of the trailer the pile fills/gi, "how many cubic yards the pile fills"],
     [/how much of a trailer, the pile fills/gi, "how many cubic yards the pile fills"],
     [/no two sheds fill the same amount of trailer/gi, "no two sheds take the same number of cubic yards"],
-    [/can take a much larger share of the trailer/gi, "can take many more cubic yards"],
-    [/fills more of the trailer/gi, "takes more cubic yards"],
-    [/fills more of a trailer/gi, "takes more cubic yards"],
+    [/can take a much larger share of the trailer(?![\w'’]|\s+bed\b)/gi, "can take many more cubic yards"],
+    [/fills more of the trailer(?![\w'’]|\s+bed\b)/gi, "takes more cubic yards"],
+    [/fills more of a trailer(?![\w'’]|\s+bed\b)/gi, "takes more cubic yards"],
     [/A single trailer load is usually cheaper than several separate small pickups/gi, "One combined pickup is usually cheaper than several separate small pickups"],
     [/can share one trailer load/gi, "can share one pickup"],
     [
@@ -582,7 +593,7 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
     [/an extra trailer load/gi, "an extra trip"],
     [/tight access, trailer loads,/gi, "tight access, extra trips,"],
     [/fit trailer loads efficiently/gi, "fit the haul efficiently"],
-    [/takes more of the trailer/gi, "takes more cubic yards"],
+    [/takes more of the trailer(?![\w'’]|\s+bed\b)/gi, "takes more cubic yards"],
     [/>Full trailer</g, ">14 cubic yards<"],
     [/\ba about /g, "about "],
     [/\bA about /g, "About "],
@@ -604,13 +615,15 @@ function collapseRepeatedMinimumYards(input: string, guide: PriceGuide): string 
       `starts at ${escaped} for a minimum or small load, ${escaped} for 2 cubic yards, `,
       "gi",
     ),
-    `starts at ${min}, `,
+    `starts at a ${min} minimum, `,
   );
-  out = out.replace(
+  out = replaceKeepingLeadCase(
+    out,
     new RegExp(`A minimum or small load is ${escaped}, and 2 cubic yards is ${escaped}`, "gi"),
     `A minimum pickup, including 2 cubic yards, is ${min}`,
   );
-  out = out.replace(
+  out = replaceKeepingLeadCase(
+    out,
     new RegExp(`The minimum load is ${escaped} and 2 cubic yards is ${escaped}`, "gi"),
     `The minimum pickup, including 2 cubic yards, is ${min}`,
   );
