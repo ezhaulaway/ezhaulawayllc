@@ -34,7 +34,7 @@ export const Route = createFileRoute("/what-we-take")({
 });
 
 const notTaken = [
-  "Paint, solvents, and chemicals",
+  "Wet or liquid paint, solvents, and chemicals",
   "Asbestos and hazardous materials",
   "Medical or biological waste",
   "Fuel, oil, and propane tanks",
@@ -69,7 +69,7 @@ function WhatWeTakePage() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <p className="text-lg leading-8 text-muted-foreground">
             We haul furniture, appliances, debris, and cleanouts in Parker and the Denver metro, from
-            a single mattress to a whole property. We can't take paint, solvents, and chemicals;
+            a single mattress to a whole property. We can't take wet or liquid paint, solvents, and chemicals;
             asbestos and hazardous materials; medical or biological waste; or fuel, oil, and propane
             tanks.
           </p>
