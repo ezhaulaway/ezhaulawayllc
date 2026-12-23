@@ -64,7 +64,7 @@ export function blogNextSteps(text: string): NextStep[] {
     .slice(0, 2)
     .map(([, slug, label]) => ({ kind: "service", slug, label, text: `See how EZ Haulaway handles ${label.toLowerCase()} in Parker and the Denver metro.` }));
   const fallback: NextStep[] = [
-    { kind: "page", to: "/pricing", label: "See Our Pricing", text: "Transparent trailer-space pricing, set before we lift anything." },
+    { kind: "page", to: "/pricing", label: "See Our Pricing", text: "Transparent cubic-yard pricing, set before we lift anything." },
     { kind: "page", to: "/instant-estimate", label: "Get an Instant Estimate", text: "Describe your junk and get a price range in about a minute." },
     { kind: "page", to: "/what-we-take", label: "What We Take", text: "Furniture, appliances, debris, and more — check your items." },
   ];

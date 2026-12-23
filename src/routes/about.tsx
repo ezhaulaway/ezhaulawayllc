@@ -255,11 +255,10 @@ function AboutPage() {
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-primary underline underline-offset-4"
+              className="whitespace-nowrap font-semibold text-primary underline underline-offset-4"
             >
-              Read our Google reviews
+              Read our Google reviews.
             </a>
-            .
           </p>
         </div>
       </section>

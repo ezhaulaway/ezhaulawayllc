@@ -62,7 +62,7 @@ const steps = [
     icon: HandCoins,
     step: "02",
     heading: "Get a straightforward quote",
-    text: "We price by how much space your items take in the trailer, plus the labor involved. You hear the number before any work starts.",
+    text: "We price by volume, in whole cubic yards, plus the labor involved. You hear the number before any work starts.",
   },
   {
     icon: CalendarCheck,

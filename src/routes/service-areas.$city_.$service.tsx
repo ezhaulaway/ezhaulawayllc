@@ -241,9 +241,10 @@ function CityServicePage() {
             <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] sm:text-5xl">{`${name} in ${city}, CO`}</h1>
             {location.slug === "castle-rock" && service.slug === "hot-tub-removal" ? (
               <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-                Who hauls away an old hot tub near Castle Rock, CO? We do. EZ Haulaway is a family-owned crew based in
-                Parker, and we cut up the spa, carry it out and haul it away, including the deck or pad it sits on. Text
-                a photo to {PHONE_DISPLAY} and we confirm your price before anything is loaded.
+                Who hauls away an old hot tub near Castle Rock, CO? We do. I'm Ben, and my wife Zoe and I run EZ
+                Haulaway, a family-owned crew based in Parker. We cut up the spa, carry it out and haul it away,
+                including the deck or pad it sits on. Text a photo to {PHONE_DISPLAY} and we confirm your price before
+                anything is loaded.
               </p>
             ) : null}
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
