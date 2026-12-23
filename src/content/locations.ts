@@ -383,7 +383,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How much does junk removal cost in Monument?",
-        "We price by the space in our dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], plus [[travel]]. Labor, loading, hauling, and disposal are included.",
+        "We price by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], plus [[travel]]. Labor, loading, hauling, and disposal are included.",
       ],
       [
         "Can I just take it to Peak Disposal myself?",
@@ -943,7 +943,7 @@ const raw_locations: Location[] = [
       {
         heading: "Aurora Junk Removal Pricing",
         paragraphs: [
-          "Aurora junk removal is priced by how much space your items take in our 16-foot dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are included, There is [[travel]]. Every customer gets the same **upfront junk removal pricing**, whether the job is one mattress or a full **garage**.",
+          "Aurora junk removal is priced by how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are included, There is [[travel]]. Every customer gets the same **upfront junk removal pricing**, whether the job is one mattress or a full **garage**.",
         ],
         closing: `Call or text ${PHONE} for an Aurora junk removal slot, or send photos through our instant estimate for a price range in minutes.`,
       },
@@ -1493,7 +1493,7 @@ const raw_locations: Location[] = [
       {
         heading: "Franktown Junk Removal Pricing",
         paragraphs: [
-          "Pricing is based on the space your items take in our dump trailer. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included. Franktown itself does not add a travel fee. Tear-down work is quoted with the haul. Send photos for a preliminary estimate, or use the [free instant estimate](/instant-estimate).",
+          "Pricing is based on how many cubic yards your items take. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]], with labor, loading, hauling, and disposal included. Franktown itself does not add a travel fee. Tear-down work is quoted with the haul. Send photos for a preliminary estimate, or use the [free instant estimate](/instant-estimate).",
         ],
       },
     ],
@@ -1559,7 +1559,7 @@ const raw_locations: Location[] = [
       {
         heading: "Upfront, Transparent Pricing",
         paragraphs: [
-          "We believe in **upfront pricing** with **no hidden fees**. You pay for how much space your items take in the trailer, not how long we're there. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are all included.",
+          "We believe in **upfront pricing** with **no hidden fees**. You pay for how many cubic yards your items take, not how long we're there. Pickups start at [[min]], about 7 cubic yards is [[yd:7]], and 14 cubic yards is [[yd:14]]. Labor, loading, hauling, and dump fees are all included.",
           "Get a free quote by text with a few photos, or book online with our instant estimate. We confirm the price on site before anything is loaded, and that number is what you pay. Transparent pricing is how we earn repeat customers across Castle Pines.",
         ],
       },

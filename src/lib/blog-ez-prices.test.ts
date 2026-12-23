@@ -116,14 +116,14 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("A minimum load costs $150, and about 4 cubic yards is $240.");
     expect(out).toContain("Our pricing starts at $150.");
     expect(out).toContain(
-      "Pricing is by volume: $150 minimum, $150 for 2 cubic yards, $420 for about 7 cubic yards, $840 for 14 cubic yards.",
+      "Pricing is by volume: $150 minimum, $420 for about 7 cubic yards, $840 for 14 cubic yards.",
     );
     expect(out).toContain("Mattress removal with us is $150.");
     expect(out).toContain("At our published rates that is $240 to $840.");
     expect(out).toContain("the $150 minimum");
     expect(out).toContain("the $150 mattress price, $150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
-    expect(out).toContain("range of about 7 cubic yards, which is $420.");
+    expect(out).toContain("might be about 7 cubic yards, which is $420.");
     expect(out).toContain("Mattress removal: $150");
     expect(out).toContain("Washer or dryer: $100 each");
     expect(out).toContain("commonly 7 cubic yards ($420).");
@@ -419,6 +419,62 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("one volume or by item");
     expect(out).not.toContain("every volume and item price");
     expect(out).not.toContain("cubic-yard volume");
+  });
+
+  it("smooths leftover cubic-yard rewrite phrases and repeated minimum prices", () => {
+    const out = rewriteEzPriceText(
+      [
+        "The published pricing starts at $150 for a minimum or small load, $175 for 1/8 of a trailer, $275 for 1/4, $350 for 3/8, and $450 for 1/2. A full trailer is $800.",
+        "A minimum or small load is $150, and a 1/8 trailer is $175.",
+        "The minimum load is $150 and 2 cubic yards is $150, and both are listed on our pricing page.",
+        "Pricing is by trailer load: $150 minimum, $175 for an eighth of a trailer, $450 for a half, $840 for a full trailer.",
+        "We price by the space the items take in our trailer, with loads from $150 for a minimum load up to $840 for a full trailer.",
+        "a basement might land in the half-trailer range, which is $450.",
+        "A lightly furnished one-bedroom often falls in the quarter to half trailer range, which is $240 to $420 at our published rates.",
+        "would involve the $100 mattress price, $180 for the couch, and a small trailer share for the rest.",
+        "For a typical yard cleanup, the question is usually how much of the trailer the pile fills, and that is something we can read from a photo.",
+        "We do not publish a flat price for a shed, because no two sheds fill the same amount of trailer.",
+        "A single trailer load is usually cheaper than several separate small pickups.",
+        "A pool table with a couch, a mattress or other furniture can share one trailer load.",
+        "Our published loads run from $150 for a minimum load to $840 for 14 cubic yards, and a photo gets you a quote.",
+        "Quotes rise with attached decking, buried rails, tight access, trailer loads, and separate Freon handling.",
+        "it takes more labor hours and often more trailer loads to haul everything away.",
+        "like a second trailer load or an appliance that needs separate Freon handling.",
+        "A whole demolished deck with joists, posts and railing takes more of the trailer.",
+      ].join(" "),
+      guide,
+    );
+    expect(out).toContain(
+      "The published pricing starts at $150, $240 for 4 cubic yards, $360 for 6 cubic yards, $420 for 7 cubic yards, and $840 for 14 cubic yards.",
+    );
+    expect(out).toContain("A minimum pickup, including 2 cubic yards, is $150.");
+    expect(out).toContain("The minimum pickup, including 2 cubic yards, is $150");
+    expect(out).toContain("Pricing is by volume: $150 minimum, $420 for about 7 cubic yards, $840 for 14 cubic yards.");
+    expect(out).toContain(
+      "We price by how many cubic yards the items take, from $150 for a minimum pickup up to $840 for 14 cubic yards.",
+    );
+    expect(out).toContain("might be about 7 cubic yards, which is $420.");
+    expect(out).toContain("is often about 4 to 7 cubic yards, which is $240 to $420");
+    expect(out).not.toContain("often is often");
+    expect(out).toContain("and a volume price for the rest.");
+    expect(out).toContain("how many cubic yards the pile fills");
+    expect(out).toContain("no two sheds take the same number of cubic yards");
+    expect(out).toContain("One combined pickup is usually cheaper than several separate small pickups.");
+    expect(out).toContain("can share one pickup.");
+    expect(out).toContain(
+      "Our published prices run from $150 for a minimum pickup to $840 for 14 cubic yards",
+    );
+    expect(out).toContain("tight access, extra trips,");
+    expect(out).toContain("often more than one trip to haul everything away.");
+    expect(out).toContain("like a second trip or an appliance");
+    expect(out).toContain("takes more cubic yards.");
+    expect(out).not.toContain("trailer loads");
+    expect(out).not.toContain("trailer load");
+    expect(out).not.toContain("$150 for a minimum or small load, $150 for 2 cubic yards");
+    expect(out).not.toContain("small volume charge");
+    expect(out).not.toContain("in the range of about");
+    expect(out).not.toContain("loads from $150");
+    expect(out).not.toContain("1/8");
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {

@@ -367,7 +367,11 @@ function CityPage() {
           <div>
             <SectionHeader
               eyebrow={`Services in ${location.city}`}
-              title={`What We Haul in ${location.city}`}
+              title={
+                location.slug === "parker"
+                  ? "Common Jobs in Parker"
+                  : `What We Haul in ${location.city}`
+              }
               text="These are the jobs we get called for most around here — but we take just about anything two people can carry."
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -551,7 +555,7 @@ function CityPage() {
             <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
               <p>
                 It starts with a photo or a quick call. We give you a straightforward price based on
-                how much space your items take in our trailer, and we schedule around your day. When
+                how many cubic yards your items take, and we schedule around your day. When
                 our crew arrives at your {location.city} property, we walk the job with you and
                 confirm the price before anything is loaded, so there are no surprises at the end.
               </p>

@@ -209,7 +209,7 @@ export const storageUnitCleanout: Service = {
     },
     {
       heading: "Sizing guide: how much space your unit takes",
-      text: "A common question is **how much space** the contents will take in our trailer. A **smaller storage unit** like a 5×5 or 5×10 often fits in a small portion of a load. A crowded 10×10 often fills a large share of our 16-foot dump trailer, and a 10×20 may need more.\n\nPhotos with the door open help us estimate. **Large items** like sofas, dressers and appliances take more room than boxes.",
+      text: "A common question is **how many cubic yards** the contents will take. A **smaller storage unit** like a 5×5 or 5×10 often takes only a few cubic yards. A crowded 10×10 often takes most of one trip, and a 10×20 may need more.\n\nPhotos with the door open help us estimate. **Large items** like sofas, dressers and appliances take more room than boxes.",
     },
     {
       heading: "Storage unit cleanout cost",
