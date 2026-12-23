@@ -63,7 +63,15 @@ function replaceLoadLabels(input: string, guide: PriceGuide): string {
 }
 
 function replacePhrase(input: string, pattern: RegExp, replacement: string): string {
-  return input.replace(pattern, () => replacement);
+  return input.replace(pattern, (match) => {
+    const source = match[0] ?? "";
+    const next = replacement[0] ?? "";
+    if (/[A-Za-z]/.test(source) && /[A-Za-z]/.test(next)) {
+      const cased = source === source.toUpperCase() ? next.toUpperCase() : next.toLowerCase();
+      return cased + replacement.slice(1);
+    }
+    return replacement;
+  });
 }
 
 function plainCell(value: string): string {
@@ -408,10 +416,10 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
     [/quarter to half trailer range/gi, "range of about 4 to 7 cubic yards"],
     [/quarter to half trailer/gi, "about 4 to 7 cubic yards"],
     [/under a quarter trailer/gi, "under about 4 cubic yards"],
-    [/1\/4 to 3\/8 trailer/gi, "4 to 6 cubic yards"],
+    [/(?:\b(?:a|an)\s+)?1\/4 to 3\/8 trailer/gi, "4 to 6 cubic yards"],
     [/3\/4 to a full trailer/gi, "11 to 14 cubic yards"],
     [/a 1\/4, 1\/2 or full trailer/gi, "4, 7 or 14 cubic yards"],
-    [/1\/4 and a 1\/2 trailer/gi, "4 and 7 cubic yards"],
+    [/(?:\b(?:a|an)\s+)?1\/4 and a 1\/2 trailer/gi, "4 and 7 cubic yards"],
     [/half-trailer to full-trailer range/gi, "range of about 7 to 14 cubic yards"],
     [/half-trailer to full-trailer/gi, "about 7 to 14 cubic yards"],
     [/half to a full trailer/gi, "about 7 to 14 cubic yards"],
@@ -550,7 +558,6 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
     [/falls in the quarter to half trailer range/gi, "falls in the range of about 4 to 7 cubic yards"],
     [/in the range of about 4 to 7 cubic yards range/gi, "in the range of about 4 to 7 cubic yards"],
     [/>Full trailer</g, ">14 cubic yards<"],
-    [/>cubic-yard pricing</g, ">Cubic-yard pricing<"],
     [/\ba about /g, "about "],
     [/\bA about /g, "About "],
   ];
@@ -628,7 +635,7 @@ function rewritePerYardSentences(
       `Larger gyms are priced by volume: ${min} minimum, ${quarter} for about 4 cubic yards, ${half} for about 7 cubic yards and ${full} for 14 cubic yards`,
     ],
     [
-      /starting at \$1[25]0 for a small load and \$1[25]0 for a 1\/8 trailer/gi,
+      /starting at \$\d{1,3}(?:,\d{3})* for a small load and \$\d{1,3}(?:,\d{3})* for (?:(?:a )?1\/8 trailer|2 cubic yards)/gi,
       `starting at ${min} for a small load`,
     ],
     [

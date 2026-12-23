@@ -331,6 +331,58 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("1/4 trailer");
   });
 
+  it("drops the article in front of cubic-yard ranges", () => {
+    const out = rewriteEzPriceText(
+      "often around a 1/4 to 3/8 trailer ($275 to $350). A loose pile often lands between a 1/4 and a 1/2 trailer ($275 to $450).",
+      guide,
+    );
+    expect(out).toContain("often around 4 to 6 cubic yards");
+    expect(out).toContain("lands between 4 and 7 cubic yards");
+    expect(out).not.toContain("around a 4 to 6 cubic yards");
+    expect(out).not.toContain("between a 4 and 7 cubic yards");
+  });
+
+  it("keeps the original first letter when a pricing phrase starts a sentence or list item", () => {
+    const out = rewriteEzPriceText(
+      [
+        "Pricing is by trailer load or by item, so grouping your items helps.",
+        "We quote by trailer load, starting at $150 for a small load.",
+        "<li><strong>Under a quarter trailer:</strong> a mattress and box spring.</li>",
+        "<li><strong>Quarter to half trailer:</strong> a couch and a dresser.</li>",
+        "<li><strong>Half to three-quarter trailer:</strong> a furnished one-bedroom.</li>",
+        "<li><strong>Three-quarter to full trailer:</strong> a furnished two-bedroom.</li>",
+      ].join(" "),
+      guide,
+    );
+    expect(out).toContain("Pricing is by volume or by item");
+    expect(out).toContain("We quote by volume");
+    expect(out).toContain("Under about 4 cubic yards:");
+    expect(out).toContain("About 4 to 7 cubic yards:");
+    expect(out).toContain("About 7 to 11 cubic yards:");
+    expect(out).toContain("About 11 to 14 cubic yards:");
+    expect(out).not.toContain(". pricing is by volume");
+    expect(out).not.toContain(". we quote by volume");
+  });
+
+  it("does not capitalize inline cubic-yard pricing link text", () => {
+    const out = rewriteEzPriceText(
+      'See our <a href="/pricing">trailer-load pricing</a>, or send us photos.',
+      guide,
+    );
+    expect(out).toContain(">cubic-yard pricing</a>");
+    expect(out).not.toContain(">Cubic-yard pricing</a>");
+    expect(rewriteEzPriceText("<h3>Trailer-load pricing</h3>", guide)).toBe("<h3>Cubic-yard pricing</h3>");
+  });
+
+  it("collapses the repeated home-gym small-load and eighth-trailer price", () => {
+    const out = rewriteEzPriceText(
+      "Larger gyms are priced by volume, starting at $120 for a small load and $120 for a 1/8 trailer.",
+      guide,
+    );
+    expect(out).toContain("starting at $150 for a small load.");
+    expect(out).not.toContain("$150 for 2 cubic yards");
+  });
+
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
     const samples = [
       "We parked the full trailer at the dump.",
