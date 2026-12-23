@@ -43,7 +43,7 @@ export const woodPalletRemoval: Service = {
     },
     {
       heading: "Pallet removal cost: what goes into your quote",
-      text: "Pallet removal is quoted as hauling. Our current minimum service charge is **[[min]]**; your actual quote depends on the amount of wood, trailer space, loading work, access and disposal requirements. A loose pile of broken boards loads differently from neatly stacked pallets, and a long carry from behind a building takes more work than driveway pickup. Send a rough pallet count, approximate dimensions and photos of any additional wood. We confirm the job and price before loading; a photo estimate is preliminary until the scope is checked.",
+      text: "Pallet removal is quoted as hauling. Our current minimum service charge is **[[min]]**; your actual quote depends on the amount of wood, volume, loading work, access and disposal requirements. A loose pile of broken boards loads differently from neatly stacked pallets, and a long carry from behind a building takes more work than driveway pickup. Send a rough pallet count, approximate dimensions and photos of any additional wood. We confirm the job and price before loading; a photo estimate is preliminary until the scope is checked.",
     },
     {
       heading: "Pallet hauling or pallet recycling: which one fits your pile",

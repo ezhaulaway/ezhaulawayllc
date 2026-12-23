@@ -17,7 +17,7 @@ describe("blog EZ price rewrite", () => {
       "Additional labor is $50 per hour per crew member.",
     ].join(" ");
     const out = rewriteEzPriceText(input, guide);
-    expect(out).toContain("from $150 for a minimum pickup to $840 for 14 cubic yards");
+    expect(out).toContain("from $150 for a minimum load to $840 for 14 cubic yards");
     expect(out).toContain("<td>$150</td>");
     expect(out).not.toContain("$60 per cushion");
     expect(out).not.toContain("$450 to $850");
@@ -53,7 +53,7 @@ describe("blog EZ price rewrite", () => {
     ].join(" ");
     const out = rewriteEzPriceText(input, guide);
     expect(out).toContain("starts at $150 for a minimum load");
-    expect(out).toContain('<a href="/pricing">$150, a quarter trailer is $240');
+    expect(out).toContain('<a href="/pricing">$150, about 4 cubic yards is $240');
     expect(out).toContain(
       "$150 minimum, $240 for about 4 cubic yards, $420 for about 7 cubic yards and $840 for 14 cubic yards",
     );
@@ -70,7 +70,7 @@ describe("blog EZ price rewrite", () => {
       guide,
     );
     expect(out).toContain("is $240, and");
-    expect(out).toContain("full trailer at $840, or");
+    expect(out).toContain("14 cubic yards at $840, or");
     expect(out).not.toContain("$275");
     expect(out).not.toContain("$800");
   });
@@ -113,21 +113,21 @@ describe("blog EZ price rewrite", () => {
       "puts a quarter truckload at $150 to $275, a half truckload at $250 to $400 and a full truckload at $600 to $800",
     ];
     const out = rewriteEzPriceText(samples.join("\n"), guide);
-    expect(out).toContain("A minimum load costs $150, and a quarter trailer is $240.");
+    expect(out).toContain("A minimum load costs $150, and about 4 cubic yards is $240.");
     expect(out).toContain("Our pricing starts at $150.");
     expect(out).toContain(
-      "Pricing is by trailer load: $150 minimum, $150 for an eighth of a trailer, $420 for a half, $840 for a full trailer.",
+      "Pricing is by volume: $150 minimum, $150 for 2 cubic yards, $420 for about 7 cubic yards, $840 for 14 cubic yards.",
     );
     expect(out).toContain("Mattress removal with us is $150.");
     expect(out).toContain("At our published rates that is $240 to $840.");
     expect(out).toContain("the $150 minimum");
     expect(out).toContain("the $150 mattress price, $150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
-    expect(out).toContain("half-trailer range, which is $420.");
+    expect(out).toContain("about 7 cubic yards, which is $420.");
     expect(out).toContain("Mattress removal: $150");
     expect(out).toContain("Washer or dryer: $100 each");
-    expect(out).toContain("commonly a 1/2 trailer ($420).");
-    expect(out).toContain("a $420 half-trailer job");
+    expect(out).toContain("commonly a 7 cubic yards ($420).");
+    expect(out).toContain("a $420 job of about 7 cubic yards");
     expect(out).toContain("quarter truckload at $150 to $275");
     expect(out).toContain("full truckload at $600 to $800");
     expect(out).not.toContain("$175");
@@ -184,10 +184,12 @@ describe("blog EZ price rewrite", () => {
     const donationFaq = "A 2 to 3 seat couch is $150, and jobs start at $120.";
 
     expect(fillBlogPriceText(junkCard, guide)).toBe(
-      junkCard.replace("prices from $120 to $840", `prices from ${min} to $840`),
+      junkCard
+        .replace("trailer-load prices", "cubic-yard prices")
+        .replace("prices from $120 to $840", `prices from ${min} to $840`),
     );
     expect(fillBlogPriceText("Denver-area trailer-load prices from $120 to $840", guide)).toBe(
-      `Denver-area trailer-load prices from ${min} to $840`,
+      `Denver-area cubic-yard prices from ${min} to $840`,
     );
     expect(fillBlogPriceText(deckSchema, guide)).toContain(`priced from ${min}`);
     expect(fillBlogPriceText(deckSchema, guide)).not.toContain("$120");
@@ -209,7 +211,7 @@ describe("blog EZ price rewrite", () => {
       { "@type": "BlogPosting", description: junkCard },
       guide,
     ) as { description: string };
-    expect(junkPosting.description).toContain(`prices from ${min} to $840`);
+    expect(junkPosting.description).toContain(`cubic-yard prices from ${min} to $840`);
     expect(junkPosting.description).not.toContain("$120");
 
     const deckPosting = fillBlogPriceJson(
@@ -273,7 +275,7 @@ describe("blog EZ price rewrite", () => {
     const stored = "The jump from the minimum to a full trailer is $650";
     const jump = Math.max(guide.minimum, 14 * guide.pricePerCubicYard) - guide.minimum;
     expect(rewriteEzPriceText(stored, guide)).toBe(
-      `The jump from the minimum to a full trailer is ${formatMoney(jump)}`,
+      `The jump from the minimum to 14 cubic yards is ${formatMoney(jump)}`,
     );
     expect(formatMoney(jump)).toBe("$690");
     expect(rewriteEzPriceText("The jump from the minimum to 14 cubic yards is $650", guide)).toBe(
@@ -289,5 +291,31 @@ describe("blog EZ price rewrite", () => {
     expect(fillBlogPriceText("Volume is [[rate]] per cubic yard.", guide)).toBe(
       "Volume is $60 per cubic yard.",
     );
+  });
+
+  it("rewrites leftover trailer-fraction pricing language and the home-gym mattress row", () => {
+    const out = rewriteEzPriceText(
+      [
+        "<tr><td>1/4 trailer</td><td>$275</td></tr>",
+        "<tr><td>Full trailer</td><td>$800</td></tr>",
+        "<tr><td>Mattress (a guest bed in the old workout room)</td><td>$100</td></tr>",
+        "Our Denver-area trailer-load pricing starts at $150.",
+        "A fully furnished unit can need three-quarters of a trailer or more, which is $650 and up.",
+        "This is how we price: you pay for the space your junk takes, not for the number of items.",
+      ].join(" "),
+      guide,
+    );
+    expect(out).toContain("<td>4 cubic yards</td>");
+    expect(out).toContain("<td>$240</td>");
+    expect(out).toContain("<td>14 cubic yards</td>");
+    expect(out).toContain("<td>$840</td>");
+    expect(out).toContain("<td>$150</td>");
+    expect(out).toContain("cubic-yard pricing");
+    expect(out).toContain("about 11 cubic yards or more, which is $660 and up");
+    expect(out).toContain("you pay for the cubic yards your junk takes");
+    expect(out).not.toContain("1/4 trailer");
+    expect(out).not.toContain("trailer-load pricing");
+    expect(out).not.toContain("$650");
+    expect(out).not.toContain("$100");
   });
 });

@@ -180,11 +180,11 @@ describe("imported blog leftover $120 schema", () => {
       (item) => item && "property" in item && item.property === "og:description",
     );
     expect(description && "content" in description ? description.content : "").toContain(
-      `prices from ${min} to $840`,
+      `cubic-yard prices from ${min} to $840`,
     );
     expect(og && "content" in og ? og.content : "").not.toContain("$120");
     const scripts = (head.scripts ?? []).map((script) => String(script?.children ?? "")).join("\n");
-    expect(scripts).toContain(`prices from ${min} to $840`);
+    expect(scripts).toContain(`cubic-yard prices from ${min} to $840`);
     expect(scripts).toContain(`jobs start at ${min}`);
     expect(scripts).not.toContain("$120");
   });

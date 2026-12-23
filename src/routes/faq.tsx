@@ -63,7 +63,7 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "How much does junk removal cost in Parker and the Denver metro area?",
         paragraphs: [
-          "We price by how much room your junk takes up in our dump trailer, and we confirm the number in person before anything is loaded. A minimum load starts at [[min]]. About 4 cubic yards runs [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and 14 cubic yards is [[yd:14]]. Extra labor beyond normal loading is [[labor]] per hour.",
+          "We price by volume, in whole cubic yards, and we confirm the number in person before anything is loaded. A minimum load starts at [[min]]. About 4 cubic yards runs [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and 14 cubic yards is [[yd:14]]. Extra labor beyond normal loading is [[labor]] per hour.",
           "There is [[travel]]. We do not add a fuel surcharge or a dump-fee add-on after the fact. The price we say out loud is the price you pay.",
         ],
       },
@@ -200,11 +200,10 @@ function FaqPage() {
                             href={GOOGLE_PROFILE_URL}
                             target="_blank"
                             rel="noreferrer"
-                            className="font-semibold text-primary underline underline-offset-4"
+                            className="whitespace-nowrap font-semibold text-primary underline underline-offset-4"
                           >
-                            Read our Google reviews
+                            Read our Google reviews.
                           </a>
-                          .
                         </>
                       ) : (
                         paragraph

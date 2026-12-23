@@ -287,7 +287,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>We price by volume, not by the linear foot. Our 16-foot dump trailer holds about 14 cubic yards. Small loads start at [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]] and 14 cubic yards is [[yd:14]]. Loading, hauling and disposal are included.</p>
 <p>Tear-out is separate. If we're the ones taking the cabinets down, that's extra labor at [[labor]] per hour per crew member. I put it in the quote up front. Totally understand if you'd rather pull them yourself and save on labor. Then it's just the haulaway.</p>
 <p>National guides like Angi price cabinet removal by the linear foot or by the hour, then tell you to budget for debris removal on top of that. With us it's one total. Send me a couple photos and I'll get you a number, and we lock in the exact price on site before anything comes off the wall. Full breakdown's on our <a href="/pricing">pricing page</a>.</p>
-<p>Here's a real one. A customer sent screenshots of a remodel pile with wood, old cabinets, drywall, some checkerboard tile and a set of stairs. Plus two toilets and a dishwasher. Just from the photos I figured it at a half to five-eighths of the trailer.</p>
+<p>Here's a real one. A customer sent screenshots of a remodel pile with wood, old cabinets, drywall, some checkerboard tile and a set of stairs. Plus two toilets and a dishwasher. Just from the photos I figured it at about 7 to 9 cubic yards.</p>
 <p>So when you're pricing cabinet removal, look at the whole pile, not just the boxes.</p>
 <p>To be straight with you, full kitchen tear-outs haven't been a big part of our work yet. We opened in June 2026, and 6 of the 39 jobs we've finished since then were construction debris or heavy stuff like concrete and tile. A recent one was about 6 cubic yards of wood, fencing, and stone and tile pieces out of a backyard in Aurora. I quoted it by text off the customer's photos.</p>
 <h2>What changes the price of a cabinet tear-out?</h2>
@@ -335,7 +335,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "Can you haul the cabinets, drywall and tile from my remodel in one trip?",
         answer:
-          "Yes, as long as it fits in the trailer. Cabinets, drywall, wood and tile can all go in one load for one price. One remodel pile I quoted from photos, with cabinets, drywall, tile and stairs, came out to a half to five-eighths of the trailer. Tile is priced as heavy material, so send me a photo of it.",
+          "Yes, as long as it fits in the trailer. Cabinets, drywall, wood and tile can all go in one load for one price. One remodel pile I quoted from photos, with cabinets, drywall, tile and stairs, came out to about 7 to 9 cubic yards. Tile is priced as heavy material, so send me a photo of it.",
       },
       {
         question: "Can you take the old dishwasher and toilets with the cabinets?",
@@ -679,7 +679,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <ul>
 <li>A December 1 job in Centennial was old blinds, doors, canvases and a recliner.</li>
 <li>A Franktown barn garage on the schedule this week has a big upholstered armchair and a working treadmill. That same Franktown pickup includes a 7-foot Christmas tree the family was done with.</li>
-<li>One Parker storage unit we quoted this month had a dozen or so old printers and computers, a TV, patio chairs, a headboard, a glass table, pallets, two tires, and a lot of boxes. That was about three-quarters of a trailer.</li>
+<li>One Parker storage unit we quoted this month had a dozen or so old printers and computers, a TV, patio chairs, a headboard, a glass table, pallets, two tires, and a lot of boxes. That was about 11 cubic yards.</li>
 </ul>
 
 <h2>How fast can I get junk hauled away before Christmas?</h2>
@@ -691,8 +691,8 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Sizes from our own jobs:</p>
 <ul>
 <li>A single recliner or a couple of small pieces is a minimum pickup. A recliner on its own is [[item:recliner]].</li>
-<li>A single-car garage cleanout we did this fall filled about a quarter of the trailer.</li>
-<li>That Parker storage unit full of printers, furniture, boxes and cardboard came out to about three-quarters of a trailer.</li>
+<li>A single-car garage cleanout we did this fall filled about 4 cubic yards.</li>
+<li>That Parker storage unit full of printers, furniture, boxes and cardboard came out to about 11 cubic yards.</li>
 </ul>
 <p>Fridges, freezers and other Freon appliances are [[adj:freon]] extra each because of how they have to be handled. Heavy stuff like concrete, dirt or tile is priced separately. You can see the full list on our <a href="/pricing">pricing page</a>.</p>
 
@@ -795,7 +795,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 
 <h2>Do photos really beat a description?</h2>
 <p>Yes, most of the time. "A lot" or "a couple couches" means something different to everybody. A picture settles it. You don't have to send photos to use the instant estimate, and a good description works. The price is just closer when I can see it.</p>
-<p>One Parker request this fall just said "a lot of junk." A couple minutes later they texted me two photos: wood flooring scraps, some wire racks, a big trash can and a bag of debris on a garage floor. The estimate on file for that one is about an eighth of a trailer. A lot less than "a lot" sounds like.</p>
+<p>One Parker request this fall just said "a lot of junk." A couple minutes later they texted me two photos: wood flooring scraps, some wire racks, a big trash can and a bag of debris on a garage floor. The estimate on file for that one is about 2 cubic yards. A lot less than "a lot" sounds like.</p>
 <p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. That matters. On my price list a small couch is [[item:couch-small]] and a recliner or loveseat is [[item:recliner]].</p>
 
 <h2>Can I get a quote by photo for just one item?</h2>
@@ -814,7 +814,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 
 <h2>When is a photo not enough?</h2>
 <p>For a full house, a packed storage unit, or anything where I can't see the back of the room, I'd rather come look. I'll tell you once I see your pictures. Most single items, garages and piles quote fine from photos. It's the big, packed jobs where a walk-through saves us both a surprise.</p>
-<p>Earlier this month I met a storage facility manager in Parker and walked a full unit before I quoted it. Printers and computers, patio chairs, a headboard, a glass table, pallets, tires and a lot of boxes. I figured about three-quarters of a trailer. That's a lot to judge off one picture of an open door. If you're clearing out a whole house, our <a href="/services/house-and-estate-cleanouts">house and estate cleanout</a> page covers how those go.</p>
+<p>Earlier this month I met a storage facility manager in Parker and walked a full unit before I quoted it. Printers and computers, patio chairs, a headboard, a glass table, pallets, tires and a lot of boxes. I figured about 11 cubic yards. That's a lot to judge off one picture of an open door. If you're clearing out a whole house, our <a href="/services/house-and-estate-cleanouts">house and estate cleanout</a> page covers how those go.</p>
 
 <h2>What if I don't have time to take photos right now?</h2>
 <p>Send what you can now, even one picture, and add more later. A request with no photos can still get a ballpark. But "will text photos" tends to stall out. One wide shot from right where you're standing beats a perfect set that never gets sent.</p>
