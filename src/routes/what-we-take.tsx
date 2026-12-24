@@ -10,7 +10,7 @@ import { SITE_URL, businessLinkedData } from "@/content/site";
 import { responsiveImage } from "@/lib/service-images";
 import cleanoutAsset from "@/assets/real-IMG_5076.jpg.asset.json";
 
-const title = "What We'll Haul Away | And What We Can't";
+const title = "What We'll Haul Away | And What We Can't | EZ Haulaway";
 const description =
   "What EZ Haulaway will haul away in Parker and the Denver metro — furniture, appliances, debris, and cleanouts — and the items we can't take.";
 

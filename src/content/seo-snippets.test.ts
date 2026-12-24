@@ -136,7 +136,7 @@ describe("this week's search snippets", () => {
 
     const takeTitle = titleOf(takeHead);
     const takeDescription = descriptionOf(takeHead);
-    expect(takeTitle).toBe("What We'll Haul Away | And What We Can't");
+    expect(takeTitle).toBe("What We'll Haul Away | And What We Can't | EZ Haulaway");
     expect(takeTitle.length).toBeLessThanOrEqual(60);
     expect(takeTitle.toLowerCase()).toContain("haul away");
     expect(takeDescription.toLowerCase()).toContain("haul away");
