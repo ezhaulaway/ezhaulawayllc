@@ -250,7 +250,9 @@ function AboutPage() {
             Yes. I'm Ben Herrera, and EZ Haulaway LLC is our family-owned junk removal and hauling company based in
             Parker, Colorado. We carry $1,000,000 per occurrence in general liability insurance, we're listed with the
             Parker Area Chamber of Commerce, BBB, Facebook and Google Maps, and we answer at (720) 614-7223 Monday
-            through Saturday, 7 AM to 7 PM. We confirm your price from photos before anything is loaded.{" "}
+            through Saturday, 7 AM to 7 PM. We confirm your price from photos before anything is loaded. We're based in
+            Parker and serve the Denver metro area in Colorado, and EZ Haulaway LLC is not affiliated with out-of-state
+            companies using similar "EZ Haul" names.{" "}
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
