@@ -648,7 +648,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Mattresses",
-            text: "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on, within our [[min]] minimum.",
+            text: "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Mattresses and box springs fall within our [[min]] minimum.",
           },
           {
             title: "Garage cleanouts",
@@ -1087,7 +1087,7 @@ const raw_locations: Location[] = [
         list: [
           {
             title: "Furniture and mattresses",
-            text: "Unwanted furniture like a small couch at [[item:couch-small]], a sleeper at [[item:sleeper-couch]], mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring at [[item:box-spring]] as an add-on, plus dressers, recliners and bed frames.",
+            text: "Unwanted furniture like a small couch at [[item:couch-small]], a sleeper at [[item:sleeper-couch]], mattresses at [[item:mattress-twin]] to [[item:mattress-king]] depending on size, a box spring add-on at [[item:box-spring]], plus dressers, recliners and bed frames.",
           },
           {
             title: "Appliance removal",

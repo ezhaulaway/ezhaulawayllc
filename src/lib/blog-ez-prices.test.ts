@@ -37,7 +37,7 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("the minimum load at $150");
     expect(out).toContain("Mattresses are $150 to $200 depending on size.");
     expect(out).toContain(
-      '<a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them, $150 to $200 depending on size',
+      '<a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them for $150 to $200 depending on size',
     );
     expect(out).not.toContain("for $100 each");
   });
@@ -121,7 +121,7 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("Mattress removal with us is $150 to $200 depending on size.");
     expect(out).toContain("At our published rates that is $240 to $840.");
     expect(out).toContain("the $150 minimum");
-    expect(out).toContain("mattresses $150 to $200 depending on size, $150 for the couch");
+    expect(out).toContain("a mattress at $150 to $200 depending on size, and $150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
     expect(out).toContain("might be about 7 cubic yards, which is $420.");
     expect(out).toContain("Mattress removal: $150 to $200 depending on size");
@@ -568,6 +568,66 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("1/4 trailer");
     expect(out).not.toContain("how much of our trailer");
     expect(out).not.toContain("full trailer");
+  });
+
+  it("rewrites mattress and box-spring prices once and leaves a second pass unchanged", () => {
+    const samples = [
+      "A box spring is $75 as an add-on.",
+      "A box spring is $75.",
+      "<tr><td>Box spring</td><td>$75</td></tr>",
+      "Mattress removal: $150",
+      "Mattress removal with us is $150.",
+      "A mattress is $150.",
+      "A mattress is $150 to $200",
+      "would involve the $150 mattress price, $150 for the couch, and a small trailer share",
+      "Our mattress and bulky item removal service handles them for $150 each.",
+      "We take mattresses for $150 each.",
+      "A frame plus a mattress ($150 on its own) and a dresser",
+      "By item that would be $150 for the treadmill, $150 for the mattress and $150 for the couch.",
+      "$150 for a mattress",
+      "Most dumps charge mattresses at $150 or more",
+      "A twin mattress is $150",
+      "A king mattress is $150",
+    ];
+    for (const sample of samples) {
+      const once = rewriteEzPriceText(sample, guide);
+      expect(rewriteEzPriceText(once, guide), sample).toBe(once);
+    }
+    expect(rewriteEzPriceText("A box spring is $75 as an add-on.", guide)).toBe(
+      "A box spring is $75 as an add-on.",
+    );
+    expect(rewriteEzPriceText("<tr><td>Box spring</td><td>$75</td></tr>", guide)).toBe(
+      "<tr><td>Box spring</td><td>$75</td></tr>",
+    );
+    expect(rewriteEzPriceText("Mattress removal: $150 to $200 depending on size", guide)).toBe(
+      "Mattress removal: $150 to $200 depending on size",
+    );
+    expect(rewriteEzPriceText("A mattress is $150 to $200", guide)).toBe("A mattress is $150 to $200");
+    expect(rewriteEzPriceText("$150 for a mattress", guide)).toBe(
+      "$150 to $200 for a mattress, depending on size",
+    );
+    expect(
+      rewriteEzPriceText(
+        "By item that would be $150 for the treadmill, $150 for the mattress and $150 for the couch.",
+        guide,
+      ),
+    ).toBe(
+      "By item that would be $150 for the treadmill, $150 to $200 for a mattress, depending on size, and $150 for a 2–3 seat couch.",
+    );
+    expect(rewriteEzPriceText("We take mattresses for $150 each.", guide)).toBe(
+      "We take mattresses for $150 to $200 depending on size.",
+    );
+    expect(rewriteEzPriceText("A frame plus a mattress ($150 on its own) and a dresser", guide)).toBe(
+      "A frame plus a mattress ($150 to $200 depending on size on its own) and a dresser",
+    );
+    expect(rewriteEzPriceText("Most dumps charge mattresses at $150 or more", guide)).toBe(
+      "Most dumps charge mattresses at $150 or more",
+    );
+    expect(rewriteEzPriceText("A twin mattress is $150", guide)).toBe("A twin mattress is $150");
+    expect(rewriteEzPriceText("A king mattress is $150", guide)).toBe("A king mattress is $200");
+    expect(fillBlogPriceText("A box spring is [[item:box-spring]] as an add-on.", guide)).toBe(
+      "A box spring is $75 as an add-on.",
+    );
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
