@@ -284,4 +284,4 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Reviewer: EZ SEO & Blog
 - Review verdict: pending
 - Review notes: Please check live wording against the size list after this PR is published. `/blog/construction-debris-removal-cost` still stores trailer-fraction copy; render-time rewrite is supposed to show cubic-yard prices. Confirm that after publish.
-- Status: proposed
+- Status: in PR #82 (`cursor/mattress-size-pricing-6752`). Not merged.
