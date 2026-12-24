@@ -144,13 +144,13 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
   },
 "mattress-and-bulky-item-removal": {
     sections: [
-      { heading: "Mattress disposal, box spring removal, and large item pickup", text: "Mattress disposal in Denver is one of the most searched junk problems in Colorado, and it's simple with us: mattresses are [[item:mattress]], box springs [[item:box-spring]], treadmills [[item:treadmill]], and pianos are [[item:piano]]. Mattresses, box springs, bed frames, and exercise equipment all come out of the room they're in, not just off the curb." },
+      { heading: "Mattress disposal, box spring removal, and large item pickup", text: "Mattress disposal in Denver is one of the most searched junk problems in Colorado, and it's simple with us: mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Treadmills are [[item:treadmill]], and pianos are [[item:piano]]. Mattresses, box springs, bed frames, and exercise equipment all come out of the room they're in, not just off the curb." },
       { heading: "Stairs, apartments, and awkward turns", text: "Bulky items rarely come out the way they went in. We bring straps, dollies, and the extra hands to get a king mattress down a stairwell or a box spring through a narrow hallway without damaging walls or doorframes." },
       { heading: "Why mattress disposal in Denver is a hassle", text: "Most Denver trash pickup won't take a mattress with the regular cans, and many dumps charge extra or refuse them. Mattresses also don't fit in most cars. We pick it up from your bedroom, load it, and handle the disposal fee. Clean mattresses can often be recycled for their steel, foam, and wood." },
       { heading: "How to get ready for mattress pickup", text: "Strip the sheets and mattress cover. If the bed frame is staying, leave it. If it's going, we can take it apart for you. That's it — you don't need to bag it or carry it downstairs." },
     ],
     faqs: [
-      ["How much does mattress disposal cost in Denver?", "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. If they're part of a bigger load, we price the whole load by volume instead."],
+      ["How much does mattress disposal cost in Denver?", "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. If they're part of a bigger load, we price the whole load by volume instead."],
       ["Can you take just one mattress?", "Yes. A single mattress pickup usually falls near our [[min]] minimum, and we'll carry it out for you."],
       ["Does Denver trash pickup take mattresses?", "Usually not with regular trash. Denver's large-item pickup is limited and scheduled weeks out. We can often come the same week."],
       ["Can you take a mattress from an upstairs bedroom or apartment?", "Yes. We carry it down the stairs and out the door. Third-floor walkups and tight stairwells are no problem."],

@@ -46,8 +46,10 @@ export function TrailerPricing() {
             Drag the slider or choose a whole-yard volume to see the price. I price at {priceText("[[rate]]", guide)} per
             cubic yard, rounded to whole yards, with a {priceText("[[min]]", guide)} minimum. About 7 cubic yards is half
             of our {TRAILER_SPEC.length} × {TRAILER_SPEC.width} × {TRAILER_SPEC.height} dump trailer, and 14 cubic yards
-            is a full trailer. Prices include standard labor, loading, hauling, and disposal. Mattresses, furniture,
-            electronics, appliances, and other oversized items are priced individually rather than by volume.
+            is a full trailer. Prices include standard labor, loading, hauling, and disposal. Mattresses are{" "}
+            {priceText("[[item:mattress-twin]]", guide)} to {priceText("[[item:mattress-king]]", guide)} depending on
+            size, with a {priceText("[[item:box-spring]]", guide)} box spring add-on. Furniture, electronics, appliances,
+            and other oversized items are priced individually rather than by volume.
           </p>
         </div>
 

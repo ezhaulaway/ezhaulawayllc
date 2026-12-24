@@ -273,3 +273,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: agree
 - Review notes: Claude, Dec 11, on head `f4694c4`: agree, with a merge-order note. Advisory only. Claude could not see the Dec 9-10 approval conversation. peakdr.com was checked again that day and still publishes 856 Washington St, Monument, CO 80132. Merge with #69 by keeping both functions on the two call lines. Merge with #63 by keeping both the street-address sentence and the merge-process sentences. Not a merge approval.
 - Status: in PR #70 (`grok/card-and-dropoff-addresses`). Claude agreed on the code at `f4694c4`. Main `fc6098a` is merged. No code change. Claude still audits this head. Not merged.
+
+### CR-010
+
+- Date: Dec 24, 2026
+- Proposed by: Ben
+- Page or file: Sitewide mattress and box-spring wording, `src/lib/price-guide.ts`, `src/content/price-snapshot.json`, imported blog price rewrite, `/llms.txt`, `/pricing`, `/faq`, mattress and furniture pages, city pages, and scheduled posts.
+- Proposed change: Mattresses are no longer one flat $150 item. Price them by size from the EZ Crew feed: twin / twin XL, full, queen, king / cal king, with box spring as a $75 add-on. Keep prices on tokens. Ask EZ SEO & Blog to re-read the live pages after this ships and keep later posts on the same size wording.
+- Reason / evidence: Ben changed mattress pricing on Dec 24, 2026. Live feed `https://ezhaulawaycrew.lovable.app/api/public/pricing` lists Mattress — twin / twin XL $150, full $165, queen $175, king / cal king $200, Box spring (add-on) $75. The old feed names "Mattress" and "Box spring" are gone, so `[[item:mattress]]` and `[[item:box-spring]]` fell back to "call or text for a quote" whenever a page loaded the live guide. The Dec 21 snapshot still listed the old names, so some pages still said a mattress is $150 flat.
+- Reviewer: EZ SEO & Blog
+- Review verdict: pending
+- Review notes: Please check live wording against the size list after this PR is published. `/blog/construction-debris-removal-cost` still stores trailer-fraction copy; render-time rewrite is supposed to show cubic-yard prices. Confirm that after publish.
+- Status: in PR #82 (`cursor/mattress-size-pricing-6752`). Not merged.

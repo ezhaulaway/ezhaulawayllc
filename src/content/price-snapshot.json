@@ -110,14 +110,6 @@
       "price": 700
     },
     {
-      "item": "Mattress",
-      "price": 150
-    },
-    {
-      "item": "Box spring",
-      "price": 75
-    },
-    {
       "item": "Fridge / Freezer (full size)",
       "price": 150
     },
@@ -176,7 +168,27 @@
     {
       "item": "Construction debris bags — heavy (concrete siding, shingles, tile; not yard waste; min 4 bags / $120)",
       "price": 30
+    },
+    {
+      "item": "Mattress — twin / twin XL",
+      "price": 150
+    },
+    {
+      "item": "Mattress — full",
+      "price": 165
+    },
+    {
+      "item": "Mattress — queen",
+      "price": 175
+    },
+    {
+      "item": "Mattress — king / cal king",
+      "price": 200
+    },
+    {
+      "item": "Box spring (add-on)",
+      "price": 75
     }
   ],
-  "updatedAt": "2026-12-21T05:06:20.370338+00:00"
+  "updatedAt": "2026-12-24T15:12:04.82805+00:00"
 }

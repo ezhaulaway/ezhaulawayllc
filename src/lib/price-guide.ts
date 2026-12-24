@@ -21,10 +21,13 @@ export function isRetiredDiscount(discount: { label: string }): boolean {
 
 export type PriceUnit = "each" | "flat rate" | "starting at";
 
-/** Content tokens such as [[item:mattress]] map to one exact feed item name. */
+/** Content tokens such as [[item:mattress-twin]] map to one exact feed item name. */
 export const ITEM_CATALOG: Record<string, { feedItem: string; unit?: PriceUnit }> = {
-  mattress: { feedItem: "Mattress" },
-  "box-spring": { feedItem: "Box spring" },
+  "mattress-twin": { feedItem: "Mattress — twin / twin XL" },
+  "mattress-full": { feedItem: "Mattress — full" },
+  "mattress-queen": { feedItem: "Mattress — queen" },
+  "mattress-king": { feedItem: "Mattress — king / cal king" },
+  "box-spring": { feedItem: "Box spring (add-on)" },
   "fridge-full": { feedItem: "Fridge / Freezer (full size)" },
   "washer-dryer": { feedItem: "Washer / dryer (each)", unit: "each" },
   "water-heater": { feedItem: "Water heater" },
@@ -381,6 +384,32 @@ function specialtyForKey(
   return entry.unit ? { item, unit: entry.unit } : { item };
 }
 
+function itemPriceForKey(guide: PriceGuide, key: string): string {
+  const found = specialtyForKey(guide, key);
+  return found ? formatItemPrice(found.item, found.unit) : QUOTE_ONLY;
+}
+
+/**
+ * Mattresses are priced by size. [[item:mattress]] is the short range phrase
+ * built from the twin and king rows, so leftover copy cannot quote one flat price.
+ */
+export function mattressPricePhrase(guide: PriceGuide): string {
+  const twin = itemPriceForKey(guide, "mattress-twin");
+  const king = itemPriceForKey(guide, "mattress-king");
+  if (twin === QUOTE_ONLY || king === QUOTE_ONLY) return QUOTE_ONLY;
+  return `${twin} to ${king} depending on size`;
+}
+
+/** Full size list for pages that should name every mattress row. */
+export function mattressSizeList(guide: PriceGuide): string {
+  const twin = itemPriceForKey(guide, "mattress-twin");
+  const full = itemPriceForKey(guide, "mattress-full");
+  const queen = itemPriceForKey(guide, "mattress-queen");
+  const king = itemPriceForKey(guide, "mattress-king");
+  if ([twin, full, queen, king].includes(QUOTE_ONLY)) return QUOTE_ONLY;
+  return `twin or twin XL ${twin}, full ${full}, queen ${queen}, and king or California king ${king}`;
+}
+
 export function resolveToken(token: string, guide: PriceGuide): string {
   const [kind, ...rest] = token.split(":");
   const arg = rest.join(":").trim();
@@ -402,6 +431,7 @@ export function resolveToken(token: string, guide: PriceGuide): string {
     return eighthPrice(guide, eighths);
   }
   if (kind === "item") {
+    if (arg === "mattress") return mattressPricePhrase(guide);
     const found = specialtyForKey(guide, arg);
     return found ? formatItemPrice(found.item, found.unit) : QUOTE_ONLY;
   }
@@ -509,6 +539,7 @@ DISCOUNTS: ${discounts || "none"}. Apply a discount only when the description cl
 
 SPECIALTY / SINGLE-ITEM PRICING (use these INSTEAD OF volume pricing only when the job is just a few of these items; put each one in special_items with this price):
 ${specialty || "none published"}.
+MATTRESSES: Price each mattress by size from the specialty list (twin / twin XL, full, queen, king / cal king). Do not quote one flat mattress price. A box spring is an add-on at the published box-spring price.
 
 METHOD: Estimate volume from the photos and description in whole cubic yards (1, 2, 3, ... ${TRAILER_CUBIC_YARDS}+). Set load_size to that whole-yard count as a string ("1" through "14", or "15" and up). Be honest about uncertainty by lowering confidence, not by inventing a dollar spread. Keep summary to 2-3 sentences, at most 12 items, at most 4 prep tips. Plain friendly language. This is a preliminary estimate; the final price is approved before work begins.`;
 }

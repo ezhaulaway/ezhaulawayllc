@@ -29,7 +29,7 @@ export const pricingFaqs = [
   ["Do you charge for the quote?", "No. Quotes are always free."],
   ["What payment do you take?", "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done."],
   ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
-  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Single items like a mattress, couch or hot tub have flat prices. Heavy materials like concrete or dirt are [[adj:heavy]] per cubic yard with a 2 cubic yard minimum."],
+  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Single items like a couch or hot tub have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Heavy materials like concrete or dirt are [[adj:heavy]] per cubic yard with a 2 cubic yard minimum."],
   ["How much does junk removal cost in Parker, CO?", "Junk removal in Parker starts at our [[min]] minimum. I price by volume at [[rate]] per cubic yard in whole yards, so 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Text photos and I confirm the price before we start."],
 ] as const;
 
@@ -104,7 +104,7 @@ function PricingPage() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <p className="text-lg leading-8 text-muted-foreground">
             {priceText(
-              "I price junk removal by volume at [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]] minimum. Every quote includes the labor, loading, haul-away and cleanup, and single items like a mattress, couch or hot tub have flat prices. Text me a few photos and I'll give you a firm price before we start.",
+              "I price junk removal by volume at [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]] minimum. Every quote includes the labor, loading, haul-away and cleanup. Single items like a couch or hot tub have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Text me a few photos and I'll give you a firm price before we start.",
             )}
           </p>
         </div>
