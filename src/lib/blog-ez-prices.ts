@@ -1,6 +1,7 @@
 import {
   formatMoney,
   ITEM_CATALOG,
+  mattressPricePhrase,
   priceText,
   yardPrice,
   type PriceGuide,
@@ -114,7 +115,10 @@ function priceForRowLabel(label: string, guide: PriceGuide): string | null {
   if (volume) return volume.yards == null ? formatMoney(guide.minimum) : yardPrice(guide, volume.yards);
   if (/^couches?(\s+removal)?$/i.test(text)) return couchWords(guide);
   if (/^mattress(?:es)?(?:\s+removal)?$/i.test(text) || /^mattress\s*\([^)]*\)$/i.test(text)) {
-    return itemWords(guide, "mattress");
+    return mattressPricePhrase(guide);
+  }
+  if (/^box springs?(?:\s*\(add-on\))?$/i.test(text)) {
+    return itemWords(guide, "box-spring");
   }
   if (/^washer or dryer(\s+removal)?$/i.test(text)) return itemWords(guide, "washer-dryer");
   if (/^refrigerators?(\s+removal)?$/i.test(text)) return itemWords(guide, "fridge-full");
@@ -167,7 +171,8 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   const threeQuarter = yardPrice(guide, 11);
   const full = yardPrice(guide, 14);
   const rate = formatMoney(guide.pricePerCubicYard);
-  const mattress = itemWords(guide, "mattress");
+  const mattress = mattressPricePhrase(guide);
+  const boxSpring = itemWords(guide, "box-spring");
   const washer = itemWords(guide, "washer-dryer");
   const fridge = itemWords(guide, "fridge-full");
   const treadmill = itemWords(guide, "treadmill");
@@ -206,7 +211,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     [/\$\d{1,3}(?:,\d{3})*\s+one-eighth trailer/gi, `${eighth} for 2 cubic yards`],
     [
       /the \$\d{1,3}(?:,\d{3})* mattress price,\s*\$\d{1,3}(?:,\d{3})* for the couch/gi,
-      `the ${mattress} mattress price, ${couchSmall} for the couch`,
+      `mattresses ${mattress}, ${couchSmall} for the couch`,
     ],
     [
       /A basement that(?:'|’)s about half full of ordinary household items is \$\d{1,3}(?:,\d{3})*/gi,
@@ -220,6 +225,18 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     [
       /Mattress removal:\s*\$\d{1,3}(?:,\d{3})*(?!\s*(?:to|–|-)\s*\$)/gi,
       `Mattress removal: ${mattress}`,
+    ],
+    [
+      /Our mattress removal is \$\d{1,3}(?:,\d{3})*/gi,
+      `Our mattresses are ${mattress}`,
+    ],
+    [
+      /A mattress is \$\d{1,3}(?:,\d{3})*(?!\s*(?:to|–|-)\s*\$)/gi,
+      `Mattresses are ${mattress}`,
+    ],
+    [
+      /a mattress is \$\d{1,3}(?:,\d{3})*(?!\s*(?:to|–|-)\s*\$)/gi,
+      `mattresses are ${mattress}`,
     ],
     [/(?:a |an )?1\/2 trailer \(\$\d{1,3}(?:,\d{3})*\)/gi, `7 cubic yards (${half})`],
     [/\$\d{1,3}(?:,\d{3})*\s+half-trailer job/gi, `${half} job of about 7 cubic yards`],
@@ -310,7 +327,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
       /A treadmill on its own is \$\d{1,3}(?:,\d{3})*, which is the same as our minimum load/gi,
       `A treadmill on its own is ${treadmill}. The minimum for a pickup is ${min}`,
     ],
-    [/\$\d{1,3}(?:,\d{3})*\s+for a mattress/gi, `${mattress} for a mattress`],
+    [/\$\d{1,3}(?:,\d{3})*\s+for a mattress/gi, `mattresses ${mattress}`],
     [/from \$\d{1,3}(?:,\d{3})*\s+for a piano/gi, `${piano} for a piano`],
     [
       /starts at a \$\d{1,3}(?:,\d{3})* minimum and goes up by trailer fraction to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
@@ -350,8 +367,12 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   out = rewritePerYardSentences(out, guide, { min, rate, quarter, half, full });
 
   out = out.replace(
-    /(mattress(?:es)?(?:\s+removal)?)(\s*(?:<\/td>\s*<td[^>]*>|\s+is|\s+are|\s+for|\s+at|\s*\())\s*\$100(?!\s*(?:to|–|-)\s*\$)/gi,
+    /(mattress(?:es)?(?:\s+removal)?)(\s*(?:<\/td>\s*<td[^>]*>|\s+is|\s+are|\s+for|\s+at|\s*\())\s*\$(?:100|150)(?!\s*(?:to|–|-)\s*\$)/gi,
     (_m, label: string, gap: string) => `${label}${gap.replace(/\s*$/, " ")}${mattress}`,
+  );
+  out = out.replace(
+    /(box springs?(?:\s*\(add-on\))?)(\s*(?:<\/td>\s*<td[^>]*>|\s+is|\s+are|\s+for|\s+at)\s*)\$75(?!\s*(?:to|–|-)\s*\$)/gi,
+    (_m, label: string, gap: string) => `${label}${gap.replace(/\s*$/, " ")}${boxSpring} as an add-on`,
   );
   out = out.replace(
     /(washer or dryer(?:\s+removal)?)([^$<.]{0,24})\$100(\s+per unit|\s+each)?/gi,
@@ -372,7 +393,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   out = out.replace(
     /mattress and bulky item removal(<\/a>)?\s+service handles them for \$\d{1,3}(?:,\d{3})* each/gi,
     (_match, close: string | undefined) =>
-      `mattress and bulky item removal${close ?? ""} service handles them for ${mattress} each`,
+      `mattress and bulky item removal${close ?? ""} service handles them, ${mattress}`,
   );
   out = out.replace(/fits the \$150 minimum/gi, `fits the ${min} minimum`);
   out = out.replace(/Ours is \$150 for a small load/gi, `Ours is ${min} for a small load`);

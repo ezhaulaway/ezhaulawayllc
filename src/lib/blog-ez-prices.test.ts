@@ -35,9 +35,9 @@ describe("blog EZ price rewrite", () => {
     const out = rewriteEzPriceText(input, guide);
     expect(out).toContain("A 2–3 seat couch is $150.");
     expect(out).toContain("the minimum load at $150");
-    expect(out).toContain("A mattress is $150.");
+    expect(out).toContain("Mattresses are $150 to $200 depending on size.");
     expect(out).toContain(
-      '<a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them for $150 each',
+      '<a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them, $150 to $200 depending on size',
     );
     expect(out).not.toContain("for $100 each");
   });
@@ -118,13 +118,13 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain(
       "Pricing is by volume: $150 minimum, $420 for about 7 cubic yards, $840 for 14 cubic yards.",
     );
-    expect(out).toContain("Mattress removal with us is $150.");
+    expect(out).toContain("Mattress removal with us is $150 to $200 depending on size.");
     expect(out).toContain("At our published rates that is $240 to $840.");
     expect(out).toContain("the $150 minimum");
-    expect(out).toContain("the $150 mattress price, $150 for the couch");
+    expect(out).toContain("mattresses $150 to $200 depending on size, $150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
     expect(out).toContain("might be about 7 cubic yards, which is $420.");
-    expect(out).toContain("Mattress removal: $150");
+    expect(out).toContain("Mattress removal: $150 to $200 depending on size");
     expect(out).toContain("Washer or dryer: $100 each");
     expect(out).toContain("commonly 7 cubic yards ($420).");
     expect(out).not.toContain("commonly a 7 cubic yards");
@@ -310,7 +310,7 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("<td>$240</td>");
     expect(out).toContain("<td>14 cubic yards</td>");
     expect(out).toContain("<td>$840</td>");
-    expect(out).toContain("<td>$150</td>");
+    expect(out).toContain("<td>$150 to $200 depending on size</td>");
     expect(out).toContain("cubic-yard pricing");
     expect(out).toContain("about 11 cubic yards or more, which is $660 and up");
     expect(out).toContain("you pay for the cubic yards your junk takes");
@@ -544,6 +544,30 @@ describe("blog EZ price rewrite", () => {
     );
     expect(dirt).toBe("Volume. How many cubic yards the pile fills.");
     expect(dirt).not.toContain("cubic yards, or how many cubic yards");
+  });
+
+  it("rewrites leftover construction-debris trailer pricing and a flat mattress price", () => {
+    const stored = [
+      "In the Denver metro area, we price by trailer load, from $120 for a minimum load to $840 for a full trailer, with labor, loading, haul-away and cleanup included.",
+      "Our Denver-area pricing is per trailer load: $120 minimum, $240 for a 1/4 trailer, $420 for a 1/2 trailer, $840 for a full trailer.",
+      "Instead of per-yard math, we charge by how much of our trailer your debris fills.",
+      "<tr><td>Minimum / small load</td><td>$120</td></tr>",
+      "<tr><td>1/8 trailer</td><td>$120</td></tr>",
+      "<tr><td>1/4 trailer</td><td>$240</td></tr>",
+      "Our mattress removal is $150, and washers and dryers are $100 per unit.",
+    ].join(" ");
+    const out = rewriteEzPriceText(stored, guide);
+    expect(out).toContain("from $150 for a minimum load to $840 for 14 cubic yards");
+    expect(out).toContain("$150 minimum");
+    expect(out).toContain("about 4 cubic yards");
+    expect(out).toContain("how many cubic yards your debris fills");
+    expect(out).toContain("<td>$150</td>");
+    expect(out).toContain("<td>2 cubic yards</td>");
+    expect(out).toContain("Our mattresses are $150 to $200 depending on size");
+    expect(out).not.toContain("$120");
+    expect(out).not.toContain("1/4 trailer");
+    expect(out).not.toContain("how much of our trailer");
+    expect(out).not.toContain("full trailer");
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {

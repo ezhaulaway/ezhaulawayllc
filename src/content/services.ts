@@ -76,7 +76,7 @@ const raw_services: Service[] = [
     sections: [
       {
         heading: "What furniture we take",
-        text: "If two people can carry it and it is not hazardous, we can usually take it. That includes living-room pieces, bedroom sets, dining sets, home-office furniture, and patio furniture. Built-in cabinets and anything that is part of the structure are a different job. Tell us if a piece is attached to the wall.\n\nMattresses and box springs have their own pickup. A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Pianos are [[item:piano]]. If the only thing going is a mattress, the mattress page is the right place. If the mattress is leaving with a bedroom set, it can ride on the same trailer.",
+        text: "If two people can carry it and it is not hazardous, we can usually take it. That includes living-room pieces, bedroom sets, dining sets, home-office furniture, and patio furniture. Built-in cabinets and anything that is part of the structure are a different job. Tell us if a piece is attached to the wall.\n\nMattresses and box springs have their own pickup. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Pianos are [[item:piano]]. If the only thing going is a mattress, the mattress page is the right place. If the mattress is leaving with a bedroom set, it can ride on the same trailer.",
         links: [{ slug: "mattress-and-bulky-item-removal", label: "Mattress and bulky-item removal" }],
       },
       {
@@ -538,7 +538,7 @@ const raw_services: Service[] = [
       },
       {
         heading: "What single-item pickup costs",
-        text: "Single items are priced individually rather than by volume: a mattress runs [[item:mattress]], a box spring [[item:box-spring]], and a treadmill [[item:treadmill]], with a [[min]] minimum on any visit. Upright pianos are [[item:piano]]. You know the number before we arrive.",
+        text: "Single items are priced individually rather than by volume. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size: twin or twin XL [[item:mattress-twin]], full [[item:mattress-full]], queen [[item:mattress-queen]], and king or California king [[item:mattress-king]]. A box spring is [[item:box-spring]] as an add-on. A treadmill is [[item:treadmill]], with a [[min]] minimum on any visit. Upright pianos are [[item:piano]]. You know the number before we arrive.",
       },
       {
         heading: "Heavy and awkward is the specialty",
@@ -555,7 +555,7 @@ const raw_services: Service[] = [
       },
     ],
     faqs: [
-      ["How much does mattress disposal cost in Denver?", "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]], with a [[min]] minimum per visit. If you have both, or a few other items going at the same time, it is usually the same trip and better value."],
+      ["How much does mattress disposal cost in Denver?", "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on, with a [[min]] minimum per visit. If you have both, or a few other items going at the same time, it is usually the same trip and better value."],
       ["Do I have to put the mattress at the curb?", "No. We carry it out from wherever it is — bedroom, basement, or an upstairs apartment."],
       ["Is there a minimum charge?", "Yes, [[min]] covers a visit. Anything beyond that is priced by the item or by volume, whichever is cheaper for you."],
       ["Can you take a piano?", "Upright pianos are [[item:piano]]. Grand pianos depend on access — send photos first."],

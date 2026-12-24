@@ -81,7 +81,7 @@ const RAW_CUSTOM_PAGES: Record<
           },
           {
             heading: "Bedroom Furniture and Mattresses",
-            text: "We haul **bed frames, headboards, dressers, armoires**, nightstands and bunk beds. We take apart bed frames and bunk beds on site when they will not fit through a doorway. A mattress is about [[item:mattress]] and a box spring about [[item:box-spring]], and both can go on the same trip as the rest of the bedroom set.",
+            text: "We haul **bed frames, headboards, dressers, armoires**, nightstands and bunk beds. We take apart bed frames and bunk beds on site when they will not fit through a doorway. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on, and both can go on the same trip as the rest of the bedroom set.",
           },
           {
             heading: "Dining Room Furniture",
@@ -362,7 +362,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **mattress removal in Denver**? We pick up old mattresses, box springs, bed frames and other bulky items from any room in your home — bedroom, basement or third-floor walkup — and haul them away in one visit. No dragging a mattress to the curb, no renting a truck.",
       "Our two-person crew does **all the heavy lifting**. We carry the mattress down the stairs, through the hallway and out to our 16-foot trailer, then sweep up before we leave. You just show us what goes.",
-      "A mattress is **[[item:mattress]]** and a box spring is **[[item:box-spring]]**. Add more items and the job is priced by volume, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
+      "Mattresses are **[[item:mattress-twin]]** to **[[item:mattress-king]]** depending on size. A box spring is **[[item:box-spring]]** as an add-on. Add more items and the job is priced by volume, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
     ],
     localHeading:
       "Mattress Disposal, Box Spring Removal and Bulky Item Pickup Across the Denver Metro Area",
@@ -395,7 +395,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does mattress removal cost in Denver?",
-        "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Larger jobs are priced by volume starting at our [[min]] minimum. Text photos to " +
+        "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Larger jobs are priced by volume starting at our [[min]] minimum. Text photos to " +
           PHONE +
           " for a firm price.",
       ],
@@ -421,7 +421,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **mattress removal in Aurora**? We pick up old mattresses, box springs, bed frames and other bulky items from any room in your home — upstairs bedroom, basement or apartment — and haul everything away in one visit. No dragging it to the curb and no truck rental.",
       "Our **family-owned crew** does **all the heavy lifting**. We carry the mattress down the stairs, out the door and onto our 16-foot trailer, then sweep up before we go. You just show us what goes.",
-      "A mattress is **[[item:mattress]]** and a box spring is **[[item:box-spring]]**. Add more items and the job is priced by volume, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
+      "Mattresses are **[[item:mattress-twin]]** to **[[item:mattress-king]]** depending on size. A box spring is **[[item:box-spring]]** as an add-on. Add more items and the job is priced by volume, starting at our **[[min]] minimum**. Labor, hauling and disposal are included — **no hidden fees**.",
       "Looking for mattress removal Aurora residents can book fast? Call or text " +
         PHONE +
         " or send a photo through our **free instant estimate** for a price in about a minute.",
@@ -447,7 +447,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does mattress removal cost in Aurora?",
-        "A mattress is [[item:mattress]] and a box spring is [[item:box-spring]]. Larger jobs are priced by volume starting at our [[min]] minimum. Text photos to " +
+        "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Larger jobs are priced by volume starting at our [[min]] minimum. Text photos to " +
           PHONE +
           " for a firm price.",
       ],

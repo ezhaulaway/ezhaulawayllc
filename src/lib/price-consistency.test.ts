@@ -123,6 +123,17 @@ describe("one price guide", () => {
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).toContain(
       "Fridge / Freezer (full size)",
     );
+    expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).toEqual(
+      expect.arrayContaining([
+        "Mattress — twin / twin XL",
+        "Mattress — full",
+        "Mattress — queen",
+        "Mattress — king / cal king",
+        "Box spring (add-on)",
+      ]),
+    );
+    expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Mattress");
+    expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Box spring");
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Couch");
     expect(
       priceText("[[min]] [[rate]] [[yd:3]] [[yd:7]] [[yd:14]] [[load:8]] [[heavy:min]] [[item:Couch]] [[item:Hot tub]] [[adj:freon]] [[adj:heavy]]", SNAPSHOT_GUIDE),
@@ -195,6 +206,17 @@ describe("one price guide", () => {
     expect(taken?.text).not.toMatch(/starting at starting at/i);
     expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).toBe("$150");
     expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).not.toContain("cushion");
+    expect(priceText("[[item:mattress-twin]]", SNAPSHOT_GUIDE)).toBe("$150");
+    expect(priceText("[[item:mattress-full]]", SNAPSHOT_GUIDE)).toBe("$165");
+    expect(priceText("[[item:mattress-queen]]", SNAPSHOT_GUIDE)).toBe("$175");
+    expect(priceText("[[item:mattress-king]]", SNAPSHOT_GUIDE)).toBe("$200");
+    expect(priceText("[[item:box-spring]]", SNAPSHOT_GUIDE)).toBe("$75");
+    expect(priceText("[[item:mattress]]", SNAPSHOT_GUIDE)).toBe("$150 to $200 depending on size");
+    expect(priceText("[[item:Mattress]]", SNAPSHOT_GUIDE)).toBe(QUOTE_ONLY);
+    expect(priceText("[[item:Box spring]]", SNAPSHOT_GUIDE)).toBe(QUOTE_ONLY);
+    expect(ITEM_CATALOG["box-spring"]?.feedItem).toBe("Box spring (add-on)");
+    expect(Object.values(ITEM_CATALOG).map((entry) => entry.feedItem)).not.toContain("Mattress");
+    expect(Object.values(ITEM_CATALOG).map((entry) => entry.feedItem)).not.toContain("Box spring");
     expect(
       priceText(
         "[[item:Couch]] [[item:Refrigerator (full size)]] [[item:not-listed]] [[load:99]]",

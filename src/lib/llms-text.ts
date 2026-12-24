@@ -78,7 +78,7 @@ ${serviceLines}
 
 Published single-item prices from this guide:
 - Small couch (2–3 seats): [[item:couch-small]]. Recliner or loveseat: [[item:recliner]]. Sleeper couch: [[item:sleeper-couch]]. Large sectional: [[item:sectional-large]].
-- Mattress: [[item:mattress]]. Box spring: [[item:box-spring]]. Treadmill: [[item:treadmill]]. Piano: [[item:piano]].
+- Mattresses, priced by size: twin or twin XL [[item:mattress-twin]], full [[item:mattress-full]], queen [[item:mattress-queen]], king or California king [[item:mattress-king]]. Box spring add-on: [[item:box-spring]]. Treadmill: [[item:treadmill]]. Piano: [[item:piano]].
 - Full-size fridge or freezer: [[item:fridge-full]]. Washer or dryer: [[item:washer-dryer]]. Water heater: [[item:water-heater]].
 - Hot tub, small: [[item:hot-tub-small]]. Standard: [[item:hot-tub-standard]]. Large or swim spa: [[item:hot-tub-large]].
 Items that are not in the guide are ${"call or text for a quote"}.

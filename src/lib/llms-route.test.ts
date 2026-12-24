@@ -28,6 +28,12 @@ describe("/llms.txt handlers", () => {
     expect(body).not.toContain("$225");
     expect(body).toContain("$150 minimum");
     expect(body).toContain("$60 per cubic yard");
+    expect(body).toContain("Mattress — twin / twin XL: $150");
+    expect(body).toContain("Mattress — king / cal king: $200");
+    expect(body).toContain("Box spring add-on: $75");
+    expect(body).not.toContain("Mattress: call or text for a quote");
+    expect(body).not.toContain("Box spring: call or text for a quote");
+    expect(body).not.toMatch(/Mattress: \$150/);
 
     const head = await handlers.HEAD();
     expect(head.status).toBe(200);

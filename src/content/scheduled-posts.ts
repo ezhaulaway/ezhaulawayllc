@@ -18,7 +18,7 @@ import { scheduledArticleJsonLd, scheduledFaqJsonLd } from "@/lib/blog-schema";
  *   for example "2026-11-16T14:00:00.000Z". Mountain Daylight Time (summer) is 13:00 UTC,
  *   for example "2026-07-16T13:00:00.000Z".
  * - content_html: the article body, starting with one <h1>. Prices are tokens only:
- *   [[min]] [[labor]] [[travel]] [[yd:N]] [[item:mattress]] [[adj:freon]].
+ *   [[min]] [[labor]] [[travel]] [[yd:N]] [[item:mattress-twin]] [[adj:freon]].
  *   They resolve from the crew app at render time. Never write a dollar amount.
  *   Never name a customer, give a customer's phone number, or put in EZ Haulaway's own street address.
  *   Public dump, recycling, and drop-off facility addresses are fine.
@@ -616,7 +616,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. A 3-seat couch in Parker was our standard couch price. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
 <h2>What do you do with a mattress nobody will take?</h2>
 <p>Most charities won't take mattresses, so plan for one separately. If you live in Denver and have city trash service, Large Item Pickup comes every nine weeks and takes mattresses that are bagged and wrapped. Outside the city, a hauler is usually the easiest way.</p>
-<p>Denver's <a href="https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Large-Item-Pickup" rel="noopener">Large Item Pickup</a> takes up to 5 large items and 10 bags on your regular trash day, set out by 6 a.m. We haul mattresses for [[item:mattress]] through our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a>. For worn-out couches and the city and drop-off options, our <a href="https://www.ezhaulawayllc.com/blog/furniture-disposal-denver">furniture disposal guide for Denver</a> goes deeper.</p>
+<p>Denver's <a href="https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Large-Item-Pickup" rel="noopener">Large Item Pickup</a> takes up to 5 large items and 10 bags on your regular trash day, set out by 6 a.m. We haul mattresses for [[item:mattress-twin]] to [[item:mattress-king]] depending on size, through our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a>. A box spring is [[item:box-spring]] as an add-on. For worn-out couches and the city and drop-off options, our <a href="https://www.ezhaulawayllc.com/blog/furniture-disposal-denver">furniture disposal guide for Denver</a> goes deeper.</p>
 <h2>Need furniture gone?</h2>
 <p>We're a family-owned, insured junk removal company based in Parker. We cover <a href="/service-areas/parker">Parker</a>, <a href="/service-areas/castle-rock">Castle Rock</a>, <a href="/service-areas/highlands-ranch/furniture-removal">Highlands Ranch</a>, <a href="/service-areas/denver/furniture-removal">Denver</a> and the rest of the metro. We do the lifting from wherever the furniture is, then donate or resell what we can.</p>
 <p>Call or text us at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a couple photos and I'll get you a price, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. EZ in, junk out.</p>`,
@@ -799,7 +799,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. That matters. On my price list a small couch is [[item:couch-small]] and a recliner or loveseat is [[item:recliner]].</p>
 
 <h2>Can I get a quote by photo for just one item?</h2>
-<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Single items have their own prices: a mattress is [[item:mattress]], a 2 to 3 seat couch is [[item:couch-small]], and a recliner or loveseat is [[item:recliner]].</p>
+<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Single items have their own prices: mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, a 2 to 3 seat couch is [[item:couch-small]], and a recliner or loveseat is [[item:recliner]].</p>
 <img src="/blog/photo-quote-how-to/single-item-sofa.webp" alt="Gray reclining sofa tipped onto a hand truck on a sidewalk outside a townhome, with an EZ Haulaway crew member bent over behind it" width="1600" height="900">
 <p>Get the whole piece in the frame, not just a cushion. In the picture above you can tell it's a three-seat reclining sofa, and you can even see the power cord. So I know it's a power recliner before I ever show up.</p>
 
