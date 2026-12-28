@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { services as navServices } from "./navigation";
 import { services as contentServices } from "./services";
 import { LIVE_SERVICES, liveUrlPaths, isLiveCityService } from "./live-pages";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 describe("live pages", () => {
   it("lists every live URL", () => expect(liveUrlPaths().length).toBe(97));
@@ -43,5 +44,39 @@ describe("live pages", () => {
     expect(locs).toEqual(liveUrlPaths());
     expect(locs).toContain("/service-areas/monument");
     expect(locs).toContain("/service-areas/kiowa");
+  });
+  it("puts a real per-page lastmod on every sitemap URL", () => {
+    const xml = readFileSync("public/sitemap.xml", "utf8");
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    const entries = [
+      ...xml.matchAll(
+        /<url><loc>https:\/\/www\.ezhaulawayllc\.com([^<]*)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g,
+      ),
+    ];
+    expect(entries.map((entry) => entry[1])).toEqual(liveUrlPaths());
+    const dates = entries.map((entry) => entry[2]);
+    expect(new Set(dates).size).toBeGreaterThan(1);
+    const lastmodByPath = Object.fromEntries(entries.map((entry) => [entry[1], entry[2]]));
+    const gitDate = (file: string) =>
+      execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { encoding: "utf8" }).trim();
+    expect(lastmodByPath["/faq"]).toBe(gitDate("src/routes/faq.tsx"));
+    expect(lastmodByPath["/about"]).toBe(
+      [gitDate("src/routes/about.tsx"), gitDate("src/content/page-extras.ts")].sort().at(-1),
+    );
+    expect(lastmodByPath["/pricing"]).toBe(
+      [gitDate("src/routes/pricing.tsx"), gitDate("src/content/page-extras.ts")].sort().at(-1),
+    );
+    expect(lastmodByPath["/service-areas/castle-rock/hot-tub-removal"]).toBe(
+      [
+        gitDate("src/routes/service-areas.$city_.$service.tsx"),
+        gitDate("src/content/services.ts"),
+        gitDate("src/content/locations.ts"),
+        gitDate("src/content/local-seo.ts"),
+        gitDate("src/content/custom-city-services.ts"),
+      ]
+        .sort()
+        .at(-1),
+    );
   });
 });

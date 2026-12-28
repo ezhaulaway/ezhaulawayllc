@@ -90,7 +90,7 @@ Pricing is [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]]
 ${yards}
 - Labor, when extra labor applies: [[labor]] per hour per crew member
 - Full 14-yard trailer: [[yd:14]]
-- Heavy materials: [[adj:heavy]] per cubic yard, 2 cubic yard minimum ([[heavy:min]])
+- Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles): [[adj:heavy]] per cubic yard. Wood, flooring, and siding: [[adj:wood-flooring-siding-4]] per cubic yard. The [[min]] minimum is the floor for every load, so 1 cubic yard of heavy material is [[min]] and 2 cubic yards is [[heavy:min]].
 
 Adjustments:
 ${adjustments || "- none published"}

@@ -29,7 +29,7 @@ export const pricingFaqs = [
   ["Do you charge for the quote?", "No. Quotes are always free."],
   ["What payment do you take?", "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done."],
   ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
-  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Single items like a couch or hot tub have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Heavy materials like concrete or dirt are [[adj:heavy]] per cubic yard with a 2 cubic yard minimum."],
+  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Single items like a couch or hot tub have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles) are [[adj:heavy]] per cubic yard. Wood, flooring and siding are [[adj:wood-flooring-siding-4]] per cubic yard. The [[min]] minimum is the floor for every load, so 1 cubic yard of heavy material is [[min]] and 2 cubic yards is [[heavy:min]]."],
   ["How much does junk removal cost in Parker, CO?", "Junk removal in Parker starts at our [[min]] minimum. I price by volume at [[rate]] per cubic yard in whole yards, so 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Text photos and I confirm the price before we start."],
 ] as const;
 
@@ -149,7 +149,7 @@ function PricingPage() {
                 </tbody>
               </table>
               <p className="border-t border-border bg-muted px-5 py-3 text-xs leading-5 text-muted-foreground">
-                {priceText("[[rate]]")} per cubic yard, rounded to whole yards. Minimum service charge {priceText("[[min]]")}. Heavy materials are {priceText("[[adj:heavy]]")} per cubic yard with a 2 cubic yard minimum of {priceText("[[heavy:min]]")}. Pricing may vary based on material, weight, and access. Call for an exact quote.
+                {priceText("[[rate]]")} per cubic yard, rounded to whole yards. Minimum service charge {priceText("[[min]]")}. {priceText("Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles) are [[adj:heavy]] per cubic yard. Wood, flooring and siding are [[adj:wood-flooring-siding-4]] per cubic yard. The [[min]] minimum is the floor for every load, so 1 cubic yard of heavy material is [[min]] and 2 cubic yards is [[heavy:min]].")} Pricing may vary based on material, weight, and access. Call for an exact quote.
               </p>
             </div>
 
@@ -244,7 +244,7 @@ function PricingPage() {
           <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
             {[
               `Most **junk removal costs** in the Denver metro area are based on **volume**, how much space your items take up. I price at **[[rate]] per cubic yard**, rounded to whole yards, with a **[[min]] minimum**. About 7 cubic yards is half of our 14-yard dump trailer, and 14 cubic yards is a full trailer at **[[yd:14]]**. You only pay for the space you use.`,
-              `**Weight matters too.** Concrete, dirt, tile, roofing, and other **heavy materials** cost more to dump at the transfer station than furniture or cardboard, so heavy loads are **[[adj:heavy]] per cubic yard** with a 2 cubic yard minimum of **[[heavy:min]]**, priced on their own. We tell you this before we load, not after.`,
+              `**Weight matters too.** Concrete, dirt, tile, roofing, and other **heavy materials** cost more to dump at the transfer station than furniture or cardboard. Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles) are **[[adj:heavy]] per cubic yard**. Wood, flooring and siding are **[[adj:wood-flooring-siding-4]] per cubic yard**. The **[[min]] minimum** is the floor for every load, so 1 cubic yard of heavy material is **[[min]]** and 2 cubic yards is **[[heavy:min]]**. We tell you this before we load, not after.`,
               `**Single items vs. full cleanouts.** If you only have one couch, mattress, or appliance, **single-item pricing** is usually the cheapest option. For garages, basements, and **estate cleanouts**, volume pricing gives you the best value per item.`,
               `**What's always included:** the crew, **all labor and loading**, hauling, **disposal fees**, and sweeping up. Extra labor at [[labor]]/hour per crew member only applies to unusual jobs like difficult access or disassembly, and you hear about it up front.`,
               `**Why transparent pricing matters.** Some **junk removal companies** quote low on the phone, then add fuel, stair, or dump surcharges on site. We do the opposite: **no hidden fees**, **free quotes**, and a price you approve before anything goes in the trailer.`,

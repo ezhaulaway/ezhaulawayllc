@@ -7,7 +7,7 @@ import { faqPageJsonLd } from "@/lib/faq-schema";
 import { HOME_HERO_SIZES, heroPreload } from "@/lib/home-images";
 import heroJob1200 from "@/assets/hero-job-1200.webp";
 
-const title = "Parker CO Junk Removal | Family-Owned | Free Photo Quote";
+const title = "Affordable Junk Removal in Parker, CO | EZ Haulaway, From $150";
 const descriptionTemplate =
   "Family-owned junk removal in Parker, CO from [[min]]. Same-day and next-day appointments when the schedule allows. Free photo quotes. EZ in, junk out.";
 
