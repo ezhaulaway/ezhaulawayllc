@@ -175,6 +175,7 @@ describe("Nov 30 search snippets", () => {
     expect(override!.title.length).toBeLessThanOrEqual(60);
     expect(override!.title).toMatch(/optional/i);
     expect(override!.title).toMatch(/do you tip/i);
+    expect(override!.title).not.toMatch(/EZ Haulaway/);
     expect(override!.description).toMatch(/optional/i);
     expect(override!.description).toMatch(/quoted price is what you owe/i);
     expect(override!.title).not.toMatch(/loadup/i);

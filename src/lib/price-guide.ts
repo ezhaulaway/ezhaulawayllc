@@ -96,7 +96,7 @@ export type PriceGuide = {
 export const TRAILER_CUBIC_YARDS = 14;
 /**
  * [[heavy:min]] stays the price of 2 cubic yards of heavy material.
- * Open PR #84 uses that token for the 2-yard price. It is not a minimum.
+ * PR #84 uses that token for the 2-yard price. It is not a minimum.
  */
 export const HEAVY_MINIMUM_YARDS = 2;
 /** Legacy trailer-eighth tokens map onto these whole-yard volumes. */
@@ -357,6 +357,25 @@ export function heavyAmount(guide: PriceGuide): number | null {
   return guide.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? null;
 }
 
+export function woodAmount(guide: PriceGuide): number | null {
+  return (
+    guide.adjustments.find((adjustment) => adjustment.id === "wood-flooring-siding-4")?.amountNumber ??
+    null
+  );
+}
+
+/** Wood, flooring, and siding are priced on their own. The job minimum is still the floor. */
+export function woodYardAmount(guide: PriceGuide, yards: number): number | null {
+  const rate = woodAmount(guide);
+  if (rate == null || !Number.isInteger(yards) || yards < 1) return null;
+  return Math.max(guide.minimum, yards * rate);
+}
+
+export function woodYardPrice(guide: PriceGuide, yards: number): string {
+  const amount = woodYardAmount(guide, yards);
+  return amount == null ? QUOTE_ONLY : formatMoney(amount);
+}
+
 /**
  * Heavy materials are priced on their own, in whole cubic yards, and never
  * stacked on the regular volume rate. The job minimum is still a floor, so
@@ -373,7 +392,7 @@ export function heavyYardPrice(guide: PriceGuide, yards: number): string {
   return amount == null ? QUOTE_ONLY : formatMoney(amount);
 }
 
-/** Price of 2 cubic yards of heavy material. Kept for [[heavy:min]] and open PR #84. */
+/** Price of 2 cubic yards of heavy material. Kept for [[heavy:min]]. */
 export function heavyMinAmount(guide: PriceGuide): number | null {
   const rate = heavyAmount(guide);
   return rate == null ? null : rate * HEAVY_MINIMUM_YARDS;
@@ -556,6 +575,9 @@ export function buildEstimatorInstructions(guide: PriceGuide): string {
         `- ${count} cubic yard${count === 1 ? "" : "s"} of heavy material: ${heavyYardPrice(guide, count)}`,
     )
     .join("\n");
+  const wood = woodAmount(guide);
+  const woodOneYard = woodYardAmount(guide, 1);
+  const woodTwoYards = woodYardAmount(guide, 2);
 
   return `You are the estimating assistant for EZ Haulaway, a junk removal company based in Parker, Colorado.
 
@@ -570,11 +592,14 @@ ${yards}
 
 ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price.
 
-ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the travel fee when it applies, and hot tub flat rates. Heavy materials are not an add-on on top of the regular volume price. Nothing else may be added to a volume price.
+ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the travel fee when it applies, and hot tub flat rates. Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price. Nothing else may be added to a volume price.
 
-HEAVY MATERIALS: Price concrete, asphalt, plaster, dirt, rock, tile, and shingles on their own at ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}. Do not add the regular ${formatMoney(guide.pricePerCubicYard)} volume rate on top of a heavy-material yard. The ${formatMoney(guide.minimum)} minimum still applies, so 1 cubic yard of heavy material is ${heavyOneYard == null ? QUOTE_ONLY : formatMoney(heavyOneYard)}. Two or more whole cubic yards of heavy material are the heavy rate times the yards:
+HEAVY MATERIALS: Price concrete, asphalt, plaster, dirt, rock, tile, and shingles on their own at ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}. Do not add the regular ${formatMoney(guide.pricePerCubicYard)} volume rate on top of a heavy-material yard. When the whole job is only heavy material, the ${formatMoney(guide.minimum)} minimum still applies, so 1 cubic yard of heavy material alone is ${heavyOneYard == null ? QUOTE_ONLY : formatMoney(heavyOneYard)}. Two or more whole cubic yards of heavy material alone are the heavy rate times the yards:
 ${heavy == null ? "- call or text for a quote" : heavyYards}
-If a load mixes heavy material with ordinary junk, price the heavy yards on their own and the ordinary junk by volume. The job still cannot go under the ${formatMoney(guide.minimum)} minimum.
+
+WOOD, FLOORING, AND SIDING: Price wood, flooring, and siding debris on their own at ${wood == null ? "call or text for a quote" : `${formatMoney(wood)} per cubic yard`}. Do not add the regular ${formatMoney(guide.pricePerCubicYard)} volume rate on top of a wood, flooring, or siding yard. When the whole job is only that debris, the ${formatMoney(guide.minimum)} minimum still applies, so 1 cubic yard alone is ${woodOneYard == null ? QUOTE_ONLY : formatMoney(woodOneYard)}${woodTwoYards == null ? "" : ` and 2 cubic yards alone are ${formatMoney(woodTwoYards)}`}.
+
+MIXED LOADS: If a load mixes heavy material, wood, flooring, or siding with ordinary junk, use the plain rates only: heavy rate times heavy yards, wood rate times wood yards, and ${formatMoney(guide.pricePerCubicYard)} times ordinary yards. Do not apply the ${formatMoney(guide.minimum)} minimum to each part. Add the parts, then apply the ${formatMoney(guide.minimum)} minimum once to the job total. Example: 1 cubic yard of heavy material plus 2 cubic yards of ordinary junk is ${heavy == null ? QUOTE_ONLY : formatMoney(heavy)} + ${formatMoney(2 * guide.pricePerCubicYard)} = ${heavy == null ? QUOTE_ONLY : formatMoney(heavy + 2 * guide.pricePerCubicYard)}. Example: 1 cubic yard of concrete plus 1 cubic yard of junk is ${heavy == null ? QUOTE_ONLY : formatMoney(heavy)} + ${formatMoney(guide.pricePerCubicYard)} = ${heavy == null ? QUOTE_ONLY : formatMoney(heavy + guide.pricePerCubicYard)}.
 
 MINIMUM: ${formatMoney(guide.minimum)}. Never quote below the minimum.
 LABOR: ${formatMoney(guide.laborRate)} per hour per crew member may be added only for difficult access, disassembly, oversized or heavy items, or extended loading time. Mention it when those conditions are visible.

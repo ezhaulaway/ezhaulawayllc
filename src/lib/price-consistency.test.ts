@@ -180,6 +180,16 @@ describe("one price guide", () => {
         const rate = fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0;
         return Math.max(fixture.minimum, (index + 1) * rate);
       }),
+      ...Array.from({ length: 14 }, (_, index) => {
+        const rate =
+          fixture.adjustments.find((adjustment) => adjustment.id === "wood-flooring-siding-4")
+            ?.amountNumber ?? 0;
+        return Math.max(fixture.minimum, (index + 1) * rate);
+      }),
+      (fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0) +
+        2 * fixture.pricePerCubicYard,
+      (fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0) +
+        fixture.pricePerCubicYard,
       ...fixture.loads.map((load) => load.price),
       ...fixture.specialty.map((item) => item.amount ?? -1),
       ...fixture.adjustments.map((adjustment) => adjustment.amountNumber ?? -1),
@@ -293,7 +303,7 @@ describe("one price guide", () => {
     expect(heavyYardAmount(SNAPSHOT_GUIDE, 2)).toBe(200);
     expect(heavyYardAmount(SNAPSHOT_GUIDE, 3)).toBe(300);
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
-      "1 cubic yard of heavy material is $150",
+      "1 cubic yard of heavy material alone is $150",
     );
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
       "2 cubic yards of heavy material: $200",
@@ -302,8 +312,21 @@ describe("one price guide", () => {
       /2 cubic yard minimum|2 yd³ minimum|2-yard minimum/i,
     );
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toMatch(
-      /Heavy materials are not an add-on on top of the regular volume price/,
+      /Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price/,
     );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "apply the $150 minimum once to the job total",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "1 cubic yard of heavy material plus 2 cubic yards of ordinary junk is $100 + $120 = $220",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "1 cubic yard of concrete plus 1 cubic yard of junk is $100 + $60 = $160",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "Price wood, flooring, and siding debris on their own at $80 per cubic yard",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain("2 cubic yards alone are $160");
     expect(
       displayAdjustmentLabel(
         "Heavy materials (concrete, dirt, rock, tile, shingles) — per cubic yard, 2 yd³ minimum, priced on their own",

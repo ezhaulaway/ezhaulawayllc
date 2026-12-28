@@ -118,7 +118,7 @@ export const BLOG_HEAD_OVERRIDES: Record<
     syncHeading: true,
   },
   "do-you-tip-junk-haulers": {
-    title: "Do You Tip Junk Removal? It's Optional | EZ Haulaway",
+    title: "Do You Tip Junk Removal? It's Optional",
     description:
       "Do you tip junk haulers? No, tipping is optional. The quoted price is what you owe, and a tip is only a thank-you if you want to give one.",
     syncHeading: true,
