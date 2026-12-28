@@ -6,6 +6,7 @@ import { HelpfulGuides } from "@/components/blog-links";
 import { CtaBand, PageHero, PageShell, SectionHeader } from "@/components/site-chrome";
 import { serviceAreaList } from "@/content/service-areas";
 import { PhoneLink } from "@/components/phone-link";
+import { CityServiceLink } from "@/components/city-service-link";
 import { GOOGLE_PROFILE_URL, PHONE, PHONE_DISPLAY, SITE_URL } from "@/content/site";
 import { responsiveImage } from "@/lib/page-hero-images";
 import crewOnTrailer1000 from "@/assets/real-crew-on-trailer-1000.webp";
@@ -118,7 +119,7 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "Do you take apart hot tubs, sheds, and old decks?",
         paragraphs: [
-          "Yes — that is some of our favorite work. We cut down and haul hot tubs and spas, tear down wood and metal sheds, and remove worn-out decks and fence lines. We have taken out more than 300 decks across the south metro. Fence and deck post concrete is priced with the load; in some cases footings are cut at grade instead of dug out.",
+          "Yes — that is some of our favorite work. We cut down and haul hot tubs and spas, tear down wood and metal sheds, and remove worn-out decks and fence lines. We have taken out more than 300 decks across the south metro. Fence and deck post concrete is priced with the load; in some cases footings are cut at grade instead of dug out. Live in Castle Rock? See hot tub removal in Castle Rock.",
         ],
       },
       {
@@ -204,6 +205,22 @@ function FaqPage() {
                           >
                             Read our Google reviews.
                           </a>
+                        </>
+                      ) : item.question === "Do you take apart hot tubs, sheds, and old decks?" ? (
+                        <>
+                          {paragraph.replace(
+                            / Live in Castle Rock\? See hot tub removal in Castle Rock\.$/,
+                            " ",
+                          )}
+                          Live in Castle Rock? See{" "}
+                          <CityServiceLink
+                            city="castle-rock"
+                            service="hot-tub-removal"
+                            className="font-semibold text-primary underline underline-offset-4"
+                          >
+                            hot tub removal in Castle Rock
+                          </CityServiceLink>
+                          .
                         </>
                       ) : (
                         paragraph

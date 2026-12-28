@@ -1,0 +1,390 @@
+{
+  "/": {
+    "lastmod": "2026-12-28",
+    "hash": "edc48c0f7c12002775bf40f79a4e9c0b09f1ed5bcaa8e1d5f63adb9f83f91c08"
+  },
+  "/instant-estimate": {
+    "lastmod": "2026-12-21",
+    "hash": "e88544670139d5aba0f19ec81da9dd4cd6311dd44a55043213a3d1a6d59fb577"
+  },
+  "/what-we-take": {
+    "lastmod": "2026-12-24",
+    "hash": "ad1d105884f8e29fdebde191a77d4a76e1e95a225dd2b224fd9f39b35a4ac022"
+  },
+  "/how-it-works": {
+    "lastmod": "2026-12-24",
+    "hash": "a5295a5af04cc905cb65c0a3d1f13b6a312aed31baab1773a091ca7b8d127ebd"
+  },
+  "/pricing": {
+    "lastmod": "2026-12-28",
+    "hash": "c37d1505b99a3ae2d2608b7c78fe727331f27f569b626aecd26bea9729923fcb"
+  },
+  "/service-areas": {
+    "lastmod": "2026-12-24",
+    "hash": "5ca5bc0d1471c8aa85b4e4a56cdd01e62ab749a0d4bf657fa43565b7aa5912c0"
+  },
+  "/about": {
+    "lastmod": "2026-12-24",
+    "hash": "c455ef7eecdda709a55b3acda569893b981d0a1d814ca064c76216c32bcf32b0"
+  },
+  "/contact": {
+    "lastmod": "2026-12-21",
+    "hash": "dd56d0babfb0d896a954362f9d619d968e6af03dd5d1f63afc3da2b82adba2fe"
+  },
+  "/faq": {
+    "lastmod": "2026-12-28",
+    "hash": "15bed731f58bd44145b037ed4158837cc18b1722463336da6e2054ce2ae4ed1e"
+  },
+  "/privacy-policy": {
+    "lastmod": "2026-12-09",
+    "hash": "6ec85c0d3d6d5ecda71649fdd012ecb30575e086147b747d167d71aa614b0cbd"
+  },
+  "/services/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "ae448be340288d7efa5b6a9d98e26147fbb88adf5640ac1060e0a277c0bde47a"
+  },
+  "/services/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "ae448be340288d7efa5b6a9d98e26147fbb88adf5640ac1060e0a277c0bde47a"
+  },
+  "/services/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "f9474e0b1451509abf6693239ac971695f9eff4f6ac6762ec46b0c234656b6ca"
+  },
+  "/services/light-demolition": {
+    "lastmod": "2026-12-24",
+    "hash": "f9474e0b1451509abf6693239ac971695f9eff4f6ac6762ec46b0c234656b6ca"
+  },
+  "/services/deck-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "5e0cec95803ddb49a1bae9343abc5e0321d3526ab4762415a50893e4ef75fb42"
+  },
+  "/services/fence-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "57bd4cb1e317572557ee2eeeb03ccdd011d3698e613ef2fc3fbb1ff8f7f4c5ba"
+  },
+  "/services/construction-debris-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "f2ed2224340ef46c63b169088f5f0cc1fcddc780c56b02f5934a1ec3e8b67c71"
+  },
+  "/services/yard-and-landscaping-debris": {
+    "lastmod": "2026-12-24",
+    "hash": "46d962bfe69e4ab14fbe6bfd297ff8dab5a6de8e272345decca529656db08f24"
+  },
+  "/services/sod-and-lawn-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2b55b021fdd18eed67daa5e4a81fa2ef711aa1663c5848a546b4afb0ff4787ff"
+  },
+  "/services/dirt-rock-mulch-delivery": {
+    "lastmod": "2026-12-24",
+    "hash": "b19bd3c253be72216d5fa3ec58ef55062ea2ef5ca0d34b006ac712c93e7279ae"
+  },
+  "/services/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "245510ce0038b442d9be3494a2ab5e33adee62866614c609b35a146f20f184ee"
+  },
+  "/services/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "245510ce0038b442d9be3494a2ab5e33adee62866614c609b35a146f20f184ee"
+  },
+  "/services/mattress-and-bulky-item-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "ea5e0b9a4b170b2824dc11684017865b7d53c128ed0bf99361d821c3ce237761"
+  },
+  "/services/electronics-and-e-waste-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "ea5e0b9a4b170b2824dc11684017865b7d53c128ed0bf99361d821c3ce237761"
+  },
+  "/services/shed-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "f9474e0b1451509abf6693239ac971695f9eff4f6ac6762ec46b0c234656b6ca"
+  },
+  "/services/commercial-junk-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "d9e1c2e9a9cff7bc75c7af4291da5a4ea45b24d1f76dba2de0db620b2d2db37d"
+  },
+  "/services/wood-pallet-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "fb4ab31a24d65c63e055a2cc7af37b087a1378cda4a391e3e7d8e4dd9fe881fd"
+  },
+  "/services/dumpster-rental-alternative": {
+    "lastmod": "2026-12-24",
+    "hash": "51ad8e876e79bd5e631449a8f91d000ef9f61fe26c5174a76bbd7b5cd14ec6d4"
+  },
+  "/services/hoarder-cleanout": {
+    "lastmod": "2026-12-24",
+    "hash": "8fcb8041ea431f9cad5ea236c60b9476cdd3e2faa610e34f96f2f1d6347fc3e2"
+  },
+  "/services/storage-unit-cleanout": {
+    "lastmod": "2026-12-24",
+    "hash": "51ad8e876e79bd5e631449a8f91d000ef9f61fe26c5174a76bbd7b5cd14ec6d4"
+  },
+  "/services/rental-cleanout-and-make-ready": {
+    "lastmod": "2026-12-24",
+    "hash": "56684cef8ae49f433a40990904868233154713b8415a12798402b92e2ffe3d5b"
+  },
+  "/service-areas/parker": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/castle-rock": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/monument": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/centennial": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/highlands-ranch": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/lone-tree": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/denver": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/aurora": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/littleton": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/englewood": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/lakewood": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/elizabeth": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/kiowa": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/franktown": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/castle-pines": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/sedalia": {
+    "lastmod": "2026-12-24",
+    "hash": "71793703fa752f23914db7c2bbd98f86a68b36da983877855791a43c1447eff6"
+  },
+  "/service-areas/parker/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "8c14081414acb6689cecaa0c7f71713b5add30b707936a0aa921db2e1f6e404f"
+  },
+  "/service-areas/parker/construction-debris-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "8c14081414acb6689cecaa0c7f71713b5add30b707936a0aa921db2e1f6e404f"
+  },
+  "/service-areas/castle-rock/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/castle-rock/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/castle-rock/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/castle-rock/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/castle-rock/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/centennial/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/centennial/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/centennial/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/centennial/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/centennial/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/centennial/electronics-and-e-waste-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/highlands-ranch/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/highlands-ranch/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/highlands-ranch/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/highlands-ranch/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/highlands-ranch/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lone-tree/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lone-tree/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lone-tree/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lone-tree/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lone-tree/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/denver/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/denver/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/denver/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/denver/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/denver/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/denver/mattress-and-bulky-item-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/aurora/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/aurora/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/aurora/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/aurora/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/aurora/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/aurora/mattress-and-bulky-item-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/aurora/deck-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "2dfe8e939f7c2374b3f114dc316abab30ed45ab8ddb84bf02859522cb7889a84"
+  },
+  "/service-areas/littleton/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/littleton/appliance-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/littleton/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/littleton/garage-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/littleton/house-and-estate-cleanouts": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/englewood/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/englewood/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lakewood/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/lakewood/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/franktown/commercial-junk-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/castle-pines/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/castle-pines/hot-tub-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/sedalia/furniture-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  },
+  "/service-areas/sedalia/electronics-and-e-waste-removal": {
+    "lastmod": "2026-12-24",
+    "hash": "033f14fbc88f9461b57ab116f6bd4783fcaa9ceada70aa8b994890c7ce1947f6"
+  }
+}

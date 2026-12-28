@@ -357,7 +357,20 @@ describe("Parker city page, stage 1", () => {
     const homeHead = await homeHeadFn({ loaderData: undefined } as unknown as Parameters<
       typeof homeHeadFn
     >[0]);
-    expect(titleOf(homeHead)).toBe("Parker CO Junk Removal | Family-Owned | Free Photo Quote");
+    const renderedHomeTitle = priceText(
+      "Affordable Junk Removal in Parker, CO | EZ Haulaway, From [[min]]",
+      SNAPSHOT_GUIDE,
+    );
+    expect(renderedHomeTitle).toBe(
+      "Affordable Junk Removal in Parker, CO | EZ Haulaway, From $150",
+    );
+    expect(titleOf(homeHead)).toBe(renderedHomeTitle);
+    expect(homeHead.meta?.find((item) => item?.property === "og:title")?.content).toBe(
+      renderedHomeTitle,
+    );
+    expect(homeHead.meta?.find((item) => item?.name === "twitter:title")?.content).toBe(
+      renderedHomeTitle,
+    );
 
     const nodes = (head.scripts ?? []).map(
       (script) => JSON.parse(String(script?.children ?? "")) as Record<string, unknown>,
