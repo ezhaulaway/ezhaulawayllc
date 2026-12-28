@@ -208,7 +208,10 @@ function FaqPage() {
                         </>
                       ) : item.question === "Do you take apart hot tubs, sheds, and old decks?" ? (
                         <>
-                          {paragraph.replace(/ Live in Castle Rock\? See hot tub removal in Castle Rock\.$/, " ")}
+                          {paragraph.replace(
+                            / Live in Castle Rock\? See hot tub removal in Castle Rock\.$/,
+                            " ",
+                          )}
                           Live in Castle Rock? See{" "}
                           <CityServiceLink
                             city="castle-rock"

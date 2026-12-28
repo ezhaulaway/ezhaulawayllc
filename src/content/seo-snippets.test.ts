@@ -357,7 +357,9 @@ describe("Parker city page, stage 1", () => {
     const homeHead = await homeHeadFn({ loaderData: undefined } as unknown as Parameters<
       typeof homeHeadFn
     >[0]);
-    expect(titleOf(homeHead)).toBe("Affordable Junk Removal in Parker, CO | EZ Haulaway, From $150");
+    expect(titleOf(homeHead)).toBe(
+      "Affordable Junk Removal in Parker, CO | EZ Haulaway, From $150",
+    );
     expect(homeHead.meta?.find((item) => item?.property === "og:title")?.content).toBe(
       "Affordable Junk Removal in Parker, CO | EZ Haulaway, From $150",
     );
