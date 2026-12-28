@@ -28,6 +28,14 @@ describe("/llms.txt handlers", () => {
     expect(body).not.toContain("$225");
     expect(body).toContain("$150 minimum");
     expect(body).toContain("$60 per cubic yard");
+    expect(body).toContain(
+      "Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles): $100 per cubic yard",
+    );
+    expect(body).toContain("Wood, flooring, and siding: $80 per cubic yard");
+    expect(body).toContain(
+      "The $150 minimum is the floor for every load, so 1 cubic yard of heavy material is $150 and 2 cubic yards is $200",
+    );
+    expect(body).not.toContain("2 cubic yard minimum");
     expect(body).toContain("Mattress — twin / twin XL: $150");
     expect(body).toContain("Mattress — king / cal king: $200");
     expect(body).toContain("Box spring add-on: $75");

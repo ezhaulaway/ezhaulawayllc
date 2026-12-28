@@ -82,6 +82,11 @@
       "id": "9737cd7e-dced-478c-afc6-48acdf775769",
       "label": "Distance fee — job more than 30 miles from Parker",
       "amount": 50
+    },
+    {
+      "id": "wood-flooring-siding-4",
+      "label": "Wood, flooring, siding",
+      "amount": 80
     }
   ],
   "discounts": [
@@ -190,5 +195,5 @@
       "price": 75
     }
   ],
-  "updatedAt": "2026-12-24T15:12:04.82805+00:00"
+  "updatedAt": "2026-12-26T18:04:13.272874+00:00"
 }
