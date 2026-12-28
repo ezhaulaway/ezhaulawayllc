@@ -11,9 +11,11 @@ import { BUSINESS_ID, PHONE } from "@/content/site";
 import { buildLlmsText } from "@/lib/llms-text";
 import {
   buildEstimatorInstructions,
+  displayAdjustmentLabel,
   eighthPrice,
   formatDiscount,
   formatMoney,
+  heavyYardAmount,
   ITEM_CATALOG,
   normalizeFeed,
   priceText,
@@ -174,7 +176,10 @@ describe("one price guide", () => {
       fixture.laborRate,
       fixture.pricePerCubicYard,
       ...Array.from({ length: 14 }, (_, index) => Math.max(fixture.minimum, (index + 1) * fixture.pricePerCubicYard)),
-      (fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0) * 2,
+      ...Array.from({ length: 14 }, (_, index) => {
+        const rate = fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0;
+        return Math.max(fixture.minimum, (index + 1) * rate);
+      }),
       ...fixture.loads.map((load) => load.price),
       ...fixture.specialty.map((item) => item.amount ?? -1),
       ...fixture.adjustments.map((adjustment) => adjustment.amountNumber ?? -1),
@@ -277,6 +282,54 @@ describe("one price guide", () => {
     expect(answer).toContain("About $60 a cushion");
     expect(answer).toContain("$500 to $600");
     expect(answer).not.toContain("[[");
+  });
+
+  it("prices heavy material on its own, with the job minimum as the floor", () => {
+    expect(priceText("[[heavy:min]]", SNAPSHOT_GUIDE)).toBe("$200");
+    expect(SNAPSHOT_GUIDE.adjustments.find((adjustment) => adjustment.id === "heavy")?.label).not.toMatch(
+      /2 yd/,
+    );
+    expect(heavyYardAmount(SNAPSHOT_GUIDE, 1)).toBe(150);
+    expect(heavyYardAmount(SNAPSHOT_GUIDE, 2)).toBe(200);
+    expect(heavyYardAmount(SNAPSHOT_GUIDE, 3)).toBe(300);
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "1 cubic yard of heavy material is $150",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "2 cubic yards of heavy material: $200",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toMatch(
+      /2 cubic yard minimum|2 yd³ minimum|2-yard minimum/i,
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toMatch(
+      /Heavy materials are not an add-on on top of the regular volume price/,
+    );
+    expect(
+      displayAdjustmentLabel(
+        "Heavy materials (concrete, dirt, rock, tile, shingles) — per cubic yard, 2 yd³ minimum, priced on their own",
+      ),
+    ).toBe(
+      "Heavy materials (concrete, dirt, rock, tile, shingles) — per cubic yard, priced on their own",
+    );
+    expect(
+      displayAdjustmentLabel(
+        "Heavy materials (concrete, dirt, rock, tile, shingles) — per cubic yard, priced on their own",
+      ),
+    ).toBe(
+      "Heavy materials (concrete, dirt, rock, tile, shingles) — per cubic yard, priced on their own",
+    );
+    const rendered = [
+      priceText(
+        readFileSync("src/content/blog-links.ts", "utf8") +
+          readFileSync("src/content/scheduled-posts.ts", "utf8"),
+        SNAPSHOT_GUIDE,
+      ),
+      buildLlmsText(SNAPSHOT_GUIDE),
+      JSON.stringify(publicPricing(SNAPSHOT_GUIDE)),
+    ].join("\n");
+    expect(rendered).not.toMatch(/2 yd³ minimum|2-yard minimum/i);
+    expect(rendered).toContain("1 cubic yard of heavy material is $150");
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("2 yd³ minimum");
   });
 
   it("reads the travel fee from the guide", () => {

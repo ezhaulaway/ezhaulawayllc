@@ -451,8 +451,12 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   );
   out = out.replace(/fits the \$150 minimum/gi, `fits the ${min} minimum`);
   out = out.replace(/Ours is \$150 for a small load/gi, `Ours is ${min} for a small load`);
-  out = out.replace(/the \$150 minimum/gi, `the ${min} minimum`);
-  out = out.replace(/a \$150 minimum load/gi, `a ${min} minimum load`);
+  out = out.replace(/the \$150 minimum/gi, (match) =>
+    `${match.startsWith("The") ? "The" : "the"} ${min} minimum`,
+  );
+  out = out.replace(/a \$150 minimum load/gi, (match) =>
+    `${match.startsWith("A") ? "A" : "a"} ${min} minimum load`,
+  );
   out = out.replace(
     /starting at \$150(?!\s*(?:to|–|-)\s*\$)/gi,
     (match, offset: number, whole: string) => {

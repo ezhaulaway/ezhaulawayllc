@@ -174,7 +174,9 @@ describe("Nov 30 search snippets", () => {
     expect(override?.syncHeading).toBe(true);
     expect(override!.title.length).toBeLessThanOrEqual(60);
     expect(override!.title).toMatch(/optional/i);
-    expect(override!.title).toMatch(/not required/i);
+    expect(override!.title).toMatch(/do you tip/i);
+    expect(override!.description).toMatch(/optional/i);
+    expect(override!.description).toMatch(/quoted price is what you owe/i);
     expect(override!.title).not.toMatch(/loadup/i);
     expect(override!.description).not.toMatch(/loadup/i);
     expect(BLOG_LEADS["do-you-tip-junk-haulers"]).toBeUndefined();

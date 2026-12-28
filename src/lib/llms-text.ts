@@ -14,6 +14,7 @@ import {
   SITE_URL,
 } from "@/content/site";
 import {
+  displayAdjustmentLabel,
   formatDiscount,
   formatItemPrice,
   formatMoney,
@@ -37,7 +38,7 @@ export function buildLlmsText(guide: PriceGuide): string {
   const adjustments = guide.adjustments
     .map(
       (adjustment) =>
-        `- ${adjustment.label}: ${adjustment.amountNumber != null ? formatMoney(adjustment.amountNumber) : adjustment.amount}`,
+        `- ${displayAdjustmentLabel(adjustment.label)}: ${adjustment.amountNumber != null ? formatMoney(adjustment.amountNumber) : adjustment.amount}`,
     )
     .join("\n");
   const discounts = guide.discounts

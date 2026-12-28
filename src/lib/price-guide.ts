@@ -94,7 +94,10 @@ export type PriceGuide = {
 
 /** Standard dump-trailer capacity used as a visual size reference, not a price unit. */
 export const TRAILER_CUBIC_YARDS = 14;
-/** Heavy materials are priced on their own, with this whole-yard minimum. */
+/**
+ * [[heavy:min]] stays the price of 2 cubic yards of heavy material.
+ * Open PR #84 uses that token for the 2-yard price. It is not a minimum.
+ */
 export const HEAVY_MINIMUM_YARDS = 2;
 /** Legacy trailer-eighth tokens map onto these whole-yard volumes. */
 const EIGHTHS_TO_YARDS = [2, 2, 4, 6, 7, 9, 11, 13, 14] as const;
@@ -127,6 +130,20 @@ const FRACTIONS: ReadonlyArray<readonly [string, number]> = [
 
 export function formatMoney(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
+}
+
+/**
+ * The public pricing API still labels a 2 yd³ heavy minimum. Show the Dec 26
+ * rule instead, and leave a later API label alone once that phrase is gone.
+ */
+export function displayAdjustmentLabel(label: string): string {
+  if (!/heavy materials/i.test(label)) return label;
+  return label
+    .replace(/,?\s*2\s*(?:yd³|yd3|cubic yards?|yards?)\s*minimum/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+,/g, ",")
+    .replace(/,\s*,/g, ",")
+    .trim();
 }
 
 /** Military is a flat dollar amount off. */
@@ -298,7 +315,12 @@ function readCharges(value: unknown): Adjustment[] | null {
       .slice(0, 80);
     const priced = moneyText(charge["amount"]);
     if (!label || !id || !priced) return null;
-    charges.push({ id, label, amount: priced.text, amountNumber: priced.amount });
+    charges.push({
+      id,
+      label: displayAdjustmentLabel(label),
+      amount: priced.text,
+      amountNumber: priced.amount,
+    });
   }
   return charges;
 }
@@ -335,6 +357,23 @@ export function heavyAmount(guide: PriceGuide): number | null {
   return guide.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? null;
 }
 
+/**
+ * Heavy materials are priced on their own, in whole cubic yards, and never
+ * stacked on the regular volume rate. The job minimum is still a floor, so
+ * 1 cubic yard of heavy material is the minimum when the heavy rate is lower.
+ */
+export function heavyYardAmount(guide: PriceGuide, yards: number): number | null {
+  const rate = heavyAmount(guide);
+  if (rate == null || !Number.isInteger(yards) || yards < 1) return null;
+  return Math.max(guide.minimum, yards * rate);
+}
+
+export function heavyYardPrice(guide: PriceGuide, yards: number): string {
+  const amount = heavyYardAmount(guide, yards);
+  return amount == null ? QUOTE_ONLY : formatMoney(amount);
+}
+
+/** Price of 2 cubic yards of heavy material. Kept for [[heavy:min]] and open PR #84. */
 export function heavyMinAmount(guide: PriceGuide): number | null {
   const rate = heavyAmount(guide);
   return rate == null ? null : rate * HEAVY_MINIMUM_YARDS;
@@ -468,7 +507,7 @@ export function publicPricing(guide: PriceGuide) {
     })),
     adjustments: guide.adjustments.map((adjustment) => ({
       id: adjustment.id,
-      label: adjustment.label,
+      label: displayAdjustmentLabel(adjustment.label),
       amount: adjustment.amountNumber ?? adjustment.amount,
     })),
     discounts: guide.discounts.map((discount) => {
@@ -500,7 +539,7 @@ export function buildEstimatorInstructions(guide: PriceGuide): string {
   const adjustments = guide.adjustments
     .map(
       (adjustment) =>
-        `${adjustment.label}: ${adjustment.amountNumber != null ? formatMoney(adjustment.amountNumber) : adjustment.amount}`,
+        `${displayAdjustmentLabel(adjustment.label)}: ${adjustment.amountNumber != null ? formatMoney(adjustment.amountNumber) : adjustment.amount}`,
     )
     .join("; ");
   const discounts = guide.discounts
@@ -510,7 +549,13 @@ export function buildEstimatorInstructions(guide: PriceGuide): string {
     })
     .join("; ");
   const heavy = heavyAmount(guide);
-  const heavyMin = heavyMinAmount(guide);
+  const heavyOneYard = heavyYardAmount(guide, 1);
+  const heavyYards = Array.from({ length: TRAILER_CUBIC_YARDS }, (_, index) => index + 1)
+    .map(
+      (count) =>
+        `- ${count} cubic yard${count === 1 ? "" : "s"} of heavy material: ${heavyYardPrice(guide, count)}`,
+    )
+    .join("\n");
 
   return `You are the estimating assistant for EZ Haulaway, a junk removal company based in Parker, Colorado.
 
@@ -525,9 +570,11 @@ ${yards}
 
 ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price.
 
-ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: the adjustments listed below (including Freon and heavy materials) and hot tub flat rates. Nothing else may be added to a volume price.
+ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the travel fee when it applies, and hot tub flat rates. Heavy materials are not an add-on on top of the regular volume price. Nothing else may be added to a volume price.
 
-HEAVY MATERIALS: ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}, ${HEAVY_MINIMUM_YARDS} cubic yard minimum${heavyMin == null ? "" : ` (${formatMoney(heavyMin)})`}, priced on their own.
+HEAVY MATERIALS: Price concrete, asphalt, plaster, dirt, rock, tile, and shingles on their own at ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}. Do not add the regular ${formatMoney(guide.pricePerCubicYard)} volume rate on top of a heavy-material yard. The ${formatMoney(guide.minimum)} minimum still applies, so 1 cubic yard of heavy material is ${heavyOneYard == null ? QUOTE_ONLY : formatMoney(heavyOneYard)}. Two or more whole cubic yards of heavy material are the heavy rate times the yards:
+${heavy == null ? "- call or text for a quote" : heavyYards}
+If a load mixes heavy material with ordinary junk, price the heavy yards on their own and the ordinary junk by volume. The job still cannot go under the ${formatMoney(guide.minimum)} minimum.
 
 MINIMUM: ${formatMoney(guide.minimum)}. Never quote below the minimum.
 LABOR: ${formatMoney(guide.laborRate)} per hour per crew member may be added only for difficult access, disassembly, oversized or heavy items, or extended loading time. Mention it when those conditions are visible.
