@@ -337,7 +337,7 @@ describe("Parker city page, stage 1", () => {
       SNAPSHOT_GUIDE,
     );
     const renderedDescription = priceText(
-      "Family-owned Parker crew. Pickups from [[min]]. Stonegate, Stroh Ranch, The Pinery, Mainstreet. Free photo quote, (720) 614-7223.",
+      "Family-owned Parker crew. Pickups from [[min]]. Stonegate, Stroh Ranch, The Pinery, Mainstreet. Free photo quote, (720) 743-4425.",
       SNAPSHOT_GUIDE,
     );
 

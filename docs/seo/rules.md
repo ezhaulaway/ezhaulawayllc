@@ -14,7 +14,7 @@ Read this before proposing or writing a change. Technical site rules in [AGENTS.
 Use this everywhere, including schema, listings copy, and posts:
 
 - Business name: **EZ Haulaway** (not "EZ Haulaway LLC" in customer-facing NAP, unless a legal form requires the legal name)
-- Phone: **(720) 614-7223**
+- Phone: **(720) 743-4425**
 - Website: **https://www.ezhaulawayllc.com**
 - Email: **ben@ezhaulawayllc.com**
 - Hours: **Mon–Sat, 7am–7pm**
