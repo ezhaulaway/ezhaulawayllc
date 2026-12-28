@@ -35,7 +35,7 @@ const cards = [
     still: stillFridge,
     alt: "One full-size fridge standing at the front of the trailer",
     title: "One fridge",
-    text: "A full-size fridge is a bulky single item. On its own it is [[item:fridge-full]].",
+    text: "A full-size fridge is a bulky single item. On its own it is [[item:fridge-full]], Freon included.",
   },
   {
     anim: animJunk,

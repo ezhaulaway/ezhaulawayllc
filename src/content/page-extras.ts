@@ -40,7 +40,7 @@ const raw_pageExtras = {
       ["Best way to get a fast price", `Text a few photos of the items or the space to ${PHONE}. Photos from a couple of angles, plus a note about stairs or long carries, let us give you an accurate junk removal quote quickly.`],
       ["Scheduling", "We work throughout the week across Parker and the Denver metro area and can often fit jobs in within a few days. Let us know if you have a deadline, such as a move-out or closing date."],
       ["What to have ready", "Nothing, really. You don't need to bag, sort, or move items to the curb. Just make sure we can access the area, and our crew handles the rest."],
-      ["Need same-day junk removal?", "Call or text if it's urgent. Same-day and next-day junk removal in Parker, Castle Rock, Lone Tree, Centennial, and Denver is often possible when the trailer isn't already booked."],
+      ["How soon can you come?", "Call or text with your deadline, such as a move-out or closing date. We work Monday through Saturday across Parker and the Denver metro and will tell you the soonest open window."],
     ],
   },
   "how-it-works": {
@@ -56,10 +56,10 @@ const raw_pageExtras = {
     eyebrow: "Pricing examples",
     title: "What Typical Jobs Cost",
     blocks: [
-      ["Single items", "One couch, mattress, or appliance usually falls near our [[min]] minimum. A small couch is [[item:couch-small]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. A full-size fridge or freezer is [[item:fridge-full]], and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
+      ["Single items", "One couch, mattress, or appliance usually falls near our [[min]] minimum. A small couch is [[item:couch-small]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. A full-size fridge, freezer, or AC picked up by itself is [[item:fridge-full]], Freon included, and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
       ["Garage and room cleanouts", "Most garage cleanouts and single-room cleanouts fill about 4 to 7 cubic yards, roughly [[yd:4]] to [[yd:7]], depending on weight and access."],
       ["Whole-house and large projects", "Estate cleanouts, remodel debris, and deck tear-outs can fill about 14 cubic yards, [[yd:14]], or more than one load. A standard hot tub is [[item:hot-tub-standard]] and pianos are [[item:piano]]."],
-      ["Specialty removal and disposal pricing", "Some jobs are priced by the item instead of by volume: a standard hot tub is [[item:hot-tub-standard]], piano removal is [[item:piano]], mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, a box spring is [[item:box-spring]] as an add-on, a small couch is [[item:couch-small]], a full-size fridge or freezer is [[item:fridge-full]], and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
+      ["Specialty removal and disposal pricing", "Some jobs are priced by the item instead of by volume: a standard hot tub is [[item:hot-tub-standard]], piano removal is [[item:piano]], mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, a box spring is [[item:box-spring]] as an add-on, a small couch is [[item:couch-small]], a full-size fridge, freezer, or AC picked up by itself is [[item:fridge-full]] with Freon included, and a treadmill is [[item:treadmill]]. A side-by-side refrigerator is a call or text for a quote."],
       ["Cheaper than a dumpster rental", "A dumpster in Denver sits in your driveway for a week and you still load it yourself. Our price includes the labor, the loading, the hauling, and the disposal fees, and the trailer leaves the same day."],
     ],
   },

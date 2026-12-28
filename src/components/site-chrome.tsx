@@ -166,7 +166,7 @@ export function QuoteButton({
           {label}
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="max-h-[92vh] overflow-y-auto pb-[calc(5.75rem+env(safe-area-inset-bottom))] sm:max-w-xl md:pb-6">
         <DialogHeader>
           <div className="flex items-center gap-5">
             <div>
@@ -183,7 +183,7 @@ export function QuoteButton({
 
 export function InlineQuoteForm() {
   return (
-    <div className="rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
+    <div id="quote-form" className="scroll-mt-28 rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
       <div className="flex items-center gap-5">
         <div>
           <h2 className="font-display text-2xl font-bold">Get a Free Quote</h2>
@@ -619,6 +619,7 @@ export function PageHero({
   imageSizes,
   imageWidth = 1200,
   imageHeight = 900,
+  quoteHref,
 }: {
   eyebrow: string;
   title: string;
@@ -629,6 +630,7 @@ export function PageHero({
   imageSizes?: string | undefined;
   imageWidth?: number;
   imageHeight?: number;
+  quoteHref?: string;
 }) {
   return (
     <section className="border-b border-border bg-card">
@@ -638,7 +640,13 @@ export function PageHero({
           <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.1] text-foreground sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">{text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <QuoteButton />
+            {quoteHref ? (
+              <Button asChild size="lg">
+                <a href={quoteHref}>Get a Free Quote</a>
+              </Button>
+            ) : (
+              <QuoteButton />
+            )}
             <Button asChild variant="outline" size="lg">
               <PhoneLink location="page_hero">
                 <Phone /> Call or Text {PHONE_DISPLAY}

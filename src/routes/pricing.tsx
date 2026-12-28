@@ -9,7 +9,7 @@ import { TrailerPricing } from "@/components/trailer-pricing";
 import { WhatFits } from "@/components/what-fits";
 import { DeferredAiEstimator } from "@/components/deferred-ai-estimator";
 import { PHONE_DISPLAY, SITE_URL, businessLinkedData } from "@/content/site";
-import { TRAILER_CUBIC_YARDS, yardAmount, formatMoney } from "@/lib/price-guide";
+import { TRAILER_CUBIC_YARDS, yardAmount, formatMoney, specialtyPickupPrice, ITEM_CATALOG } from "@/lib/price-guide";
 import { faqPageJsonLd } from "@/lib/faq-schema";
 import { priceText } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
@@ -164,13 +164,22 @@ function PricingPage() {
                     className="flex items-baseline justify-between gap-3 border-b border-border px-5 py-2 text-sm"
                   >
                     <span className="font-semibold">{entry.item}</span>
-                    <span className="shrink-0 font-extrabold text-primary">{entry.price}</span>
+                    <span className="shrink-0 font-extrabold text-primary">
+                      {specialtyPickupPrice(
+                        guide,
+                        entry,
+                        Object.values(ITEM_CATALOG).find((catalog) => catalog.feedItem === entry.item)?.unit,
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
               <p className="bg-muted px-5 py-3 text-xs leading-5 text-muted-foreground">
-                Specialty items are priced individually instead of by volume. Don't see your item? Send us a photo and we'll
-                price it.
+                Specialty items are priced individually instead of by volume. A fridge, freezer, or AC picked up by itself
+                is {priceText("[[item:fridge-full]]")}, Freon included. If one is part of a bigger job, the job is priced
+                by volume and Freon is {priceText("[[adj:freon]]")} per unit. A job that is only one item under the{" "}
+                {priceText("[[min]]")} minimum is charged {priceText("[[min]]")}. Add-on prices, such as a box spring,
+                stay at the add-on amount. Don't see your item? Send us a photo and we'll price it.
               </p>
             </div>
           </div>

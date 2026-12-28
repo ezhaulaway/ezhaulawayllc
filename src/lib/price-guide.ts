@@ -19,6 +19,65 @@ export function isRetiredDiscount(discount: { label: string }): boolean {
   return /tv|computer/i.test(discount.label);
 }
 
+/**
+ * Ben, Dec 28, 2026: a fridge, freezer, or AC picked up by itself is $200 and
+ * that price includes Freon. The crew feed still lists the fridge at $150, so
+ * the website raises that standalone price until the feed matches.
+ */
+export const FREON_APPLIANCE_SOLO_PRICE = 200;
+
+export function isFreonApplianceItem(name: string): boolean {
+  return /fridge|freezer|refrigerator|\bac unit\b|air conditioner/i.test(name);
+}
+
+export function isFridgeFreezerItem(name: string): boolean {
+  return /fridge|freezer|refrigerator/i.test(name);
+}
+
+export function isAcItem(name: string): boolean {
+  return /\bac unit\b|air conditioner/i.test(name);
+}
+
+/** Add-ons and per-unit debris prices stay at the catalog amount. */
+export function isAddOnOrUnitPrice(name: string): boolean {
+  return /add-on|box spring|pallet|leaf bag|debris bags/i.test(name);
+}
+
+export function freonAmount(guide: PriceGuide): number | null {
+  return guide.adjustments.find((adjustment) => adjustment.id === "freon")?.amountNumber ?? null;
+}
+
+export function freonApplianceSoloAmount(guide: PriceGuide): number | null {
+  const fridge = guide.specialty.find((item) => isFridgeFreezerItem(item.item));
+  if (fridge?.amount != null) return fridge.amount;
+  const ac = guide.specialty.find((item) => isAcItem(item.item));
+  return ac?.amount ?? null;
+}
+
+/** Display price for a specialty row. Fridge, freezer, and AC already carry the standalone rule. */
+export function specialtyPickupPrice(guide: PriceGuide, item: SpecialtyItem, unit?: PriceUnit): string {
+  void guide;
+  return formatItemPrice(item, unit);
+}
+
+function applyWebsitePriceRules(specialty: SpecialtyItem[]): SpecialtyItem[] {
+  const next = specialty.map((item) => {
+    if (!isFridgeFreezerItem(item.item) || item.amount == null) return item;
+    if (item.amount >= FREON_APPLIANCE_SOLO_PRICE) return item;
+    return {
+      ...item,
+      amount: FREON_APPLIANCE_SOLO_PRICE,
+      price: formatMoney(FREON_APPLIANCE_SOLO_PRICE),
+    };
+  });
+  const solo =
+    next.find((item) => isFridgeFreezerItem(item.item))?.amount ?? FREON_APPLIANCE_SOLO_PRICE;
+  if (!next.some((item) => isAcItem(item.item))) {
+    next.push({ item: "AC unit", amount: solo, price: formatMoney(solo) });
+  }
+  return next;
+}
+
 export type PriceUnit = "each" | "flat rate" | "starting at";
 
 /** Content tokens such as [[item:mattress-twin]] map to one exact feed item name. */
@@ -291,7 +350,16 @@ export function normalizeFeed(
   const discounts = readCharges(record["discounts"])?.filter((discount) => !isRetiredDiscount(discount));
   if (!adjustments || !discounts) return null;
 
-  const body = { minimum, laborRate, pricePerCubicYard, loads, adjustments, discounts, specialty };
+  const pricedSpecialty = applyWebsitePriceRules(specialty);
+  const body = {
+    minimum,
+    laborRate,
+    pricePerCubicYard,
+    loads,
+    adjustments,
+    discounts,
+    specialty: pricedSpecialty,
+  };
   return {
     ...body,
     live: meta.live,
@@ -545,13 +613,25 @@ export function publicPricing(guide: PriceGuide) {
   };
 }
 
-export function buildEstimatorInstructions(guide: PriceGuide): string {
+export function buildEstimatorInstructions(
+  guide: PriceGuide,
+  extras: { city?: string } = {},
+): string {
   const yards = Array.from({ length: TRAILER_CUBIC_YARDS }, (_, index) => index + 1)
     .map((count) => `- ${count} cubic yard${count === 1 ? "" : "s"}: ${yardPrice(guide, count)}`)
     .join("\n");
   const specialty = guide.specialty
     .map((item) => {
       const entry = Object.values(ITEM_CATALOG).find((catalog) => catalog.feedItem === item.item);
+      if (isAddOnOrUnitPrice(item.item)) {
+        return `${item.item}: ${formatItemPrice(item, entry?.unit)} (add-on or unit price; a job that is only this is still the ${formatMoney(guide.minimum)} minimum)`;
+      }
+      if (isFreonApplianceItem(item.item)) {
+        return `${item.item}: ${formatItemPrice(item, entry?.unit)} when picked up by itself, Freon included`;
+      }
+      if (item.amount != null && item.amount < guide.minimum) {
+        return `${item.item}: catalog ${formatItemPrice(item, entry?.unit)}; a job that is only this item is ${formatMoney(guide.minimum)}`;
+      }
       return `${item.item}: ${formatItemPrice(item, entry?.unit)}`;
     })
     .join("; ");
@@ -578,6 +658,11 @@ export function buildEstimatorInstructions(guide: PriceGuide): string {
   const wood = woodAmount(guide);
   const woodOneYard = woodYardAmount(guide, 1);
   const woodTwoYards = woodYardAmount(guide, 2);
+  const soloFreon = freonApplianceSoloAmount(guide);
+  const freon = freonAmount(guide);
+  const cityLine = extras.city?.trim()
+    ? `CUSTOMER CITY: ${extras.city.trim()}. Use this city when deciding whether the travel fee applies.`
+    : "CUSTOMER CITY: not given. Do not invent a travel fee unless the description names a far town.";
 
   return `You are the estimating assistant for EZ Haulaway, a junk removal company based in Parker, Colorado.
 
@@ -594,6 +679,8 @@ ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and d
 
 ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the travel fee when it applies, and hot tub flat rates. Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price. Nothing else may be added to a volume price.
 
+FREON APPLIANCES: A fridge, freezer, or AC picked up by itself is ${soloFreon == null ? QUOTE_ONLY : formatMoney(soloFreon)}, and that price includes Freon removal. Do not add the ${freon == null ? "Freon" : formatMoney(freon)} Freon fee on top of that standalone price. If a fridge, freezer, or AC is part of a bigger job, price the rest of the job by volume and add ${freon == null ? QUOTE_ONLY : formatMoney(freon)} Freon per unit.
+
 HEAVY MATERIALS: Price concrete, asphalt, plaster, dirt, rock, tile, and shingles on their own at ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}. Do not add the regular ${formatMoney(guide.pricePerCubicYard)} volume rate on top of a heavy-material yard. When the whole job is only heavy material, the ${formatMoney(guide.minimum)} minimum still applies, so 1 cubic yard of heavy material alone is ${heavyOneYard == null ? QUOTE_ONLY : formatMoney(heavyOneYard)}. Two or more whole cubic yards of heavy material alone are the heavy rate times the yards:
 ${heavy == null ? "- call or text for a quote" : heavyYards}
 
@@ -605,12 +692,14 @@ MINIMUM: ${formatMoney(guide.minimum)}. Never quote below the minimum.
 LABOR: ${formatMoney(guide.laborRate)} per hour per crew member may be added only for difficult access, disassembly, oversized or heavy items, or extended loading time. Mention it when those conditions are visible.
 
 TRAVEL: ${travelPhrase(guide)}.
+${cityLine}
 
 ADJUSTMENTS: ${adjustments || "none"}.
 DISCOUNTS: ${discounts || "none"}. Apply a discount only when the description clearly matches that discount.
 
 SPECIALTY / SINGLE-ITEM PRICING (use these INSTEAD OF volume pricing only when the job is just a few of these items; put each one in special_items with this price):
 ${specialty || "none published"}.
+SINGLE-ITEM FLOOR: A job that is only one item whose catalog price is under ${formatMoney(guide.minimum)} is charged ${formatMoney(guide.minimum)}. Never show a standalone price under the minimum. Keep add-on prices, such as a box spring, at the add-on amount when they go with another item. A box spring by itself is still the ${formatMoney(guide.minimum)} minimum.
 MATTRESSES: Price each mattress by size from the specialty list (twin / twin XL, full, queen, king / cal king). Do not quote one flat mattress price. A box spring is an add-on at the published box-spring price.
 
 METHOD: Estimate volume from the photos and description in whole cubic yards (1, 2, 3, ... ${TRAILER_CUBIC_YARDS}+). Set load_size to that whole-yard count as a string ("1" through "14", or "15" and up). Be honest about uncertainty by lowering confidence, not by inventing a dollar spread. Keep summary to 2-3 sentences, at most 12 items, at most 4 prep tips. Plain friendly language. This is a preliminary estimate; the final price is approved before work begins.`;

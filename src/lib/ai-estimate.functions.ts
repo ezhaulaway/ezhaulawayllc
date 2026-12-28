@@ -1,5 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { composeEstimateDescription, type EstimateJobDetails } from "./estimate-job";
+import { applyEstimatePriceRules } from "./estimate-price-rules";
+import { isReachablePhone } from "./phone";
 import { signEstimate, verifyEstimate } from "./estimate-token";
 
 const trackSchema = z
@@ -15,15 +18,32 @@ const trackSchema = z
 
 const MAX_IMAGE_CHARS = 2_000_000;
 
-const inputSchema = z.object({
-  track: trackSchema,
-  description: z.string().trim().min(5).max(2000),
-  images: z
-    // The browser shrinks photos to 1024px JPEG (well under 1 MB); anything far larger is not from our form.
-    .array(z.string().max(MAX_IMAGE_CHARS).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/))
-    .max(4)
-    .default([]),
-});
+const jobDetailsSchema = z
+  .object({
+    access: z.enum(["ground", "stairs", "long-carry"]).optional(),
+    placement: z.enum(["inside", "curbside"]).optional(),
+    material: z.enum(["household", "wood", "heavy"]).optional(),
+    mattress: z.enum(["twin", "full", "queen", "king"]).optional(),
+    freonAppliance: z.enum(["fridge", "freezer", "ac"]).optional(),
+  })
+  .optional();
+
+const inputSchema = z
+  .object({
+    track: trackSchema,
+    description: z.string().trim().max(2000).default(""),
+    city: z.string().trim().min(2).max(200),
+    job: jobDetailsSchema,
+    images: z
+      // The browser shrinks photos to 1024px JPEG (well under 1 MB); anything far larger is not from our form.
+      .array(z.string().max(MAX_IMAGE_CHARS).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/))
+      .max(4)
+      .default([]),
+  })
+  .refine((value) => value.description.trim().length >= 5 || value.images.length > 0, {
+    message: "Add photos or a short note about what needs to go.",
+    path: ["description"],
+  });
 
 const LEGACY_LOAD_TEXT: Record<string, string> = {
   minimum: "1 cubic yard",
@@ -205,7 +225,14 @@ export const generateAiEstimate = createServerFn({ method: "POST" })
     const { buildEstimatorInstructions } = await import("./price-guide");
     const guide = await loadPriceGuide();
 
-    const content: any[] = [{ type: "input_text", text: `Customer description:\n${data.description}` }];
+    const job = (data.job ?? {}) as EstimateJobDetails;
+    const customerText = composeEstimateDescription(data.description, job, data.images.length);
+    const content: any[] = [
+      {
+        type: "input_text",
+        text: `Customer city: ${data.city}\nCustomer description:\n${customerText}`,
+      },
+    ];
     for (const url of data.images) content.push({ type: "input_image", image_url: url });
 
     const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
@@ -217,7 +244,7 @@ export const generateAiEstimate = createServerFn({ method: "POST" })
       },
       body: JSON.stringify({
         model: "openai/gpt-6-astra",
-        instructions: buildEstimatorInstructions(guide),
+        instructions: buildEstimatorInstructions(guide, { city: data.city }),
         input: [{ role: "user", content }],
         stream: true,
         store: false,
@@ -277,10 +304,14 @@ export const generateAiEstimate = createServerFn({ method: "POST" })
     } catch {
       return { ok: false, error: "We couldn't read the estimate. Please try again." };
     }
-    // Whatever the description says, the price never drops below the minimum.
-    const floor = guide.minimum;
-    estimate.price_low = Math.max(floor, Math.round(estimate.price_low));
-    estimate.price_high = Math.max(estimate.price_low, Math.round(estimate.price_high));
+    const ruled = applyEstimatePriceRules(estimate, guide, {
+      description: customerText,
+      details: job,
+    });
+    estimate.price_low = ruled.price_low;
+    estimate.price_high = ruled.price_high;
+    estimate.special_items = ruled.special_items;
+    estimate.summary = ruled.summary;
 
     const rawEventId = await logEstimateEvent(data, estimate, inputTokens, outputTokens);
     const secret = tokenSecret();
@@ -316,10 +347,14 @@ async function logEstimateEvent(
         utm_medium: t.utm_medium ?? null,
         utm_campaign: t.utm_campaign ?? null,
         device: t.device ?? null,
-        city: str(cf["city"]) ?? h("cf-ipcity"),
+        city: data.city.slice(0, 100) || str(cf["city"]) || h("cf-ipcity"),
         region: str(cf["region"]) ?? h("cf-region"),
         country: str(cf["country"]) ?? h("cf-ipcountry"),
-        description: data.description,
+        description: composeEstimateDescription(
+          data.description,
+          (data.job ?? {}) as EstimateJobDetails,
+          data.images.length,
+        ),
         photo_count: data.images.length,
         load_size: loadSizeLabel(estimate.load_size),
         price_low: Math.round(estimate.price_low),
@@ -373,9 +408,15 @@ const lockInSchema = z.object({
   // Hidden field real visitors never see or fill in. Bots that fill every field are dropped.
   website: z.string().max(200).optional(),
   name: z.string().trim().min(1).max(100),
-  phone: z.string().trim().min(7).max(30),
+  phone: z
+    .string()
+    .trim()
+    .min(7)
+    .max(30)
+    .refine(isReachablePhone, "Please add a phone number we can reach you at."),
   address: z.string().trim().min(3).max(200),
   description: z.string().trim().max(2000).default(""),
+  job: jobDetailsSchema,
   photoCount: z.number().int().min(0).max(4).default(0),
   estimate: z.object({
     load_size: z.string().max(40),
@@ -450,7 +491,11 @@ export const submitEstimateLead = createServerFn({ method: "POST" })
         name: data.name,
         phone: data.phone,
         address: data.address,
-        description: data.description,
+        description: composeEstimateDescription(
+          data.description,
+          (data.job ?? {}) as EstimateJobDetails,
+          data.photoCount,
+        ),
         photoCount: data.photoCount,
       },
       stored,

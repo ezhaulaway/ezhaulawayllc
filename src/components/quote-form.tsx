@@ -9,10 +9,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { submitQuoteRequest, type QuoteInput } from "@/lib/quote.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { trackEvent } from "@/lib/analytics";
+import { isReachablePhone, PHONE_REQUIRED_MESSAGE } from "@/lib/phone";
 
 const quoteSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
-  phone: z.string().trim().min(1, "Phone is required").max(30, "Phone is too long"),
+  phone: z
+    .string()
+    .trim()
+    .min(1, "Phone is required")
+    .max(30, "Phone is too long")
+    .refine(isReachablePhone, PHONE_REQUIRED_MESSAGE),
   location: z.string().trim().min(1, "Location is required").max(100, "Location is too long"),
   details: z.string().trim().min(1, "Please describe what needs to be removed").max(2000, "Details are too long"),
 });
@@ -52,6 +58,7 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [rootError, setRootError] = useState("");
+  const [photoWarning, setPhotoWarning] = useState("");
   const [website, setWebsite] = useState("");
   const submit = useServerFn(submitQuoteRequest);
 
@@ -64,6 +71,9 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
           <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
             We received your details and will reach out soon. For immediate service, call or text us directly.
           </p>
+          {photoWarning ? (
+            <p className="mx-auto mt-3 max-w-sm text-sm font-semibold text-destructive">{photoWarning}</p>
+          ) : null}
           <Button asChild className="mt-6" size="lg">
             <a href={`sms:${PHONE_TEL}`}>Text {PHONE}</a>
           </Button>
@@ -138,7 +148,12 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
         setSubmitted(true);
         trackEvent("generate_lead", { method: "quote_form" });
         if (uploadErrors.length > 0) {
-          console.warn("Some photos failed to upload:", uploadErrors);
+          const count = uploadErrors.length;
+          setPhotoWarning(
+            count === files.length
+              ? "Your request was sent, but the photos did not upload. Please text the photos to us."
+              : `Your request was sent, but ${count} photo${count === 1 ? "" : "s"} did not upload. Please text those photos to us.`,
+          );
         }
       } else {
         setRootError("Could not send your request. Please call or text us.");
@@ -152,7 +167,7 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
   }
 
   return (
-    <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
+    <form className="mt-5 space-y-4 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0" onSubmit={handleSubmit}>
       {/* Spam trap: hidden from people and screen readers; only bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label htmlFor="quote-hp">Leave this field empty</label>
@@ -179,6 +194,7 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
           <Input
             name="phone"
             type="tel"
+            inputMode="tel"
             autoComplete="tel"
             required
             value={phone}

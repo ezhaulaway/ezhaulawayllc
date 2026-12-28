@@ -295,11 +295,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     [/priced separately by cushion/gi, "priced as a whole couch, not by the cushion"],
     [
       /\$125\s*(?:–|-|to)\s*\$150 for the haul-away plus the \$75 Freon handling fee, so roughly \$200 to \$225 all in/gi,
-      `${fridge} for the haul-away plus the ${freonWords} Freon handling fee, so ${
-        itemAmount(guide, "fridge-full") != null && freon != null
-          ? formatMoney((itemAmount(guide, "fridge-full") ?? 0) + freon)
-          : "call or text for a quote"
-      } all in`,
+      `${fridge} including Freon when the fridge is the whole pickup. If it is part of a bigger job, Freon is ${freonWords} per unit`,
     ],
     [/\$125\s*(?:–|-|to)\s*\$150/gi, fridge],
     [

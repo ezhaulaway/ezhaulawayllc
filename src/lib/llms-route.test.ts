@@ -39,6 +39,9 @@ describe("/llms.txt handlers", () => {
     expect(body).toContain("Mattress — twin / twin XL: $150");
     expect(body).toContain("Mattress — king / cal king: $200");
     expect(body).toContain("Box spring add-on: $75");
+    expect(body).toContain("Full-size fridge, freezer, or AC picked up by itself: $200, Freon included");
+    expect(body).toContain("Fridge / Freezer (full size): $200");
+    expect(body).toContain("AC unit: $200");
     expect(body).not.toContain("Mattress: call or text for a quote");
     expect(body).not.toContain("Box spring: call or text for a quote");
     expect(body).not.toMatch(/Mattress: \$150/);

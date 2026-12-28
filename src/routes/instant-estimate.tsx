@@ -48,7 +48,7 @@ const faqs: Array<[string, string]> = [
   ],
   [
     "How do you set the low and high on the estimate?",
-    "When you see two numbers, the low one is the smaller load that fits your photos and description, and it does not go under the [[min]] minimum. The high one leaves a cushion in the range. That room covers a bigger piece, a longer carry, or a little more stuff than the photos show. The range is a ballpark, and the final price usually lands in the middle. One number means the guide has a single price for what you sent. Either way it is a preliminary estimate, not a binding price, and we confirm it on site before we load anything. A recliner or a two-seater couch is a minimum pickup. A recliner or loveseat is [[item:recliner]], and a small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load is a rough example around $500 to $600 or more. About $60 a cushion is my rule of thumb for couches, not a line on the price list.",
+    "When you see two numbers, the low one is the smaller load that fits your photos and description, and it does not go under the [[min]] minimum. The high one leaves a cushion in the range. That room covers a bigger piece, a longer carry, or a little more stuff than the photos show. The range is a ballpark, and the final price usually lands in the middle. One number means the guide has a single price for what you sent. Either way it is a preliminary estimate, not a binding price, and we confirm it on site before we load anything. A recliner or a two-seater couch is a minimum pickup, so a recliner or loveseat on its own is [[min]]. A small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load is a rough example around $500 to $600 or more. About $60 a cushion is my rule of thumb for couches, not a line on the price list.",
   ],
   [
     "What areas can use the online junk removal estimator?",
@@ -307,7 +307,7 @@ function InstantEstimatePage() {
             </p>
             <p>
               {priceText(
-                "A standard sofa haul is the example I give people. A recliner or a two-seater couch is a minimum pickup. On our price list, a recliner or loveseat is [[item:recliner]] and a small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load can run about $500 to $600, and sometimes more. My rule of thumb for couches is about $60 a cushion. Those last two numbers are rough examples from jobs I see. They are not lines on the price list. A large sectional on the list is [[item:sectional-large]]. If the couch is going out with a roomful of other junk, we price the cubic yards, and we do not add that rule of thumb on top of the volume price.",
+                "A standard sofa haul is the example I give people. A recliner or a two-seater couch is a minimum pickup, so a recliner or loveseat on its own is [[min]]. A small couch (2 to 3 seats) is [[item:couch-small]]. A really big sofa load can run about $500 to $600, and sometimes more. My rule of thumb for couches is about $60 a cushion. Those last two numbers are rough examples from jobs I see. They are not lines on the price list. A large sectional on the list is [[item:sectional-large]]. If the couch is going out with a roomful of other junk, we price the cubic yards, and we do not add that rule of thumb on top of the volume price.",
               )}
             </p>
             <p>
