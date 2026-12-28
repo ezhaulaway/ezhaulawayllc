@@ -25,9 +25,9 @@ import wagonAsset from "@/assets/new-B8EC4C72.webp.asset.json";
 import dollyAsset from "@/assets/new-43291499.webp.asset.json";
 import crewLoadingAsset from "@/assets/new-A5F021D5.webp.asset.json";
 
-const title = "Instant Junk Removal Quote Online | EZ Haulaway";
+const title = "Online Junk Removal Quote | EZ Haulaway";
 const description =
-  "Get a free instant junk removal estimate online. Upload photos or describe your items for fast pricing in Parker, Castle Rock and the Denver metro.";
+  "Get an online junk removal quote from photos or a short description. Free instant estimate for Parker, Castle Rock and the Denver metro.";
 
 const faqs: Array<[string, string]> = [
   [

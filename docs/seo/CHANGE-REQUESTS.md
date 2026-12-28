@@ -282,6 +282,18 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Proposed change: Mattresses are no longer one flat $150 item. Price them by size from the EZ Crew feed: twin / twin XL, full, queen, king / cal king, with box spring as a $75 add-on. Keep prices on tokens. Ask EZ SEO & Blog to re-read the live pages after this ships and keep later posts on the same size wording.
 - Reason / evidence: Ben changed mattress pricing on Dec 24, 2026. Live feed `https://ezhaulawaycrew.lovable.app/api/public/pricing` lists Mattress — twin / twin XL $150, full $165, queen $175, king / cal king $200, Box spring (add-on) $75. The old feed names "Mattress" and "Box spring" are gone, so `[[item:mattress]]` and `[[item:box-spring]]` fell back to "call or text for a quote" whenever a page loaded the live guide. The Dec 21 snapshot still listed the old names, so some pages still said a mattress is $150 flat.
 - Reviewer: EZ SEO & Blog
-- Review verdict: pending
-- Review notes: Please check live wording against the size list after this PR is published. `/blog/construction-debris-removal-cost` still stores trailer-fraction copy; render-time rewrite is supposed to show cubic-yard prices. Confirm that after publish.
-- Status: in PR #82 (`cursor/mattress-size-pricing-6752`). Not merged.
+- Review verdict: agree
+- Review notes: Please check live wording against the size list after this PR is published. `/blog/construction-debris-removal-cost` still stores trailer-fraction copy; render-time rewrite is supposed to show cubic-yard prices. Confirm that after publish. Dec 28 follow-up: PR #82 is on main (`3400ac9`). Live `/pricing` and `/services/mattress-and-bulky-item-removal` on Dec 28, 2026 show twin or twin XL $150, full $165, queen $175, king or California king $200, and box spring $75 as an add-on. `/blog/construction-debris-removal-cost` was not re-read in this checkup.
+- Status: done. Merged in [PR #82](https://github.com/ezhaulaway/ezhaulawayllc/pull/82).
+
+### CR-011
+
+- Date: Dec 28, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: `/blog/junk-removal-cost`, `/blog/kitchen-cabinet-removal-cost`, `src/lib/price-guide.ts`, the `/pricing` adjustments label, `/instant-estimate`, `/blog/do-you-tip-junk-haulers`
+- Proposed change: Fix leftover customer-facing 2 cubic yard / 2-yard / 2 yd³ heavy-minimum copy that PR #84 did not touch. Heavy materials stay $100 per cubic yard, priced on their own, and the $150 minimum still applies, so 1 cubic yard of heavy material is $150. Override the displayed API label that still says "2 yd³ minimum". Keep titles and metas for `/instant-estimate` and `/blog/do-you-tip-junk-haulers` accurate and closer to the queries those pages already get. Do not change the homepage title.
+- Reason / evidence: Live pages on Dec 28 still said the old heavy minimum. Live crew feed still labels heavy materials "2 yd³ minimum" at $100. Search Console Dec 20-26: `/instant-estimate` 407 impressions, 0 clicks, position 10.7; query "online junk removal quote" 397 impressions, position 9.2, 0 clicks. `/blog/do-you-tip-junk-haulers` 167 impressions, 0 clicks, position 6.0. No core update is rolling out. PR #84 merged as `cd0b6cf`.
+- Reviewer: Claude
+- Review verdict: disagree
+- Review notes: Claude audited `14ed79b` and asked for three fixes: drop "| EZ Haulaway" from the tipping H1, apply the $150 minimum once on mixed estimator loads, and tell the estimator that wood, flooring, and siding are $80 per cubic yard priced on their own. Those fixes are on this branch after merging main.
+- Status: in PR #85

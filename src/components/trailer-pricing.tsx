@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TRAILER_SPEC } from "@/content/pricing";
-import { formatDiscount, formatMoney, TRAILER_CUBIC_YARDS, yardAmount } from "@/lib/price-guide";
+import { displayAdjustmentLabel, formatDiscount, formatMoney, TRAILER_CUBIC_YARDS, yardAmount } from "@/lib/price-guide";
 import { priceText } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
 // Rendered from the 3D model of our own trailer, one frame per eighth. All nine share one crop so they line up.
@@ -153,7 +153,7 @@ export function TrailerPricing() {
               <ul className="mt-5 space-y-1 text-sm">
                 {guide.adjustments.map((a) => (
                   <li key={a.id} className="flex justify-between gap-3">
-                    <span className="text-muted-foreground">{a.label}</span>
+                    <span className="text-muted-foreground">{displayAdjustmentLabel(a.label)}</span>
                     <span className="font-bold">{a.amount}</span>
                   </li>
                 ))}

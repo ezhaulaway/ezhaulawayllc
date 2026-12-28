@@ -295,7 +295,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <ul>
 <li><strong>Tear-out or haul only.</strong> If you or your remodeler already pulled them, that's a <a href="/services/construction-debris-removal">construction debris removal</a> job and it's less work for us. If we're taking them off the wall, it's <a href="/services/light-demolition">light demolition</a>.</li>
 <li><strong>Countertops.</strong> Laminate is light. Granite and quartz are way heavier, so send a photo and I'll tell you how we'll price them.</li>
-<li><strong>Backsplash and tile.</strong> Tile counts as heavy material, [[adj:heavy]] per cubic yard with a 2-yard minimum. It fills the trailer by weight long before it fills it by space.</li>
+<li><strong>Backsplash and tile.</strong> Tile counts as heavy material, [[adj:heavy]] per cubic yard, priced on its own. The [[min]] minimum still applies, so 1 cubic yard is [[min]]. It fills the trailer by weight long before it fills it by space.</li>
 <li><strong>Stairs and long carries.</strong> No stair charge. I just need to know about it so we plan the time.</li>
 <li><strong>Everything else.</strong> The old dishwasher, flooring, drywall and trim can ride in the same load.</li>
 </ul>
