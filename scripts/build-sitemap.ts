@@ -1,10 +1,14 @@
 // Regenerates public/sitemap.xml from src/content/live-pages.ts: bun scripts/build-sitemap.ts
 // Each <lastmod> is the newest git commit date (YYYY-MM-DD) of that page's source files.
+// If those source files are unchanged, the committed lastmod is kept so a later
+// squash merge does not rewrite every date to the merge day.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { liveUrlPaths } from "../src/content/live-pages";
 
 const BASE = "https://www.ezhaulawayllc.com";
+const MANIFEST_PATH = "src/content/sitemap-lastmod.json";
 
 const TOP_LEVEL_SOURCES: Record<string, string[]> = {
   "/": [
@@ -46,6 +50,9 @@ const CITY_CONTENT_FILES = [
   "src/content/local-seo.ts",
   "src/content/location-images.ts",
 ];
+
+type LastmodRecord = { lastmod: string; hash: string };
+type LastmodManifest = Record<string, LastmodRecord>;
 
 const gitDateCache = new Map<string, string>();
 const fileTextCache = new Map<string, string>();
@@ -124,15 +131,45 @@ export function sourceFilesForPath(path: string): string[] {
   throw new Error(`No sitemap source mapping for ${path}`);
 }
 
-export function lastmodForPath(path: string): string {
+export function sourceHashForPath(path: string): string {
+  const hash = createHash("sha256");
+  for (const file of sourceFilesForPath(path).slice().sort()) {
+    hash.update(file);
+    hash.update("\0");
+    hash.update(fileText(file));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function readManifest(): LastmodManifest {
+  if (!existsSync(MANIFEST_PATH)) return {};
+  return JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) as LastmodManifest;
+}
+
+export function lastmodForPath(path: string, manifest: LastmodManifest = readManifest()): string {
+  const hash = sourceHashForPath(path);
+  const previous = manifest[path];
+  if (previous && previous.hash === hash && /^\d{4}-\d{2}-\d{2}$/.test(previous.lastmod)) {
+    return previous.lastmod;
+  }
   return newestDate(sourceFilesForPath(path));
 }
 
-const body = liveUrlPaths()
-  .map((path) => `  <url><loc>${BASE}${path}</loc><lastmod>${lastmodForPath(path)}</lastmod></url>`)
-  .join("\n");
-writeFileSync(
-  "public/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
-);
-console.log(liveUrlPaths().length, "URLs");
+if (import.meta.main) {
+  const previous = readManifest();
+  const nextManifest: LastmodManifest = {};
+  const body = liveUrlPaths()
+    .map((path) => {
+      const lastmod = lastmodForPath(path, previous);
+      nextManifest[path] = { lastmod, hash: sourceHashForPath(path) };
+      return `  <url><loc>${BASE}${path}</loc><lastmod>${lastmod}</lastmod></url>`;
+    })
+    .join("\n");
+  writeFileSync(
+    "public/sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
+  );
+  writeFileSync(MANIFEST_PATH, `${JSON.stringify(nextManifest, null, 2)}\n`);
+  console.log(liveUrlPaths().length, "URLs");
+}

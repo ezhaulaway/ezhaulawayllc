@@ -7,12 +7,13 @@ import { faqPageJsonLd } from "@/lib/faq-schema";
 import { HOME_HERO_SIZES, heroPreload } from "@/lib/home-images";
 import heroJob1200 from "@/assets/hero-job-1200.webp";
 
-const title = "Affordable Junk Removal in Parker, CO | EZ Haulaway, From $150";
+const titleTemplate = "Affordable Junk Removal in Parker, CO | EZ Haulaway, From [[min]]";
 const descriptionTemplate =
   "Family-owned junk removal in Parker, CO from [[min]]. Same-day and next-day appointments when the schedule allows. Free photo quotes. EZ in, junk out.";
 
 export const Route = createFileRoute("/")({
   head: () => {
+    const title = priceText(titleTemplate);
     const description = priceText(descriptionTemplate);
     return {
       meta: [
