@@ -219,7 +219,7 @@ describe("scheduled posts", () => {
       "@id": `${SITE_URL}/#localbusiness`,
       name: "EZ Haulaway",
       legalName: "EZ Haulaway LLC",
-      telephone: "(720) 614-7223",
+      telephone: "(720) 743-4425",
     });
     expect(blocks.filter((block) => block["@type"] === "FAQPage")).toHaveLength(1);
     expect(article?.["image"]).toMatchObject({

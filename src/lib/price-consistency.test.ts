@@ -395,8 +395,8 @@ describe("one service area and one business", () => {
   it("keeps a single business id and a single phone literal", () => {
     expect(BUSINESS_ID).toBe("https://www.ezhaulawayllc.com/#localbusiness");
     const files = walkFiles("src");
-    const phoneFiles = files.filter((path) => readFileSync(path, "utf8").includes("720-614-7223"));
+    const phoneFiles = files.filter((path) => readFileSync(path, "utf8").includes("720-743-4425"));
     expect(phoneFiles.map((path) => path.replaceAll("\\", "/"))).toEqual(["src/content/site.ts"]);
-    expect(PHONE).toBe("720-614-7223");
+    expect(PHONE).toBe("720-743-4425");
   });
 });

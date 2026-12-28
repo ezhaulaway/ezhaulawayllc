@@ -142,7 +142,7 @@ describe("business phone links", () => {
       for (const href of hrefs) {
         const digits = href.replace(/\D/g, "");
         if (!digits) continue;
-        expect(digits.endsWith("7206147223"), `${path} has ${href}`).toBe(true);
+        expect(digits.endsWith("7207434425"), `${path} has ${href}`).toBe(true);
       }
       if (source.includes("href={`tel:") || source.includes('href={"tel:'))
         telFiles.push(path.replaceAll("\\", "/"));

@@ -5,7 +5,7 @@ import { SCHEDULED_POSTS, toRow } from "@/content/scheduled-posts";
 describe("cleanHtml", () => {
   it("leaves ordinary article markup alone", () => {
     const html =
-      '<h2 id="a">Couch removal</h2><p style="text-align:center">Call <a href="tel:+17206147223">us</a> or see <a href="/services/furniture-removal">furniture removal</a>.</p>' +
+      '<h2 id="a">Couch removal</h2><p style="text-align:center">Call <a href="tel:+17207434425">us</a> or see <a href="/services/furniture-removal">furniture removal</a>.</p>' +
       '<img src="https://x.supabase.co/storage/v1/object/public/blog-images/a.jpg" alt="Couch on a dolly" width="800" height="600"><table><tr><td>1</td></tr></table><ul><li>One = 1</li></ul>' +
       '<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff0000"><path d="M5 12h14"></path></svg></span>';
     expect(cleanHtml(html)).toBe(html);

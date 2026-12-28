@@ -137,7 +137,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>If the tree is already out at the curb, ask about our curbside discount. Most people add a few other things, like the broken patio chair or the boxes from all those gifts. Our price is based on how many cubic yards you fill, so about 4 cubic yards of mixed stuff runs about [[yd:4]]. That covers labor, loading, hauling and disposal. You can see the full breakdown on our <a href="/pricing">pricing page</a>.</p>
 <p>We are family-owned, insured, and based right here in Parker. If you need <a href="/service-areas/parker">junk removal in Parker</a>, that's home. If your tree came with a pile of branches or yard cleanup, our <a href="/services/yard-and-landscaping-debris">yard and landscaping debris removal</a> takes care of that in the same trip.</p>
 <h2>Need it gone?</h2>
-<p>Call or text us at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a photo and we'll text back a free quote, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. EZ in, junk out.</p>`,
+<p>Call or text us at <a href="tel:+17207434425">(720) 743-4425</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a photo and we'll text back a free quote, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "Is Christmas tree recycling free in Parker?",
@@ -229,7 +229,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>If it's already at the curb, ask about our curbside discount. I spent about six years in construction, including leading a deck-building crew, before starting EZ Haulaway in 2026, so old lumber, tile and leftover building materials in a garage don't scare us either. For smaller leftovers, see our <a href="/services/garage-cleanouts">garage cleanouts</a> and <a href="/services/house-and-estate-cleanouts">house and estate cleanouts</a>.</p>
 <h2>Need it gone?</h2>
 <p>We're a family-owned, insured junk removal company based in Parker, and we serve Castle Rock, Highlands Ranch, Lone Tree, Castle Pines, Aurora, Denver and the rest of the metro. If you just closed on a house in town, here's our <a href="/service-areas/parker">Parker junk removal</a> page.</p>
-<p>Call or text us at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a few photos and we'll text back a free quote, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. EZ in, junk out.</p>`,
+<p>Call or text us at <a href="tel:+17207434425">(720) 743-4425</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a few photos and we'll text back a free quote, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "Can I throw away things the previous owner left?",
@@ -330,7 +330,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Yes. Break room and storage cabinets that are screwed to the wall come out the same way a kitchen does. We can plan around your hours, early mornings included, so your team isn't working around us. See our <a href="/services/commercial-junk-removal">commercial junk removal</a> page, or just send photos and I'll quote it the same way.</p>
 <h2>Need it gone?</h2>
 <p>We're family-owned, insured and based in Parker. We do junk removal and light demolition all over the south metro, including <a href="/service-areas/highlands-ranch">Highlands Ranch</a>, <a href="/service-areas/castle-rock">Castle Rock</a> and <a href="/service-areas/aurora">Aurora</a>. If you're in town, here's our <a href="/service-areas/parker">Parker junk removal</a> page and our <a href="/service-areas/parker/construction-debris-removal">Parker construction debris removal</a> page.</p>
-<p>Call or text me at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send me a couple photos of the kitchen and I'll text back a price, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. Let me know if you have any questions. EZ in, junk out.</p>`,
+<p>Call or text me at <a href="tel:+17207434425">(720) 743-4425</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send me a couple photos of the kitchen and I'll text back a price, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. Jobs start at our [[min]] minimum. Let me know if you have any questions. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "Can you haul the cabinets, drywall and tile from my remodel in one trip?",
@@ -414,7 +414,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Get the family's keep list settled before you book. It makes the day a lot easier.</p>
 
 <h2>How do I get an exact price for an estate cleanout?</h2>
-<p>Send me a couple photos of every room, the garage, the basement and any sheds. Text them to (720) 614-7223, or use the <a href="/instant-estimate">instant estimate</a>. Send me the job details and I'll get you a number.</p>
+<p>Send me a couple photos of every room, the garage, the basement and any sheds. Text them to (720) 743-4425, or use the <a href="/instant-estimate">instant estimate</a>. Send me the job details and I'll get you a number.</p>
 <p>For a bigger house I'll come walk it. Earlier this month I walked a Parker job on a Tuesday, gave a price on site, and we had it cleared that Friday. A walkthrough also lets you point at what stays, what goes and what to set aside.</p>
 <p>If you're a realtor or attorney handling the estate for a family, I'm happy to work with you directly.</p>
 
@@ -423,7 +423,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>We handle full <a href="/services/house-and-estate-cleanouts">house and estate cleanouts</a>, plus <a href="/services/garage-cleanouts">garage cleanouts</a> and basement and attic cleanouts on their own. We work Parker, <a href="/service-areas/castle-rock">Castle Rock</a>, <a href="/service-areas/highlands-ranch">Highlands Ranch</a>, Aurora, Denver and the rest of the south metro. Not sure if we take something? Check <a href="/what-we-take">what we take</a>.</p>
 
 <h2>Need it gone?</h2>
-<p>Call or text me at (720) 614-7223 with a few photos, or get a price on the <a href="/instant-estimate">instant estimate</a>. Small jobs start at [[min]]. EZ in, junk out.</p>`,
+<p>Call or text me at (720) 743-4425 with a few photos, or get a price on the <a href="/instant-estimate">instant estimate</a>. Small jobs start at [[min]]. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "How much does an estate cleanout cost in Parker?",
@@ -506,7 +506,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Paint, chemicals and other hazardous waste can't go in our trailer. For those, Douglas County's GreenWorks page links to its A-Z Recycling Guide.</p>
 <h2>Need your old electronics gone?</h2>
 <p>We're family-owned, insured and based in Parker, and we pick up electronics all over the south metro. See our <a href="/services/electronics-and-e-waste-removal">electronics and e-waste removal</a> page, or the local pages for <a href="/service-areas/sedalia/electronics-and-e-waste-removal">Sedalia</a> and <a href="/service-areas/centennial/electronics-and-e-waste-removal">Centennial</a>. We also work in <a href="/service-areas/parker">Parker</a>, <a href="/service-areas/castle-rock">Castle Rock</a>, <a href="/service-areas/highlands-ranch">Highlands Ranch</a> and <a href="/service-areas/denver">Denver</a>.</p>
-<p>Call or text me at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send me a couple photos of the TVs, printers or whatever's piled up and I'll text you back a price. Or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. EZ in, junk out.</p>`,
+<p>Call or text me at <a href="tel:+17207434425">(720) 743-4425</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send me a couple photos of the TVs, printers or whatever's piled up and I'll text you back a price. Or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "Is electronics recycling free in Douglas County?",
@@ -619,7 +619,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Denver's <a href="https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Large-Item-Pickup" rel="noopener">Large Item Pickup</a> takes up to 5 large items and 10 bags on your regular trash day, set out by 6 a.m. We haul mattresses for [[item:mattress-twin]] to [[item:mattress-king]] depending on size, through our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a>. A box spring is [[item:box-spring]] as an add-on. For worn-out couches and the city and drop-off options, our <a href="https://www.ezhaulawayllc.com/blog/furniture-disposal-denver">furniture disposal guide for Denver</a> goes deeper.</p>
 <h2>Need furniture gone?</h2>
 <p>We're a family-owned, insured junk removal company based in Parker. We cover <a href="/service-areas/parker">Parker</a>, <a href="/service-areas/castle-rock">Castle Rock</a>, <a href="/service-areas/highlands-ranch/furniture-removal">Highlands Ranch</a>, <a href="/service-areas/denver/furniture-removal">Denver</a> and the rest of the metro. We do the lifting from wherever the furniture is, then donate or resell what we can.</p>
-<p>Call or text us at <a href="tel:+17206147223">(720) 614-7223</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a couple photos and I'll get you a price, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. EZ in, junk out.</p>`,
+<p>Call or text us at <a href="tel:+17207434425">(720) 743-4425</a>, Monday through Saturday, 7 a.m. to 7 p.m. Send a couple photos and I'll get you a price, or get one in a minute with our <a href="/instant-estimate">instant estimate</a>. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "Does Goodwill take couches in Colorado?",
@@ -672,7 +672,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     },
     content_html: `<h1>Holiday Junk Removal in Parker: Clear Out Before Guests</h1>
 <p>I'm Ben. I own EZ Haulaway and I grew up right here in Parker. As I tell people, "A lot of people have in-laws or family coming over for Christmas, and they have clutter that has built up in the guest bedroom or in the basement where these people are usually staying. A lot of the time we get called around the Christmas and Thanksgiving season to help declutter some of these items that are taking up space where your family is going to come in and stay."</p>
-<p>Text a couple pictures to <a href="tel:+17206147223">(720) 614-7223</a> and I'll send you a number. Or get one in a minute with our <a href="/instant-estimate">instant estimate</a>.</p>
+<p>Text a couple pictures to <a href="tel:+17207434425">(720) 743-4425</a> and I'll send you a number. Or get one in a minute with our <a href="/instant-estimate">instant estimate</a>.</p>
 
 <h2>What should I get rid of before holiday guests arrive?</h2>
 <p>A lot of the items that we pick up around the holidays are just household clutter that has been compiled into the guest bedroom or the basement where the family usually stays. A lot of the time we're coming in and taking out chairs, boxes, and old pieces of furniture that aren't needed anymore, just to clear some rooms so that they can have a place to stay.</p>
@@ -684,7 +684,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 
 <h2>How fast can I get junk hauled away before Christmas?</h2>
 <p>As I tell people, "A lot of the time we can schedule three or four days out. Sometimes we have availability the next day." Same-day removal is for a last-minute need, when the schedule allows.</p>
-<p>Back in November a homeowner in Aurora asked us to get two 84-inch sofas and a 65-inch rear-projection TV out "before Saturday." Text photos to <a href="tel:+17206147223">(720) 614-7223</a> or use the <a href="/instant-estimate">instant estimate</a>, and I'll tell you the first day we can come.</p>
+<p>Back in November a homeowner in Aurora asked us to get two 84-inch sofas and a 65-inch rear-projection TV out "before Saturday." Text photos to <a href="tel:+17207434425">(720) 743-4425</a> or use the <a href="/instant-estimate">instant estimate</a>, and I'll tell you the first day we can come.</p>
 
 <h2>How much does holiday junk removal cost?</h2>
 <p>We price by how many cubic yards your stuff fills, and holiday jobs cost the same as any other week. Our minimum is [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and a full 14-cubic-yard trailer is [[yd:14]]. Loading, hauling, and disposal are included.</p>
@@ -718,12 +718,12 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>We serve Parker, Castle Rock, Castle Pines, Lone Tree, Highlands Ranch, Aurora, Centennial, Franktown, Elizabeth and the rest of the south Denver metro. More about how we work in town is on our <a href="/service-areas/parker">Parker junk removal</a> page.</p>
 
 <h2>Need it gone before family shows up?</h2>
-<p>Text a couple photos to <a href="tel:+17206147223">(720) 614-7223</a> or get a free <a href="/instant-estimate">instant estimate</a> from a photo. We usually schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. We're local, insured, and family-owned. EZ in, junk out.</p>`,
+<p>Text a couple photos to <a href="tel:+17207434425">(720) 743-4425</a> or get a free <a href="/instant-estimate">instant estimate</a> from a photo. We usually schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. We're local, insured, and family-owned. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "What's the fastest way to book junk removal before the holidays?",
         answer:
-          "Text a couple photos to (720) 614-7223 or use the instant estimate on our site. A lot of the time we can schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. A clear path from the garage, the basement, or the room where the clutter is kept makes the job go quicker. Stairs or tight corners can make it take a little longer if the items are hard to access.",
+          "Text a couple photos to (720) 743-4425 or use the instant estimate on our site. A lot of the time we can schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. A clear path from the garage, the basement, or the room where the clutter is kept makes the job go quicker. Stairs or tight corners can make it take a little longer if the items are hard to access.",
       },
       {
         question: "Does holiday junk removal cost more in December?",
@@ -761,7 +761,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     },
     content_html: `<h1>How a Photo Quote Works: What Pictures to Send</h1>
 <p>A junk removal quote by photo is pretty simple. You send me a few pictures of what's going, I figure out how many cubic yards it takes, and you get a price without anybody driving out. What I want to see is one wide shot of the whole pile, another angle, close-ups of the big or heavy stuff, and the path out.</p>
-<p>Fastest way is our <a href="/instant-estimate">instant estimate</a>. Or just text the pictures to <a href="tel:+17206147223">(720) 614-7223</a>. Below is what to shoot, what to write with it, and how I come up with the number.</p>
+<p>Fastest way is our <a href="/instant-estimate">instant estimate</a>. Or just text the pictures to <a href="tel:+17207434425">(720) 743-4425</a>. Below is what to shoot, what to write with it, and how I come up with the number.</p>
 
 <h2>How does a junk removal quote by photo work?</h2>
 <p>I price by whole cubic yards your stuff fills. So the photos really only need to show me two things. How big the pile is, and what's in it. I match that to a load size on my price list, add anything that gets priced on its own, and send you a number. Loading, hauling and disposal are included.</p>
@@ -821,17 +821,17 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Between November 14 and 19, six people filled out my Facebook form and said they'd text photos later. None of those photos ever came in. That's why I'd rather have the pictures attached from the start.</p>
 
 <h2>Where do I send my photos?</h2>
-<p>Two ways. Use the <a href="/instant-estimate">instant estimate</a>: add your name, city and phone, attach up to four photos or describe what's going, and the range shows up on your screen. Or text the pictures to <a href="tel:+17206147223">(720) 614-7223</a>. Either way it comes to me. Photos you upload through the form stay private.</p>
+<p>Two ways. Use the <a href="/instant-estimate">instant estimate</a>: add your name, city and phone, attach up to four photos or describe what's going, and the range shows up on your screen. Or text the pictures to <a href="tel:+17207434425">(720) 743-4425</a>. Either way it comes to me. Photos you upload through the form stay private.</p>
 <p>Want to see the rest of how a job goes, from first text to swept floor? That's on our <a href="/how-it-works">how it works</a> page. If it's mostly a garage, check out <a href="/services/garage-cleanouts">garage cleanouts</a>. For one couch or chair, <a href="/services/furniture-removal">furniture removal</a>. And if you're getting ready for pickup day, I wrote up <a href="/blog/how-to-prepare-for-junk-removal">how to prepare for junk removal</a> too.</p>
 
 <h2>Ready to send a picture?</h2>
-<p>Stand back, get the whole pile in one shot, and send it. Get a free <a href="/instant-estimate">instant estimate</a> from your photos, or call or text <a href="tel:+17206147223">(720) 614-7223</a>. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. Local, insured and family-owned, right here in Parker. EZ in, junk out.</p>
+<p>Stand back, get the whole pile in one shot, and send it. Get a free <a href="/instant-estimate">instant estimate</a> from your photos, or call or text <a href="tel:+17207434425">(720) 743-4425</a>. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. Local, insured and family-owned, right here in Parker. EZ in, junk out.</p>
 `,
     faqs: [
       {
         question: "Can I get a junk removal quote by photo without a phone call?",
         answer:
-          "Yes. Use the instant estimate on our site. Add your name, city and phone, attach up to four photos or describe what's going, and a price range shows up on your screen, usually within a minute. Or text photos to (720) 614-7223. No phone call needed.",
+          "Yes. Use the instant estimate on our site. Add your name, city and phone, attach up to four photos or describe what's going, and a price range shows up on your screen, usually within a minute. Or text photos to (720) 743-4425. No phone call needed.",
       },
       {
         question: "How many photos should I send for a junk removal quote?",

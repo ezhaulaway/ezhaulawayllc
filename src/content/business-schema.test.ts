@@ -23,7 +23,7 @@ describe("business profile structured data", () => {
     expect(BUSINESS_SCHEMA.name).toBe("EZ Haulaway");
     expect(BUSINESS_SCHEMA.legalName).toBe("EZ Haulaway LLC");
     expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("alternateName");
-    expect(BUSINESS_SCHEMA.telephone).toBe("(720) 614-7223");
+    expect(BUSINESS_SCHEMA.telephone).toBe("(720) 743-4425");
     expect(BUSINESS_SCHEMA["@id"]).toBe(BUSINESS_ID);
     expect(JSON.stringify(BUSINESS_SCHEMA)).not.toContain("streetAddress");
     expect(JSON.stringify(BUSINESS_SCHEMA)).toContain('"dayOfWeek":"Sunday"');
@@ -50,7 +50,7 @@ describe("business profile structured data", () => {
       expect(data.sameAs).toEqual([...BUSINESS_SAME_AS]);
       expect(block).not.toContain("share.google");
       expect(data.name).toBe("EZ Haulaway");
-      expect(JSON.parse(block).telephone).toBe("(720) 614-7223");
+      expect(JSON.parse(block).telephone).toBe("(720) 743-4425");
       expect(block).not.toContain("streetAddress");
       expect(block).not.toContain("AggregateRating");
       expect(block).not.toContain('"@type":"Review"');
@@ -224,7 +224,7 @@ describe("core pages share the business node", () => {
         "@id": BUSINESS_ID,
         name: "EZ Haulaway",
         legalName: "EZ Haulaway LLC",
-        telephone: "(720) 614-7223",
+        telephone: "(720) 743-4425",
       });
       const raw = JSON.stringify(nodes[0]);
       expect(raw, label).not.toContain("streetAddress");
