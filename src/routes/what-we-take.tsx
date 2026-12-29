@@ -136,7 +136,12 @@ function WhatWeTakePage() {
             <p>
               Customers across Parker and the Denver metro area tell us the best part isn't watching
               the junk leave. It's what comes back: a garage you can park in, a room you can use, a
-              yard you can enjoy. Pick your service below and let's get your space back.
+              yard you can enjoy. Pick your service below and let's get your space back. Wondering
+              who we are? Read the answer to "<Link
+                to="/about"
+                hash="is-ez-haulaway-legit"
+                className="font-semibold text-primary underline underline-offset-4"
+              >Is EZ Haulaway legit?</Link>" on our About page.
             </p>
           </div>
         </div>
