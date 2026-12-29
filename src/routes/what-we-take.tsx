@@ -7,8 +7,11 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand, PageHero, PageShell, SectionHeader } from "@/components/site-chrome";
 import { services } from "@/content/services";
 import { SITE_URL, businessLinkedData } from "@/content/site";
-import { responsiveImage } from "@/lib/service-images";
-import cleanoutAsset from "@/assets/real-IMG_5076.jpg.asset.json";
+import { responsiveImage as responsiveServiceImage } from "@/lib/service-images";
+import { heroPreload, responsiveImage } from "@/lib/page-hero-images";
+import whatWeTakeHero from "@/assets/real-IMG_5076-1000.webp";
+
+const whatWeTakeHeroImage = responsiveImage(whatWeTakeHero);
 
 const title = "What We'll Haul Away | And What We Can't | EZ Haulaway";
 const description =
@@ -27,7 +30,7 @@ export const Route = createFileRoute("/what-we-take")({
       { property: "og:url", content: `${SITE_URL}/what-we-take` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/what-we-take` }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/what-we-take` }, heroPreload(whatWeTakeHero)],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLinkedData()) }],
   }),
   component: WhatWeTakePage,
@@ -61,8 +64,12 @@ function WhatWeTakePage() {
         eyebrow="What we haul"
         title="What We'll Haul Away"
         text="From a single mattress to a whole property, this is what EZ Haulaway will haul away in Parker and the Denver metro — and, just below, what we can't take."
-        image={cleanoutAsset.url}
+        image={whatWeTakeHeroImage.src}
+        imageSrcSet={whatWeTakeHeroImage.srcSet}
+        imageSizes={whatWeTakeHeroImage.sizes}
         imageAlt="EZ Haulaway crew moving a wheeled bin beside the black dump trailer"
+        imageWidth={1000}
+        imageHeight={1500}
       />
 
       <section className="border-b border-border py-12 sm:py-16">
@@ -151,7 +158,7 @@ function WhatWeTakePage() {
                 className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden bg-secondary p-7"
               >
                 <img
-                  {...responsiveImage(
+                  {...responsiveServiceImage(
                     service.image,
                     "(min-width: 1024px) 405px, (min-width: 640px) 50vw, 100vw",
                   )}
