@@ -5,7 +5,7 @@
  */
 export const CITY_ANGLES: Record<string, string> = {
   parker:
-    "Parker is home base, so quick turnarounds are easiest here. Whether it is a rental in Stonegate, Stroh Ranch, or Canterberry Crossing, a home being prepped for sale near The Pinery, or a property manager with several units, one call puts a crew on the schedule. Same-day and next-day appointments when the schedule allows.",
+    "Parker is home base, so quick turnarounds are easiest here. Whether it is a rental in Stonegate, Stroh Ranch, or Canterberry Crossing, a home being prepped for sale near The Pinery, or a property manager with several units, one call puts a crew on the schedule. Text us for the soonest opening.",
   "castle-rock":
     "Castle Rock has a steady flow of move-outs, home sales, and rentals across The Meadows, Castlewood Ranch, Crystal Valley Ranch, and Plum Creek. Many of those properties sit inside HOAs that do not want junk left out. We clear what is left inside and out so the property is ready for the next owner or tenant.",
   centennial:
@@ -17,7 +17,7 @@ export const CITY_ANGLES: Record<string, string> = {
   denver:
     "Denver rentals, condos and older bungalows often mean elevators, alleys, street parking and a building manager who wants paperwork. We plan access before we arrive and can add your company to our certificate of insurance when a building requires it.",
   aurora:
-    "Aurora has many apartment communities and single-family rentals spread across two counties, so turnovers and eviction cleanouts are a regular job for us here. Send the unit address and your deadline, and we will tell you what we can do the same day or next day.",
+    "Aurora has many apartment communities and single-family rentals spread across two counties, so turnovers and eviction cleanouts are a regular job for us here. Send the unit address and your deadline, and we will text you the soonest opening.",
   littleton:
     "From Downtown Littleton and Columbine to Ken Caryl and Roxborough Park, Littleton homes range from older bungalows to larger properties with garages and basements. We clear them for sales, estates and rental turnovers, and sweep up before we leave.",
   englewood:

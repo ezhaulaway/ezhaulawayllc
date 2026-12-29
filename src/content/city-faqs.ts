@@ -11,7 +11,7 @@ export function cityFaqs(city: string): Array<[string, string]> {
     ],
     [
       "How fast can you get here?",
-      "Same-day and next-day pickups are common, and a 48-hour wait is rare. Call or text for the soonest slot.",
+      "Text us for the soonest opening. Call or text and we will tell you the next time that works.",
     ],
     [
       `Do you work with landlords, property managers and realtors in ${city}?`,

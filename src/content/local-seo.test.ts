@@ -17,13 +17,13 @@ describe("city hub titles", () => {
       "Junk Removal in Parker, CO | Family-Owned, From [[min]]",
     );
     expect(cityHubTitle("Castle Pines", "castle-pines")).toBe(
-      "Junk Removal in Castle Pines, CO | Same-Day When Available",
+      "Junk Removal in Castle Pines, CO | Fast Scheduling",
     );
     expect(cityHubTitle("Highlands Ranch", "highlands-ranch")).toBe(
       "Junk Removal in Highlands Ranch, CO | Fast Scheduling",
     );
     expect(cityHubTitle("Lakewood", "lakewood")).toBe(
-      "Junk Removal in Lakewood, CO | Same-Day When Available",
+      "Junk Removal in Lakewood, CO | Fast Scheduling",
     );
     expect(cityHubTitle("Centennial", "centennial")).toBe(
       "Junk Removal in Centennial, CO | From [[min]]",

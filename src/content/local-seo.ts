@@ -82,14 +82,12 @@ export const HUB_TITLE_OVERRIDES: Record<string, string> = {
 };
 
 /**
- * City hub title. Same-day service is offered when the trailer is open,
- * so the title says that instead of promising a same-day pickup.
+ * City hub title. Do not offer or promise same-day pickup in the title.
  */
 export function cityHubTitle(city: string, slug: string): string {
   return (
     HUB_TITLE_OVERRIDES[slug] ??
     fitTitle(
-      `Junk Removal in ${city}, CO | Same-Day When Available`,
       `Junk Removal in ${city}, CO | Fast Scheduling`,
       `Junk Removal in ${city}, CO | EZ Haulaway`,
     )

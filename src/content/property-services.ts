@@ -3,7 +3,7 @@ import type { Service } from "./services";
 
 /**
  * One page for landlords and property managers. Facts from the previous eviction
- * and make-ready pages: same-day and next-day scheduling, before-and-after photos,
+ * and make-ready pages: scheduling around the turnover, before-and-after photos,
  * company invoicing, managers added to the certificate of insurance, sweep and
  * blow-off, volume or locked-in rates for guaranteed work.
  */
@@ -44,8 +44,8 @@ export const rentalCleanout: Service = {
       text: "Three things, and none of them take long.\n\n**1. The place.** Address, unit number, and a rough idea of what is inside. Photos or a short video help.\n\n**2. A way in.** A key, a lockbox, a door code, or a manager who can meet the crew.\n\n**3. A go-ahead.** Confirmation from the owner or manager that the property can be emptied.",
     },
     {
-      heading: "Same-day and next-day scheduling",
-      text: "The next resident, the cleaner, and the painter are all waiting on an empty unit. Same-day and next-day slots are how we book this work. A 48-hour wait is rare. Tell us the deadline when you call and we will say honestly whether we can meet it. If we cannot, we say so right away.",
+      heading: "Scheduling around your turnover",
+      text: "The next resident, the cleaner, and the painter are all waiting on an empty unit. Tell us the deadline when you call or text and we will say honestly whether we can meet it. If we cannot, we say so right away. Text us for the soonest opening.",
     },
     {
       heading: "Several units",
@@ -67,7 +67,7 @@ export const rentalCleanout: Service = {
   ],
   faqs: [
     ["What is the difference between an eviction cleanout, a trash-out, and a make-ready haul-off?", "An eviction cleanout is after an eviction. A trash-out is the same haul-out on a foreclosure or an abandoned unit. A make-ready haul-off is the clear-out at the start of a unit turn, before cleaners and painters. The work we do is the same: empty it, load it, and sweep."],
-    ["Can you do it the same day?", "Yes, when we have the details, a way in, and your go-ahead, and the schedule is open. If that day is full, next day is the usual fallback. A 48-hour wait is rare. We will tell you if we cannot make your date."],
+    ["How soon can you clear the unit?", "Text us for the soonest opening. Send the details, a way in, and your go-ahead, and we will tell you the next time that works. We will tell you if we cannot make your date."],
     ["What do you need from me?", "The address and unit, a rough idea of what is inside, access, and confirmation from the owner or manager that the unit can be emptied."],
     ["Do you clean or paint the unit?", "No. We haul and sweep. Deep cleaning, painting, and repairs stay with your other vendors."],
     ["Do you take before and after photos?", "Yes, on every job. Ask for them for your file."],
