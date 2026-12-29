@@ -157,7 +157,6 @@ function CityNotFound() {
 
 const INSTANT_ESTIMATE_CITIES = ["denver", "parker", "castle-rock"];
 
-/** Farther towns. The landlord card does not promise same-day on these pages. */
 const OUTER_TOWN_SLUGS = new Set(["monument", "elizabeth", "sedalia", "franktown", "kiowa"]);
 
 function CityPage() {

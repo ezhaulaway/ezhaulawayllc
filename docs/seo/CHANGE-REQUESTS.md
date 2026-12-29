@@ -297,3 +297,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: disagree
 - Review notes: Claude audited `14ed79b` and asked for three fixes: drop "| EZ Haulaway" from the tipping H1, apply the $150 minimum once on mixed estimator loads, and tell the estimator that wood, flooring, and siding are $80 per cubic yard priced on their own. Those fixes are on this branch after merging main.
 - Status: in PR #85
+
+### CR-012
+
+- Date: Dec 29, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: City service FAQs, dumpster comparison copy, About reviews, What we take, estimate price notes, and leftover review copy
+- Proposed change: Fix the house and estate cleanout question grammar, mention the Parker distance fee on the hot tub city cost answer, match Castle Rock hot tub electrical wording, localize only the Denver cost-question placeholder, keep recliner and loveseat alone on the minimum, restore token worked totals, narrow the $800 full-trailer rewrite, and correct estimate notes so decimals and ranges are not garbled and a pickup-fee line on a lone dresser still floors to the minimum.
+- Reason / evidence: Round 2 review notes after the Dec 28 batch merged. Prices stay on live tokens. No street address, no Thumbtack, no same-day promise.
+- Reviewer: Claude
+- Review verdict: pending
+- Review notes:
+- Status: in PR

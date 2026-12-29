@@ -213,6 +213,27 @@ describe("estimate price rules", () => {
         singleItemJob: true,
       }),
     ).toBe("$150 minimum pickup plus $25 labor");
+    expect(
+      sanitizeSpecialItemNote("Dresser", "$85.00", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("$150 minimum pickup");
+    expect(
+      sanitizeSpecialItemNote("Dresser", "$85.00,", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("$150 minimum pickup,");
+    expect(
+      sanitizeSpecialItemNote("Dresser", "$85-$100", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("$85-$100");
+  });
+
+  it("floors a pickup-fee note on a lone dresser and keeps a separate fee line", () => {
+    expect(
+      sanitizeSpecialItemNote("Dresser", "Pickup fee: $85", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("Pickup fee: $150 minimum pickup");
+    expect(
+      sanitizeSpecialItemNote("Dresser", "Travel fee: $50", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("Travel fee: $50");
+    expect(
+      sanitizeSpecialItemNote("Disposal fee", "$85", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("$85");
   });
 
   it("does not rewrite a Freon removal line", () => {

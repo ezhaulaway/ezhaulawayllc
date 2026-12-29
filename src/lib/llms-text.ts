@@ -78,7 +78,7 @@ export function buildLlmsText(guide: PriceGuide): string {
 ${serviceLines}
 
 Published single-item prices from this guide:
-- Small couch (2–3 seats): [[item:couch-small]]. Recliner or loveseat: [[item:recliner]]. Sleeper couch: [[item:sleeper-couch]]. Large sectional: [[item:sectional-large]].
+- Small couch (2–3 seats): [[item:couch-small]]. Recliner or loveseat on its own: [[min]] minimum. Sleeper couch: [[item:sleeper-couch]]. Large sectional: [[item:sectional-large]].
 - Mattresses, priced by size: twin or twin XL [[item:mattress-twin]], full [[item:mattress-full]], queen [[item:mattress-queen]], king or California king [[item:mattress-king]]. Box spring add-on: [[item:box-spring]]. Treadmill: [[item:treadmill]]. Piano: [[item:piano]].
 - Full-size fridge, freezer, or AC picked up by itself: [[item:fridge-full]], Freon included. If one is part of a bigger job, the job is priced by volume and Freon is [[adj:freon]] per unit. Washer or dryer: [[item:washer-dryer]]. Water heater: [[item:water-heater]]. A job that is only one item under the [[min]] minimum is charged [[min]].
 - Hot tub, small: [[item:hot-tub-small]]. Standard: [[item:hot-tub-standard]]. Large or swim spa: [[item:hot-tub-large]].

@@ -32,20 +32,25 @@ import {
 type FaqPair = [string, string];
 
 const HOT_TUB_CITY_COST =
-  "A small hot tub is [[item:hot-tub-small]], a standard spa (4–6 people) is [[item:hot-tub-standard]], and a large spa or swim spa is [[item:hot-tub-large]]. Size, access, and whether a deck has to come apart can change the quote. Text photos and we confirm the price before any cutting starts.";
+  "A small hot tub is [[item:hot-tub-small]], a standard spa (4–6 people) is [[item:hot-tub-standard]], and a large spa or swim spa is [[item:hot-tub-large]]. Size, access, and whether a deck has to come apart can change the quote. There is [[travel]]. Jobs more than 30 miles from Parker add that fee. Text photos and we confirm the price before any cutting starts.";
 
 function cityServiceCostQuestion(serviceName: string, city: string) {
-  if (serviceName.toLowerCase() === "garage cleanouts") {
+  const lower = serviceName.toLowerCase();
+  if (lower === "garage cleanouts") {
     return `How much does a garage cleanout cost in ${city}?`;
   }
-  return `How much does ${serviceName.toLowerCase()} cost in ${city}?`;
+  if (lower === "house & estate cleanouts") {
+    return `How much does a house and estate cleanout cost in ${city}?`;
+  }
+  return `How much does ${lower} cost in ${city}?`;
 }
 
 function localizeCityFaq(question: string, answer: string, city: string): FaqPair {
   if (city === "Denver") return [question, answer];
+  // Only the shared cost-question placeholder uses "in Denver" as a stand-in.
   return [
-    question.replace(/\bin Denver\b/g, `in ${city}`),
-    answer.replace(/\bin Denver\b/g, `in ${city}`),
+    question.replace(/cost in Denver\?/g, `cost in ${city}?`),
+    answer,
   ];
 }
 

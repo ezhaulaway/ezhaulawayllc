@@ -169,6 +169,9 @@ describe("blog EZ price rewrite", () => {
 
   it("leaves a competitor $120 minimum and an equal dollar range alone", () => {
     expect(rewriteEzPriceText("Brand X's minimum is $120.", guide)).toBe("Brand X's minimum is $120.");
+    expect(rewriteEzPriceText("Brand X charges $800 for a full trailer.", guide)).toBe(
+      "Brand X charges $800 for a full trailer.",
+    );
     expect(rewriteEzPriceText("The $150 minimum still applies.", guide)).toBe(
       "The $150 minimum still applies.",
     );

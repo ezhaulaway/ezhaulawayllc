@@ -49,7 +49,7 @@ const RAW_CUSTOM_PAGES: Record<
       ],
       [
         "Do I need to disconnect the power and water first?",
-        "We handle the hot tub electrical disconnection, using a licensed electrician when needed. If the tub is still live, we make sure the circuit is safe before we start cutting. You can leave the water as it is; we drain the spa.",
+        "We handle the hot tub electrical disconnection, using a licensed electrician when needed. You can leave the water as it is; we drain the spa.",
       ],
     ],
   },

@@ -45,7 +45,7 @@ export const rentalCleanout: Service = {
     },
     {
       heading: "Scheduling around your turnover",
-      text: "The next resident, the cleaner, and the painter are all waiting on an empty unit. Tell us the deadline when you call or text and we will say honestly whether we can meet it. If we cannot, we say so right away. Text us for the soonest opening.",
+      text: "The next resident, the cleaner, and the painter are all waiting on an empty unit. Tell us the deadline when you call or text. We will say whether the next open time meets it, and we will say so right away if it does not. Send the unit details, a way in, and your go-ahead, and we will tell you the next time that works.",
     },
     {
       heading: "Several units",
@@ -67,7 +67,7 @@ export const rentalCleanout: Service = {
   ],
   faqs: [
     ["What is the difference between an eviction cleanout, a trash-out, and a make-ready haul-off?", "An eviction cleanout is after an eviction. A trash-out is the same haul-out on a foreclosure or an abandoned unit. A make-ready haul-off is the clear-out at the start of a unit turn, before cleaners and painters. The work we do is the same: empty it, load it, and sweep."],
-    ["How soon can you clear the unit?", "Text us for the soonest opening. Send the details, a way in, and your go-ahead, and we will tell you the next time that works. We will tell you if we cannot make your date."],
+    ["How soon can you clear the unit?", "Call or text with the unit details, a way in, and your go-ahead. We will tell you the next time that works, and we will tell you if we cannot make your date."],
     ["What do you need from me?", "The address and unit, a rough idea of what is inside, access, and confirmation from the owner or manager that the unit can be emptied."],
     ["Do you clean or paint the unit?", "No. We haul and sweep. Deep cleaning, painting, and repairs stay with your other vendors."],
     ["Do you take before and after photos?", "Yes, on every job. Ask for them for your file."],
