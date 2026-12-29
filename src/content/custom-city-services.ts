@@ -330,7 +330,7 @@ const RAW_CUSTOM_PAGES: Record<
       ],
       [
         "How soon can you pick up furniture in Denver?",
-        "We are in Denver every week, and most furniture jobs are on the calendar within a few days. Same-day is sometimes open when the trailer is free. Call or text and we will tell you the next window that actually works.",
+        "We are in Denver every week, and most furniture jobs are on the calendar within a few days. Call or text and we will tell you the next window that actually works.",
       ],
     ],
   },
@@ -383,14 +383,14 @@ const RAW_CUSTOM_PAGES: Record<
       "**High-rise and condo pickups.** Downtown, Cherry Creek and Union Station buildings often require elevator reservations, loading dock times and certificate of insurance paperwork. Let us know the building rules when you book. We work within your reserved time, pad the elevator if needed, and carry the mattress straight through to the trailer.",
       "**Student moves and dorm changeouts.** Around the University of Denver and Auraria campus, end-of-semester moves leave behind a lot of twin XL mattresses, futons and cheap bed frames. We clear rentals and student housing quickly so landlords can clean and re-lease before the next term.",
       "**Keeping mattresses out of the landfill.** A single mattress takes up a lot of landfill space and breaks down very slowly. When a recycler accepts them, the steel, foam, fiber and wood get recovered and reused. That's why we sort mattresses from the rest of the load instead of tossing everything together.",
-      "**Same-day questions, same-week pickup.** Text a photo of what needs to go and we'll reply with a price. Most Denver jobs get scheduled within a few days, and same day pickup is sometimes open, with an arrival window that fits your plans.",
+      "**Scheduling questions, same-week pickup.** Text a photo of what needs to go and we'll reply with a price. Most Denver jobs get scheduled within a few days, with an arrival window that fits your plans.",
       "**Colorado mattress recycling and eco friendly disposal.** Colorado mattress recycling has grown fast, with recyclers such as Spring Back Colorado taking apart old mattresses so steel, foam and fabric can be reused. When a recycler accepts the load, our old mattress drop-offs go there instead of the landfill. That eco friendly disposal keeps a queen mattress or a full mattress and box spring set from filling Denver's solid waste management system. We serve the whole Denver metro, including Commerce City, Aurora, Lakewood and Englewood.",
       "**Mattress and box spring sets, priced together.** Most calls are for a mattress and box spring, often a queen mattress with a metal frame. We load the whole set at once, and responsible disposal is part of every job. This is mattress disposal and junk removal from one local crew, with no dumpster and no curbside wait.",
       "**Bed bugs and old mattress disposal.** If you suspect bed bugs, tell us when you book. We wrap the old mattress before carrying it out, and it goes to disposal instead of donation. Commerce City and Denver metro apartments get the same careful handling.",
 
       "Our promise is simple: **on-time arrival**, **careful carry-out**, **no hidden fees**, and a clean room when we leave. Call or text " +
         PHONE +
-        " or start your **free instant estimate** today.",
+        " or start your **free instant estimate**.",
     ],
     faqs: [
       [

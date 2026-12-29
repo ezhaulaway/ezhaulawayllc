@@ -345,7 +345,7 @@ function CityPage() {
             <li className="rounded-lg border border-border bg-card px-5 py-4">
               {OUTER_TOWN_SLUGS.has(location.slug)
                 ? "Often within a few days"
-                : "Text us for the soonest opening"}
+                : "Call or text for the next open time"}
             </li>
             <li className="rounded-lg border border-border bg-card px-5 py-4">
               Before and after photos on every job

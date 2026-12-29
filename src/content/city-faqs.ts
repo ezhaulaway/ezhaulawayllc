@@ -11,7 +11,7 @@ export function cityFaqs(city: string): Array<[string, string]> {
     ],
     [
       "How fast can you get here?",
-      "Text us for the soonest opening. Call or text and we will tell you the next time that works.",
+      "Text us for the soonest opening, and we will tell you the next time that works.",
     ],
     [
       `Do you work with landlords, property managers and realtors in ${city}?`,

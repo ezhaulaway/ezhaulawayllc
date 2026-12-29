@@ -60,7 +60,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How do I book, and how soon can you come?",
-        `Call or text ${PHONE_DISPLAY}, or use the free instant estimate. That form asks for your name, city, and phone first, then photos or a description, and then shows a preliminary range. Hours are ${HOURS_TEXT}. Because Parker is home base, we can often come the same day or the next day. If the trailer is already booked, we tell you the next time that works.`,
+        `Call or text ${PHONE_DISPLAY}, or use the free instant estimate. That form asks for your name, city, and phone first, then photos or a description, and then shows a preliminary range. Hours are ${HOURS_TEXT}. Parker is home base, and we tell you the next time that works.`,
       ],
       [
         "Do I have to be home or drag everything to the curb?",
@@ -131,7 +131,7 @@ const raw_locations: Location[] = [
         heading: "How Booking Works in Parker",
         paragraphs: [
           `Hours are ${HOURS_TEXT}. Call or text ${PHONE_DISPLAY} with a few photos, or use the [free instant estimate](/instant-estimate). That form asks for your name, city, and phone first, then photos or a description. After you submit, a preliminary range shows on the screen and the request comes to us.`,
-          "We tell you the soonest time the trailer is actually open. Because Parker is home base, that window is often the same day or the next day. If that day is already booked, we say so and offer the next window. On site we walk the pile with you, confirm the price, then load. Floors, door frames, and walls get blankets and a careful carry, and we sweep the area we loaded from.",
+          "Parker is home base, so the wait is usually short. We tell you the soonest time the trailer is actually open. On site we walk the pile with you, confirm the price, then load. Floors, door frames, and walls get blankets and a careful carry, and we sweep the area we loaded from.",
           "You do not have to be home for a curbside or garage pickup if we can get in and take payment by phone. We text you when the load is gone.",
         ],
       },
@@ -197,7 +197,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How soon can you get to Castle Rock?",
-        "Same-day and next-day appointments often available. Castle Rock is a short run from our Parker base. Call or text and we will tell you the next open window.",
+        "Castle Rock is a short run from our Parker base. Call or text and we will tell you the next open window.",
       ],
       [
         "Do you donate and recycle what you haul from Castle Rock?",
@@ -345,14 +345,14 @@ const raw_locations: Location[] = [
         heading: "Acreage and Outbuilding Cleanouts",
         paragraphs: [
           "Larger lots around Castle Rock, including Founders Village, Crystal Valley Ranch, Plum Creek, and the rural edges of Douglas County, often collect years of extra stuff. Our **acreage junk removal** covers old sheds, fencing, scrap metal, broken equipment, pallets and storm branches. We load it all into our 16-foot dump trailer, so you do not need a dumpster sitting on your property for a week.",
-          "Our red Ford F-250 handles steep and gravel driveways well. Tell us how far the pile is from the driveway and whether the ground is soft. For big jobs we can come back for a second load the same day, since disposal sites are a short drive away.",
+          "Our red Ford F-250 handles steep and gravel driveways well. Tell us how far the pile is from the driveway and whether the ground is soft. For big jobs we can come back for a second load, since disposal sites are a short drive away.",
         ],
       },
       {
         heading: "Why Castle Rock Chooses EZ Haulaway",
         paragraphs: [
           "We are a **family-owned junk removal** company. Zoe and I own it, and we are **licensed and insured**. You deal with us, not a call center. We give **upfront pricing** before loading, and we do all the lifting, so you never carry anything.",
-          "Our base in Parker means **fast junk removal in Castle Rock**. Same-day and next-day appointments often available. Pickups start at [[min]]. For an exact price, send a free photo quote or use the [free instant estimate](/instant-estimate).",
+          "Our base in Parker means **fast junk removal in Castle Rock**. Call or text for the next open window. Pickups start at [[min]]. For an exact price, send a free photo quote or use the [free instant estimate](/instant-estimate).",
         ],
       },
       {
@@ -391,7 +391,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How soon can you get to Monument?",
-        "We confirm the soonest window when you call or text. Because it is a longer run down I-25, same-day is less common than it is in Parker or Castle Rock. We will not promise a same-day arrival we cannot keep.",
+        "Monument is a longer run down I-25. Call or text and we will tell you the next open window. We will not promise an arrival we cannot keep.",
       ],
       [
         "What will you not take?",
@@ -403,7 +403,7 @@ const raw_locations: Location[] = [
         heading: "How We Get to Monument",
         paragraphs: [
           "The usual drive is I-25 south through Castle Rock and into the Tri-Lakes area. Monument Town Hall on Beacon Lite Road is about 37 miles from our lot in Parker. The Baptist Road interchange is about 39 miles. Both are over the 30-mile line, so [[travel]] is part of a Monument quote.",
-          "We still run this corridor on purpose. It is a regular part of the I-25 south area we already serve with Castle Rock. We confirm the price, including the travel fee, and the soonest window before we roll. Same-day is less likely on this run than it is in Parker; we will tell you the next day that works.",
+          "We still run this corridor on purpose. It is a regular part of the I-25 south area we already serve with Castle Rock. We confirm the price, including the travel fee, and the soonest window before we roll. We will tell you the next day that works.",
         ],
       },
       {
@@ -503,7 +503,7 @@ const raw_locations: Location[] = [
         heading: "The drive from Parker",
         paragraphs: [
           "EZ Haulaway is based in Parker, and Centennial is a regular stop. East Centennial — Smoky Hill, Piney Creek, and the houses along Parker Road — is a straight drive north on Parker Road (Highway 83). Southglenn, Willow Creek, and the shops at The Streets at Southglenn sit on the west side, usually reached by I-25 or University Boulevard.",
-          "Same-week pickup is the usual plan, and next-day often works when the trailer is open. Same-day is sometimes available. There is [[travel]]. If a stop is far enough from Parker to add that fee, you see the number before we schedule.",
+          "Same-week pickup is the usual plan, and next-day often works when the trailer is open. Call or text for the next open window. There is [[travel]]. If a stop is far enough from Parker to add that fee, you see the number before we schedule.",
         ],
       },
       {
@@ -516,7 +516,7 @@ const raw_locations: Location[] = [
       {
         heading: "Straight Pricing Before We Load Anything",
         paragraphs: [
-          "Our 16-foot by 8-foot dump trailer holds about 14 cubic yards — roughly the same as a small roll-off dumpster, except we do all the lifting and it leaves the same day. A minimum load starts at [[min]], about 4 cubic yards runs [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and 14 cubic yards is [[yd:14]]. We quote the price on site before a single item goes on the trailer, and that number is what you pay — **no hidden fees**.",
+          "Our 16-foot by 8-foot dump trailer holds about 14 cubic yards — roughly the same as a small roll-off dumpster, except we do all the lifting and the trailer leaves when the job is done. A minimum load starts at [[min]], about 4 cubic yards runs [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and 14 cubic yards is [[yd:14]]. We quote the price on site before a single item goes on the trailer, and that number is what you pay — **no hidden fees**.",
           "The full price chart is on our [pricing page](/pricing). For the list of what we haul and what we leave behind, see [what we haul away](/what-we-take).",
         ],
         closing:
@@ -571,7 +571,7 @@ const raw_locations: Location[] = [
         paragraphs: [
           "Step one is a price. Call, text, or send photos through the instant estimate and we'll give you a range right away. Step two is scheduling — we offer an arrival window that works for you, and same-week appointments are common. Step three is the job itself: we show up, confirm the final price on site, load everything, and sweep up.",
           "That's it. No dumpster rental, no trips to the landfill, and no lifting on your part. Centennial customers tell us the hardest part is deciding what to get rid of — we handle everything after that.",
-          "Text a photo for a free estimate and the next arrival window. Same-day service is sometimes open when our Centennial route has room, and same-week slots are common.",
+          "Text a photo for a free estimate and the next arrival window. Same-week slots are common. Call or text and we will tell you the next open window.",
         ],
       },
       {
@@ -701,7 +701,7 @@ const raw_locations: Location[] = [
     h1: "Lone Tree Junk Removal",
     metaTitle: "Lone Tree Junk Removal CO | Same-Week Pickup | EZ Haulaway",
     metaDescription:
-      "Junk removal in Lone Tree, CO from [[min]]. RidgeGate homes, Park Meadows offices, and electronics. Same-week is common, and same-day when available.",
+      "Junk removal in Lone Tree, CO from [[min]]. RidgeGate homes, Park Meadows offices, and electronics. Same-week pickup is common.",
     intro:
       "Our family-owned crew is minutes away in Parker, so same-week scheduling is usually straightforward.",
     local:
@@ -723,7 +723,7 @@ const raw_locations: Location[] = [
       {
         heading: "Garage and Home Cleanouts",
         paragraphs: [
-          "A full garage is one of the most common calls we get. Old furniture, boxes, broken exercise gear, tools and yard equipment all go in one trip, and you get your parking space back the same day.",
+          "A full garage is one of the most common calls we get. Old furniture, boxes, broken exercise gear, tools and yard equipment all go in one trip, and you get your parking space back when the job is done.",
           "We also clear basements, spare rooms and move-outs. Point at what goes, and our crew does the lifting, loading and clean up. It's the same full-service junk removal we provide in Centennial and Denver.",
         ],
       },
@@ -847,7 +847,7 @@ const raw_locations: Location[] = [
         heading: "Junk Removal for Denver Apartments, Condos and Rentals",
         paragraphs: [
           "Denver buildings come with elevators, loading rules, street parking and alley pickups, and some require a certificate of insurance before a crew can enter. Tell us about the building when you book and we plan the path and the parking before we arrive. Property managers can be added to our certificate of insurance on request.",
-          "For turnovers, we offer same-day and next-day slots, take before and after photos on every job, and can invoice your company. Landlords with several units can ask about volume discounts or locked-in rates for guaranteed jobs.",
+          "For turnovers, we take before and after photos on every job, and can invoice your company. Landlords with several units can ask about volume discounts or locked-in rates for guaranteed jobs.",
         ],
         serviceLinks: [
           { slug: "rental-cleanout-and-make-ready", label: "Denver rental cleanouts and make-ready haul-off" },
@@ -871,7 +871,7 @@ const raw_locations: Location[] = [
       {
         heading: "How Fast Can You Come to Denver?",
         paragraphs: [
-          "We're based in Parker, and we schedule Denver jobs every week. **Same-week pickup** is common, and **same-day junk removal** opens up regularly — call or text us, or start with the free instant estimate, and we'll find a time that works.",
+          "We're based in Parker, and we schedule Denver jobs every week. **Same-week pickup** is common. Call or text us, or start with the free instant estimate, and we'll find a time that works.",
           "Every job starts with a firm price before we touch anything, so you know exactly what your Denver junk removal will cost before we load the trailer. One visit and the **unwanted junk** is gone — no dumpster in your driveway, no dump run in your weekend.",
         ],
       },
@@ -922,7 +922,7 @@ const raw_locations: Location[] = [
           },
         ],
         closing:
-          "Eviction cleanouts and trash outs are available same day or next day once we have the unit details, access and your go-ahead.",
+          "Eviction cleanouts and trash-outs are scheduled once we have the unit details, access and your go-ahead.",
         serviceLinks: [
           { slug: "rental-cleanout-and-make-ready", label: "Rental cleanouts and make-ready haul-off" },
         ],
@@ -1048,7 +1048,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "How do I contact you?",
-            text: "Contact us by call or text with an email or phone number, or use our free instant estimate with a few photos to get a quote today.",
+            text: "Contact us by call or text with an email or phone number, or use our free instant estimate with a few photos to get a quote.",
           },
         ],
         closing: "Want to learn your price now? Use our free instant estimate.",
@@ -1205,7 +1205,7 @@ const raw_locations: Location[] = [
           "We sort each load so usable items go to **donation**, metal and yard waste go to **recycling** where possible, and only true trash goes to a licensed disposal site. It's **professional junk removal** done the right way.",
         ],
         closing:
-          "Book Lakewood junk removal today — call or text, or start your free instant estimate.",
+          "Call or text to book Lakewood junk removal, or start your free instant estimate.",
       },
       {
         heading: "Why Lakewood Homeowners Choose EZ Haulaway",
@@ -1225,7 +1225,7 @@ const raw_locations: Location[] = [
         heading: "Lakewood Junk Removal for Basements, Remodels, and Estates",
         paragraphs: [
           "**Basement cleanouts** are one of the most common Lakewood jobs we see. Older homes near **Belmar** and **Union Square** often have finished basements packed with **old couches**, **broken recliners**, **exercise equipment**, **boxes of paperwork**, and **holiday decorations** nobody has opened in years. We carry everything up the stairs for you, protect the walls and railings, and leave the room **empty and swept**.",
-          "**Remodel debris** is another big one. When Lakewood homeowners update a kitchen or bath, they end up with **old cabinets**, **countertops**, **tile**, **drywall**, **carpet and pad**, and **scrap lumber**. We haul **construction debris** the same day, so you don't need a **dumpster sitting in the driveway** for a week.",
+          "**Remodel debris** is another big one. When Lakewood homeowners update a kitchen or bath, they end up with **old cabinets**, **countertops**, **tile**, **drywall**, **carpet and pad**, and **scrap lumber**. We haul **construction debris** on the scheduled visit, so you don't need a **dumpster sitting in the driveway** for a week.",
           "**Estate cleanouts** take patience and care. We work at your pace, set aside **family keepsakes**, route **usable furniture to donation**, and clear the rest so the home is ready to list or hand over. Realtors and families across **Jefferson County** use us because one call handles the **entire house, garage, and yard**.",
         ],
       },
@@ -1367,7 +1367,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How soon can you get to Kiowa?",
-        "Same-week pickup is typical, and we will give you the soonest window when you call or text. It is a planned run down Highway 86, not a same-day promise.",
+        "Same-week pickup is typical, and we will give you the soonest window when you call or text. It is a planned run down Highway 86. We confirm the window before we schedule.",
       ],
     ],
     content: [
@@ -1507,7 +1507,7 @@ const raw_locations: Location[] = [
     h1: "Castle Pines Junk Removal",
     metaTitle: "Castle Pines Junk Removal | Fast, Local Pickup | EZ Haulaway",
     metaDescription:
-      "Castle Pines junk removal from [[min]]. Furniture, hot tubs, and yard waste in The Village, The Canyons, and Lagae Ranch. Same-day when the route has room.",
+      "Castle Pines junk removal from [[min]]. Furniture, hot tubs, and yard waste in The Village, The Canyons, and Lagae Ranch. Call or text for a time.",
     intro:
       "Looking for **Castle Pines junk removal** from a local crew? EZ Haulaway is a family-owned team based in nearby Parker, and we handle **all the heavy lifting** for homes across Castle Pines.",
     local:
@@ -1519,7 +1519,7 @@ const raw_locations: Location[] = [
         heading: "Local Junk Removal Services in Castle Pines",
         paragraphs: [
           "Our **junk removal services** cover everything from single item pickups to full home cleanouts. We carry your unwanted junk out of the garage, basement, backyard or upstairs bedroom, load it into our 16-foot dump trailer, and haul it away in the same visit. You never drag anything to the curb.",
-          "Castle Pines is a short drive from our Parker shop, so scheduling is easy. Same-week pickup is common, and same day service is sometimes open when our route has room. Whatever your junk removal needs look like, one call or text gets you a free estimate and a clear arrival window.",
+          "Castle Pines is a short drive from our Parker shop, so scheduling is easy. Same-week pickup is common. Call or text and we will tell you the next open window.",
           "We are a small, **professional team** — my family and me — not a call center. The people you talk to on the phone are the same people who show up, walk the job with you, and do the work.",
         ],
       },
@@ -1527,7 +1527,7 @@ const raw_locations: Location[] = [
         heading: "Castle Pines Village and Surrounding Neighborhoods",
         paragraphs: [
           "We work throughout Castle Pines Village, The Canyons, Lagae Ranch, Forest Park, and the homes along Castle Pines Parkway. Larger lots and rolling hills mean longer carries and steeper driveways, and that is normal work for our crew. We also serve the surrounding areas of Castle Rock, Lone Tree, Highlands Ranch, and the rest of Douglas County.",
-          "Many Castle Pines neighborhoods have HOA rules about what can sit at the curb and for how long. With us, nothing sits outside. We load straight from your home or garage and leave with everything the same day, so there is no dumpster in the driveway and no pile waiting for a bulk pickup.",
+          "Many Castle Pines neighborhoods have HOA rules about what can sit at the curb and for how long. With us, nothing sits outside. We load straight from your home or garage and leave with everything when the job is done, so there is no dumpster in the driveway and no pile waiting for a bulk pickup.",
         ],
       },
       {
@@ -1578,7 +1578,7 @@ const raw_locations: Location[] = [
           "National franchises like Junk King and JDog Junk Removal serve the area, but we are a locally owned, **licensed and insured** family business right next door in Parker. That means efficient service, honest prices, and a crew that treats your home like our own. We proudly offer thanks to first responders, teachers, and veterans who call us.",
           "When you need Castle Pines junk removal you can count on, call or text for a free estimate. We'll handle the heavy lifting, sweep up before we leave, and give you your garage back.",
         ],
-        closing: "Ready to clear it out? Get your free Castle Pines junk removal estimate today.",
+        closing: "Ready to clear it out? Get your free Castle Pines junk removal estimate.",
       },
     ],
   },

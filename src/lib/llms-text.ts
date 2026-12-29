@@ -57,7 +57,7 @@ export function buildLlmsText(guide: PriceGuide): string {
   return priceText(
     `# ${BUSINESS_PUBLIC_NAME}
 
-> Local, family-owned junk removal, hauling, and light demolition based in Parker, Colorado. Same-day and next-day pickup when the schedule allows, with the price confirmed before anything is loaded.
+> Local, family-owned junk removal, hauling, and light demolition based in Parker, Colorado. Call or text for the next open time, with the price confirmed before anything is loaded.
 
 - Business name: ${BUSINESS_PUBLIC_NAME}
 - Based in: Parker, Colorado (Douglas County)

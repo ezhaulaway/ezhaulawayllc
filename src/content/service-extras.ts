@@ -19,7 +19,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
 "commercial-junk-removal": {
     sections: [
       { heading: "Offices, retail spaces, and rental turnovers", text: "Businesses across Parker, Castle Rock, Centennial, and Denver call us for office furniture removal, retail fixture cleanouts, warehouse junk, and rental property turnovers. We work around your hours, including early mornings, so your team and customers aren't disrupted." },
-      { heading: "Property managers and landlords", text: "When a tenant leaves behind furniture, mattresses, and bags of trash, you need the unit cleared fast so it can be cleaned and re-listed. Send photos, get a price, and we'll schedule the cleanout quickly: **same day or next day**, with a 48-hour wait the rare exception. We take **before and after photos on every job**, **invoice your company**, and can **add your company to our certificate of insurance**. Ask about **volume discounts or locked-in rates** if you have guaranteed jobs.", links: [{ slug: "rental-cleanout-and-make-ready", label: "Rental cleanouts, trash-outs, and make-ready haul-off" }] },
+      { heading: "Property managers and landlords", text: "When a tenant leaves behind furniture, mattresses, and bags of trash, you need the unit cleared fast so it can be cleaned and re-listed. Send photos, get a price, and we'll schedule the cleanout for the next time that works. We take **before and after photos on every job**, **invoice your company**, and can **add your company to our certificate of insurance**. Ask about **volume discounts or locked-in rates** if you have guaranteed jobs.", links: [{ slug: "rental-cleanout-and-make-ready", label: "Rental cleanouts, trash-outs, and make-ready haul-off" }] },
       { heading: "Office junk removal service", text: "Our **office junk removal service** clears **desks, office chairs, conference tables, filing cabinets** and bookshelves from suites of any size. We take apart **cubicles and modular workstations** on site, carry everything out, and haul it away. One room or a whole floor goes on a single upfront quote." },
       { heading: "Office electronics and e-waste", text: "Old computers, monitors, printers, phones and boxes of cables pile up in storage rooms. We sort **office e-waste** from the rest of the load and send it to recycling. Please wipe or pull hard drives before pickup so your business data stays protected." },
       { heading: "Office moves, closures and lease-end cleanouts", text: "Moving, downsizing or closing an office? We clear what the movers won't take and what isn't worth moving. Tell us about loading docks, freight elevators, parking and building rules when you book, and we'll plan around them. Early mornings, evenings and weekends keep your team working." },
@@ -30,13 +30,13 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       ["Do you handle recurring pickups?", "We can talk through repeat hauls for property managers and businesses with ongoing junk removal needs."],
       ["Do you take apart cubicles?", "Yes. We break down cubicle panels and modular desks on site so they can be carried out and loaded."],
       ["Can you provide proof of insurance for our building?", "We're licensed and insured, and property managers can be added to our certificate of insurance. Let us know what your building or owner requires before the job."],
-      ["Do you do make readies, trash outs and eviction cleanouts?", "We handle the haul-off step: clearing out furniture, mattresses, trash and household items, then sweeping and blowing off the area. Same-day and next-day slots are available. We do not clean, paint or repair."],
+      ["Do you do make readies, trash-outs and eviction cleanouts?", "We handle the haul-off step: clearing out furniture, mattresses, trash and household items, then sweeping and blowing off the area. Call or text and we will tell you the next time that works. We do not clean, paint or repair."],
       ["Can you invoice my company?", "Yes. We can invoice a company, and we offer volume discounts or locked-in rates for guaranteed jobs."],
     ],
   },
 "construction-debris-removal": {
     sections: [
-      { heading: "Remodel debris without renting a dumpster", text: "A dumpster sits in your driveway for a week and you still have to load it yourself. We show up, load drywall, lumber, old cabinets, flooring, tile, and trim, and drive away the same day. It's a popular option for Parker and Highlands Ranch homeowners finishing kitchen and bathroom remodels." },
+      { heading: "Remodel debris without renting a dumpster", text: "A dumpster sits in your driveway for a week and you still have to load it yourself. We show up, load drywall, lumber, old cabinets, flooring, tile, and trim, and drive away when the job is done. It's a popular option for Parker and Highlands Ranch homeowners finishing kitchen and bathroom remodels." },
       { heading: "Heavy materials priced honestly", text: "Concrete, brick, tile, and dirt weigh far more than household junk, so they're priced with weight in mind. Send a photo of the pile and we'll give you a straightforward number before anything is loaded." },
     ],
     faqs: [
@@ -61,7 +61,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
     ],
     faqs: [
       ["What's the easiest way to dispose of a sofa?", "If it is clean and a charity will take it, donation is the cheapest. If it is worn, upstairs, or on a deadline, we carry it out and haul it away. You do not need a truck or helpers."],
-      ["Can you take furniture the same week?", "Often, yes, when the trailer is open. Send photos and we will offer the soonest time we actually have. Same-day is possible when that day is free, and we will say so if it is not."],
+      ["Can you take furniture the same week?", "Often, yes, when the trailer is open. Send photos and we will offer the soonest time we actually have. We will say which day is actually open."],
     ],
   },
 "garage-cleanouts": {
@@ -91,7 +91,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
   },
 "light-demolition": {
     sections: [
-      { heading: "Tear-out and haul-away in one visit", text: "Most demolition companies won't touch a playset or a cabinet tear-out, and most junk haulers won't take the structure apart. We do both, then load the debris the same day. Decks, fences, sheds, and hot tubs are booked on their own pages so the scope is clear." },
+      { heading: "Tear-out and haul-away in one visit", text: "Most demolition companies won't touch a playset or a cabinet tear-out, and most junk haulers won't take the structure apart. We do both, then load the debris on that visit. Decks, fences, sheds, and hot tubs are booked on their own pages so the scope is clear." },
       { heading: "Real construction experience", text: "I have around six years of hands-on construction and demolition work, including more than 300 decks. That is why a ledger, a buried playset leg, or a cabinet run comes apart without a guess." },
     ],
     faqs: [

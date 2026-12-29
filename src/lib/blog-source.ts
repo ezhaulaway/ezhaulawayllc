@@ -2,6 +2,7 @@ import { cleanupBlogLinks } from "@/lib/blog-link-cleanup";
 import { cleanHtml } from "@/lib/blog-html";
 import { removeVisitEzHaulawayCard } from "@/lib/blog-visit-card";
 import { rewriteEzPriceJsonTokens, rewriteEzPriceTokens } from "@/lib/blog-ez-prices";
+import { rewriteImportedSameDaySentences } from "@/lib/blog-same-day-sentences";
 import type { PriceGuide } from "@/lib/price-guide";
 
 type BlogSourcePost = {
@@ -20,23 +21,36 @@ export function prepareBlogSource<T extends BlogSourcePost>(post: T, guide: Pric
   return {
     ...post,
     meta_description: post.meta_description
-      ? rewriteEzPriceTokens(post.meta_description, guide)
+      ? rewriteEzPriceTokens(rewriteImportedSameDaySentences(post.meta_description), guide)
       : post.meta_description,
     content_html: post.content_html
       ? rewriteEzPriceTokens(
-          removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(post.content_html))),
+          rewriteImportedSameDaySentences(
+            removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(post.content_html))),
+          ),
           guide,
         )
       : post.content_html,
-    json_ld: post.json_ld == null ? post.json_ld : rewriteEzPriceJsonTokens(post.json_ld, guide),
+    json_ld:
+      post.json_ld == null
+        ? post.json_ld
+        : rewriteEzPriceJsonTokens(
+            JSON.parse(rewriteImportedSameDaySentences(JSON.stringify(post.json_ld))),
+            guide,
+          ),
     faq_json_ld:
-      post.faq_json_ld == null ? post.faq_json_ld : rewriteEzPriceJsonTokens(post.faq_json_ld, guide),
+      post.faq_json_ld == null
+        ? post.faq_json_ld
+        : rewriteEzPriceJsonTokens(
+            JSON.parse(rewriteImportedSameDaySentences(JSON.stringify(post.faq_json_ld))),
+            guide,
+          ),
     faqs:
       post.faqs == null
         ? post.faqs
         : post.faqs.map((item) => ({
-            question: rewriteEzPriceTokens(item.question, guide),
-            answer: rewriteEzPriceTokens(item.answer, guide),
+            question: rewriteEzPriceTokens(rewriteImportedSameDaySentences(item.question), guide),
+            answer: rewriteEzPriceTokens(rewriteImportedSameDaySentences(item.answer), guide),
           })),
   };
 }

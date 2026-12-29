@@ -111,7 +111,7 @@ function ContactPage() {
           <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
             <p>
               First, we look at your photos or listen to your description and give you an honest, straightforward
-              price — usually the same day. There's no obligation and no pressure; if the number doesn't work for
+              price. There's no obligation and no pressure; if the number doesn't work for
               you, no hard feelings.
             </p>
             <p>
