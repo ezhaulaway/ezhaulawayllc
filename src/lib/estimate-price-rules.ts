@@ -8,22 +8,60 @@ import {
   type PriceGuide,
 } from "@/lib/price-guide";
 
+export type EstimateModelSignals = {
+  only_freon_appliances?: boolean;
+  freon_units?: number;
+  other_items?: boolean;
+};
+
 export type EstimatePriceView = {
   price_low: number;
   price_high: number;
   summary: string;
   items_identified: string[];
   special_items: { item: string; note: string }[];
-  only_freon_appliances?: boolean;
-};
+} & EstimateModelSignals;
 
 const FREON_PHRASE = /\b(?:fridge|freezer|refrigerator|air conditioner|ac unit|ac)s?\b/gi;
-const APPLIANCE_DESCRIPTOR =
-  /\b(?:white|black|stainless|steel|chest|window|french|door|side|mini|garage|upright|apartment|compact|large|small|double|single|top|bottom|old|full|size)\b/gi;
-const FILLER =
-  /\b(?:just|only|need|needs|my|the|a|an|old|one|two|three|four|2|3|4|pickup|pick|up|haul|remove|removal|please|gone|unit|units|alone|by|itself|and|plus|with|for|to|of|in|on|from|at|curb|curbside|inside|stairs|stair|ground|floor|carry|long|access)\b/gi;
 const GENERATED_LINE =
   /^(?:no written description\b.*|estimate from the photos\b.*|access:.*|pickup:.*|material:.*|mattress:.*|freon appliance:.*)$/i;
+const FEATURE_NUMBER =
+  /\b\d[\d,]*(?:\.\d+)?\s*-?\s*(?:doors?|btu|cu\.?\s*ft|cubic\s*feet|ft|foot|feet|inch(?:es)?)\b/gi;
+const GENERIC_JUNK =
+  /\b(?:boxes|box|bags|bag|furniture|couches|couch|sofas|sofa|tables|table|mattresses|mattress|debris|chairs|chair|desks|desk|beds|bed|dressers|dresser|grills|grill|bbq|loveseats|loveseat|recliners|recliner|sectionals|sectional|washers|washer|dryers|dryer|tvs|tv|treadmills|treadmill|pianos|piano|hot tubs|hot tub|water heaters|water heater|pallets|pallet)\b/i;
+const CATALOG_SKIP = new Set([
+  "full",
+  "size",
+  "each",
+  "small",
+  "large",
+  "standard",
+  "starting",
+  "person",
+  "seat",
+  "seats",
+  "flat",
+  "rate",
+  "with",
+  "from",
+  "that",
+  "this",
+  "item",
+  "add",
+  "ons",
+  "addon",
+  "regular",
+  "heavy",
+  "bags",
+  "minimum",
+  "yard",
+  "waste",
+  "concrete",
+  "siding",
+  "shingles",
+  "tile",
+  "monitor",
+]);
 
 function customerText(description: string): string {
   return description
@@ -33,23 +71,109 @@ function customerText(description: string): string {
     .join(" ");
 }
 
-function leftoverItemWords(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(FREON_PHRASE, " ")
-    .replace(APPLIANCE_DESCRIPTOR, " ")
-    .replace(FILLER, " ")
-    .replace(/[^a-z0-9]+/gi, " ")
-    .trim();
-}
-
 function isFreonApplianceLabel(label: string): boolean {
-  const freon = isFreonApplianceItem(label) || /\bac\b/i.test(label);
-  return freon && leftoverItemWords(label).length === 0;
+  return isFreonApplianceItem(label) || /\bac\b/i.test(label);
 }
 
-function mentionsOtherItems(text: string): boolean {
-  return leftoverItemWords(customerText(text)).length > 0;
+function catalogNeedles(guide: PriceGuide): string[] {
+  const needles = new Set<string>();
+  for (const entry of guide.specialty) {
+    if (isFreonApplianceLabel(entry.item) || isAddOnOrUnitPrice(entry.item)) continue;
+    const cleaned = entry.item
+      .toLowerCase()
+      .replace(/\(.*?\)/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+    if (cleaned) needles.add(cleaned);
+    for (const word of cleaned.split(/\s+/)) {
+      if (word.length >= 4 && !CATALOG_SKIP.has(word) && !isFreonApplianceLabel(word)) {
+        needles.add(word);
+      }
+    }
+  }
+  return [...needles];
+}
+
+function namesNonFreonItem(text: string, guide: PriceGuide): boolean {
+  const value = customerText(text);
+  if (!value) return false;
+  if (GENERIC_JUNK.test(value)) {
+    GENERIC_JUNK.lastIndex = 0;
+    return true;
+  }
+  GENERIC_JUNK.lastIndex = 0;
+  const lower = value.toLowerCase();
+  return catalogNeedles(guide).some((needle) => {
+    const pattern = new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+    return pattern.test(lower);
+  });
+}
+
+function quickPickNamesOtherItems(details: EstimateJobDetails | undefined): boolean {
+  if (!details) return false;
+  if (details.mattress) return true;
+  return details.material === "wood" || details.material === "heavy";
+}
+
+function fallbackMixed(
+  description: string,
+  details: EstimateJobDetails | undefined,
+  items: string[],
+  guide: PriceGuide,
+): boolean {
+  if (quickPickNamesOtherItems(details)) return true;
+  const named = items.map((item) => item.trim()).filter(Boolean);
+  if (named.some((item) => !isFreonApplianceLabel(item))) return true;
+  return (
+    namesNonFreonItem(description, guide) || named.some((item) => namesNonFreonItem(item, guide))
+  );
+}
+
+function mentionsFreonAppliance(description: string, items: string[]): boolean {
+  if (items.some((item) => isFreonApplianceLabel(item))) return true;
+  FREON_PHRASE.lastIndex = 0;
+  const mentioned = FREON_PHRASE.test(customerText(description));
+  FREON_PHRASE.lastIndex = 0;
+  return mentioned;
+}
+
+function modelSaysFreonOnly(model: EstimateModelSignals): boolean | null {
+  if (model.other_items === true) return false;
+  if (model.other_items === false && (model.freon_units ?? 0) >= 1) return true;
+  if (model.only_freon_appliances === true) return true;
+  if (model.only_freon_appliances === false) return false;
+  return null;
+}
+
+/**
+ * Lone-appliance when the model says so, unless the description, quick-picks,
+ * or item list name a non-Freon haulable item. Ordinary words such as old,
+ * basement, kitchen, hauled, and brand names are not items.
+ */
+export function isFreonOnlyJob(
+  description: string,
+  details: EstimateJobDetails | undefined,
+  items: string[],
+  model: EstimateModelSignals | boolean = {},
+  guide?: PriceGuide,
+): boolean {
+  const signals: EstimateModelSignals =
+    typeof model === "boolean" ? { only_freon_appliances: model } : model;
+  const priceGuide = guide;
+  const mixed = priceGuide
+    ? fallbackMixed(description, details, items, priceGuide)
+    : fallbackMixed(description, details, items, {
+        specialty: [],
+      } as unknown as PriceGuide);
+  if (mixed) return false;
+
+  const named = items.map((item) => item.trim()).filter(Boolean);
+  const onlyFreonItems = named.length > 0 && named.every((item) => isFreonApplianceLabel(item));
+  const modelOnly = modelSaysFreonOnly(signals);
+  if (onlyFreonItems) return true;
+  if (modelOnly === true) return true;
+  if (modelOnly === false) return false;
+  return Boolean(details?.freonAppliance) || mentionsFreonAppliance(description, items);
 }
 
 function countWord(text: string): number | null {
@@ -59,39 +183,20 @@ function countWord(text: string): number | null {
   return null;
 }
 
-/**
- * Freon-only only when every named item is a fridge, freezer, or AC.
- * Uses the customer's own description and quick-picks, not the composed
- * estimator text. "White refrigerator" counts. "fridge and table" does not.
- */
-export function isFreonOnlyJob(
-  description: string,
-  details: EstimateJobDetails | undefined,
-  items: string[],
-  modelFlag?: boolean,
-): boolean {
-  if (modelFlag === false) return false;
-  if (details?.mattress) return false;
-  if (details?.material === "wood" || details?.material === "heavy") return false;
-
-  const named = items.map((item) => item.trim()).filter(Boolean);
-  if (named.some((item) => !isFreonApplianceLabel(item))) return false;
-  if (mentionsOtherItems(description)) return false;
-
-  const picked = Boolean(details?.freonAppliance);
-  const text = customerText(description);
-  FREON_PHRASE.lastIndex = 0;
-  const mentioned = named.length > 0 || FREON_PHRASE.test(text);
-  FREON_PHRASE.lastIndex = 0;
-  return picked || mentioned;
+function textWithoutFeatureNumbers(text: string): string {
+  return text
+    .replace(FEATURE_NUMBER, " ")
+    .replace(/\bfrench\s*-?\s*doors?\b/gi, " ")
+    .replace(/\bside\s*-?\s*by\s*-?\s*side\b/gi, " ");
 }
 
-function freonUnitCount(description: string, items: string[]): number {
+/** Count appliance units. A number before a feature word, such as "2 door", is not a count. */
+export function fallbackFreonUnits(description: string, items: string[]): number {
   const namedCount = items
     .map((item) => item.trim())
     .filter(Boolean)
     .filter((item) => isFreonApplianceLabel(item)).length;
-  const text = customerText(description);
+  const text = textWithoutFeatureNumbers(customerText(description));
   const matches = text.match(FREON_PHRASE);
   FREON_PHRASE.lastIndex = 0;
   const phrases = matches?.length ?? 0;
@@ -100,28 +205,64 @@ function freonUnitCount(description: string, items: string[]): number {
   return Math.max(namedCount, textCount);
 }
 
-function itemWords(text: string): string[] {
-  return leftoverItemWords(text).split(/\s+/).filter(Boolean);
+function textStatesUnitCount(description: string, count: number): boolean {
+  const text = textWithoutFeatureNumbers(customerText(description));
+  const matches = text.match(FREON_PHRASE);
+  FREON_PHRASE.lastIndex = 0;
+  const phrases = matches?.length ?? 0;
+  const counted = countWord(text);
+  return phrases >= count || (counted != null && counted >= count);
 }
 
-function isSingleItemJob(description: string, items: string[]): boolean {
+function resolveFreonUnits(
+  description: string,
+  items: string[],
+  modelUnits: number | undefined,
+): number {
+  const fallback = Math.max(1, fallbackFreonUnits(description, items));
+  if (modelUnits == null || !Number.isFinite(modelUnits) || modelUnits < 1) return fallback;
+  const modelCount = Math.round(modelUnits);
+  if (modelCount > fallback && !textStatesUnitCount(description, modelCount)) return fallback;
+  return modelCount;
+}
+
+function namedHaulableItems(description: string, items: string[], guide: PriceGuide): string[] {
+  const found = new Set<string>();
+  const consider = (text: string) => {
+    const lower = customerText(text).toLowerCase();
+    if (!lower) return;
+    for (const needle of catalogNeedles(guide)) {
+      const pattern = new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+      if (pattern.test(lower)) found.add(needle);
+    }
+    const generic = lower.match(new RegExp(GENERIC_JUNK.source, "gi")) ?? [];
+    for (const word of generic) found.add(word.toLowerCase());
+  };
+  consider(description);
+  for (const item of items) {
+    if (!isFreonApplianceLabel(item)) consider(item);
+  }
+  return [...found];
+}
+
+function isSingleItemJob(
+  description: string,
+  items: string[],
+  guide: PriceGuide,
+  details: EstimateJobDetails | undefined,
+): boolean {
+  if (quickPickNamesOtherItems(details)) return false;
   const named = items.map((item) => item.trim()).filter(Boolean);
   if (named.length > 1) return false;
   const text = customerText(description);
-  if (/\b(?:[2-9]|two|three|four|several|couple)\b/i.test(`${text} ${named.join(" ")}`)) {
+  if (/\b(?:[2-9]|two|three|four|several|couple)\b/i.test(textWithoutFeatureNumbers(text))) {
     return false;
   }
-  if (named.length === 1) {
-    const listed = new Set(itemWords(named[0] ?? ""));
-    const described = itemWords(text);
-    if (described.some((word) => !listed.has(word))) return false;
-    return true;
-  }
-  const parts = text
-    .split(/\band\b|\bplus\b|,/i)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  return parts.length <= 1;
+  const others = namedHaulableItems(description, named, guide);
+  if (others.length > 1) return false;
+  if (named.length === 1 && !isFreonApplianceLabel(named[0] ?? "")) return true;
+  if (named.length === 1) return others.length === 0;
+  return others.length <= 1 && !mentionsFreonAppliance(description, named);
 }
 
 function listedAmount(guide: PriceGuide, itemName: string): number | null {
@@ -157,12 +298,21 @@ function mixedFreonNote(item: string, guide: PriceGuide): string {
     : `${label}: priced with the load by volume, plus a ${formatMoney(freon)} Freon fee.`;
 }
 
+function standaloneFreonNote(item: string, target: number): string {
+  const label = item.replace(/\s*\(.*\)\s*$/, "").trim() || "Fridge";
+  return `${label}: ${formatMoney(target)}, Freon included.`;
+}
+
 function quotesStandaloneAppliancePrice(note: string, guide: PriceGuide): boolean {
   if (/volume|freon fee|priced with the load/i.test(note)) return false;
   const own = standaloneAppliancePrices(guide);
   return [...note.matchAll(/\$\d[\d,]*/g)].some((match) =>
     own.has(Number(match[0].replace(/[$,]/g, ""))),
   );
+}
+
+function noteLooksMixed(note: string): boolean {
+  return /volume|priced with the load|freon fee/i.test(note);
 }
 
 /** Keep add-on and unit prices. Rewrite a note only for the rule that applies to this job. */
@@ -181,22 +331,26 @@ export function sanitizeSpecialItemNote(
 
   const solo = freonApplianceSoloAmount(guide);
   const freon = freonAmount(guide);
-  if (isFreonApplianceItem(item)) {
+  if (isFreonApplianceLabel(item)) {
     if (job.freonOnly && solo != null) {
       const target = job.curbsideTarget ?? solo;
       if (target !== solo && /curbside|curb|discount/i.test(note) && /\$50\b/.test(note)) {
         return note;
       }
+      if (noteLooksMixed(note) || (freon != null && /\$100\b/.test(note) && /freon/i.test(note))) {
+        return standaloneFreonNote(item, target);
+      }
       const own = standaloneAppliancePrices(guide);
       return note.replace(/\$\d[\d,]*/g, (amount) => {
         const value = Number(amount.replace(/[$,]/g, ""));
-        if (freon != null && value === freon) return amount;
         if (value === target) return amount;
-        if (own.has(value)) return formatMoney(target);
+        if (own.has(value) || (freon != null && value === freon)) return formatMoney(target);
         return amount;
       });
     }
-    if (quotesStandaloneAppliancePrice(note, guide)) return mixedFreonNote(item, guide);
+    if (quotesStandaloneAppliancePrice(note, guide) || /\$200\b/.test(note)) {
+      return mixedFreonNote(item, guide);
+    }
     return note;
   }
 
@@ -218,6 +372,35 @@ export function sanitizeSpecialItemNote(
   });
 }
 
+function alignNotesWithTotal<T extends EstimatePriceView>(
+  estimate: T,
+  guide: PriceGuide,
+  freonOnly: boolean,
+  target: number | null,
+): T {
+  const solo = freonApplianceSoloAmount(guide);
+  return {
+    ...estimate,
+    special_items: estimate.special_items.map((entry) => {
+      if (!isFreonApplianceLabel(entry.item) || solo == null) return entry;
+      const standaloneTotal =
+        target != null &&
+        (estimate.price_low === target || estimate.price_high === target) &&
+        freonOnly;
+      if (standaloneTotal && noteLooksMixed(entry.note)) {
+        return { ...entry, note: standaloneFreonNote(entry.item, target) };
+      }
+      if (
+        !freonOnly &&
+        (quotesStandaloneAppliancePrice(entry.note, guide) || /\$200\b/.test(entry.note))
+      ) {
+        return { ...entry, note: mixedFreonNote(entry.item, guide) };
+      }
+      return entry;
+    }),
+  };
+}
+
 export function applyEstimatePriceRules<T extends EstimatePriceView>(
   estimate: T,
   guide: PriceGuide,
@@ -227,20 +410,28 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
     context.description,
     context.details,
     estimate.items_identified,
-    estimate.only_freon_appliances,
+    estimate,
+    guide,
   );
-  const singleItemJob = isSingleItemJob(context.description, estimate.items_identified);
+  const singleItemJob = isSingleItemJob(
+    context.description,
+    estimate.items_identified,
+    guide,
+    context.details,
+  );
   const solo = freonApplianceSoloAmount(guide);
   const freon = freonAmount(guide);
-  const units = Math.max(1, freonUnitCount(context.description, estimate.items_identified));
+  const units = resolveFreonUnits(
+    context.description,
+    estimate.items_identified,
+    estimate.freon_units,
+  );
   const curbside =
     context.details?.placement === "curbside" ||
-    /\bcurbside\b/i.test(customerText(context.description))
+    /\b(?:curbside|curb)\b/i.test(customerText(context.description))
       ? (curbsideAmount(guide) ?? 0)
       : 0;
-  const unitTarget = solo == null ? null : solo;
-  const jobTarget =
-    unitTarget == null ? null : Math.max(guide.minimum, unitTarget * units - curbside);
+  const jobTarget = solo == null ? null : Math.max(guide.minimum, solo * units - curbside);
 
   const next: T = {
     ...estimate,
@@ -271,7 +462,9 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
       if (units === 1 && wrongTotals.has(price) && price !== jobTarget) return jobTarget;
       if (
         units > 1 &&
-        (price === solo || (freon != null && price === guide.minimum + freon)) &&
+        (price === solo ||
+          (freon != null && price === guide.minimum + freon) ||
+          price === solo * units + (freon ?? 0)) &&
         price !== jobTarget
       ) {
         return jobTarget;
@@ -282,5 +475,5 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
     next.price_high = Math.max(next.price_low, correct(next.price_high));
   }
 
-  return next;
+  return alignNotesWithTotal(next, guide, freonOnly, freonOnly ? jobTarget : null);
 }
