@@ -438,7 +438,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "Do you charge extra for old refrigerators and freezers?",
         answer:
-          "Yes. Appliances with Freon, like fridges, freezers and AC units, are [[adj:freon]] each on top of the load price, because they have to be handled separately. Tell me about them up front so they're in the quote.",
+          "A fridge, freezer, or AC unit picked up by itself is [[item:fridge-full]], Freon included. If one is part of a bigger job, Freon is [[adj:freon]] each on top of the volume price. Tell me about them up front so they're in the quote.",
       },
       {
         question: "Who can approve an estate cleanout in Colorado?",
@@ -612,7 +612,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Dropping it off yourself is free, so if you have a truck and the piece is in good shape, that's the cheapest way. If we haul it, the price is the same whether it ends up donated, resold or at the landfill. You don't get a discount for donating, and it doesn't cost extra either.</p>
 <p>Straight from me:</p>
 <blockquote><p>"We charge the same whether we donate it or bring it to the landfill. Our prices include our services to come out and haul it away, the fuel costs, and all of that included."</p></blockquote>
-<p>Our current single-item prices: a 2 to 3 seat couch is [[item:couch-small]], a recliner or loveseat is [[item:recliner]], a dresser is [[item:dresser]], a sleeper couch is [[item:sleeper-couch]] and a large sectional is [[item:sectional-large]]. Jobs start at our [[min]] minimum. Bigger loads are priced by how many cubic yards they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
+<p>Our current single-item prices: a 2 to 3 seat couch is [[item:couch-small]], a dresser is [[item:dresser]], a sleeper couch is [[item:sleeper-couch]] and a large sectional is [[item:sectional-large]]. A recliner or loveseat on its own is the [[min]] minimum. Jobs start at our [[min]] minimum. Bigger loads are priced by how many cubic yards they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
 <p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. A 3-seat couch in Parker was our standard couch price. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
 <h2>What do you do with a mattress nobody will take?</h2>
 <p>Most charities won't take mattresses, so plan for one separately. If you live in Denver and have city trash service, Large Item Pickup comes every nine weeks and takes mattresses that are bagged and wrapped. Outside the city, a hauler is usually the easiest way.</p>
@@ -690,7 +690,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>We price by how many cubic yards your stuff fills, and holiday jobs cost the same as any other week. Our minimum is [[min]]. About 4 cubic yards is [[yd:4]], about 7 cubic yards is [[yd:7]], about 11 cubic yards is [[yd:11]], and a full 14-cubic-yard trailer is [[yd:14]]. Loading, hauling, and disposal are included.</p>
 <p>Sizes from our own jobs:</p>
 <ul>
-<li>A single recliner or a couple of small pieces is a minimum pickup. A recliner on its own is [[item:recliner]].</li>
+<li>A single recliner or a couple of small pieces is a minimum pickup. A recliner on its own is [[min]].</li>
 <li>A single-car garage cleanout we did this fall filled about 4 cubic yards.</li>
 <li>That Parker storage unit full of printers, furniture, boxes and cardboard came out to about 11 cubic yards.</li>
 </ul>
@@ -796,10 +796,10 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <h2>Do photos really beat a description?</h2>
 <p>Yes, most of the time. "A lot" or "a couple couches" means something different to everybody. A picture settles it. You don't have to send photos to use the instant estimate, and a good description works. The price is just closer when I can see it.</p>
 <p>One Parker request this fall just said "a lot of junk." A couple minutes later they texted me two photos: wood flooring scraps, some wire racks, a big trash can and a bag of debris on a garage floor. The estimate on file for that one is about 2 cubic yards. A lot less than "a lot" sounds like.</p>
-<p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. That matters. On my price list a small couch is [[item:couch-small]] and a recliner or loveseat is [[item:recliner]].</p>
+<p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. That matters. On my price list a small couch is [[item:couch-small]]. A recliner or loveseat on its own is the [[min]] minimum.</p>
 
 <h2>Can I get a quote by photo for just one item?</h2>
-<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Single items have their own prices: mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, a 2 to 3 seat couch is [[item:couch-small]], and a recliner or loveseat is [[item:recliner]].</p>
+<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Single items have their own prices: mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a 2 to 3 seat couch is [[item:couch-small]]. A recliner or loveseat on its own is the [[min]] minimum.</p>
 <img src="/blog/photo-quote-how-to/single-item-sofa.webp" alt="Gray reclining sofa tipped onto a hand truck on a sidewalk outside a townhome, with an EZ Haulaway crew member bent over behind it" width="1600" height="900">
 <p>Get the whole piece in the frame, not just a cushion. In the picture above you can tell it's a three-seat reclining sofa, and you can even see the power cord. So I know it's a power recliner before I ever show up.</p>
 
