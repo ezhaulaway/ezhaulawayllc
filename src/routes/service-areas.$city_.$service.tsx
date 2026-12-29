@@ -338,7 +338,11 @@ function CityServicePage() {
               <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
                 {section.heading}
               </h2>
-              <p className="mt-5 leading-8 text-muted-foreground">{section.text}</p>
+              {section.text.split(/\n\n+/).map((paragraph) => (
+                <p key={paragraph.slice(0, 40)} className="mt-5 leading-8 text-muted-foreground">
+                  {rich(paragraph)}
+                </p>
+              ))}
             </div>
           ))}
           {custom ? (
