@@ -19,7 +19,7 @@ import { cleanHtml, insertPostHero, optimizeBlogImages } from "@/lib/blog-html";
 import { removeVisitEzHaulawayCard } from "@/lib/blog-visit-card";
 import { fillBlogPriceJson, fillBlogPriceText } from "@/lib/blog-ez-prices";
 import { prepareBlogSource } from "@/lib/blog-source";
-import { FALLBACK_GUIDE, getPriceGuide, loadPriceGuide } from "@/lib/pricing.functions";
+import { FALLBACK_GUIDE, loadPriceGuide } from "@/lib/pricing.functions";
 import { getGuide, priceText, setGuide } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
 import { articleHero } from "@/content/scheduled-posts";
@@ -78,13 +78,14 @@ export const Route = createFileRoute("/blog/$slug")({
         throw redirect({ to: "/blog/$slug", params: { slug: res.redirectTo }, statusCode: 301 });
       throw notFound();
     }
-    // Clean the stored post and rewrite stale dollar copy with the same live guide
-    // the rest of the site uses. Leave price tokens for the page to fill after that.
+    // Clean the stored post and rewrite stale dollar copy into price tokens.
+    // The page fills those tokens from the live guide, including after a refresh.
+    // The browser already has the root guide, so a client visit does not fetch prices again.
     const guide =
       typeof window === "undefined"
         ? await loadPriceGuide(250).catch(() => FALLBACK_GUIDE)
-        : await getPriceGuide().catch(() => FALLBACK_GUIDE);
-    setGuide(guide);
+        : getGuide();
+    if (typeof window === "undefined") setGuide(guide);
     return prepareBlogSource(res.post, guide);
   },
   head: ({ loaderData: p }) => {

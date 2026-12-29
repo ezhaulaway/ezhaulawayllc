@@ -10,42 +10,45 @@ const liveGuide: PriceGuide = {
   pricePerCubicYard: SNAPSHOT_GUIDE.pricePerCubicYard + 5,
 };
 
+function fullTrailer(guide: PriceGuide): string {
+  return formatMoney(Math.max(guide.minimum, 14 * guide.pricePerCubicYard));
+}
+
 describe("blog source prices", () => {
-  it("rewrites stale dollars with the live guide and leaves price tokens for the page", () => {
+  it("rewrites a stale full-trailer phrase into a token the live guide can fill", () => {
+    const stale =
+      "Our published rates run from $150 for a minimum load to $800 for a full trailer. Small loads start at [[min]].";
     const post = prepareBlogSource(
       {
-        meta_description: "Small loads start at [[min]]. A full trailer was $800 for a full trailer.",
-        content_html:
-          "<p>Our published rates run from $150 for a minimum load to $800 for a full trailer. Small loads start at [[min]].</p>",
-        json_ld: { description: "Jobs start at [[min]]." },
+        meta_description: stale,
+        content_html: `<p>${stale}</p>`,
+        json_ld: { description: stale },
         faq_json_ld: null,
-        faqs: [
-          {
-            question: "What is the minimum?",
-            answer: "Small loads start at [[min]]. The old full-trailer price was $800 for a full trailer.",
-          },
-        ],
+        faqs: [{ question: "What does a full trailer cost?", answer: stale }],
       },
-      liveGuide,
+      SNAPSHOT_GUIDE,
     );
 
-    const full = formatMoney(Math.max(liveGuide.minimum, 14 * liveGuide.pricePerCubicYard));
-    const snapshotFull = formatMoney(
-      Math.max(SNAPSHOT_GUIDE.minimum, 14 * SNAPSHOT_GUIDE.pricePerCubicYard),
-    );
-
+    expect(post.content_html).toContain("[[yd:14]]");
     expect(post.content_html).toContain("[[min]]");
-    expect(post.faqs?.[0]?.answer).toContain("[[min]]");
-    expect(post.content_html).toContain(`${full} for 14 cubic yards`);
-    expect(post.content_html).not.toContain("$800 for a full trailer");
-    expect(post.content_html).not.toContain(snapshotFull);
+    expect(post.content_html).not.toContain("$800");
+    expect(post.content_html).not.toContain(fullTrailer(SNAPSHOT_GUIDE));
+    expect(post.faqs?.[0]?.answer).toContain("[[yd:14]]");
+    expect(JSON.stringify(post.json_ld)).toContain("[[yd:14]]");
+
     const filled = fillBlogPriceText(post.content_html ?? "", liveGuide);
-    expect(filled).toContain(`Small loads start at ${formatMoney(liveGuide.minimum)}`);
-    expect(filled).not.toContain(`Small loads start at ${formatMoney(SNAPSHOT_GUIDE.minimum)}`);
-    expect(filled).not.toContain("[[min]]");
-    expect(fillBlogPriceText(post.faqs?.[0]?.answer ?? "", liveGuide)).toContain(
-      `Small loads start at ${formatMoney(liveGuide.minimum)}`,
+    expect(filled).toContain(
+      `from ${formatMoney(liveGuide.minimum)} for a minimum load to ${fullTrailer(liveGuide)} for 14 cubic yards`,
     );
+    expect(filled).toContain(`Small loads start at ${formatMoney(liveGuide.minimum)}`);
+    expect(filled).not.toContain(`${fullTrailer(SNAPSHOT_GUIDE)} for 14 cubic yards`);
+    expect(filled).not.toContain(`from ${formatMoney(SNAPSHOT_GUIDE.minimum)} for a minimum load`);
+    expect(filled).not.toContain("[[");
+
+    const faq = fillBlogPriceText(post.faqs?.[0]?.answer ?? "", liveGuide);
+    expect(faq).toContain(`${fullTrailer(liveGuide)} for 14 cubic yards`);
+    expect(faq).toContain(`from ${formatMoney(liveGuide.minimum)} for a minimum load`);
+    expect(faq).not.toContain(`${fullTrailer(SNAPSHOT_GUIDE)} for 14 cubic yards`);
   });
 
   it("does not fill price tokens while the blog route is loading", () => {
@@ -53,7 +56,8 @@ describe("blog source prices", () => {
     const loader = source.slice(source.indexOf("loader:"), source.indexOf("head:"));
     expect(loader).toContain("loadPriceGuide(250)");
     expect(loader).toContain("prepareBlogSource");
+    expect(loader).toContain("getGuide()");
     expect(loader).not.toContain("fillBlogPriceText");
-    expect(loader).not.toContain("getGuide()");
+    expect(loader).not.toContain("getPriceGuide()");
   });
 });
