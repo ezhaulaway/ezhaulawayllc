@@ -11,7 +11,7 @@ export const CITY_HIGHLIGHTS: Record<string, readonly string[]> = {
   ],
   "castle-rock": [
     "Pickups start at [[min]].",
-    "Same-day and next-day appointments often available.",
+    "Text us for the soonest opening.",
     "Free photo quotes, or a [free instant estimate](/instant-estimate).",
     "Usable items are donated, and recyclables are recycled.",
   ],
