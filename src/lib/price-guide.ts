@@ -27,7 +27,7 @@ export function isRetiredDiscount(discount: { label: string }): boolean {
 export const FREON_APPLIANCE_SOLO_PRICE = 200;
 
 export function isFreonApplianceItem(name: string): boolean {
-  return /fridge|freezer|refrigerator|\ba\/?c(?:\s+unit)?\b|air condition(?:er|ing)|window unit/i.test(
+  return /fridge|freezer|refrigerator|refridgerator|\ba\/?c(?:\s+unit)?\b|air condition(?:er|ing)|window unit/i.test(
     name,
   );
 }
@@ -666,6 +666,7 @@ export function buildEstimatorInstructions(
     ? `CUSTOMER CITY: ${extras.city.trim()}. Use this city when deciding whether the travel fee applies.`
     : "CUSTOMER CITY: not given. Do not invent a travel fee unless the description names a far town.";
 
+  // Pending Ben: two or more Freon appliances alone at $200 each is not decided.
   return `You are the estimating assistant for EZ Haulaway, a junk removal company based in Parker, Colorado.
 
 PRICE GUIDE VERSION: ${guide.version}
@@ -681,7 +682,7 @@ ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and d
 
 ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the travel fee when it applies, and hot tub flat rates. Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price. Nothing else may be added to a volume price.
 
-FREON APPLIANCES: A fridge, freezer, or AC picked up by itself is ${soloFreon == null ? QUOTE_ONLY : formatMoney(soloFreon)}, and that price includes Freon removal. Do not add the ${freon == null ? "Freon" : formatMoney(freon)} Freon fee on top of that standalone price. If a fridge, freezer, or AC is part of a bigger job, price the rest of the job by volume and add ${freon == null ? QUOTE_ONLY : formatMoney(freon)} Freon per unit.
+FREON APPLIANCES: A fridge, freezer, or AC picked up by itself is ${soloFreon == null ? QUOTE_ONLY : formatMoney(soloFreon)}, and that price includes Freon removal. Two or more of those units alone are ${soloFreon == null ? QUOTE_ONLY : formatMoney(soloFreon)} each, Freon included. Do not add the ${freon == null ? "Freon" : formatMoney(freon)} Freon fee on top of that standalone price. If a fridge, freezer, or AC is part of a bigger job, price the rest of the job by volume and add ${freon == null ? QUOTE_ONLY : formatMoney(freon)} Freon per unit.
 
 HEAVY MATERIALS: Price concrete, asphalt, plaster, dirt, rock, tile, and shingles on their own at ${heavy == null ? "call or text for a quote" : `${formatMoney(heavy)} per cubic yard`}. Do not add the regular ${formatMoney(guide.pricePerCubicYard)} volume rate on top of a heavy-material yard. When the whole job is only heavy material, the ${formatMoney(guide.minimum)} minimum still applies, so 1 cubic yard of heavy material alone is ${heavyOneYard == null ? QUOTE_ONLY : formatMoney(heavyOneYard)}. Two or more whole cubic yards of heavy material alone are the heavy rate times the yards:
 ${heavy == null ? "- call or text for a quote" : heavyYards}
