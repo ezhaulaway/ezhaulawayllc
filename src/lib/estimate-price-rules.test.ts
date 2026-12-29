@@ -823,6 +823,136 @@ describe("estimate price rules", () => {
       expect(ruled.special_items[0]?.note, label).not.toMatch(/volume/i);
     }
   });
+
+  it("treats junk before an appliance as a lone unit and other junk as mixed", () => {
+    const lone = applyEstimatePriceRules(
+      {
+        price_low: 150,
+        price_high: 150,
+        summary: "One fridge.",
+        items_identified: ["Fridge"],
+        special_items: [{ item: "Fridge / Freezer (full size)", note: "$150" }],
+        freon_units: 1,
+        other_items: false,
+      },
+      SNAPSHOT_GUIDE,
+      { description: "Get this junk fridge out" },
+    );
+    expect(lone.price_low).toBe(200);
+    expect(lone.special_items[0]?.note).not.toMatch(/volume/i);
+
+    const freezer = applyEstimatePriceRules(
+      {
+        price_low: 150,
+        price_high: 150,
+        summary: "One freezer.",
+        items_identified: ["Freezer"],
+        special_items: [{ item: "Fridge / Freezer (full size)", note: "$150" }],
+        freon_units: 1,
+        other_items: false,
+      },
+      SNAPSHOT_GUIDE,
+      { description: "old junk freezer" },
+    );
+    expect(freezer.price_low).toBe(200);
+    expect(freezer.special_items[0]?.note).not.toMatch(/volume/i);
+
+    const mixed = applyEstimatePriceRules(
+      {
+        price_low: 250,
+        price_high: 250,
+        summary: "Fridge and other junk.",
+        items_identified: ["Fridge"],
+        special_items: [{ item: "Fridge / Freezer (full size)", note: "$200" }],
+        freon_units: 1,
+        other_items: false,
+      },
+      SNAPSHOT_GUIDE,
+      { description: "fridge and some other junk" },
+    );
+    expect(mixed.price_low).toBe(250);
+    expect(mixed.special_items[0]?.note).toMatch(/volume/i);
+  });
+
+  it("does not lower a mixed load that names an unknown item", () => {
+    for (const description of ["fridge and stove", "fridge and a desk"]) {
+      const ruled = applyEstimatePriceRules(
+        {
+          price_low: 250,
+          price_high: 250,
+          summary: "Fridge and another item.",
+          items_identified: ["Fridge"],
+          special_items: [{ item: "Fridge / Freezer (full size)", note: "$200" }],
+          freon_units: 1,
+          other_items: false,
+        },
+        SNAPSHOT_GUIDE,
+        { description },
+      );
+      expect(ruled.price_low, description).toBe(250);
+      expect(ruled.special_items[0]?.note, description).toMatch(/volume/i);
+    }
+  });
+
+  it("recognizes an air conditioning unit as an AC", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 150,
+        price_high: 150,
+        summary: "One AC.",
+        items_identified: ["air conditioning unit"],
+        special_items: [{ item: "air conditioning unit", note: "$150" }],
+        freon_units: 1,
+        other_items: false,
+      },
+      SNAPSHOT_GUIDE,
+      { description: "air conditioning unit", details: { freonAppliance: "ac" } },
+    );
+    expect(ruled.price_low).toBe(200);
+    expect(ruled.special_items[0]?.note).not.toMatch(/volume/i);
+  });
+
+  it("does not raise a photo-only mixed job to a lone-appliance note", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 150,
+        price_high: 150,
+        summary: "Photos show a fridge and other items.",
+        items_identified: [],
+        special_items: [{ item: "Fridge / Freezer (full size)", note: "$150" }],
+        freon_units: 1,
+        other_items: true,
+      },
+      SNAPSHOT_GUIDE,
+      { description: "", details: { freonAppliance: "fridge" } },
+    );
+    expect(ruled.price_low).toBe(150);
+    expect(ruled.special_items[0]?.note).not.toMatch(/Freon included/i);
+    expect(ruled.special_items[0]?.note).toMatch(/volume/i);
+  });
+
+  it("does not raise two Freon units to $400 when the model saw other items", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 380,
+        price_high: 380,
+        summary: "Fridge, freezer, and boxes.",
+        items_identified: ["Fridge", "Freezer"],
+        special_items: [
+          { item: "Fridge / Freezer (full size)", note: "$100 Freon fee" },
+          { item: "Chest freezer", note: "$100 Freon fee" },
+        ],
+        freon_units: 2,
+        other_items: true,
+      },
+      SNAPSHOT_GUIDE,
+      { description: "fridge and chest freezer" },
+    );
+    expect(ruled.price_low).toBe(380);
+    expect(ruled.price_high).toBe(380);
+    expect(ruled.special_items[0]?.note).toBe("$100 Freon fee");
+    expect(ruled.special_items[0]?.note).not.toMatch(/Freon included/i);
+  });
 });
 
 describe("estimate job details", () => {

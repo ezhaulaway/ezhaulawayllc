@@ -23,7 +23,15 @@ export type EstimatePriceView = {
 } & EstimateModelSignals;
 
 const FREON_PHRASE =
-  /\b(?:fridges?|freezers?|refrigerators?|air conditioners?|a\/?c(?:\s+units?)?|window units?)\b/gi;
+  /\b(?:fridges?|freezers?|refrigerators?|air condition(?:er|ing)s?(?:\s+units?)?|a\/?c(?:\s+units?)?|window units?)\b/gi;
+const APPLIANCE_AHEAD =
+  "(?:fridges?|freezers?|refrigerators?|air condition(?:er|ing)s?(?:\\s+units?)?|a\\/?c(?:\\s+units?)?|window units?)";
+const MODIFIER_BEFORE_APPLIANCE = new RegExp(
+  `\\b(?:junk|trash|old|broken)\\s+(?=${APPLIANCE_AHEAD}\\b)`,
+  "gi",
+);
+const LOWER_ALLOWLIST =
+  /\b(?:just|only|need|needs|my|the|a|an|please|and|plus|with|for|to|of|in|on|from|at|it|is|this|that|can|you|some|other|still|works|gone|out|get|i|have|away|up|pick|pickup|haul|hauled|hauling|remove|removed|take|old|broken|junk|white|black|stainless|samsung|whirlpool|lg|ge|frigidaire|kenmore|garage|basement|kitchen|curb|curbside|inside|stairs|unit|units|one|two|three|four|chest|window|mini|french|door|side|by)\b/gi;
 const GENERATED_LINE =
   /^(?:no written description\b.*|estimate from the photos\b.*|access:.*|pickup:.*|material:.*|mattress:.*|freon appliance:.*)$/i;
 const FEATURE_NUMBER =
@@ -88,7 +96,27 @@ function catalogEntries(guide: PriceGuide): { id: string; phrases: string[] }[] 
 }
 
 function textForItemMatch(text: string): string {
-  return customerText(text).replace(FREON_FEATURE, " ");
+  return customerText(text).replace(FREON_FEATURE, " ").replace(MODIFIER_BEFORE_APPLIANCE, " ");
+}
+
+function leftoverNouns(description: string): string[] {
+  const stripped = textForItemMatch(description)
+    .toLowerCase()
+    .replace(FEATURE_NUMBER, " ")
+    .replace(FREON_PHRASE, " ")
+    .replace(LOWER_ALLOWLIST, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  FREON_PHRASE.lastIndex = 0;
+  FEATURE_NUMBER.lastIndex = 0;
+  LOWER_ALLOWLIST.lastIndex = 0;
+  return stripped ? stripped.split(/\s+/).filter(Boolean) : [];
+}
+
+function textAllowsLower(description: string, details: EstimateJobDetails | undefined): boolean {
+  const text = customerText(description);
+  if (!text) return Boolean(details?.freonAppliance);
+  return leftoverNouns(description).length === 0;
 }
 
 function matchedCatalogIds(text: string, guide: PriceGuide): string[] {
@@ -422,12 +450,17 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
     estimate.items_identified,
     guide,
   );
+  const modelAllowsStandalone = estimate.other_items !== true;
   const textShowsFreonOnly =
+    modelAllowsStandalone &&
     !fallbackMixedJob &&
     (Boolean(context.details?.freonAppliance) ||
       mentionsFreonAppliance(context.description, estimate.items_identified));
   const canLower =
-    modelConfirmsFreonOnly(estimate) && !fallbackMixedJob && estimate.other_items !== true;
+    modelConfirmsFreonOnly(estimate) &&
+    modelAllowsStandalone &&
+    !fallbackMixedJob &&
+    textAllowsLower(context.description, context.details);
   const freonOnly = isFreonOnlyJob(
     context.description,
     context.details,
@@ -504,6 +537,13 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
     next.price_high = Math.max(next.price_low, correct(next.price_high));
   }
 
-  const standaloneTotal = jobTarget != null && next.price_low === jobTarget && textShowsFreonOnly;
+  const modelFreonOnlyNote =
+    modelConfirmsFreonOnly(estimate) &&
+    estimate.items_identified.every((item) => !item.trim() || isFreonApplianceLabel(item));
+  const standaloneTotal =
+    jobTarget != null &&
+    next.price_low === jobTarget &&
+    modelAllowsStandalone &&
+    (textShowsFreonOnly || modelFreonOnlyNote);
   return alignNotesWithTotal(next, guide, standaloneTotal, standaloneTotal ? jobTarget : null);
 }
