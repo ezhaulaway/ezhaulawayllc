@@ -180,7 +180,7 @@ const raw_services: Service[] = [
     sections: [
       {
         heading: "How our hot tub removal works, start to finish",
-        text: "The electrical disconnect has to be done by a licensed electrician before we arrive. You arrange that, or it is arranged separately. We do not do electrical work, and we do not open the panel. Once the spa is safely disconnected, we drain the tub, pull the cover and skirting, and cut the shell and frame into sections we can carry by hand. Every piece leaves on our trailer, and we sweep the pad before we go. Most backyard spas take two to four hours.",
+        text: "We handle the hot tub electrical disconnection, using a licensed electrician when needed. Once the spa is safely disconnected, we drain the tub, pull the cover and skirting, and cut the shell and frame into sections we can carry by hand. Every piece leaves on our trailer, and we sweep the pad before we go. Most backyard spas take two to four hours.",
       },
       {
         heading: "No gate access? That is the normal job, not the hard one",
@@ -199,7 +199,7 @@ const raw_services: Service[] = [
     faqs: [
       ["How much does hot tub removal cost in Denver?", "A standard hot tub (4–6 people) is [[item:hot-tub-standard]] in the Denver metro area. Smaller and larger spas are [[item:hot-tub-small]] and [[item:hot-tub-large]]. Price depends on the size of the spa, how tight the access is, and whether surrounding decking needs to come out too. Send photos and we will quote it firmly up front."],
       ["Do I need to drain the hot tub first?", "You do not have to. If it is already drained, that shortens the job and can lower the price."],
-      ["Do you disconnect the electrical?", "No. The electrical disconnect has to be done by a licensed electrician before we arrive. You arrange that, or it is arranged separately. We do not do electrical work, and we do not open the panel."],
+      ["Do you disconnect the electrical?", "Yes. We handle the hot tub electrical disconnection, using a licensed electrician when needed. Once the spa is safely disconnected, we drain, cut, and haul it."],
       ["What if there is no gate access to the backyard?", "We cut the tub into smaller sections so it can come out through whatever access exists — a narrow side gate, a walkout basement, or over a fence line."],
       ["Can you remove the deck around the hot tub too?", "Yes. Surrounding decking, skirting, and steps can all be removed on the same visit."],
       ["Do you take swim spas and above-ground pools?", "Yes. Swim spas, jetted tubs, and above-ground pools are all jobs we do regularly."],
@@ -271,7 +271,7 @@ const raw_services: Service[] = [
       },
       {
         heading: "What we do not do",
-        text: "No structural demolition, no retaining walls that hold up a slope, no machine grading or excavation, no tree felling, and no biohazard. We do not do electrical or plumbing work. If a structure has power, a licensed electrician disconnects it first, arranged by you or arranged separately.\n\nHazardous materials, including paint, solvents, asbestos, and fuel, need a licensed disposal service. We will point at what we can take and leave the rest.",
+        text: "No structural demolition, no retaining walls that hold up a slope, no machine grading or excavation, no tree felling, and no biohazard. We do not do plumbing work. If a structure has power, we handle the electrical disconnection, using a licensed electrician when needed.\n\nHazardous materials, including paint, solvents, asbestos, and fuel, need a licensed disposal service. We will point at what we can take and leave the rest.",
       },
     ],
     faqs: [
@@ -644,7 +644,7 @@ const raw_services: Service[] = [
     ],
     faqs: [
       ["Do I need a permit to remove a shed?", DEMOLITION_PERMIT_NOTE],
-      ["What if the shed has electricity run to it?", "A licensed electrician has to disconnect it. You arrange that, or it is arranged separately. We do not do electrical work. Once the shed is safely disconnected, we take the structure down."],
+      ["What if the shed has electricity run to it?", "We handle the electrical disconnection, using a licensed electrician when needed. Once the shed is safely disconnected, we take the structure down."],
       ["Can you take out the concrete slab underneath?", "Often yes, in manageable amounts. Send a photo with a rough size and we will quote the slab separately from the shed."],
       ["How long does shed removal take?", "A typical backyard shed comes down and gets loaded in a few hours. Larger structures or ones packed with contents can take most of a day."],
       ["What happens to the material?", "Metal is recycled, usable lumber and contents can be set aside if you want them, and the rest is hauled to the appropriate facility."],

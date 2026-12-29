@@ -54,7 +54,7 @@ export const deckRemoval: Service = {
     },
     {
       heading: "Footings, utilities, and what to do before we arrive",
-      text: "Clear the deck of furniture, grills, and planters, or tell us those go too. Unlock the gate. Mention a pool, a hot tub, irrigation, or soft ground.\n\nBuried lines can sit under a footing. Before we dig any footing out, utilities need to be marked. Call 811, or tell us and we will talk through who places the request. We do not trench and we do not regrade the yard.\n\nIf a hot tub sits in the deck, the electrical disconnect has to be done by a licensed electrician before we cut the spa. You arrange that, or it is arranged separately. We do not do electrical work.",
+      text: "Clear the deck of furniture, grills, and planters, or tell us those go too. Unlock the gate. Mention a pool, a hot tub, irrigation, or soft ground.\n\nBuried lines can sit under a footing. Before we dig any footing out, utilities need to be marked. Call 811, or tell us and we will talk through who places the request. We do not trench and we do not regrade the yard.\n\nIf a hot tub sits in the deck, we handle the electrical disconnection, using a licensed electrician when needed, before we cut the spa.",
       links: [
         { slug: "hot-tub-removal", label: "Hot tub removal" },
         { slug: "dirt-rock-mulch-delivery", label: "Small-load dirt, rock, and mulch after the deck is gone" },
@@ -83,7 +83,7 @@ export const deckRemoval: Service = {
     ["How do you tear down an old deck?", "Railings and boards come off first, then the framing, and the ledger at the house last. Everything is loaded onto our trailer and the footprint is raked. You do not need to pull boards before we arrive."],
     ["Do I need to be home during the demolition?", "Someone should walk the job with us at the start and confirm the price. You do not have to watch the whole tear-out if we can reach you."],
     ["Can you remove a deck that is attached to the house?", "Yes. The ledger is the last piece off, and it comes off by hand so we are not prying against your siding. We will tell you what the wall looks like. We do not patch the siding."],
-    ["Can you remove a deck around a pool or hot tub?", "Yes. Tell us about the pool or spa in the photos. A hot tub's electrical disconnect has to be done by a licensed electrician before we cut the spa. You arrange that, or it is arranged separately."],
+    ["Can you remove a deck around a pool or hot tub?", "Yes. Tell us about the pool or spa in the photos. We handle the hot tub electrical disconnection, using a licensed electrician when needed, before we cut the spa."],
     ["Do I need a permit to remove a deck?", "Sometimes. Unincorporated Douglas County may require a demolition permit when a structure is permanently removed, and Parker, Castle Rock, and other towns have their own rules. We do not pull the permit. Check with your building department, or ask us which office to call."],
     ["How long does deck removal take?", "A ground-level deck is often a few hours. A large or elevated deck with stairs and footings can take most of a day. We tell you what yours looks like when we quote it."],
     ["Will you pull the concrete footings?", "When you want them out and they will come, yes. If you would rather landscape over them, we can cut them at grade. Say which you prefer in the photos."],
@@ -140,7 +140,7 @@ export const fenceRemoval: Service = {
     },
     {
       heading: "What to do before we arrive, and what we do not do",
-      text: "Unlock gates, move cars off the line, and tie up dogs. Tell us about sprinkler heads along the posts. If a section has power to it, such as a gate operator, that disconnect is an electrician's job, arranged by you or arranged separately. We do not do electrical work.\n\nWe do not set new posts, pour concrete, or haul away a fence we did not take down unless the pile is already on the ground and you want a haul-only visit. Scrap lumber that is already down can go with a wood haul. Paint, stain cans, and solvents stay with you for a household hazardous waste drop-off.",
+      text: "Unlock gates, move cars off the line, and tie up dogs. Tell us about sprinkler heads along the posts. If a section has power to it, such as a gate operator, we handle the electrical disconnection, using a licensed electrician when needed.\n\nWe do not set new posts, pour concrete, or haul away a fence we did not take down unless the pile is already on the ground and you want a haul-only visit. Scrap lumber that is already down can go with a wood haul. Paint, stain cans, and solvents stay with you for a household hazardous waste drop-off.",
       links: [
         { slug: "wood-pallet-removal", label: "Wood pallet and scrap lumber haul-away" },
         { slug: "yard-and-landscaping-debris", label: "Yard debris if the line is full of brush too" },

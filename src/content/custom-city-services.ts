@@ -30,7 +30,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Hot tub removal in Castle Rock, CO. A standard spa (4–6 people) is [[item:hot-tub-standard]]. We cut up and haul out old spas, including the decks and pads they sit on. Free quotes.",
     intro: [
       "Castle Rock backyards are full of hot tubs that came with the house — and half of them haven't run in years. Whether your spa is dead, cracked, or you're reclaiming the patio in The Meadows, Founders Village or Castlewood Ranch, we remove the whole thing: shell, cabinet, cover, pump and wiring.",
-      "Most hot tubs won't fit through a gate or over a fence in one piece, so we cut them into manageable sections with a reciprocating saw, carry every piece out by hand, and load it into our 16-foot dump trailer. A licensed electrician has to disconnect the spa first. You arrange that, or it is arranged separately. We do not do electrical work. Once it is safely disconnected, we cut, haul, and sweep the pad.",
+      "Most hot tubs won't fit through a gate or over a fence in one piece, so we cut them into manageable sections with a reciprocating saw, carry every piece out by hand, and load it into our 16-foot dump trailer. We handle the hot tub electrical disconnection, using a licensed electrician when needed. Once it is safely disconnected, we cut, haul, and sweep the pad.",
       "A standard Castle Rock hot tub (4–6 people) is [[item:hot-tub-standard]]. Smaller and larger spas are [[item:hot-tub-small]] and [[item:hot-tub-large]]. The job goes up with size, access and whether the tub is sunk into a deck. Text us a few photos and we'll give you a firm price before we ever start the saw.",
     ],
     localHeading: "Hot Tub Removal Across Castle Rock Neighborhoods",
@@ -49,7 +49,7 @@ const RAW_CUSTOM_PAGES: Record<
       ],
       [
         "Do I need to disconnect the power and water first?",
-        "No. We handle the disconnection as part of the job. If the tub is still live, we make sure the circuit is safe before we start cutting.",
+        "We handle the hot tub electrical disconnection, using a licensed electrician when needed. If the tub is still live, we make sure the circuit is safe before we start cutting. You can leave the water as it is; we drain the spa.",
       ],
     ],
   },

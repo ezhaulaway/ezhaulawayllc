@@ -31,27 +31,51 @@ import {
 
 type FaqPair = [string, string];
 
+const HOT_TUB_CITY_COST =
+  "A small hot tub is [[item:hot-tub-small]], a standard spa (4–6 people) is [[item:hot-tub-standard]], and a large spa or swim spa is [[item:hot-tub-large]]. Size, access, and whether a deck has to come apart can change the quote. Text photos and we confirm the price before any cutting starts.";
+
+function cityServiceCostQuestion(serviceName: string, city: string) {
+  if (serviceName.toLowerCase() === "garage cleanouts") {
+    return `How much does a garage cleanout cost in ${city}?`;
+  }
+  return `How much does ${serviceName.toLowerCase()} cost in ${city}?`;
+}
+
+function localizeCityFaq(question: string, answer: string, city: string): FaqPair {
+  if (city === "Denver") return [question, answer];
+  return [
+    question.replace(/\bin Denver\b/g, `in ${city}`),
+    answer.replace(/\bin Denver\b/g, `in ${city}`),
+  ];
+}
+
 /** Visible accordion and FAQPage schema both read this list. */
 function cityServiceFaqs(
   city: string,
   serviceName: string,
   serviceFaqs: ReadonlyArray<readonly [string, string]>,
   customFaqs: ReadonlyArray<readonly [string, string]> | undefined,
+  serviceSlug?: string,
 ): FaqPair[] {
   const lower = serviceName.toLowerCase();
+  const hotTub = serviceSlug === "hot-tub-removal" || lower === "hot tub removal";
   const list: FaqPair[] =
     customFaqs && customFaqs.length > 0
-      ? customFaqs.map(([question, answer]) => [question, answer])
+      ? customFaqs.map(([question, answer]) => localizeCityFaq(question, answer, city))
       : [
           [
-            `How much does ${lower} cost in ${city}?`,
-            `We price by how many cubic yards it takes, starting at a [[min]] minimum, and certain heavy items are priced individually. Text photos to ${PHONE} and we'll give you a price before any work starts. There is [[travel]].`,
+            cityServiceCostQuestion(serviceName, city),
+            hotTub
+              ? HOT_TUB_CITY_COST
+              : `We price by how many cubic yards it takes, starting at a [[min]] minimum, and certain heavy items are priced individually. Text photos to ${PHONE} and we'll give you a price before any work starts. There is [[travel]].`,
           ],
           [
             `How soon can you do ${lower} in ${city}?`,
             `We're based in Parker and work in ${city} every week, so openings often come up within a few days. Call or text for the soonest slot.`,
           ],
-          ...serviceFaqs.slice(0, 3).map(([question, answer]) => [question, answer] as FaqPair),
+          ...serviceFaqs
+            .slice(0, 3)
+            .map(([question, answer]) => localizeCityFaq(question, answer, city)),
         ];
   return uniqueFaqs(list);
 }
@@ -109,7 +133,7 @@ export const Route = createFileRoute("/service-areas/$city_/$service")({
         CITY_SERVICE_DESCRIPTION[service.slug]?.replace("{City}", location.city) ??
         `${service.name} in ${location.city}, Colorado. ${service.summary} Local, family-owned crew from Parker. Free quotes — call or text ${PHONE}.`,
     );
-    const faqs = cityServiceFaqs(location.city, service.name, service.faqs, custom?.faqs);
+    const faqs = cityServiceFaqs(location.city, service.name, service.faqs, custom?.faqs, service.slug);
     return {
       meta: [
         { title },
@@ -202,7 +226,7 @@ function CityServicePage() {
     (item) => location.nearby.includes(item.slug) && isLiveCityService(item.slug, service.slug),
   );
 
-  const faqs = cityServiceFaqs(city, name, service.faqs, custom?.faqs);
+  const faqs = cityServiceFaqs(city, name, service.faqs, custom?.faqs, service.slug);
 
   const introParagraphs = custom ? custom.intro : service.intro;
 
