@@ -30,7 +30,7 @@ const raw_serviceExtras: Record<string, { sections: Array<{ heading: string; tex
       ["Do you handle recurring pickups?", "We can talk through repeat hauls for property managers and businesses with ongoing junk removal needs."],
       ["Do you take apart cubicles?", "Yes. We break down cubicle panels and modular desks on site so they can be carried out and loaded."],
       ["Can you provide proof of insurance for our building?", "We're licensed and insured, and property managers can be added to our certificate of insurance. Let us know what your building or owner requires before the job."],
-      ["Do you do make readies, trash outs and eviction cleanouts?", "We handle the haul-off step: clearing out furniture, mattresses, trash and household items, then sweeping and blowing off the area. Call or text and we will tell you the next time that works. We do not clean, paint or repair."],
+      ["Do you do make readies, trash-outs and eviction cleanouts?", "We handle the haul-off step: clearing out furniture, mattresses, trash and household items, then sweeping and blowing off the area. Call or text and we will tell you the next time that works. We do not clean, paint or repair."],
       ["Can you invoice my company?", "Yes. We can invoice a company, and we offer volume discounts or locked-in rates for guaranteed jobs."],
     ],
   },

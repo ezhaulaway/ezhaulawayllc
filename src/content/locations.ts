@@ -60,7 +60,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How do I book, and how soon can you come?",
-        `Call or text ${PHONE_DISPLAY}, or use the free instant estimate. That form asks for your name, city, and phone first, then photos or a description, and then shows a preliminary range. Hours are ${HOURS_TEXT}. Because Parker is home base, we tell you the next time that works.`,
+        `Call or text ${PHONE_DISPLAY}, or use the free instant estimate. That form asks for your name, city, and phone first, then photos or a description, and then shows a preliminary range. Hours are ${HOURS_TEXT}. Parker is home base, and we tell you the next time that works.`,
       ],
       [
         "Do I have to be home or drag everything to the curb?",
@@ -131,7 +131,7 @@ const raw_locations: Location[] = [
         heading: "How Booking Works in Parker",
         paragraphs: [
           `Hours are ${HOURS_TEXT}. Call or text ${PHONE_DISPLAY} with a few photos, or use the [free instant estimate](/instant-estimate). That form asks for your name, city, and phone first, then photos or a description. After you submit, a preliminary range shows on the screen and the request comes to us.`,
-          "We tell you the soonest time the trailer is actually open. Because Parker is home base, we tell you the next window that is actually open. On site we walk the pile with you, confirm the price, then load. Floors, door frames, and walls get blankets and a careful carry, and we sweep the area we loaded from.",
+          "Parker is home base, so the wait is usually short. We tell you the soonest time the trailer is actually open. On site we walk the pile with you, confirm the price, then load. Floors, door frames, and walls get blankets and a careful carry, and we sweep the area we loaded from.",
           "You do not have to be home for a curbside or garage pickup if we can get in and take payment by phone. We text you when the load is gone.",
         ],
       },
@@ -391,7 +391,7 @@ const raw_locations: Location[] = [
       ],
       [
         "How soon can you get to Monument?",
-        "We confirm the soonest window when you call or text. Because it is a longer run down I-25, we confirm the next open window before we schedule. We will not promise an arrival we cannot keep.",
+        "Monument is a longer run down I-25. Call or text and we will tell you the next open window. We will not promise an arrival we cannot keep.",
       ],
       [
         "What will you not take?",
@@ -1205,7 +1205,7 @@ const raw_locations: Location[] = [
           "We sort each load so usable items go to **donation**, metal and yard waste go to **recycling** where possible, and only true trash goes to a licensed disposal site. It's **professional junk removal** done the right way.",
         ],
         closing:
-          "Book Lakewood junk removal. Call or text, or start your free instant estimate.",
+          "Call or text to book Lakewood junk removal, or start your free instant estimate.",
       },
       {
         heading: "Why Lakewood Homeowners Choose EZ Haulaway",
@@ -1507,7 +1507,7 @@ const raw_locations: Location[] = [
     h1: "Castle Pines Junk Removal",
     metaTitle: "Castle Pines Junk Removal | Fast, Local Pickup | EZ Haulaway",
     metaDescription:
-      "Castle Pines junk removal from [[min]]. Furniture, hot tubs, and yard waste in The Village, The Canyons, and Lagae Ranch. Call for a time.",
+      "Castle Pines junk removal from [[min]]. Furniture, hot tubs, and yard waste in The Village, The Canyons, and Lagae Ranch. Call or text for a time.",
     intro:
       "Looking for **Castle Pines junk removal** from a local crew? EZ Haulaway is a family-owned team based in nearby Parker, and we handle **all the heavy lifting** for homes across Castle Pines.",
     local:
@@ -1519,7 +1519,7 @@ const raw_locations: Location[] = [
         heading: "Local Junk Removal Services in Castle Pines",
         paragraphs: [
           "Our **junk removal services** cover everything from single item pickups to full home cleanouts. We carry your unwanted junk out of the garage, basement, backyard or upstairs bedroom, load it into our 16-foot dump trailer, and haul it away in the same visit. You never drag anything to the curb.",
-          "Castle Pines is a short drive from our Parker shop, so scheduling is easy. Same-week pickup is common. Call or text and we will tell you the next open window. Whatever your junk removal needs look like, one call or text gets you a free estimate and a clear arrival window.",
+          "Castle Pines is a short drive from our Parker shop, so scheduling is easy. Same-week pickup is common. Call or text and we will tell you the next open window.",
           "We are a small, **professional team** — my family and me — not a call center. The people you talk to on the phone are the same people who show up, walk the job with you, and do the work.",
         ],
       },
