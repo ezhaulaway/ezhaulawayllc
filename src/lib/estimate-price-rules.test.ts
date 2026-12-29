@@ -138,6 +138,119 @@ describe("estimate price rules", () => {
     expect(ruled.special_items[0]?.note).toBe("$100 Freon");
   });
 
+  it("keeps a dresser list price when the job is a fridge and a dresser", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 235,
+        price_high: 235,
+        summary: "Fridge and dresser.",
+        items_identified: ["Fridge"],
+        special_items: [{ item: "Dresser", note: "$85" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "fridge and dresser", details: { freonAppliance: "fridge" } },
+    );
+    expect(ruled.special_items[0]?.note).toBe("$85");
+    expect(ruled.price_low).toBe(235);
+  });
+
+  it("leaves a Freon fee line at $100 per unit", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 280,
+        price_high: 280,
+        summary: "Fridge and dresser.",
+        items_identified: ["Fridge"],
+        special_items: [{ item: "Freon fee", note: "$100 per unit" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "fridge and dresser", details: { freonAppliance: "fridge" } },
+    );
+    expect(ruled.special_items[0]?.note).toBe("$100 per unit");
+    expect(
+      sanitizeSpecialItemNote("Freon fee", "$100 per unit", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("$100 per unit");
+  });
+
+  it("floors a lone dresser note to the minimum pickup", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 85,
+        price_high: 85,
+        summary: "One dresser.",
+        items_identified: ["Dresser"],
+        special_items: [{ item: "Dresser", note: "$85" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "Just a dresser" },
+    );
+    expect(ruled.price_low).toBe(150);
+    expect(ruled.special_items[0]?.note).toBe("$150 minimum pickup");
+  });
+
+  it("floors a lone recliner note to the minimum pickup", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 125,
+        price_high: 125,
+        summary: "One recliner.",
+        items_identified: ["Recliner"],
+        special_items: [{ item: "Recliner", note: "$125" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "Just a recliner" },
+    );
+    expect(ruled.price_low).toBe(150);
+    expect(ruled.special_items[0]?.note).toBe("$150 minimum pickup");
+  });
+
+  it("rewrites only the item's own whole-dollar price", () => {
+    expect(
+      sanitizeSpecialItemNote("Dresser", "$850", SNAPSHOT_GUIDE, { singleItemJob: true }),
+    ).toBe("$850");
+    expect(
+      sanitizeSpecialItemNote("Dresser", "$85 plus $25 labor", SNAPSHOT_GUIDE, {
+        singleItemJob: true,
+      }),
+    ).toBe("$150 minimum pickup plus $25 labor");
+  });
+
+  it("does not rewrite a Freon removal line", () => {
+    expect(
+      sanitizeSpecialItemNote("Freon removal", "$100 Freon", SNAPSHOT_GUIDE, {
+        singleItemJob: true,
+      }),
+    ).toBe("$100 Freon");
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 150,
+        price_high: 150,
+        summary: "One fridge.",
+        items_identified: ["Fridge"],
+        special_items: [{ item: "Freon removal", note: "$100 Freon" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "Just a fridge", details: { freonAppliance: "fridge" } },
+    );
+    expect(ruled.special_items[0]?.note).toBe("$100 Freon");
+  });
+
+  it("keeps a dresser list price when the description also names a microwave", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 200,
+        price_high: 200,
+        summary: "Dresser and microwave.",
+        items_identified: ["Dresser"],
+        special_items: [{ item: "Dresser", note: "$85" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "old dresser and microwave" },
+    );
+    expect(ruled.special_items[0]?.note).toBe("$85");
+    expect(ruled.price_low).toBe(200);
+  });
+
   it("does not turn a mixed-load Freon fee into the standalone appliance price", () => {
     const ruled = applyEstimatePriceRules(
       {

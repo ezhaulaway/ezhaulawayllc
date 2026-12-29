@@ -16,10 +16,13 @@ export type EstimatePriceView = {
 
 const GENERATED_LINE =
   /^(?:no written description\b.*|estimate from the photos\b.*|access:.*|pickup:.*|material:.*|mattress:.*|freon appliance:.*)$/i;
+const FREON_PHRASE =
+  /\b(?:fridges?|freezers?|refrigerators?|refridgerators?|air condition(?:er|ing)s?(?:\s+units?)?|a\/?c(?:\s+units?)?|window units?)\b/i;
 const GENERIC_JUNK =
-  /\b(?:boxes|box|bags|bag|furniture|couches|couch|sofas|sofa|tables|table|mattresses|mattress|debris|chairs|chair|beds?|dressers|dresser|grills|grill|bbq|tvs?|loveseats|loveseat|recliners|recliner|sectionals|sectional|washers|washer|dryers|dryer|treadmills|treadmill|pianos|piano|hot tubs|hot tub|water heaters|water heater|pallets|pallet|nightstands|nightstand|night stands|night stand|trash|junk)\b/i;
+  /\b(?:boxes|box|bags|bag|furniture|couches|couch|sofas|sofa|tables|table|mattresses|mattress|debris|chairs|chair|beds?|dressers|dresser|grills|grill|bbq|tvs?|loveseats|loveseat|recliners|recliner|sectionals|sectional|washers|washer|dryers|dryer|treadmills|treadmill|pianos|piano|hot tubs|hot tub|water heaters|water heater|pallets|pallet|nightstands|nightstand|night stands|night stand|microwaves|microwave|stoves?|desks?|trash|junk)\b/i;
 const SIZE_TAIL =
   /\b(?:small|large|standard|full|each|starting|mini|seat|seats|person|twin|queen|king|cal|xl|flat|rate|\d+)\b/gi;
+const PROTECTED_NOTE = /freon|refrigerant|\bfees?\b|discount|per unit|curbside/i;
 
 function customerText(description: string): string {
   return description
@@ -27,6 +30,15 @@ function customerText(description: string): string {
     .map((line) => line.trim())
     .filter((line) => line && !GENERATED_LINE.test(line))
     .join(" ");
+}
+
+function isFreonApplianceLabel(label: string): boolean {
+  return isFreonApplianceItem(label) || /\ba\/?c\b/i.test(label) || /\bwindow unit\b/i.test(label);
+}
+
+function mentionsFreonAppliance(text: string): boolean {
+  const value = customerText(text);
+  return Boolean(value) && (FREON_PHRASE.test(value) || isFreonApplianceLabel(value));
 }
 
 function escapeRegExp(value: string): string {
@@ -51,7 +63,7 @@ function cleanCatalogName(name: string): string {
 
 function catalogEntries(guide: PriceGuide): { id: string; phrases: string[] }[] {
   return guide.specialty
-    .filter((entry) => !isFreonApplianceItem(entry.item) && !isAddOnOrUnitPrice(entry.item))
+    .filter((entry) => !isFreonApplianceLabel(entry.item) && !isAddOnOrUnitPrice(entry.item))
     .map((entry) => {
       const cleaned = cleanCatalogName(entry.item);
       const phrases = new Set<string>();
@@ -95,8 +107,20 @@ function namedHaulableItems(description: string, items: string[], guide: PriceGu
     for (const word of matchedGenericItems(text, guide)) found.add(word);
   };
   consider(description);
-  for (const item of items) consider(item);
+  for (const item of items) {
+    if (!isFreonApplianceLabel(item)) consider(item);
+  }
   return [...found];
+}
+
+function jobHasFreonAppliance(
+  description: string,
+  items: string[],
+  details: EstimateJobDetails | undefined,
+): boolean {
+  if (details?.freonAppliance) return true;
+  if (items.some((item) => isFreonApplianceLabel(item))) return true;
+  return mentionsFreonAppliance(description);
 }
 
 function isSingleItemJob(
@@ -112,51 +136,64 @@ function isSingleItemJob(
   if (named.length > 1) return false;
   const text = customerText(description);
   if (/\b(?:[2-9]|two|three|four|several|couple)\b/i.test(text)) return false;
+
   const others = namedHaulableItems(description, named, guide);
+  const freon = jobHasFreonAppliance(description, named, details);
   if (others.length > 1) return false;
-  if (named.length === 1) return true;
-  return others.length <= 1;
+  if (freon && others.length > 0) return false;
+  if (freon) return named.length <= 1;
+  if (named.length === 1) {
+    const namedOthers = namedHaulableItems("", named, guide);
+    if (others.some((item) => !namedOthers.includes(item))) return false;
+    return true;
+  }
+  return others.length === 1;
 }
 
 function listedAmount(guide: PriceGuide, itemName: string): number | null {
-  const match = guide.specialty.find(
-    (entry) =>
-      entry.item.toLowerCase() === itemName.toLowerCase() ||
-      itemName.toLowerCase().includes(entry.item.toLowerCase()),
-  );
+  const needle = itemName.toLowerCase();
+  const match = guide.specialty.find((entry) => {
+    const name = entry.item.toLowerCase();
+    if (name === needle || needle.includes(name) || name.includes(needle)) return true;
+    return name.split("/").some((part) => {
+      const alias = part.trim();
+      return alias.length > 2 && (needle === alias || needle.includes(alias));
+    });
+  });
   return match?.amount ?? null;
 }
 
-/** Keep add-on and unit prices. Raise a note only when that item is the whole job. */
+function wholeMoneyPattern(amount: number): RegExp {
+  const formatted = formatMoney(amount).slice(1);
+  const raw = String(amount);
+  const figures = formatted === raw ? escapeRegExp(raw) : `${escapeRegExp(formatted)}|${escapeRegExp(raw)}`;
+  return new RegExp(`(?<![\\d,])\\$(?:${figures})(?![\\d,])`);
+}
+
+function protectedNote(item: string, note: string): boolean {
+  return (
+    isAddOnOrUnitPrice(item) ||
+    isFreonApplianceLabel(item) ||
+    /add-on|box spring|per bag|pallet|leaf bag/i.test(`${item} ${note}`) ||
+    PROTECTED_NOTE.test(`${item} ${note}`)
+  );
+}
+
+/** Keep add-on, fee, and Freon lines. Raise only this item's listed price on a one-item job. */
 export function sanitizeSpecialItemNote(
   item: string,
   note: string,
   guide: PriceGuide,
   job: { singleItemJob?: boolean } = {},
 ): string {
-  if (
-    isAddOnOrUnitPrice(item) ||
-    isFreonApplianceItem(item) ||
-    /add-on|box spring|per bag|pallet|leaf bag/i.test(`${item} ${note}`)
-  ) {
-    return note;
-  }
-  if (!job.singleItemJob) return note;
+  if (protectedNote(item, note) || !job.singleItemJob) return note;
 
   const listed = listedAmount(guide, item);
-  if (listed != null && listed < guide.minimum) {
-    const listedMoney = formatMoney(listed);
-    if (note.includes(listedMoney)) {
-      return note.replaceAll(listedMoney, `${formatMoney(guide.minimum)} minimum pickup`);
-    }
-  }
-  return note.replace(/\$\d[\d,]*/g, (amount) => {
-    const value = Number(amount.replace(/[$,]/g, ""));
-    if (value > 0 && value < guide.minimum && !/off|discount|curbside/i.test(note)) {
-      return `${formatMoney(guide.minimum)} minimum pickup`;
-    }
-    return amount;
-  });
+  if (listed == null || listed >= guide.minimum) return note;
+
+  const listedMoney = wholeMoneyPattern(listed);
+  if (!listedMoney.test(note)) return note;
+  return note.replace(listedMoney, `${formatMoney(guide.minimum)} minimum pickup`);
 }
 
 export function applyEstimatePriceRules<T extends EstimatePriceView>(

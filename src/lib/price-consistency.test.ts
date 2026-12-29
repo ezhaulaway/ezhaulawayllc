@@ -311,6 +311,9 @@ describe("one price guide", () => {
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
       "A fridge, freezer, or AC picked up by itself is $200, and that price includes Freon removal",
     );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toMatch(
+      /Two or more of those units alone are \$200 each/i,
+    );
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
       "add $100 Freon per unit",
     );
