@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blogImageSrcSet, insertPostHero, optimizeBlogImages, resizedBlogImage } from "./blog-html";
+import { blogImageSrcSet, cleanHtml, insertPostHero, optimizeBlogImages, resizedBlogImage } from "./blog-html";
 
 const U =
   "https://abc123.supabase.co/storage/v1/object/public/blog-images/babylovegrowth/pic_1.jpeg";
@@ -67,6 +67,16 @@ describe("optimizeBlogImages", () => {
     expect(tagged).toContain('width="1600"');
     expect(tagged).toContain('height="900"');
     expect(tagged).toContain('loading="eager"');
+  });
+});
+
+describe("cleanHtml brand label", () => {
+  it("shows EZ Haulaway instead of the Ezhaulawayllc card label", () => {
+    const html = `<div><span>Ezhaulawayllc</span><div>ezhaulawayllc.com</div></div>`;
+    const out = cleanHtml(html);
+    expect(out).toContain(">EZ Haulaway<");
+    expect(out).not.toContain("Ezhaulawayllc");
+    expect(out).toContain("ezhaulawayllc.com");
   });
 });
 

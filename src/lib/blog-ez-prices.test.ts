@@ -28,6 +28,14 @@ describe("blog EZ price rewrite", () => {
     expect(out).not.toContain("$800");
     expect(out).not.toContain("$120");
   });
+  it("drops the trailer-fraction sentence and rewrites a leftover $800 full-trailer line", () => {
+    const input =
+      "The company measures how much space your items occupy in the truck or trailer, in fractions: an eighth, a quarter, half, full. Volume is the main way companies price. Our published rates run from $150 for a minimum load to $800 for a full trailer.";
+    const out = rewriteEzPriceText(input, guide);
+    expect(out).not.toContain("in fractions: an eighth, a quarter, half, full");
+    expect(out).not.toContain("$800 for a full trailer");
+    expect(out).toContain("$840 for 14 cubic yards");
+  });
 
   it("updates a minimum quoted as 'at $150' and leaves specialty item prices", () => {
     const input =

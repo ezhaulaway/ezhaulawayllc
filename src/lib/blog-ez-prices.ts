@@ -21,27 +21,53 @@ function itemAmount(guide: PriceGuide, key: string): number | null {
   return guide.specialty.find((item) => item.item === entry.feedItem)?.amount ?? null;
 }
 
-function itemWords(guide: PriceGuide, token: string): string {
+function itemWords(guide: PriceGuide, token: string, tokens = false): string {
+  if (tokens) return `[[item:${token}]]`;
   return priceText(`[[item:${token}]]`, guide);
+}
+
+function minWords(guide: PriceGuide, tokens: boolean): string {
+  return tokens ? "[[min]]" : formatMoney(guide.minimum);
+}
+
+function yardWords(guide: PriceGuide, yards: number, tokens: boolean): string {
+  return tokens ? `[[yd:${yards}]]` : yardPrice(guide, yards);
+}
+
+function rateWords(guide: PriceGuide, tokens: boolean): string {
+  return tokens ? "[[rate]]" : formatMoney(guide.pricePerCubicYard);
+}
+
+function laborWords(guide: PriceGuide, tokens: boolean): string {
+  return tokens ? "[[labor]]" : formatMoney(guide.laborRate);
+}
+
+function sameMinimumAndYards(guide: PriceGuide, yards: number): boolean {
+  return guide.minimum === Math.max(guide.minimum, yards * guide.pricePerCubicYard);
 }
 
 /** Whole dollar amounts only, so "$150 to $200" is not read as "$15". A trailing comma is fine. */
 const MONEY = String.raw`\$\d{1,3}(?:,\d{3})*(?!\d)`;
 const NOT_RANGE = String.raw`(?!\s*(?:to|–|-)\s*\$)`;
 
-function mattressForPhrase(guide: PriceGuide): string {
-  const twin = itemWords(guide, "mattress-twin");
-  const king = itemWords(guide, "mattress-king");
-  if (twin === QUOTE_ONLY || king === QUOTE_ONLY) return QUOTE_ONLY;
+function mattressPhrase(guide: PriceGuide, tokens: boolean): string {
+  if (tokens) return "[[item:mattress-twin]] to [[item:mattress-king]] depending on size";
+  return mattressPricePhrase(guide);
+}
+
+function mattressForPhrase(guide: PriceGuide, tokens = false): string {
+  const twin = itemWords(guide, "mattress-twin", tokens);
+  const king = itemWords(guide, "mattress-king", tokens);
+  if (!tokens && (twin === QUOTE_ONLY || king === QUOTE_ONLY)) return QUOTE_ONLY;
   return `${twin} to ${king} for a mattress, depending on size`;
 }
 
-function sizedMattressPrice(window: string, guide: PriceGuide): string | null {
-  if (/\btwin(?:\s*xl)?\b/i.test(window)) return itemWords(guide, "mattress-twin");
-  if (/\bqueen\b/i.test(window)) return itemWords(guide, "mattress-queen");
-  if (/\b(?:cal(?:ifornia)?\s*king|king)\b/i.test(window)) return itemWords(guide, "mattress-king");
+function sizedMattressPrice(window: string, guide: PriceGuide, tokens = false): string | null {
+  if (/\btwin(?:\s*xl)?\b/i.test(window)) return itemWords(guide, "mattress-twin", tokens);
+  if (/\bqueen\b/i.test(window)) return itemWords(guide, "mattress-queen", tokens);
+  if (/\b(?:cal(?:ifornia)?\s*king|king)\b/i.test(window)) return itemWords(guide, "mattress-king", tokens);
   if (/\bfull(?:-size)?\s+mattress|\bmattress(?:es)?\s+full\b/i.test(window)) {
-    return itemWords(guide, "mattress-full");
+    return itemWords(guide, "mattress-full", tokens);
   }
   return null;
 }
@@ -56,12 +82,12 @@ function freonAmount(guide: PriceGuide): number | null {
   return guide.adjustments.find((adjustment) => adjustment.id === "freon")?.amountNumber ?? null;
 }
 
-function hotTubWords(guide: PriceGuide): string {
-  return `${itemWords(guide, "hot-tub-small")} for a small tub, ${itemWords(guide, "hot-tub-standard")} for a standard spa (4–6 people), and ${itemWords(guide, "hot-tub-large")} for a large spa or swim spa`;
+function hotTubWords(guide: PriceGuide, tokens = false): string {
+  return `${itemWords(guide, "hot-tub-small", tokens)} for a small tub, ${itemWords(guide, "hot-tub-standard", tokens)} for a standard spa (4–6 people), and ${itemWords(guide, "hot-tub-large", tokens)} for a large spa or swim spa`;
 }
 
-function couchWords(guide: PriceGuide): string {
-  return `${itemWords(guide, "couch-small")} for a 2–3 seat couch, ${itemWords(guide, "sleeper-couch")} for a sleeper, and ${itemWords(guide, "sectional-large")} for a large sectional`;
+function couchWords(guide: PriceGuide, tokens = false): string {
+  return `${itemWords(guide, "couch-small", tokens)} for a 2–3 seat couch, ${itemWords(guide, "sleeper-couch", tokens)} for a sleeper, and ${itemWords(guide, "sectional-large", tokens)} for a large sectional`;
 }
 
 const LOAD_LABELS: { pattern: string; eighths: number }[] = [
@@ -76,7 +102,7 @@ const LOAD_LABELS: { pattern: string; eighths: number }[] = [
   { pattern: "(?<!to a )Full trailer", eighths: 8 },
 ];
 
-function replaceLoadLabels(input: string, guide: PriceGuide): string {
+function replaceLoadLabels(input: string, guide: PriceGuide, tokens = false): string {
   let out = input;
   for (const { pattern, eighths } of LOAD_LABELS) {
     const re = new RegExp(
@@ -84,7 +110,7 @@ function replaceLoadLabels(input: string, guide: PriceGuide): string {
       "gi",
     );
     const yards = [2, 2, 4, 6, 7, 9, 11, 13, 14][eighths] ?? 2;
-    const price = eighths === 0 ? formatMoney(guide.minimum) : yardPrice(guide, yards);
+    const price = eighths === 0 ? minWords(guide, tokens) : yardWords(guide, yards, tokens);
     const volumeLabel = eighths === 0 ? "Minimum / small load" : `${yards} cubic yards`;
     out = out.replace(re, (_match, _label: string, gap: string) => `${volumeLabel}${gap}${price}`);
   }
@@ -137,37 +163,40 @@ function volumeRow(label: string): { label: string; yards: number | null } | nul
   return VOLUME_ROW_LABELS.find((row) => row.pattern.test(text)) ?? null;
 }
 
-function priceForRowLabel(label: string, guide: PriceGuide): string | null {
+function priceForRowLabel(label: string, guide: PriceGuide, tokens = false): string | null {
   const text = label.replace(/\s+/g, " ").trim();
   const volume = volumeRow(text);
-  if (volume) return volume.yards == null ? formatMoney(guide.minimum) : yardPrice(guide, volume.yards);
-  if (/^couches?(\s+removal)?$/i.test(text)) return couchWords(guide);
+  if (volume) {
+    return volume.yards == null ? minWords(guide, tokens) : yardWords(guide, volume.yards, tokens);
+  }
+  if (/^couches?(\s+removal)?$/i.test(text)) return couchWords(guide, tokens);
   if (/^mattress(?:es)?(?:\s+removal)?$/i.test(text) || /^mattress\s*\([^)]*\)$/i.test(text)) {
-    return mattressPricePhrase(guide);
+    return mattressPhrase(guide, tokens);
   }
   if (/^box springs?(?:\s*\(add-on\))?$/i.test(text)) {
-    return itemWords(guide, "box-spring");
+    return itemWords(guide, "box-spring", tokens);
   }
-  if (/^washer or dryer(\s+removal)?$/i.test(text)) return itemWords(guide, "washer-dryer");
-  if (/^refrigerators?(\s+removal)?$/i.test(text)) return itemWords(guide, "fridge-full");
-  if (/^treadmills?(\s+removal)?$/i.test(text)) return itemWords(guide, "treadmill");
-  if (/^pianos?(\s+removal)?$/i.test(text)) return itemWords(guide, "piano");
-  if (/^hot tubs?(\s+removal)?$/i.test(text)) return hotTubWords(guide);
+  if (/^washer or dryer(\s+removal)?$/i.test(text)) return itemWords(guide, "washer-dryer", tokens);
+  if (/^refrigerators?(\s+removal)?$/i.test(text)) return itemWords(guide, "fridge-full", tokens);
+  if (/^treadmills?(\s+removal)?$/i.test(text)) return itemWords(guide, "treadmill", tokens);
+  if (/^pianos?(\s+removal)?$/i.test(text)) return itemWords(guide, "piano", tokens);
+  if (/^hot tubs?(\s+removal)?$/i.test(text)) return hotTubWords(guide, tokens);
   if (/freon/i.test(text)) {
+    if (tokens) return freonAmount(guide) == null ? null : "[[adj:freon]]";
     const fee = freonAmount(guide);
     return fee == null ? null : formatMoney(fee);
   }
   return null;
 }
 
-function rewritePriceTables(input: string, guide: PriceGuide): string {
+function rewritePriceTables(input: string, guide: PriceGuide, tokens = false): string {
   return input.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (row) => {
     const cells = [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)];
     if (cells.length !== 2) return row;
     const label = plainCell(cells[0]?.[1] ?? "");
     const price = cells[1]?.[1] ?? "";
     if (!/\$/.test(price)) return row;
-    const next = priceForRowLabel(label, guide);
+    const next = priceForRowLabel(label, guide, tokens);
     if (!next || !cells[1] || !cells[0]) return row;
     const volume = volumeRow(label);
     let nextRow = row.replace(cells[1][0], cells[1][0].replace(price, next));
@@ -178,10 +207,10 @@ function rewritePriceTables(input: string, guide: PriceGuide): string {
   });
 }
 
-function replaceFreonFees(input: string, guide: PriceGuide): string {
+function replaceFreonFees(input: string, guide: PriceGuide, tokens = false): string {
   const fee = freonAmount(guide);
   if (fee == null) return input;
-  const words = formatMoney(fee);
+  const words = tokens ? "[[adj:freon]]" : formatMoney(fee);
   return input.replace(/\$75(?!\s*(?:to|–|-)\s*\$)/gi, (match, offset: number, whole: string) => {
     const window = whole.slice(Math.max(0, offset - 90), Math.min(whole.length, offset + 90));
     if (!/freon|refrigerant/i.test(window)) return match;
@@ -190,23 +219,23 @@ function replaceFreonFees(input: string, guide: PriceGuide): string {
   });
 }
 
-export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
-  const min = formatMoney(guide.minimum);
-  const eighth = yardPrice(guide, 2);
-  const quarter = yardPrice(guide, 4);
-  const threeEighths = yardPrice(guide, 6);
-  const half = yardPrice(guide, 7);
-  const threeQuarter = yardPrice(guide, 11);
-  const full = yardPrice(guide, 14);
-  const rate = formatMoney(guide.pricePerCubicYard);
-  const mattress = mattressPricePhrase(guide);
-  const boxSpring = itemWords(guide, "box-spring");
-  const washer = itemWords(guide, "washer-dryer");
-  const fridge = itemWords(guide, "fridge-full");
-  const treadmill = itemWords(guide, "treadmill");
-  const piano = itemWords(guide, "piano");
+export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = false): string {
+  const min = minWords(guide, tokens);
+  const eighth = yardWords(guide, 2, tokens);
+  const quarter = yardWords(guide, 4, tokens);
+  const threeEighths = yardWords(guide, 6, tokens);
+  const half = yardWords(guide, 7, tokens);
+  const threeQuarter = yardWords(guide, 11, tokens);
+  const full = yardWords(guide, 14, tokens);
+  const rate = rateWords(guide, tokens);
+  const mattress = mattressPhrase(guide, tokens);
+  const boxSpring = itemWords(guide, "box-spring", tokens);
+  const washer = itemWords(guide, "washer-dryer", tokens);
+  const fridge = itemWords(guide, "fridge-full", tokens);
+  const treadmill = itemWords(guide, "treadmill", tokens);
+  const piano = itemWords(guide, "piano", tokens);
   const freon = freonAmount(guide);
-  const freonWords = freon == null ? "call or text for a quote" : formatMoney(freon);
+  const freonWords = freon == null ? "call or text for a quote" : tokens ? "[[adj:freon]]" : formatMoney(freon);
   const washerEach = itemAmount(guide, "washer-dryer");
   const halfAmount = Math.max(guide.minimum, 7 * guide.pricePerCubicYard);
   const pair = washerEach == null ? null : washerEach * 2;
@@ -214,9 +243,11 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   const minimum = guide.minimum;
   const jump = spread - minimum;
 
-  let out = rewritePriceTables(input, guide);
+  let out = rewritePriceTables(input, guide, tokens);
+  // Imported posts still describe trailer fractions. EZ Haulaway prices whole cubic yards.
+  out = out.replace(/,?\s*in fractions: an eighth, a quarter, half, full/gi, "");
 
-  const couchSmall = itemWords(guide, "couch-small");
+  const couchSmall = itemWords(guide, "couch-small", tokens);
   const phrases: [RegExp, string][] = [
     [
       /\$\d{1,3}(?:,\d{3})* minimum, \$\d{1,3}(?:,\d{3})* for a 1\/4 trailer, \$\d{1,3}(?:,\d{3})* for a 1\/2 trailer, \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
@@ -271,26 +302,26 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     ],
     [/(?:a |an )?1\/2 trailer \(\$\d{1,3}(?:,\d{3})*\)/gi, `7 cubic yards (${half})`],
     [/\$\d{1,3}(?:,\d{3})*\s+half-trailer job/gi, `${half} job of about 7 cubic yards`],
-    [/\$450\s*(?:–|-|to)\s*\$850 for a hot tub/gi, hotTubWords(guide)],
-    [/\$450\s*(?:–|-|to)\s*\$850/gi, hotTubWords(guide)],
+    [/\$450\s*(?:–|-|to)\s*\$850 for a hot tub/gi, hotTubWords(guide, tokens)],
+    [/\$450\s*(?:–|-|to)\s*\$850/gi, hotTubWords(guide, tokens)],
     [
       /At \$60 per cushion, that(?:'|’)s \$180\./gi,
-      `A 2–3 seat couch is ${itemWords(guide, "couch-small")}. A sleeper couch is ${itemWords(guide, "sleeper-couch")}. A large sectional is ${itemWords(guide, "sectional-large")}.`,
+      `A 2–3 seat couch is ${itemWords(guide, "couch-small", tokens)}. A sleeper couch is ${itemWords(guide, "sleeper-couch", tokens)}. A large sectional is ${itemWords(guide, "sectional-large", tokens)}.`,
     ],
     [
       /so a three-cushion sofa is \$180/gi,
-      `so a 2–3 seat couch is ${itemWords(guide, "couch-small")}, a sleeper is ${itemWords(guide, "sleeper-couch")}, and a large sectional is ${itemWords(guide, "sectional-large")}`,
+      `so a 2–3 seat couch is ${itemWords(guide, "couch-small", tokens)}, a sleeper is ${itemWords(guide, "sleeper-couch", tokens)}, and a large sectional is ${itemWords(guide, "sectional-large", tokens)}`,
     ],
     [
       /A three-cushion couch, for example, comes to \$180\./gi,
-      `A 2–3 seat couch is ${itemWords(guide, "couch-small")}. A sleeper couch is ${itemWords(guide, "sleeper-couch")}. A large sectional is ${itemWords(guide, "sectional-large")}.`,
+      `A 2–3 seat couch is ${itemWords(guide, "couch-small", tokens)}. A sleeper couch is ${itemWords(guide, "sleeper-couch", tokens)}. A large sectional is ${itemWords(guide, "sectional-large", tokens)}.`,
     ],
     [
       /A loveseat with two cushions comes to \$120\./gi,
-      `A recliner or loveseat is ${itemWords(guide, "recliner")}.`,
+      `A recliner or loveseat is ${itemWords(guide, "recliner", tokens)}.`,
     ],
-    [/\$60 per cushion for a couch/gi, couchWords(guide)],
-    [/\$60 per cushion/gi, couchWords(guide)],
+    [/\$60 per cushion for a couch/gi, couchWords(guide, tokens)],
+    [/\$60 per cushion/gi, couchWords(guide, tokens)],
     [/\$100 per unit for a washer or dryer/gi, `${washer} for a washer or dryer`],
     [/priced separately by cushion/gi, "priced as a whole couch, not by the cushion"],
     [
@@ -303,16 +334,27 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
         `By item that would be ${MONEY} for the treadmill, ${MONEY} for the mattress and ${MONEY} for the couch\\.`,
         "gi",
       ),
-      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide)}, and ${itemWords(guide, "couch-small")} for a 2–3 seat couch.`,
+      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide, tokens)}, and ${itemWords(guide, "couch-small", tokens)} for a 2–3 seat couch.`,
     ],
     [
       /If the furniture fills half a trailer, that(?:'|’)s \$\d{1,3}(?:,\d{3})* plus \$\d{1,3}(?:,\d{3})* for the pair, so \$\d{1,3}(?:,\d{3})* total\./gi,
-      pair != null && halfAmount != null
-        ? `If the furniture fills about 7 cubic yards, that’s ${half} plus ${formatMoney(pair)} for the pair, so ${formatMoney(halfAmount + pair)} total.`
-        : `If the furniture fills about 7 cubic yards, that’s ${half} plus the washer and dryer prices, so call or text for a quote for the total.`,
+      tokens
+        ? `If the furniture fills about 7 cubic yards, that’s ${half} plus the washer and dryer prices.`
+        : pair != null && halfAmount != null
+          ? `If the furniture fills about 7 cubic yards, that’s ${half} plus ${formatMoney(pair)} for the pair, so ${formatMoney(halfAmount + pair)} total.`
+          : `If the furniture fills about 7 cubic yards, that’s ${half} plus the washer and dryer prices, so call or text for a quote for the total.`,
     ],
-    [/\$150 to \$175/g, min === eighth ? min : `${min} to ${eighth}`],
-    [/\$275 to \$350/g, quarter === threeEighths ? quarter : `${quarter} to ${threeEighths}`],
+    [
+      /\$150 to \$175/g,
+      sameMinimumAndYards(guide, 2) ? min : `${min} to ${eighth}`,
+    ],
+    [
+      /\$275 to \$350/g,
+      Math.max(guide.minimum, 4 * guide.pricePerCubicYard) ===
+      Math.max(guide.minimum, 6 * guide.pricePerCubicYard)
+        ? quarter
+        : `${quarter} to ${threeEighths}`,
+    ],
     [/\$275 to \$450/g, `${quarter} to ${half}`],
     [/\$650 to \$800/g, `${threeQuarter} to ${full}`],
     [/\$150 to \$800/g, `${min} to ${full}`],
@@ -359,13 +401,14 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     ],
     [
       new RegExp(`(?<!to\\s)${MONEY}\\s+for a mattress(?!, depending on size)`, "gi"),
-      mattressForPhrase(guide),
+      mattressForPhrase(guide, tokens),
     ],
     [/from \$\d{1,3}(?:,\d{3})*\s+for a piano/gi, `${piano} for a piano`],
     [
       /starts at a \$\d{1,3}(?:,\d{3})* minimum and goes up by trailer fraction to \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
       `starts at a ${min} minimum and goes up by whole cubic yards to ${full} for 14 cubic yards`,
     ],
+    [/from \$1[25]0 for a minimum load to/gi, `from ${min} for a minimum load to`],
     [/\$\d{1,3}(?:,\d{3})*\s+for a full trailer/gi, `${full} for 14 cubic yards`],
     [/\$\d{1,3}(?:,\d{3})*\s+for a quarter trailer/gi, `${quarter} for about 4 cubic yards`],
     [/\$\d{1,3}(?:,\d{3})*\s+for a half trailer/gi, `${half} for about 7 cubic yards`],
@@ -392,11 +435,13 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   out = out.replace(
     /The jump from the minimum to (a full trailer|14 cubic yards) is \$\d{1,3}(?:,\d{3})*/gi,
     (_match, target: string) =>
-      `The jump from the minimum to ${target} is ${formatMoney(jump)}`,
+      tokens
+        ? `The jump from the minimum to ${target} is the gap between ${min} and ${full}`
+        : `The jump from the minimum to ${target} is ${formatMoney(jump)}`,
   );
 
-  out = replaceLoadLabels(out, guide);
-  out = replaceFreonFees(out, guide);
+  out = replaceLoadLabels(out, guide, tokens);
+  out = replaceFreonFees(out, guide, tokens);
   out = rewritePerYardSentences(out, guide, { min, rate, quarter, half, full });
 
   out = out.replace(
@@ -407,7 +452,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     (match, label: string, gap: string, offset: number, whole: string) => {
       const window = whole.slice(Math.max(0, offset - 80), Math.min(whole.length, offset + match.length + 80));
       if (thirdPartyMattress(window)) return match;
-      const sized = sizedMattressPrice(`${label} ${window}`, guide);
+      const sized = sizedMattressPrice(`${label} ${window}`, guide, tokens);
       const price = sized ?? mattress;
       const cleanGap = /\(\s*$/.test(gap) ? gap.replace(/\s+$/, "") : gap.replace(/\s*$/, " ");
       return `${label}${cleanGap}${price}`;
@@ -427,11 +472,11 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   );
   out = out.replace(
     /\$50 per hour per crew member/gi,
-    `${formatMoney(guide.laborRate)} per hour per crew member`,
+    `${laborWords(guide, tokens)} per hour per crew member`,
   );
   out = out.replace(
     /additional labor is \$50 per hour/gi,
-    `additional labor is ${formatMoney(guide.laborRate)} per hour`,
+    `additional labor is ${laborWords(guide, tokens)} per hour`,
   );
   out = out.replace(
     /(minimum or small load is\s*(?:<a\b[^>]*>)?)\$\d+(?:,\d{3})*/gi,
@@ -473,13 +518,13 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
     },
   );
 
-  return rewriteTrailerWording(out, guide);
+  return rewriteTrailerWording(out, guide, tokens);
 }
 
 /** Visible pricing language only. Trailer-as-vehicle mentions stay. */
-function rewriteTrailerWording(input: string, guide: PriceGuide): string {
-  const threeQuarter = yardPrice(guide, 11);
-  const min = formatMoney(guide.minimum);
+function rewriteTrailerWording(input: string, guide: PriceGuide, tokens = false): string {
+  const threeQuarter = yardWords(guide, 11, tokens);
+  const min = minWords(guide, tokens);
   const escapedMin = min.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   let out = input;
   const phrases: [RegExp, string][] = [
@@ -679,7 +724,7 @@ function rewriteTrailerWording(input: string, guide: PriceGuide): string {
   ];
   for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
   out = rewritePricedFractions(out);
-  return collapseRepeatedMinimumYards(out, guide);
+  return tokens ? out : collapseRepeatedMinimumYards(out, guide);
 }
 
 /** 1 and 2 cubic yards currently share the minimum, so do not print that price twice. */
@@ -738,7 +783,11 @@ function rewritePricedFractions(input: string): string {
   for (const [pattern, replacement] of labels) {
     out = out.replace(pattern, (match, offset: number, whole: string) => {
       const window = whole.slice(Math.max(0, offset - 48), Math.min(whole.length, offset + match.length + 48));
-      if (!/\$\d/.test(window) && !/price|priced|pricing|minimum|load size|published|rate/i.test(window)) {
+      if (
+        !/\$\d/.test(window) &&
+        !window.includes("[[") &&
+        !/price|priced|pricing|minimum|load size|published|rate/i.test(window)
+      ) {
         return match;
       }
       return replacement;
@@ -882,21 +931,32 @@ function rewritePerYardSentences(
       const window = whole.slice(Math.max(0, offset - 90), Math.min(whole.length, offset + 90));
       if (!/ez haulaway|our |published|minimum|trailer|cubic yard|pickup/i.test(window)) return match;
       if (/national|guide reports|homeowners pay|angi/i.test(window)) return match;
-      return a === Number(min.replace(/[$,]/g, "")) ? min : `${min} to ${full}`;
+      return a === guide.minimum ? min : `${min} to ${full}`;
     },
   );
   return out;
 }
 
-export function rewriteEzPriceJson(value: unknown, guide: PriceGuide): unknown {
-  if (typeof value === "string") return rewriteEzPriceText(value, guide);
-  if (Array.isArray(value)) return value.map((entry) => rewriteEzPriceJson(entry, guide));
+export function rewriteEzPriceJson(value: unknown, guide: PriceGuide, tokens = false): unknown {
+  if (typeof value === "string") return rewriteEzPriceText(value, guide, tokens);
+  if (Array.isArray(value)) return value.map((entry) => rewriteEzPriceJson(entry, guide, tokens));
   if (value && typeof value === "object") {
     const out: Record<string, unknown> = {};
-    for (const [key, entry] of Object.entries(value)) out[key] = rewriteEzPriceJson(entry, guide);
+    for (const [key, entry] of Object.entries(value)) {
+      out[key] = rewriteEzPriceJson(entry, guide, tokens);
+    }
     return out;
   }
   return value;
+}
+
+/** Rewrite stale dollar copy into price tokens so a later live guide can fill them. */
+export function rewriteEzPriceTokens(input: string, guide: PriceGuide): string {
+  return rewriteEzPriceText(input, guide, true);
+}
+
+export function rewriteEzPriceJsonTokens(value: unknown, guide: PriceGuide): unknown {
+  return rewriteEzPriceJson(value, guide, true);
 }
 
 /** Price tokens first, then the same stale-dollar rewrite imported posts already use. */

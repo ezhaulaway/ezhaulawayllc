@@ -195,5 +195,7 @@ export function cleanHtml(html: string): string {
   const lastOpen = h.lastIndexOf("<");
   if (lastOpen !== -1 && !h.includes(">", lastOpen))
     h = `${h.slice(0, lastOpen)}&lt;${h.slice(lastOpen + 1)}`;
+  // Imported cards used the domain as a brand label. Show the public business name instead.
+  h = h.replace(/>\s*Ezhaulawayllc\s*</gi, ">EZ Haulaway<");
   return h;
 }

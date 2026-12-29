@@ -18,7 +18,9 @@ import { cleanupBlogLinks } from "@/lib/blog-link-cleanup";
 import { cleanHtml, insertPostHero, optimizeBlogImages } from "@/lib/blog-html";
 import { removeVisitEzHaulawayCard } from "@/lib/blog-visit-card";
 import { fillBlogPriceJson, fillBlogPriceText } from "@/lib/blog-ez-prices";
-import { getGuide, priceText } from "@/lib/price-store";
+import { prepareBlogSource } from "@/lib/blog-source";
+import { FALLBACK_GUIDE, loadPriceGuide } from "@/lib/pricing.functions";
+import { getGuide, priceText, setGuide } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
 import { articleHero } from "@/content/scheduled-posts";
 import {
@@ -76,7 +78,15 @@ export const Route = createFileRoute("/blog/$slug")({
         throw redirect({ to: "/blog/$slug", params: { slug: res.redirectTo }, statusCode: 301 });
       throw notFound();
     }
-    return res.post;
+    // Clean the stored post and rewrite stale dollar copy into price tokens.
+    // The page fills those tokens from the live guide, including after a refresh.
+    // The browser already has the root guide, so a client visit does not fetch prices again.
+    const guide =
+      typeof window === "undefined"
+        ? await loadPriceGuide(250).catch(() => FALLBACK_GUIDE)
+        : getGuide();
+    if (typeof window === "undefined") setGuide(guide);
+    return prepareBlogSource(res.post, guide);
   },
   head: ({ loaderData: p }) => {
     if (!p) return { meta: [{ title: "Article not found — EZ Haulaway Blog" }] };
