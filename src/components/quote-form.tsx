@@ -48,7 +48,13 @@ function formatFileSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function QuoteForm({ children }: { children?: ReactNode }) {
+export function QuoteForm({
+  children,
+  clearStickyBar = true,
+}: {
+  children?: ReactNode;
+  clearStickyBar?: boolean;
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
@@ -167,7 +173,10 @@ export function QuoteForm({ children }: { children?: ReactNode }) {
   }
 
   return (
-    <form className="mt-5 space-y-4 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0" onSubmit={handleSubmit}>
+    <form
+      className={`mt-5 space-y-4 ${clearStickyBar ? "pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0" : ""}`}
+      onSubmit={handleSubmit}
+    >
       {/* Spam trap: hidden from people and screen readers; only bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label htmlFor="quote-hp">Leave this field empty</label>

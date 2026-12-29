@@ -175,7 +175,7 @@ export function QuoteButton({
             </div>
           </div>
         </DialogHeader>
-        <Suspense fallback={<QuoteFormPlaceholder />}><QuoteForm /></Suspense>
+        <Suspense fallback={<QuoteFormPlaceholder />}><QuoteForm clearStickyBar={false} /></Suspense>
       </DialogContent>
     </Dialog>
   );
