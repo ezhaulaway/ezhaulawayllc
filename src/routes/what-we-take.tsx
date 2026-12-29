@@ -15,7 +15,7 @@ const whatWeTakeHeroImage = responsiveImage(whatWeTakeHero);
 
 const title = "What We'll Haul Away | And What We Can't | EZ Haulaway";
 const description =
-  "What EZ Haulaway will haul away in Parker and the Denver metro — furniture, appliances, debris, and cleanouts — and the items we can't take.";
+  "What EZ Haulaway will haul away in Parker and the Denver metro, including furniture, appliances, debris, and cleanouts, and the items we can't take.";
 
 export const Route = createFileRoute("/what-we-take")({
   head: () => ({
@@ -63,7 +63,7 @@ function WhatWeTakePage() {
       <PageHero
         eyebrow="What we haul"
         title="What We'll Haul Away"
-        text="From a single mattress to a whole property, this is what EZ Haulaway will haul away in Parker and the Denver metro — and, just below, what we can't take."
+        text="From a single mattress to a whole property, this is what EZ Haulaway will haul away in Parker and the Denver metro, and, just below, what we can't take."
         image={whatWeTakeHeroImage.src}
         imageSrcSet={whatWeTakeHeroImage.srcSet}
         imageSizes={whatWeTakeHeroImage.sizes}
@@ -123,19 +123,19 @@ function WhatWeTakePage() {
           <SectionHeader
             eyebrow="How it goes"
             title="One Call, One Visit, One Clean Space"
-            text="However big the pile, the process stays the same — and so does the way you'll feel when it's gone."
+            text="However big the pile, the process stays the same, and so does the way you'll feel when it's gone."
           />
           <div className="mt-10 space-y-6 leading-8 text-muted-foreground">
             <p>
               Send us photos or describe the job, and we'll give you a straightforward price before
               we arrive. Our crew handles all the lifting, loading, and hauling from anywhere on
-              your property — basements, backyards, attics, and storage units included. When the
+              your property, including basements, backyards, attics, and storage units. When the
               trailer is loaded, we sweep the area and sort the load for donation and recycling
               wherever we can.
             </p>
             <p>
               Customers across Parker and the Denver metro area tell us the best part isn't watching
-              the junk leave — it's what comes back: a garage you can park in, a room you can use, a
+              the junk leave. It's what comes back: a garage you can park in, a room you can use, a
               yard you can enjoy. Pick your service below and let's get your space back.
             </p>
           </div>
@@ -191,8 +191,8 @@ function WhatWeTakePage() {
               className="font-bold text-primary hover:underline"
             >
               furniture removal in Denver
-            </CityServiceLink>{" "}
-            — from single couches to whole-room cleanouts.
+            </CityServiceLink>
+            , from single couches to whole-room cleanouts.
           </p>
         </div>
       </section>

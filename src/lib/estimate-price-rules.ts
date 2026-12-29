@@ -22,7 +22,7 @@ const GENERIC_JUNK =
   /\b(?:boxes|box|bags|bag|furniture|couches|couch|sofas|sofa|tables|table|mattresses|mattress|debris|chairs|chair|beds?|dressers|dresser|grills|grill|bbq|tvs?|loveseats|loveseat|recliners|recliner|sectionals|sectional|washers|washer|dryers|dryer|treadmills|treadmill|pianos|piano|hot tubs|hot tub|water heaters|water heater|pallets|pallet|nightstands|nightstand|night stands|night stand|microwaves|microwave|stoves?|desks?|trash|junk)\b/i;
 const SIZE_TAIL =
   /\b(?:small|large|standard|full|each|starting|mini|seat|seats|person|twin|queen|king|cal|xl|flat|rate|\d+)\b/gi;
-const PROTECTED_NOTE = /freon|refrigerant|\bfees?\b|discount|per unit|curbside/i;
+const PROTECTED_NOTE = /freon|refrigerant|discount|per unit|curbside/i;
 
 function customerText(description: string): string {
   return description
@@ -167,15 +167,20 @@ function wholeMoneyPattern(amount: number): RegExp {
   const formatted = formatMoney(amount).slice(1);
   const raw = String(amount);
   const figures = formatted === raw ? escapeRegExp(raw) : `${escapeRegExp(formatted)}|${escapeRegExp(raw)}`;
-  return new RegExp(`(?<![\\d,])\\$(?:${figures})(?![\\d,])`);
+  // Match $85 or $85.00, but not the start of a range such as $85-$100. A trailing comma is fine.
+  return new RegExp(`(?<![\\d,])\\$(?:${figures})(?:\\.00)?(?!\\d|\\.\\d|,\\d{3}|\\s*[-–]\\s*\\$?\\d)`);
 }
 
 function protectedNote(item: string, note: string): boolean {
+  const feeInItem = /\bfees?\b/i.test(item);
+  const separateFeeLine = /^\s*(?:[a-z]+\s+)?fees?\s*:/i.test(note) && !/^pickup fee\s*:/i.test(note);
   return (
     isAddOnOrUnitPrice(item) ||
     isFreonApplianceLabel(item) ||
     /add-on|box spring|per bag|pallet|leaf bag/i.test(`${item} ${note}`) ||
-    PROTECTED_NOTE.test(`${item} ${note}`)
+    PROTECTED_NOTE.test(`${item} ${note}`) ||
+    feeInItem ||
+    separateFeeLine
   );
 }
 

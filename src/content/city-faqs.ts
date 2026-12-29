@@ -15,7 +15,7 @@ export function cityFaqs(city: string): Array<[string, string]> {
     ],
     [
       `Do you work with landlords, property managers and realtors in ${city}?`,
-      "Yes. We do eviction cleanouts, trash outs, make-ready haul-offs and pre-listing cleanouts, take before and after photos on every job, and can invoice your company. Property managers can be added to our certificate of insurance.",
+      "Yes. We do eviction cleanouts, trash-outs, make-ready haul-offs and pre-listing cleanouts, take before and after photos on every job, and can invoice your company. Property managers can be added to our certificate of insurance.",
     ],
     [
       "Do I have to move anything to the curb?",

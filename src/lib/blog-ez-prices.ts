@@ -318,7 +318,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     ],
     [
       /A loveseat with two cushions comes to \$120\./gi,
-      `A recliner or loveseat is ${itemWords(guide, "recliner", tokens)}.`,
+      `A recliner or loveseat on its own is the ${minWords(guide, tokens)} minimum.`,
     ],
     [/\$60 per cushion for a couch/gi, couchWords(guide, tokens)],
     [/\$60 per cushion/gi, couchWords(guide, tokens)],
@@ -339,7 +339,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     [
       /If the furniture fills half a trailer, that(?:'|’)s \$\d{1,3}(?:,\d{3})* plus \$\d{1,3}(?:,\d{3})* for the pair, so \$\d{1,3}(?:,\d{3})* total\./gi,
       tokens
-        ? `If the furniture fills about 7 cubic yards, that’s ${half} plus the washer and dryer prices.`
+        ? `If the furniture fills about 7 cubic yards, that’s ${half} plus [[item:washer-dryer]] for a washer or dryer.`
         : pair != null && halfAmount != null
           ? `If the furniture fills about 7 cubic yards, that’s ${half} plus ${formatMoney(pair)} for the pair, so ${formatMoney(halfAmount + pair)} total.`
           : `If the furniture fills about 7 cubic yards, that’s ${half} plus the washer and dryer prices, so call or text for a quote for the total.`,
@@ -409,7 +409,6 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
       `starts at a ${min} minimum and goes up by whole cubic yards to ${full} for 14 cubic yards`,
     ],
     [/from \$1[25]0 for a minimum load to/gi, `from ${min} for a minimum load to`],
-    [/\$\d{1,3}(?:,\d{3})*\s+for a full trailer/gi, `${full} for 14 cubic yards`],
     [/\$\d{1,3}(?:,\d{3})*\s+for a quarter trailer/gi, `${quarter} for about 4 cubic yards`],
     [/\$\d{1,3}(?:,\d{3})*\s+for a half trailer/gi, `${half} for about 7 cubic yards`],
     [/\$\d{1,3}(?:,\d{3})*\s+for a 1\/8(?: of a)? trailer/gi, `${eighth} for 2 cubic yards`],
@@ -426,17 +425,33 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
       `starting at ${min} for a minimum load up to ${full} for 14 cubic yards`,
     ],
     [
-      /starts at \$\d{1,3}(?:,\d{3})* \(minimum load\) and tops out at \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
+      /starts at \$\d{1,3}(?:,\d{3})* \(minimum load\) and tops out at \$\d{1,3}(?:,\d{3})*(?: for a full trailer| for 14 cubic yards)?/gi,
       `starts at ${min} (minimum load) and tops out at ${full} for 14 cubic yards`,
     ],
   ];
   for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
 
   out = out.replace(
+    /\$\d{1,3}(?:,\d{3})*\s+for a full trailer/gi,
+    (match, offset: number, whole: string) => {
+      const window = whole.slice(Math.max(0, offset - 140), Math.min(whole.length, offset + 80));
+      if (
+        /brand\s+[a-z0-9]|competitor|\bjunk king\b|1-800|\bcollege hunks\b|\bloadup\b|national|average|typical|homeowners pay|\bangi\b/i.test(
+          window,
+        ) &&
+        !/ez haulaway|our |published|we price/i.test(window)
+      ) {
+        return match;
+      }
+      return `${full} for 14 cubic yards`;
+    },
+  );
+
+  out = out.replace(
     /The jump from the minimum to (a full trailer|14 cubic yards) is \$\d{1,3}(?:,\d{3})*/gi,
     (_match, target: string) =>
       tokens
-        ? `The jump from the minimum to ${target} is the gap between ${min} and ${full}`
+        ? `The jump from the minimum to ${target} is from ${min} to ${full}`
         : `The jump from the minimum to ${target} is ${formatMoney(jump)}`,
   );
 
@@ -784,6 +799,14 @@ function rewritePricedFractions(input: string): string {
     out = out.replace(pattern, (match, offset: number, whole: string) => {
       const window = whole.slice(Math.max(0, offset - 48), Math.min(whole.length, offset + match.length + 48));
       if (
+        /brand\s+[a-z0-9]|competitor|\bjunk king\b|1-800|\bcollege hunks\b|\bloadup\b|national average|homeowners pay/i.test(
+          window,
+        ) &&
+        !/ez haulaway|our |published|we price/i.test(window)
+      ) {
+        return match;
+      }
+      if (
         !/\$\d/.test(window) &&
         !window.includes("[[") &&
         !/price|priced|pricing|minimum|load size|published|rate/i.test(window)
@@ -904,12 +927,12 @@ function rewritePerYardSentences(
       /small load|small job|haulaway|jobs |trailer|our |denver|ez haulaway|published/i.test(window);
     if (
       !ezStartingPrice &&
-      /national|guide|homeowners pay|angi|near me|typical|average|fence|dump fee/i.test(window)
+      /national|guide|homeowners pay|\bangi\b|near me|typical|average|fence|dump fee/i.test(window)
     ) {
       return match;
     }
     if (
-      /brand\s+[a-z0-9]|competitor|junk king|1-800|college hunks|loadup|parker junk|jolly junk|altitude hauling|another company|other compan/i.test(
+      /brand\s+[a-z0-9]|competitor|\bjunk king\b|1-800|\bcollege hunks\b|\bloadup\b|\bparker junk\b|\bjolly junk\b|\baltitude hauling\b|another company|other compan/i.test(
         window,
       ) &&
       !/ez haulaway/i.test(window)
@@ -930,7 +953,7 @@ function rewritePerYardSentences(
       if (!(a > b)) return match;
       const window = whole.slice(Math.max(0, offset - 90), Math.min(whole.length, offset + 90));
       if (!/ez haulaway|our |published|minimum|trailer|cubic yard|pickup/i.test(window)) return match;
-      if (/national|guide reports|homeowners pay|angi/i.test(window)) return match;
+      if (/national|guide reports|homeowners pay|\bangi\b/i.test(window)) return match;
       return a === guide.minimum ? min : `${min} to ${full}`;
     },
   );

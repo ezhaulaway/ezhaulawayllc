@@ -185,8 +185,8 @@ function AboutPage() {
           <SectionHeader
             center
             eyebrow="Reviews"
-            title="EZ Haulaway LLC reviews in Parker, CO"
-            text="These are Google reviews already shown on this site. Read the full set on our Google Business Profile."
+            title="EZ Haulaway Reviews in Parker, CO"
+            text="These are Google reviews from our customers."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {reviews.map((review) => (
@@ -205,16 +205,6 @@ function AboutPage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
-          <div className="mt-10 text-center">
-            <a
-              href={GOOGLE_PROFILE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-bold text-primary underline-offset-4 hover:underline"
-            >
-              Read our Google reviews
-            </a>
           </div>
         </div>
       </section>
