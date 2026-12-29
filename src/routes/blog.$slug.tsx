@@ -18,7 +18,9 @@ import { cleanupBlogLinks } from "@/lib/blog-link-cleanup";
 import { cleanHtml, insertPostHero, optimizeBlogImages } from "@/lib/blog-html";
 import { removeVisitEzHaulawayCard } from "@/lib/blog-visit-card";
 import { fillBlogPriceJson, fillBlogPriceText } from "@/lib/blog-ez-prices";
-import { getGuide, priceText } from "@/lib/price-store";
+import { prepareBlogSource } from "@/lib/blog-source";
+import { FALLBACK_GUIDE, getPriceGuide, loadPriceGuide } from "@/lib/pricing.functions";
+import { getGuide, priceText, setGuide } from "@/lib/price-store";
 import { usePriceGuide } from "@/hooks/use-price-guide";
 import { articleHero } from "@/content/scheduled-posts";
 import {
@@ -76,32 +78,14 @@ export const Route = createFileRoute("/blog/$slug")({
         throw redirect({ to: "/blog/$slug", params: { slug: res.redirectTo }, statusCode: 301 });
       throw notFound();
     }
-    // Rewrite the stored post before it is serialized into the page source, so crawlers
-    // do not keep an older copy with stale prices or the Ezhaulawayllc brand label.
-    const guide = getGuide();
-    const post = res.post;
-    return {
-      ...post,
-      meta_description: post.meta_description
-        ? fillBlogPriceText(post.meta_description, guide)
-        : post.meta_description,
-      content_html: post.content_html
-        ? fillBlogPriceText(
-            removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(post.content_html))),
-            guide,
-          )
-        : post.content_html,
-      json_ld: post.json_ld == null ? post.json_ld : fillBlogPriceJson(post.json_ld, guide),
-      faq_json_ld:
-        post.faq_json_ld == null ? post.faq_json_ld : fillBlogPriceJson(post.faq_json_ld, guide),
-      faqs:
-        post.faqs == null
-          ? post.faqs
-          : post.faqs.map((item) => ({
-              question: fillBlogPriceText(item.question, guide),
-              answer: fillBlogPriceText(item.answer, guide),
-            })),
-    };
+    // Clean the stored post and rewrite stale dollar copy with the same live guide
+    // the rest of the site uses. Leave price tokens for the page to fill after that.
+    const guide =
+      typeof window === "undefined"
+        ? await loadPriceGuide(250).catch(() => FALLBACK_GUIDE)
+        : await getPriceGuide().catch(() => FALLBACK_GUIDE);
+    setGuide(guide);
+    return prepareBlogSource(res.post, guide);
   },
   head: ({ loaderData: p }) => {
     if (!p) return { meta: [{ title: "Article not found — EZ Haulaway Blog" }] };
