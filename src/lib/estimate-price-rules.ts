@@ -22,17 +22,18 @@ export type EstimatePriceView = {
   special_items: { item: string; note: string }[];
 } & EstimateModelSignals;
 
-const FREON_PHRASE = /\b(?:fridge|freezer|refrigerator|air conditioner|ac unit|ac)s?\b/gi;
+const FREON_PHRASE =
+  /\b(?:fridges?|freezers?|refrigerators?|air conditioners?|a\/?c(?:\s+units?)?|window units?)\b/gi;
 const GENERATED_LINE =
   /^(?:no written description\b.*|estimate from the photos\b.*|access:.*|pickup:.*|material:.*|mattress:.*|freon appliance:.*)$/i;
 const FEATURE_NUMBER =
   /\b\d[\d,]*(?:\.\d+)?\s*-?\s*(?:doors?|btu|cu\.?\s*ft|cubic\s*feet|ft|foot|feet|inch(?:es)?)\b/gi;
 const GENERIC_JUNK =
-  /\b(?:boxes|box|bags|bag|furniture|tables|table|debris|chairs|chair|nightstands|nightstand|night stands|night stand|trash)\b/i;
+  /\b(?:boxes|box|bags|bag|furniture|couches|couch|sofas|sofa|tables|table|mattresses|mattress|debris|chairs|chair|beds?|dressers|dresser|grills|grill|bbq|tvs?|loveseats|loveseat|recliners|recliner|sectionals|sectional|washers|washer|dryers|dryer|treadmills|treadmill|pianos|piano|hot tubs|hot tub|water heaters|water heater|pallets|pallet|nightstands|nightstand|night stands|night stand|trash|junk)\b/i;
 const FREON_FEATURE =
-  /\b(?:water\s+dispensers?|ice\s+makers?|freezer\s+drawers?|doors?|shelves|shelf)\b/gi;
+  /\b(?:water\s+dispensers?|ice\s+makers?|freezer\s+drawers?|french\s*-?\s*doors?|side\s*-?\s*by\s*-?\s*side|\d+\s*-?\s*doors?|btu|cu\.?\s*ft|cubic\s*feet|shelves|shelf)\b/gi;
 const SIZE_TAIL =
-  /\b(?:small|large|standard|full|each|starting|mini|seat|seats|person|twin|queen|king|cal|xl|\d+)\b/gi;
+  /\b(?:small|large|standard|full|each|starting|mini|seat|seats|person|twin|queen|king|cal|xl|flat|rate|\d+)\b/gi;
 
 function customerText(description: string): string {
   return description
@@ -43,7 +44,7 @@ function customerText(description: string): string {
 }
 
 function isFreonApplianceLabel(label: string): boolean {
-  return isFreonApplianceItem(label) || /\bac\b/i.test(label);
+  return isFreonApplianceItem(label) || /\ba\/?c\b/i.test(label) || /\bwindow unit\b/i.test(label);
 }
 
 function escapeRegExp(value: string): string {
@@ -51,7 +52,11 @@ function escapeRegExp(value: string): string {
 }
 
 function phrasePattern(phrase: string): RegExp {
-  return new RegExp(`\\b${escapeRegExp(phrase).replace(/\\ /g, "\\s+")}\\b`, "i");
+  const parts = phrase.trim().split(/\s+/).map(escapeRegExp);
+  const last = parts.pop() ?? "";
+  const plural = /ss$/i.test(last) ? `${last}(?:es)?` : last.endsWith("s") ? last : `${last}s?`;
+  const body = [...parts, plural].join("\\s+");
+  return new RegExp(`\\b${body}\\b`, "i");
 }
 
 function cleanCatalogName(name: string): string {
@@ -139,9 +144,13 @@ function mentionsFreonAppliance(description: string, items: string[]): boolean {
   return mentioned;
 }
 
+function modelConfirmsFreonOnly(model: EstimateModelSignals): boolean {
+  return model.other_items === false && (model.freon_units ?? 0) >= 1;
+}
+
 function modelSaysFreonOnly(model: EstimateModelSignals): boolean | null {
   if (model.other_items === true) return false;
-  if (model.other_items === false && (model.freon_units ?? 0) >= 1) return true;
+  if (modelConfirmsFreonOnly(model)) return true;
   if (model.only_freon_appliances === true) return true;
   if (model.only_freon_appliances === false) return false;
   return null;
@@ -407,6 +416,18 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
   guide: PriceGuide,
   context: { description: string; details?: EstimateJobDetails },
 ): T {
+  const fallbackMixedJob = fallbackMixed(
+    context.description,
+    context.details,
+    estimate.items_identified,
+    guide,
+  );
+  const textShowsFreonOnly =
+    !fallbackMixedJob &&
+    (Boolean(context.details?.freonAppliance) ||
+      mentionsFreonAppliance(context.description, estimate.items_identified));
+  const canLower =
+    modelConfirmsFreonOnly(estimate) && !fallbackMixedJob && estimate.other_items !== true;
   const freonOnly = isFreonOnlyJob(
     context.description,
     context.details,
@@ -433,15 +454,21 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
       ? (curbsideAmount(guide) ?? 0)
       : 0;
   const jobTarget = solo == null ? null : Math.max(guide.minimum, solo * units - curbside);
+  const raisingLoneAppliance =
+    textShowsFreonOnly && jobTarget != null && Math.round(estimate.price_low) < jobTarget;
+  const alreadyStandalone =
+    textShowsFreonOnly && jobTarget != null && Math.round(estimate.price_low) === jobTarget;
+  const standaloneNotes =
+    textShowsFreonOnly && (canLower || raisingLoneAppliance || alreadyStandalone);
 
   const next: T = {
     ...estimate,
     special_items: estimate.special_items.map((entry) => ({
       item: entry.item,
       note: sanitizeSpecialItemNote(entry.item, entry.note, guide, {
-        freonOnly,
+        freonOnly: standaloneNotes,
         singleItemJob,
-        curbsideTarget: freonOnly && units === 1 ? jobTarget : null,
+        curbsideTarget: standaloneNotes && units === 1 ? jobTarget : null,
       }),
     })),
   };
@@ -450,7 +477,7 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
   next.price_low = Math.max(floor, Math.round(next.price_low));
   next.price_high = Math.max(next.price_low, Math.round(next.price_high));
 
-  if (solo != null && freonOnly && jobTarget != null) {
+  if (solo != null && jobTarget != null && (canLower || textShowsFreonOnly)) {
     const wrongTotals = new Set<number>([guide.minimum, solo, solo * units]);
     if (freon != null) {
       wrongTotals.add(solo + freon);
@@ -458,7 +485,8 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
       wrongTotals.add(solo * units + freon);
     }
     const correct = (price: number) => {
-      if (price < jobTarget) return jobTarget;
+      if (price < jobTarget && textShowsFreonOnly) return jobTarget;
+      if (!canLower) return price;
       if (curbside > 0 && price === solo * units) return jobTarget;
       if (units === 1 && wrongTotals.has(price) && price !== jobTarget) return jobTarget;
       if (
@@ -476,5 +504,6 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
     next.price_high = Math.max(next.price_low, correct(next.price_high));
   }
 
-  return alignNotesWithTotal(next, guide, freonOnly, freonOnly ? jobTarget : null);
+  const standaloneTotal = jobTarget != null && next.price_low === jobTarget && textShowsFreonOnly;
+  return alignNotesWithTotal(next, guide, standaloneTotal, standaloneTotal ? jobTarget : null);
 }

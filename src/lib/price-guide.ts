@@ -27,7 +27,7 @@ export function isRetiredDiscount(discount: { label: string }): boolean {
 export const FREON_APPLIANCE_SOLO_PRICE = 200;
 
 export function isFreonApplianceItem(name: string): boolean {
-  return /fridge|freezer|refrigerator|\bac unit\b|air conditioner/i.test(name);
+  return /fridge|freezer|refrigerator|\ba\/?c(?:\s+unit)?\b|air conditioner|window unit/i.test(name);
 }
 
 export function isFridgeFreezerItem(name: string): boolean {
@@ -35,7 +35,7 @@ export function isFridgeFreezerItem(name: string): boolean {
 }
 
 export function isAcItem(name: string): boolean {
-  return /\bac unit\b|air conditioner/i.test(name);
+  return /\ba\/?c(?:\s+unit)?\b|air conditioner|window unit/i.test(name);
 }
 
 /** Add-ons and per-unit debris prices stay at the catalog amount. */

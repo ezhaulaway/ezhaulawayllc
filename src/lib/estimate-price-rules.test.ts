@@ -34,12 +34,30 @@ describe("estimate price rules", () => {
         summary: "One fridge.",
         items_identified: ["Fridge"],
         special_items: [{ item: "Fridge / Freezer (full size)", note: "$250" }],
+        freon_units: 1,
+        other_items: false,
       },
       SNAPSHOT_GUIDE,
       { description: "Just a fridge", details: { freonAppliance: "fridge" } },
     );
     expect(ruled.price_low).toBe(200);
     expect(ruled.special_items[0]?.note).toBe("$200");
+  });
+
+  it("does not cut a lone-fridge quote above $200 unless the model confirms it", () => {
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 250,
+        price_high: 250,
+        summary: "One fridge.",
+        items_identified: ["Fridge"],
+        special_items: [{ item: "Fridge / Freezer (full size)", note: "$250" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "Just a fridge", details: { freonAppliance: "fridge" } },
+    );
+    expect(ruled.price_low).toBe(250);
+    expect(ruled.special_items[0]?.note).toMatch(/volume/i);
   });
 
   it("keeps the Freon fee on a fridge note in a mixed load", () => {
@@ -163,6 +181,8 @@ describe("estimate price rules", () => {
         items_identified: ["Chest freezer"],
         special_items: [{ item: "Fridge / Freezer (full size)", note: "$300" }],
         only_freon_appliances: true,
+        freon_units: 1,
+        other_items: false,
       },
       SNAPSHOT_GUIDE,
       { description: "Just a fridge", details },
@@ -247,6 +267,8 @@ describe("estimate price rules", () => {
         summary: "One fridge at the curb.",
         items_identified: ["Fridge"],
         special_items: [{ item: "Fridge / Freezer (full size)", note: "$200 minus $50 curbside" }],
+        freon_units: 1,
+        other_items: false,
       },
       SNAPSHOT_GUIDE,
       {
@@ -289,6 +311,8 @@ describe("estimate price rules", () => {
         summary: "One curbside fridge.",
         items_identified: ["Fridge"],
         special_items: [{ item: "Fridge / Freezer (full size)", note: "$150" }],
+        freon_units: 1,
+        other_items: false,
       },
       SNAPSHOT_GUIDE,
       {
@@ -710,6 +734,94 @@ describe("estimate price rules", () => {
     );
     expect(ruled.special_items[0]?.note).toBe("$85");
     expect(ruled.price_low).toBe(200);
+  });
+
+  it("keeps mixed loads mixed when the model lists only the fridge", () => {
+    const descriptions = [
+      "fridge and couches",
+      "sofa and fridge",
+      "fridge and dresser",
+      "fridge and mattress",
+      "fridge and mattresses",
+      "fridge and TV",
+      "fridge and a BBQ",
+      "fridge and grill",
+      "fridge and hot tub",
+      "fridge and water heater",
+    ];
+    for (const description of descriptions) {
+      const ruled = applyEstimatePriceRules(
+        {
+          price_low: 250,
+          price_high: 250,
+          summary: "Fridge plus another item.",
+          items_identified: ["Fridge"],
+          special_items: [{ item: "Fridge / Freezer (full size)", note: "$200" }],
+          freon_units: 1,
+          other_items: false,
+        },
+        SNAPSHOT_GUIDE,
+        { description },
+      );
+      expect(
+        isFreonOnlyJob(
+          description,
+          undefined,
+          ["Fridge"],
+          { freon_units: 1, other_items: false },
+          SNAPSHOT_GUIDE,
+        ),
+        description,
+      ).toBe(false);
+      expect(ruled.price_low, description).toBe(250);
+      expect(ruled.special_items[0]?.note, description).toMatch(/volume/i);
+      expect(ruled.special_items[0]?.note, description).not.toContain("$200");
+    }
+  });
+
+  it("keeps fridge feature phrases and a disconnected water line as a lone appliance", () => {
+    for (const description of [
+      "Old fridge, water line disconnected",
+      "mini fridge under my desk",
+      "French door refrigerator",
+      "side-by-side fridge",
+    ]) {
+      const ruled = applyEstimatePriceRules(
+        {
+          price_low: 150,
+          price_high: 150,
+          summary: "One fridge.",
+          items_identified: ["Fridge"],
+          special_items: [{ item: "Fridge / Freezer (full size)", note: "$150" }],
+          freon_units: 1,
+          other_items: false,
+        },
+        SNAPSHOT_GUIDE,
+        { description },
+      );
+      expect(ruled.price_low, description).toBe(200);
+      expect(ruled.special_items[0]?.note, description).not.toMatch(/volume/i);
+    }
+  });
+
+  it("prices a lone AC label as the standalone appliance", () => {
+    for (const label of ["A/C unit", "AC unit", "window unit"]) {
+      const ruled = applyEstimatePriceRules(
+        {
+          price_low: 250,
+          price_high: 250,
+          summary: "One AC.",
+          items_identified: [label],
+          special_items: [{ item: label, note: "$250" }],
+          freon_units: 1,
+          other_items: false,
+        },
+        SNAPSHOT_GUIDE,
+        { description: "Need the window unit gone", details: { freonAppliance: "ac" } },
+      );
+      expect(ruled.price_low, label).toBe(200);
+      expect(ruled.special_items[0]?.note, label).not.toMatch(/volume/i);
+    }
   });
 });
 
