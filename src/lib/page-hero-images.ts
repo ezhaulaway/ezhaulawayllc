@@ -10,6 +10,8 @@ import wagon640 from "@/assets/real-household-wagon-640.webp";
 import wagon1280 from "@/assets/real-household-wagon-1280.webp";
 import ben640 from "@/assets/real-basement-ben-640.webp";
 import ben1000 from "@/assets/real-basement-ben-1000.webp";
+import whatWeTake640 from "@/assets/real-IMG_5076-640.webp";
+import whatWeTake1000 from "@/assets/real-IMG_5076-1000.webp";
 
 /** Real job photos for inner-page heroes that used to leave the right column empty. */
 const images = {
@@ -21,6 +23,7 @@ const images = {
   },
   [wagon1280]: { src: wagon1280, srcSet: `${wagon640} 640w, ${wagon1280} 1280w` },
   [ben1000]: { src: ben1000, srcSet: `${ben640} 640w, ${ben1000} 1000w` },
+  [whatWeTake1000]: { src: whatWeTake1000, srcSet: `${whatWeTake640} 640w, ${whatWeTake1000} 1000w` },
 };
 
-export const { responsiveImage } = createResponsiveImages(images);
+export const { responsiveImage, heroPreload } = createResponsiveImages(images);
