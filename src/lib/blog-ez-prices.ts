@@ -215,6 +215,8 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide): string {
   const jump = spread - minimum;
 
   let out = rewritePriceTables(input, guide);
+  // Imported posts still describe trailer fractions. EZ Haulaway prices whole cubic yards.
+  out = out.replace(/,?\s*in fractions: an eighth, a quarter, half, full/gi, "");
 
   const couchSmall = itemWords(guide, "couch-small");
   const phrases: [RegExp, string][] = [
