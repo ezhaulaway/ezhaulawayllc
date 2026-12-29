@@ -28,40 +28,11 @@ const GENERATED_LINE =
 const FEATURE_NUMBER =
   /\b\d[\d,]*(?:\.\d+)?\s*-?\s*(?:doors?|btu|cu\.?\s*ft|cubic\s*feet|ft|foot|feet|inch(?:es)?)\b/gi;
 const GENERIC_JUNK =
-  /\b(?:boxes|box|bags|bag|furniture|couches|couch|sofas|sofa|tables|table|mattresses|mattress|debris|chairs|chair|desks|desk|beds|bed|dressers|dresser|grills|grill|bbq|loveseats|loveseat|recliners|recliner|sectionals|sectional|washers|washer|dryers|dryer|tvs|tv|treadmills|treadmill|pianos|piano|hot tubs|hot tub|water heaters|water heater|pallets|pallet)\b/i;
-const CATALOG_SKIP = new Set([
-  "full",
-  "size",
-  "each",
-  "small",
-  "large",
-  "standard",
-  "starting",
-  "person",
-  "seat",
-  "seats",
-  "flat",
-  "rate",
-  "with",
-  "from",
-  "that",
-  "this",
-  "item",
-  "add",
-  "ons",
-  "addon",
-  "regular",
-  "heavy",
-  "bags",
-  "minimum",
-  "yard",
-  "waste",
-  "concrete",
-  "siding",
-  "shingles",
-  "tile",
-  "monitor",
-]);
+  /\b(?:boxes|box|bags|bag|furniture|tables|table|debris|chairs|chair|nightstands|nightstand|night stands|night stand|trash)\b/i;
+const FREON_FEATURE =
+  /\b(?:water\s+dispensers?|ice\s+makers?|freezer\s+drawers?|doors?|shelves|shelf)\b/gi;
+const SIZE_TAIL =
+  /\b(?:small|large|standard|full|each|starting|mini|seat|seats|person|twin|queen|king|cal|xl|\d+)\b/gi;
 
 function customerText(description: string): string {
   return description
@@ -75,38 +46,69 @@ function isFreonApplianceLabel(label: string): boolean {
   return isFreonApplianceItem(label) || /\bac\b/i.test(label);
 }
 
-function catalogNeedles(guide: PriceGuide): string[] {
-  const needles = new Set<string>();
-  for (const entry of guide.specialty) {
-    if (isFreonApplianceLabel(entry.item) || isAddOnOrUnitPrice(entry.item)) continue;
-    const cleaned = entry.item
-      .toLowerCase()
-      .replace(/\(.*?\)/g, " ")
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim();
-    if (cleaned) needles.add(cleaned);
-    for (const word of cleaned.split(/\s+/)) {
-      if (word.length >= 4 && !CATALOG_SKIP.has(word) && !isFreonApplianceLabel(word)) {
-        needles.add(word);
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function phrasePattern(phrase: string): RegExp {
+  return new RegExp(`\\b${escapeRegExp(phrase).replace(/\\ /g, "\\s+")}\\b`, "i");
+}
+
+function cleanCatalogName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\(.*?\)/g, " ")
+    .replace(/[^a-z0-9/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Whole catalog phrases and slash aliases. Never split a name into loose words. */
+function catalogEntries(guide: PriceGuide): { id: string; phrases: string[] }[] {
+  return guide.specialty
+    .filter((entry) => !isFreonApplianceLabel(entry.item) && !isAddOnOrUnitPrice(entry.item))
+    .map((entry) => {
+      const cleaned = cleanCatalogName(entry.item);
+      const phrases = new Set<string>();
+      const canonical = cleaned.replace(SIZE_TAIL, " ").replace(/\s+/g, " ").trim();
+      if (canonical) phrases.add(canonical);
+      if (cleaned.includes("/")) {
+        for (const part of cleaned.split("/")) {
+          const alias = part.replace(SIZE_TAIL, " ").replace(/\s+/g, " ").trim();
+          if (alias) phrases.add(alias);
+        }
       }
-    }
-  }
-  return [...needles];
+      return { id: entry.item, phrases: [...phrases] };
+    });
+}
+
+function textForItemMatch(text: string): string {
+  return customerText(text).replace(FREON_FEATURE, " ");
+}
+
+function matchedCatalogIds(text: string, guide: PriceGuide): string[] {
+  const value = textForItemMatch(text);
+  if (!value) return [];
+  return catalogEntries(guide)
+    .filter((entry) => entry.phrases.some((phrase) => phrasePattern(phrase).test(value)))
+    .map((entry) => entry.id);
+}
+
+function matchedGenericItems(text: string, guide: PriceGuide): string[] {
+  const value = textForItemMatch(text).toLowerCase();
+  if (!value) return [];
+  const catalogText = matchedCatalogIds(text, guide)
+    .flatMap((id) => catalogEntries(guide).find((entry) => entry.id === id)?.phrases ?? [])
+    .join(" ");
+  const found = value.match(new RegExp(GENERIC_JUNK.source, "gi")) ?? [];
+  GENERIC_JUNK.lastIndex = 0;
+  return found
+    .map((word) => word.toLowerCase())
+    .filter((word) => !phrasePattern(word).test(catalogText));
 }
 
 function namesNonFreonItem(text: string, guide: PriceGuide): boolean {
-  const value = customerText(text);
-  if (!value) return false;
-  if (GENERIC_JUNK.test(value)) {
-    GENERIC_JUNK.lastIndex = 0;
-    return true;
-  }
-  GENERIC_JUNK.lastIndex = 0;
-  const lower = value.toLowerCase();
-  return catalogNeedles(guide).some((needle) => {
-    const pattern = new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-    return pattern.test(lower);
-  });
+  return matchedCatalogIds(text, guide).length > 0 || matchedGenericItems(text, guide).length > 0;
 }
 
 function quickPickNamesOtherItems(details: EstimateJobDetails | undefined): boolean {
@@ -166,6 +168,7 @@ export function isFreonOnlyJob(
         specialty: [],
       } as unknown as PriceGuide);
   if (mixed) return false;
+  if (signals.other_items === true) return false;
 
   const named = items.map((item) => item.trim()).filter(Boolean);
   const onlyFreonItems = named.length > 0 && named.every((item) => isFreonApplianceLabel(item));
@@ -229,14 +232,8 @@ function resolveFreonUnits(
 function namedHaulableItems(description: string, items: string[], guide: PriceGuide): string[] {
   const found = new Set<string>();
   const consider = (text: string) => {
-    const lower = customerText(text).toLowerCase();
-    if (!lower) return;
-    for (const needle of catalogNeedles(guide)) {
-      const pattern = new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-      if (pattern.test(lower)) found.add(needle);
-    }
-    const generic = lower.match(new RegExp(GENERIC_JUNK.source, "gi")) ?? [];
-    for (const word of generic) found.add(word.toLowerCase());
+    for (const id of matchedCatalogIds(text, guide)) found.add(id);
+    for (const word of matchedGenericItems(text, guide)) found.add(word);
   };
   consider(description);
   for (const item of items) {
@@ -348,7 +345,10 @@ export function sanitizeSpecialItemNote(
         return amount;
       });
     }
-    if (quotesStandaloneAppliancePrice(note, guide) || /\$200\b/.test(note)) {
+    if (
+      quotesStandaloneAppliancePrice(note, guide) ||
+      (solo != null && note.includes(formatMoney(solo)))
+    ) {
       return mixedFreonNote(item, guide);
     }
     return note;
@@ -392,7 +392,8 @@ function alignNotesWithTotal<T extends EstimatePriceView>(
       }
       if (
         !freonOnly &&
-        (quotesStandaloneAppliancePrice(entry.note, guide) || /\$200\b/.test(entry.note))
+        (quotesStandaloneAppliancePrice(entry.note, guide) ||
+          entry.note.includes(formatMoney(solo)))
       ) {
         return { ...entry, note: mixedFreonNote(entry.item, guide) };
       }
