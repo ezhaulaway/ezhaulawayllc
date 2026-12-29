@@ -1,5 +1,6 @@
 import type { Database } from "@/integrations/supabase/types";
 import { scheduledArticleJsonLd, scheduledFaqJsonLd } from "@/lib/blog-schema";
+import { PHONE_DISPLAY, PHONE_TEL } from "./site";
 
 /**
  * In-house blog posts. A post stays hidden until its publish_at time, then shows on /blog,
@@ -858,6 +859,65 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
         answer:
           "Mostly stuff that wasn't in the pictures, like a second pile or boxes behind the camera. Freon appliances add [[adj:freon]] each. Heavy stuff like concrete, dirt, rock, tile or shingles is priced separately. And stairs and tight corners can make a job take longer.",
       },
+    ],
+  },
+  {
+    slug: "new-year-declutter-parker",
+    title: "New Year Declutter in Parker: What to Haul in January",
+    meta_description: "A New Year declutter in Parker: what to haul in January, how to start one room at a time, where your stuff goes and how we price a cleanout.",
+    publish_at: "2026-12-29T14:00:00.000Z",
+    hero: {"src": "/blog/new-year-declutter-parker/hero.webp", "alt": "Driveway pile of household junk with cardboard boxes, a TV box, exercise equipment, a lampshade and a computer monitor", "width": 1600, "height": 900},
+    content_html: `<h1>New Year Declutter in Parker: What to Haul in January</h1>
+<p>For a New Year declutter, start with the old furniture, boxes, exercise equipment and electronics you don't use anymore. One room at a time is plenty. Put what you're definitely done with over to one side, and leave the stuff you're still not sure about for later. If you want us to haul the rest in January, send me pictures and I'll give you a price.</p>
+<p>I'm Ben, and I was born and raised here in Parker. When you're taking down the Christmas decorations, it's a good time to go through the guest bedroom, the basement and the garage too.</p>
+
+<h2>What should I get rid of in a New Year declutter?</h2>
+<p>Start with the big stuff that's taking up floor space. Around the holidays, a lot of the items we pick up are just household clutter that's built up in the guest bedroom or the basement, where family usually stays. We're coming in and taking out chairs, boxes and old pieces of furniture that aren't needed anymore.</p>
+<p>Here are a few loads we picked up in Parker and the south metro this December:</p>
+<ul>
+<li>On December 1 in Centennial, we picked up old blinds, doors, canvases and a recliner.</li>
+<li>On December 8, we took a large upholstered armchair, a 7-foot Christmas tree, a working treadmill and a few bags of carpet scraps out of a barn garage in Franktown.</li>
+<li>On December 14 in Parker, we removed a ceiling fan and three large mirrors from a home gym wall.</li>
+<li>On December 21, a Parker pickup was a disassembled couch and a bed headboard.</li>
+</ul>
+<p>So when you're making your list, look past the closets. Check the garage for exercise equipment you quit using, and don't forget old TVs and printers. People don't often assume we can take electronics, but we can. There's more about that on our <a href="/services/electronics-and-e-waste-removal">electronics removal page</a>. If your Christmas tree is still up, you can see the different options in my post on <a href="/blog/christmas-tree-disposal">Christmas tree disposal in Parker and Denver</a>.</p>
+
+<h2>How do I start decluttering when the whole house feels overwhelming?</h2>
+<p>Pick one room and only make two groups at first: what's staying and what's going. If you can't decide on something, set it aside and come back to it. You don't have to finish the whole house before you call me.</p>
+<p>You also don't necessarily need to bag up scattered clutter. We come with the bags and bins we need for small loose items. Bunching stuff together can make it cheaper or make the removal easier for us, but we can handle a lot of that for you if you need us to.</p>
+<p>Pull out anything personal before we get there, like mail, photos or jewelry in a dresser drawer. And tell me ahead of time if you find paint or chemicals while you're going through the garage.</p>
+<img src="/blog/new-year-declutter-parker/room-clutter.webp" alt="Wood-paneled room filled with storage bins, cardboard boxes, bags and household items" width="1600" height="900">
+
+<h2>What happens to the stuff after you haul it away?</h2>
+<p>If we can resell it, we sell it on Facebook Marketplace and through other online resellers. We also give usable items to places like Goodwill or the Salvation Army. If an item can't be resold or donated, it ends up in the landfill. TVs, computers, tablets and monitors usually go to the recycling center in Sedalia.</p>
+<p>The condition makes a big difference. We had a couch that was completely intact, with no tears in the fabric. Another one was sunken in and had springs broken off at the bottom, and that one went to the dump because it was just no longer useful. Donation places also look at what they already have in stock, so you never really know until you bring it there. My post on <a href="/blog/what-can-be-donated">donating furniture in Denver and the south metro</a> goes into that more.</p>
+<p>We charge the same whether we donate it or bring it to the landfill. We try to keep as much out of the landfill as possible, and selling furniture gives people around here cheaper furniture.</p>
+
+<img src="/blog/new-year-declutter-parker/household-boxes.webp" alt="Household items and filled cardboard boxes piled against a wood-paneled wall, with a kettle, jars and bags" width="1600" height="900">
+
+<h2>How much does a New Year cleanout cost in Parker?</h2>
+<p>We charge by the volume your stuff fills in our dump trailer, measured in cubic yards. A cubic yard is about a 3-foot by 3-foot by 3-foot box. Regular household loads are priced in whole cubic yards:</p>
+<ul>
+<li>3 cubic yards: [[yd:3]]</li>
+<li>4 cubic yards: [[yd:4]]</li>
+<li>7 cubic yards: [[yd:7]]</li>
+<li>Full 14-cubic-yard trailer: [[yd:14]]</li>
+</ul>
+<p>Our minimum is [[min]]. If the load comes to less than that, you pay the minimum. It's not a fee added on top. Mattresses can be priced separately by size, so include those in your pictures.</p>
+<p>Getting rid of furniture in bunches helps keep the cost down per item. If the guest room has an old chair and the garage has boxes you've been meaning to get rid of, you can send me pictures of both and we can price them together. We also offer a curbside discount, so ask me about it if you're thinking of putting your stuff out at the curb.</p>
+<p>For a garage full of stuff, see our <a href="/services/garage-cleanouts">garage cleanouts</a>. If you're clearing out several rooms, see <a href="/services/house-and-estate-cleanouts">house and estate cleanouts</a>.</p>
+
+<h2>How far ahead should I book January junk removal?</h2>
+<p>A lot of the time we can schedule three or four days out. Sometimes we have availability the next day. Send me photos with the day you'd like, and I'll tell you what we have open on the calendar. Here's <a href="/blog/photo-quote-how-to">how to take photos for a quote</a> if you're not sure what to send.</p>
+<p>When we show up, we do a walkthrough and confirm all the items, especially if they're in different rooms. We want to make sure we're not picking up anything you didn't mean to throw away. Easy accessibility will always make a job go by quicker, so a clear path from the garage, basement or room out to the trailer helps.</p>
+<p>Text your pictures to <a href="tel:+17207434425">${PHONE_DISPLAY}</a>, or use our <a href="/instant-estimate">instant estimate</a>, and we'll see about getting your new year cleanout on the schedule. We do pickups in <a href="/service-areas/parker">Parker</a> and around the south metro.</p>`,
+    faqs: [
+      { question: "Can I include an old treadmill or Christmas tree with other junk?", answer: "Yes. In December we hauled a working treadmill, a 7-foot Christmas tree, an armchair and bags of carpet scraps from one garage in Franktown. Send pictures of everything you want gone." },
+      { question: "Do I have to box up small items before you come?", answer: "No, you don't necessarily need to bag up loose clutter. We bring bags and bins for small items. Just show us which things are going and which ones you're keeping." },
+      { question: "Is it cheaper if the furniture gets donated?", answer: "No. We charge the same whether we donate an item or take it to the landfill. Our price includes coming out to haul it away and our fuel costs." },
+      { question: "Can you haul just one or two cubic yards?", answer: "Yes. If a regular load is one or two cubic yards, you pay our [[min]] minimum. We don't add the minimum on top of another charge." },
+      { question: "Can you take old TVs and printers with the rest of my declutter load?", answer: "Yes, we can take old TVs and printers. Include them in your photos. We usually take electronics to the recycling center in Sedalia." },
+      { question: "How do I get a price for a January cleanout?", answer: `Call or text ${PHONE_DISPLAY} and send photos along with your city, or use our instant estimate.` },
     ],
   },
 ];
