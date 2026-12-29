@@ -175,12 +175,6 @@ export type AiEstimate = {
   crew_and_time: string;
   prep_tips: string[];
   confidence: "low" | "medium" | "high";
-  /** True only when every item in the job is a fridge, freezer, or AC. */
-  only_freon_appliances?: boolean;
-  /** Count of fridges, freezers, and AC units in the job. */
-  freon_units?: number;
-  /** True when anything other than a fridge, freezer, or AC is being hauled. */
-  other_items?: boolean;
 };
 
 const schema = {
@@ -189,9 +183,6 @@ const schema = {
   required: [
     "load_size", "price_low", "price_high", "summary", "items_identified",
     "special_items", "recommended_service", "crew_and_time", "prep_tips", "confidence",
-    "only_freon_appliances",
-    "freon_units",
-    "other_items",
   ],
   properties: {
     load_size: {
@@ -216,22 +207,6 @@ const schema = {
     crew_and_time: { type: "string" },
     prep_tips: { type: "array", items: { type: "string" } },
     confidence: { type: "string", enum: ["low", "medium", "high"] },
-    only_freon_appliances: {
-      type: "boolean",
-      description:
-        "True only when every item in the job is a fridge, freezer, or AC. False if any other item is included.",
-    },
-    freon_units: {
-      type: "integer",
-      minimum: 0,
-      description:
-        "How many fridges, freezers, and AC units are in the job. Count units, not features. A 2-door fridge, French door, side-by-side, BTU rating, or cubic-foot size is still one unit.",
-    },
-    other_items: {
-      type: "boolean",
-      description:
-        "True if anything other than a fridge, freezer, or AC is being hauled, including furniture, bags, mattresses, or debris.",
-    },
   },
 };
 
@@ -426,9 +401,6 @@ const estimateSchema = z.object({
   crew_and_time: z.string(),
   prep_tips: z.array(z.string()),
   confidence: z.enum(["low", "medium", "high"]),
-  only_freon_appliances: z.boolean().optional(),
-  freon_units: z.number().int().nonnegative().optional(),
-  other_items: z.boolean().optional(),
 });
 
 const lockInSchema = z.object({
