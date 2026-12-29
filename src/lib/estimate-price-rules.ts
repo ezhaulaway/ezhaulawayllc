@@ -44,7 +44,12 @@ function listedAmount(guide: PriceGuide, itemName: string): number | null {
 }
 
 /** Keep add-on and unit prices. Raise a standalone item note that quotes under the job minimum. */
-export function sanitizeSpecialItemNote(item: string, note: string, guide: PriceGuide): string {
+export function sanitizeSpecialItemNote(
+  item: string,
+  note: string,
+  guide: PriceGuide,
+  freonOnly = false,
+): string {
   if (
     isAddOnOrUnitPrice(item) ||
     /add-on|box spring|per bag|pallet|leaf bag/i.test(`${item} ${note}`)
@@ -52,9 +57,14 @@ export function sanitizeSpecialItemNote(item: string, note: string, guide: Price
     return note;
   }
   const solo = freonApplianceSoloAmount(guide);
-  if (isFreonApplianceItem(item) && solo != null) {
+  const freon = freonAmount(guide);
+  if (isFreonApplianceItem(item)) {
+    // A fridge, freezer, or AC in a bigger job is volume plus the Freon fee.
+    // Only a Freon-only pickup uses the standalone $200 price.
+    if (!freonOnly || solo == null) return note;
     return note.replace(/\$\d[\d,]*/g, (amount) => {
       const value = Number(amount.replace(/[$,]/g, ""));
+      if (freon != null && value === freon) return amount;
       if (value === guide.minimum || value < solo) return formatMoney(solo);
       return amount;
     });
@@ -80,11 +90,12 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
   guide: PriceGuide,
   context: { description: string; details?: EstimateJobDetails },
 ): T {
+  const freonOnly = isFreonOnlyJob(context.description, context.details, estimate.items_identified);
   const next: T = {
     ...estimate,
     special_items: estimate.special_items.map((entry) => ({
       item: entry.item,
-      note: sanitizeSpecialItemNote(entry.item, entry.note, guide),
+      note: sanitizeSpecialItemNote(entry.item, entry.note, guide, freonOnly),
     })),
   };
 
@@ -94,7 +105,7 @@ export function applyEstimatePriceRules<T extends EstimatePriceView>(
 
   const solo = freonApplianceSoloAmount(guide);
   const freon = freonAmount(guide);
-  if (solo != null && isFreonOnlyJob(context.description, context.details, next.items_identified)) {
+  if (solo != null && freonOnly) {
     const doubled = freon == null ? null : solo + freon;
     const oldStandalonePlusFreon = freon == null ? null : guide.minimum + freon;
     const correct = (price: number) => {
