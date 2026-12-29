@@ -375,7 +375,7 @@ function CityServicePage() {
               <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
                 Why {city} Calls EZ Haulaway
               </h2>
-              <p className="mt-5 leading-8 text-muted-foreground">{location.intro}</p>
+              <p className="mt-5 leading-8 text-muted-foreground">{rich(priceText(location.intro))}</p>
             </div>
           )}
           {location.slug === "parker" && PARKER_NEIGHBORHOODS_COPY[service.slug] && (

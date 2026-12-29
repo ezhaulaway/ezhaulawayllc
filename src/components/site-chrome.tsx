@@ -269,6 +269,9 @@ export function SiteHeader() {
               <Phone />
             </PhoneLink>
           </Button>
+          <Button asChild size="sm" className="md:hidden">
+            <Link to="/instant-estimate">Estimate</Link>
+          </Button>
           <Button asChild size="lg" className="hidden md:inline-flex">
             <Link to="/instant-estimate">Instant Estimate</Link>
           </Button>

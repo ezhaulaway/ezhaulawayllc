@@ -143,7 +143,7 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "Who is EZ Haulaway?",
         paragraphs: [
-          `EZ Haulaway LLC is a family-owned junk removal and light demolition business. Zoe and I run it out of Parker, Colorado. You are not getting a franchise call center — you talk to the people who show up. Call or text ${PHONE}.`,
+          `EZ Haulaway LLC is a real local business in Parker, CO. Zoe and I run this family-owned junk removal and light demolition company. You are not getting a franchise call center. You talk to the people who show up. Call or text ${PHONE}.`,
         ],
       },
       {

@@ -240,7 +240,7 @@ export function HomePage() {
                 fetchPriority="high"
                 className="aspect-[3/2] w-full rounded-lg border border-border object-cover lg:aspect-[4/3] lg:min-h-80"
               />
-              <div className="absolute bottom-4 left-4 max-w-64 rounded-md bg-secondary p-4 text-secondary-foreground shadow-lg lg:-bottom-5 lg:left-[-1rem]">
+              <div className="mt-3 max-w-64 rounded-md bg-secondary p-4 text-secondary-foreground shadow-lg lg:absolute lg:bottom-4 lg:left-4 lg:mt-0 lg:-bottom-5 lg:left-[-1rem]">
                 <p className="font-display text-lg font-bold">We do the hauling.</p>
                 <p className="mt-1 text-sm text-secondary-foreground/75">You point. We load, haul, and clean up.</p>
               </div>
