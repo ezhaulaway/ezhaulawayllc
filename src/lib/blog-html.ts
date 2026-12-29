@@ -197,5 +197,14 @@ export function cleanHtml(html: string): string {
     h = `${h.slice(0, lastOpen)}&lt;${h.slice(lastOpen + 1)}`;
   // Imported cards used the domain as a brand label. Show the public business name instead.
   h = h.replace(/>\s*Ezhaulawayllc\s*</gi, ">EZ Haulaway<");
-  return h;
+  return rewriteSameDayCopy(h);
+}
+
+/** Imported posts must not offer or promise same-day pickup. Competitor "same-day fee" lines stay. */
+export function rewriteSameDayCopy(html: string): string {
+  return html
+    .replace(/\bsame[- ]day or next[- ]day\b/gi, "the next open time")
+    .replace(/\bsame[- ]day (pickup|service|removal|slots?|appointments?)\b/gi, "the next open time")
+    .replace(/\b(offer|offers|offering|promise|promises) same[- ]day\b/gi, "$1 the next open time")
+    .replace(/\bsame[- ]day\b(?!\s+fee)/gi, "the scheduled day");
 }

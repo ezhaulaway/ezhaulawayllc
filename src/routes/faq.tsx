@@ -15,7 +15,7 @@ const faqHero = responsiveImage(crewOnTrailer1000);
 
 const title = "Junk Removal FAQ: Prices & Answers | EZ Haulaway";
 const description =
-  "Straight answers about junk removal pricing, trailer size, same-day pickups, what we can't take, and how quotes work. EZ Haulaway, Parker CO.";
+  "Straight answers about junk removal pricing, trailer size, scheduling, what we can't take, and how quotes work. EZ Haulaway, Parker CO.";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -71,7 +71,7 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "How big is your trailer, and how does it compare to renting a dumpster?",
         paragraphs: [
-          "Our dump trailer is 16 feet long, 8 feet wide, and 3 feet deep — about 14 cubic yards, roughly the same capacity as a small roll-off dumpster. The difference is that a dumpster sits in your driveway for a week, needs a permit in some neighborhoods, and you do all of the lifting yourself. We show up, load everything by hand, and the junk is gone the same day.",
+          "Our dump trailer is 16 feet long, 8 feet wide, and 3 feet deep — about 14 cubic yards, roughly the same capacity as a small roll-off dumpster. The difference is that a dumpster sits in your driveway for a week, needs a permit in some neighborhoods, and you do all of the lifting yourself. We show up, load everything by hand, and the junk leaves when the job is done.",
         ],
       },
       {
@@ -89,13 +89,13 @@ const raw_groups: { heading: string; eyebrow: string; items: Answer[] }[] = [
       {
         question: "Can I just text photos to get a quote?",
         paragraphs: [
-          `Yes, and it is the fastest way. Text photos of the pile, room, or item to ${PHONE} and we will send back a price range, usually the same day. You can also use the instant estimate at /instant-estimate — upload up to four photos, describe the job, and it returns a preliminary price from our current guide.`,
+          `Yes, and it is the fastest way. Text photos of the pile, room, or item to ${PHONE} and we will send back a price range. You can also use the instant estimate at /instant-estimate — upload up to four photos, describe the job, and it returns a preliminary price from our current guide.`,
         ],
       },
       {
-        question: "Do you offer same-day or next-day junk removal?",
+        question: "How soon can you schedule junk removal?",
         paragraphs: [
-          "Often, yes. We keep room in the schedule for urgent jobs like closings, move-outs, and rental turnovers. Availability changes day to day, so call or text for the soonest open slot rather than waiting on a form.",
+          "Call or text and we will tell you the next time that works. Availability changes day to day, so we give you a real opening rather than a promise we cannot keep.",
         ],
       },
       {

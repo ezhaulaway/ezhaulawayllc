@@ -190,7 +190,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     },
     content_html: `<h1>Previous Owner Left Junk Behind? What to Do After Closing</h1>
 <p>If the previous owner left junk in your new house, start with photos of everything, then have your real estate agent contact the seller's agent before you throw anything out. Check your contract for what was supposed to stay. Then decide whether the seller picks it up, pays for removal, or you just have it hauled so you can move in.</p>
-<p>One of our first big jobs started with a call from a buyer's agent. The sellers had left a basement full of couches, boxes and junk, and we cleared it the same day so the new owners could move into a clean house. Here's how to handle it, step by step, with the Colorado details that matter.</p>
+<p>One of our first big jobs started with a call from a buyer's agent. The sellers had left a basement full of couches, boxes and junk, and we cleared it in one visit so the new owners could move into a clean house. Here's how to handle it, step by step, with the Colorado details that matter.</p>
 <h2>What should you do first when the previous owner left stuff in the house?</h2>
 <p>Don't start hauling yet. Walk every room, the garage, the basement, the attic, any shed and the yard, and take photos or a video of everything the seller left. Write a simple list. Then call your agent. That record is what you'll lean on if you ask the seller to come back for it or to pay for removal.</p>
 <p>Good places to check, because sellers forget them most:</p>
@@ -683,7 +683,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 </ul>
 
 <h2>How fast can I get junk hauled away before Christmas?</h2>
-<p>As I tell people, "A lot of the time we can schedule three or four days out. Sometimes we have availability the next day." Same-day removal is for a last-minute need, when the schedule allows.</p>
+<p>As I tell people, "A lot of the time we can schedule three or four days out. Sometimes we have availability the next day." Call or text and we will tell you the next time that works.</p>
 <p>Back in November a homeowner in Aurora asked us to get two 84-inch sofas and a 65-inch rear-projection TV out "before Saturday." Text photos to <a href="tel:+17207434425">(720) 743-4425</a> or use the <a href="/instant-estimate">instant estimate</a>, and I'll tell you the first day we can come.</p>
 
 <h2>How much does holiday junk removal cost?</h2>
@@ -718,12 +718,12 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>We serve Parker, Castle Rock, Castle Pines, Lone Tree, Highlands Ranch, Aurora, Centennial, Franktown, Elizabeth and the rest of the south Denver metro. More about how we work in town is on our <a href="/service-areas/parker">Parker junk removal</a> page.</p>
 
 <h2>Need it gone before family shows up?</h2>
-<p>Text a couple photos to <a href="tel:+17207434425">(720) 743-4425</a> or get a free <a href="/instant-estimate">instant estimate</a> from a photo. We usually schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. We're local, insured, and family-owned. EZ in, junk out.</p>`,
+<p>Text a couple photos to <a href="tel:+17207434425">(720) 743-4425</a> or get a free <a href="/instant-estimate">instant estimate</a> from a photo. We usually schedule three or four days out. Sometimes we have availability the next day. Call or text and we will tell you the next time that works. We work Monday through Saturday, 7 a.m. to 7 p.m., and the minimum is [[min]]. We're local, insured, and family-owned. EZ in, junk out.</p>`,
     faqs: [
       {
         question: "What's the fastest way to book junk removal before the holidays?",
         answer:
-          "Text a couple photos to (720) 743-4425 or use the instant estimate on our site. A lot of the time we can schedule three or four days out. Sometimes we have availability the next day. Same-day removal is for a last-minute need, when the schedule allows. A clear path from the garage, the basement, or the room where the clutter is kept makes the job go quicker. Stairs or tight corners can make it take a little longer if the items are hard to access.",
+          "Text a couple photos to (720) 743-4425 or use the instant estimate on our site. A lot of the time we can schedule three or four days out. Sometimes we have availability the next day. Call or text and we will tell you the next time that works. A clear path from the garage, the basement, or the room where the clutter is kept makes the job go quicker. Stairs or tight corners can make it take a little longer if the items are hard to access.",
       },
       {
         question: "Does holiday junk removal cost more in December?",

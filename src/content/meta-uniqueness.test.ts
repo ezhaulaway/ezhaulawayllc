@@ -291,9 +291,7 @@ describe("indexable titles and descriptions", () => {
     expect(byPath.get("/service-areas/lone-tree")!.description).not.toMatch(
       /same-day pickup available/i,
     );
-    expect(byPath.get("/service-areas/lone-tree")!.description).toContain(
-      "same-day when available",
-    );
+    expect(byPath.get("/service-areas/lone-tree")!.description).not.toMatch(/same[- ]day/i);
     expect(byPath.get("/services/hot-tub-removal")!.description).toContain("$500 flat rate");
     expect(byPath.get("/blog/bed-frame-disposal")!.description).toMatch(/curbside/i);
     expect(byPath.get("/blog/bed-frame-disposal")!.description).toMatch(/scrap/i);

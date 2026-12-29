@@ -167,7 +167,7 @@ const raw_services: Service[] = [
     imageAlt: "Backyard hot tub ready for removal",
     intro: [
       "A hot tub that no longer runs is one of the hardest things to get rid of on your own. It is too heavy to move whole, too big for a dumpster, and still full of water, foam, and wiring.",
-      "EZ Haulaway handles hot tub removal and disposal across Denver, Parker, Castle Rock, Centennial, and Highlands Ranch. We cut the spa down on site, load every piece, and leave you with an open patio the same day.",
+      "EZ Haulaway handles hot tub removal and disposal across Denver, Parker, Castle Rock, Centennial, and Highlands Ranch. We cut the spa down on site, load every piece, and leave you with an open patio when the job is done.",
     ],
     includes: [
       "Above-ground hot tubs and spas",
@@ -212,7 +212,7 @@ const raw_services: Service[] = [
     h1: "Light Demolition in Denver, Parker & Castle Rock",
     metaTitle: "Light Demolition in Denver & Parker | EZ Haulaway",
     metaDescription:
-      "Light demolition in Parker and the Denver metro: playsets, pergolas, and interior tear-outs, hauled the same day. Free photo quote.",
+      "Light demolition in Parker and the Denver metro: playsets, pergolas, and interior tear-outs, hauled on the scheduled visit. Free photo quote.",
     summary: "Playsets, pergolas, gazebos, and non-structural interior tear-outs, demolished and hauled.",
     image: lightDemolitionAsset,
     imageAlt: "EZ Haulaway crew dismantling a wood structure beside the dump trailer",
@@ -282,7 +282,7 @@ const raw_services: Service[] = [
       ["Do you do demolition inside older homes?", "Tell us the year the home was built. We are not an EPA lead-safe certified firm, and we do not remove asbestos, mold, or lead paint. If painted surfaces or old flooring in a pre-1978 home should be tested first, we leave that material alone."],
       ["Do I need a permit?", "Sometimes. Unincorporated Douglas County may require a demolition permit when a structure is permanently removed, and towns have their own rules. We do not pull the permit. Check with your building department, or ask us which office to call."],
       ["Do you remove concrete patios?", "Only small pads we can break by hand and load. Driveways and thick slabs that need machines are outside this trailer. Send photos and we will say which one you have."],
-      ["Can you demo and haul the same day?", "That is the usual plan for a job this size, when the schedule is open. Call with photos and we will tell you the soonest day."],
+      ["Can you demo and haul on the scheduled visit?", "That is the usual plan for a job this size, when the schedule is open. Call with photos and we will tell you the next open day."],
       ["Do I need to be home?", "Someone should walk the job at the start, especially for interior work, so we know what stays. You do not have to watch the whole tear-out."],
     ],
     related: ["deck-removal", "fence-removal", "shed-removal", "construction-debris-removal"],
@@ -393,7 +393,7 @@ const raw_services: Service[] = [
     image: garageAsset.url,
     imageAlt: "Crew loading garage cleanout boxes into the trailer",
     intro: [
-      "Garages collect everything nobody wants to decide about. Paint cans aside, most of it can leave today.",
+      "Garages collect everything nobody wants to decide about. Paint cans aside, most of it can leave on the scheduled visit.",
       "You point out what stays. We clear the rest and sweep the floor before we go.",
     ],
     includes: [
@@ -470,8 +470,8 @@ const raw_services: Service[] = [
         text: "**1. Send photos or a short walkthrough video.** Every room, the garage, the basement and any outbuildings.\n\n**2. Get one firm price for the whole job.** You know the full number before we start, even when it takes several loads.\n\n**3. We schedule the crew.** A multi-load job usually starts within a day or two, and we bring as many loads and people as the house needs.\n\n**4. We clear it and photograph it.** Anything you want kept is set aside as we go. We take before and after photos, sweep, and you or your agent get the photos for your file.",
       },
       {
-        heading: "A same-day closing cleanout",
-        text: "One of our first big jobs started with a call from a buyer's real estate agent. The sellers had left a basement full of couches, boxes and junk. We cleared it the same day so the new owners could move into a clean house and not deal with what was left behind.",
+        heading: "A closing cleanout in one visit",
+        text: "One of our first big jobs started with a call from a buyer's real estate agent. The sellers had left a basement full of couches, boxes and junk. We cleared it in one visit so the new owners could move into a clean house and not deal with what was left behind.",
       },
       {
         heading: "For realtors, estate attorneys, and executors",
@@ -656,11 +656,11 @@ const raw_services: Service[] = [
     name: "Commercial Junk Removal",
     h1: "Commercial Junk Removal & Office Cleanouts",
     metaTitle: "Commercial Junk Removal & Office Cleanouts | EZ Haulaway",
-    metaDescription: "Commercial junk removal in Parker, Castle Rock and Denver: office cleanouts, retail and warehouse clearing, turnovers. Same-day slots, company invoicing.",
+    metaDescription: "Commercial junk removal in Parker, Castle Rock and Denver: office cleanouts, retail and warehouse clearing, turnovers. Company invoicing.",
     summary: "Offices, retail spaces, warehouses, and property manager turnovers.",
     image: commercialAsset,
     imageAlt: "Crew removing office furniture from a business",
-    intro: ["Businesses need the mess gone without disrupting operations. We schedule around your hours and work efficiently once we are on site. **Commercial junk removal** from EZ Haulaway covers office cleanouts, retail and warehouse clearing, and tenant turnovers across Parker, Castle Rock, Centennial, Aurora and Denver.", "Property managers, contractors, and small business owners across the Denver metro area use us for repeat work, including **eviction cleanouts, trash outs and make readies**, with same-day and next-day slots, company invoicing and before and after photos on every job."],
+    intro: ["Businesses need the mess gone without disrupting operations. We schedule around your hours and work efficiently once we are on site. **Commercial junk removal** from EZ Haulaway covers office cleanouts, retail and warehouse clearing, and tenant turnovers across Parker, Castle Rock, Centennial, Aurora and Denver.", "Property managers, contractors, and small business owners across the Denver metro area use us for repeat work, including **eviction cleanouts, trash outs and make readies**, with company invoicing and before and after photos on every job."],
     includes: ["Office furniture, cubicles, and desks", "Retail fixtures, shelving, and displays", "Warehouse and storage clearing", "Restaurant and kitchen equipment", "Tenant turnovers, make readies and lease-end cleanouts", "Eviction cleanouts and trash outs", "Ongoing scheduled pickups"],
     sections: [
       { heading: "Scheduled around your business", text: "Early mornings, evenings, or weekends — tell us when the space is free and we will plan the visit around it." },

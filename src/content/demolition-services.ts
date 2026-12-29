@@ -65,8 +65,8 @@ export const deckRemoval: Service = {
       text: DEMOLITION_PERMIT_NOTE,
     },
     {
-      heading: "Decks around pools, and same-day timing",
-      text: "A deck around a pool or hot tub comes apart the same way, with extra care so debris stays out of the water. Tell us about the pool cover and where we can walk.\n\nSame-day deck removal depends on the schedule and the size of the job. Call or text with photos and we will tell you the soonest opening. We would rather give you a real day than promise one we cannot keep.",
+      heading: "Decks around pools, and scheduling",
+      text: "A deck around a pool or hot tub comes apart the same way, with extra care so debris stays out of the water. Tell us about the pool cover and where we can walk.\n\nDeck removal timing depends on the schedule and the size of the job. Call or text with photos and we will tell you the next open time. We would rather give you a real day than promise one we cannot keep.",
     },
     {
       heading: "Where the lumber goes, and what we do not do",
@@ -155,7 +155,7 @@ export const fenceRemoval: Service = {
     ["Do I need a permit to remove a fence?", "Sometimes, depending on the town and the fence. Unincorporated Douglas County may require a demolition permit when a structure is permanently removed. We do not pull permits. Check with your building department if you are unsure."],
     ["How long does fence removal take?", "A straightforward run is often a few hours. A long line or posts in deep concrete can take most of a day. We will say which yours looks like before we schedule."],
     ["Do you install the new fence?", "No. We take the old one out and haul it so your fence contractor can start."],
-    ["Can the deck come out the same day?", "Yes, when both are part of the quote. Deck removal has its own page if that is the main job."],
+    ["Can the deck come out on the scheduled visit?", "Yes, when both are part of the quote. Deck removal has its own page if that is the main job."],
   ],
   related: ["deck-removal", "light-demolition", "yard-and-landscaping-debris", "shed-removal"],
 };
