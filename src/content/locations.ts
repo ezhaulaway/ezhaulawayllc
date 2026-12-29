@@ -297,7 +297,7 @@ const raw_locations: Location[] = [
         heading: "Hot Tubs, Sheds, Decks and Fences",
         paragraphs: [
           "Larger outdoor projects need more than a pickup truck. Our crew handles hot tub removal, shed removal, deck and fence tear-outs, and other light demolition with the haul-away included in the agreed scope. My construction and demolition experience helps us plan how a structure comes apart as well as how the debris leaves your property.",
-          "Send photos of the structure, its surroundings and the access route. Mention electrical connections, nearby landscaping or anything that must remain in place. We review the job before scheduling. A hot tub's electrical disconnect has to be done by a licensed electrician, arranged by you or arranged separately, before we cut. Whether it is an old backyard spa or damaged fence sections, the quote should cover the work you actually need.",
+          "Send photos of the structure, its surroundings and the access route. Mention electrical connections, nearby landscaping or anything that must remain in place. We review the job before scheduling. We handle a hot tub's electrical disconnection, using a licensed electrician when needed, before we cut. Whether it is an old backyard spa or damaged fence sections, the quote should cover the work you actually need.",
         ],
         serviceLinks: [
           { slug: "hot-tub-removal", label: "hot tub removal in Castle Rock" },

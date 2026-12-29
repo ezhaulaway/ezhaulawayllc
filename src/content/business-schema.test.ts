@@ -143,7 +143,7 @@ describe("one FAQPage per service page", () => {
     expect(electrical).toEqual([
       [
         "Do you disconnect the electrical?",
-        "No. The electrical disconnect has to be done by a licensed electrician before we arrive. You arrange that, or it is arranged separately. We do not do electrical work, and we do not open the panel.",
+        "Yes. We handle the hot tub electrical disconnection, using a licensed electrician when needed. Once the spa is safely disconnected, we drain, cut, and haul it.",
       ],
     ]);
     const hotHead = await headFn({
