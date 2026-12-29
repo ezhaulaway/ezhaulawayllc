@@ -45,6 +45,10 @@ export const dumpsterRentalAlternative: Service = {
     {
       heading: "Paying for the whole container vs paying for space used",
       text: "If you only fill half of a 10 yard or 20 yard dumpster, you still pay for the full container. Our junk removal pricing is based on how many cubic yards your items take up.\n\nOur current minimum is **[[min]]**, about 4 cubic yards is **[[yd:4]]**, about 7 cubic yards is **[[yd:7]]**, and 14 cubic yards is **[[yd:14]]**. We confirm the price before loading, so you know the cost before anything is hauled.\n\nThat simple model is a large part of how customers **save money** compared with renting a container they never fill.",
+    },
+    {
+      heading: "Junk removal vs dumpster rental for Parker-area jobs",
+      text: "For a Parker-area job, a dumpster rental means you load it yourself, keep it for the rental period, and stay inside the weight limit. Extra days, overflow, and heavy debris can add fees. We do not quote other companies' dumpster prices here.\n\nWith EZ Haulaway, the crew loads the trailer and the price is confirmed before anything goes on. Ordinary junk is [[rate]] per cubic yard, whole yards only, with a [[min]] minimum. The minimum is a floor, not an extra charge. Wood, flooring, and siding are [[adj:wood-flooring-siding-4]] per cubic yard. Heavy material such as concrete, dirt, rock, tile, and shingles is [[adj:heavy]] per cubic yard, and 1 cubic yard of heavy material is still [[min]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] by size, with a [[item:box-spring]] box spring add-on. A fridge, freezer, or AC picked up alone is [[item:fridge-full]], Freon included. In a bigger job, Freon is [[adj:freon]] per unit. If the items are already outside, ask about the curbside discount. See the full list on the [pricing page](/pricing).",
       links: [{ slug: "garage-cleanouts", label: "Garage cleanouts priced by volume" }],
     },
     {
@@ -83,7 +87,7 @@ export const dumpsterRentalAlternative: Service = {
     },
   ],
   faqs: [
-    ["Is junk removal cheaper than renting a dumpster?", "It depends on the project. For a one-day cleanout, junk removal is often comparable or cheaper once you count your own labor, the rental period and restricted-item fees. For a multi-week renovation, a roll-off dumpster may cost less. Our pricing starts at [[min]] and is based on volume used."],
+    ["Is junk removal cheaper than renting a dumpster?", "It depends on the project. A dumpster rental means you load it yourself, keep it for the rental period, and stay inside the weight limit. For a one-day cleanout, junk removal is often the simpler choice because the crew does the loading. Our ordinary junk price is [[rate]] per cubic yard, with a [[min]] minimum. For a multi-week renovation, a roll-off dumpster may still fit better."],
     ["What size dumpster do I need for a garage cleanout?", "Many garage cleanouts fit in a 10 yard or 15 yard dumpster. Our 16-foot dump trailer holds roughly 14 to 16 cubic yards, so most garage cleanouts fit in one load — and we do the loading."],
     ["What fees are added to dumpster rental prices?", "Common extras include weight overages, overflow fees, extra rental days, permit costs and item fees for mattresses, tires or appliances. Ask for the full fee list before booking."],
     ["Do I need a permit or HOA approval for a dumpster?", "Often, yes. Many HOAs restrict containers in driveways and cities may require a permit for street placement. Check with your HOA and city. Junk removal avoids a container being left on your property."],
