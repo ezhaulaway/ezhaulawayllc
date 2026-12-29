@@ -182,7 +182,12 @@ function AboutPage() {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <SectionHeader center eyebrow="Reviews" title="What Customers Say" />
+          <SectionHeader
+            center
+            eyebrow="Reviews"
+            title="EZ Haulaway LLC reviews in Parker, CO"
+            text="These are Google reviews already shown on this site. Read the full set on our Google Business Profile."
+          />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {reviews.map((review) => (
               <figure key={review.name} className="rounded-lg border border-border bg-card p-7">
@@ -208,7 +213,7 @@ function AboutPage() {
               rel="noreferrer"
               className="text-sm font-bold text-primary underline-offset-4 hover:underline"
             >
-              Read More Reviews on Google
+              Read our Google reviews
             </a>
           </div>
         </div>
