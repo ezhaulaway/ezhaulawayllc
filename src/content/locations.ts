@@ -922,7 +922,7 @@ const raw_locations: Location[] = [
           },
         ],
         closing:
-          "Eviction cleanouts and trash-outs are available same day or next day once we have the unit details, access and your go-ahead.",
+          "Eviction cleanouts and trash outs are available same day or next day once we have the unit details, access and your go-ahead.",
         serviceLinks: [
           { slug: "rental-cleanout-and-make-ready", label: "Rental cleanouts and make-ready haul-off" },
         ],

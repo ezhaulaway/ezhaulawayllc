@@ -560,7 +560,7 @@ export function HomePage() {
             <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
               {[
                 [House, "Realtors and sellers", "Pre-listing cleanouts for garages, basements, and whole homes, finished before photos, staging, or closing day.", "house-and-estate-cleanouts", "House and estate cleanouts"],
-                [Building2, "Landlords", "Eviction cleanouts and trash-outs. Text us for the soonest opening. Left-behind furniture, appliances, and trash removed and the area swept so the unit is ready for the next tenant.", "rental-cleanout-and-make-ready", "Rental cleanouts and trash-outs"],
+                [Building2, "Landlords", "Eviction cleanouts and trash outs. Text us for the soonest opening. Left-behind furniture, appliances, and trash removed and the area swept so the unit is ready for the next tenant.", "rental-cleanout-and-make-ready", "Rental cleanouts and trash-outs"],
                 [Users, "Property managers and HOAs", "The haul-off step of every make ready, plus repeat cleanouts across your properties. Before and after photos on every job, company invoicing, and a certificate of insurance on request.", "rental-cleanout-and-make-ready", "Make-ready and unit turnover haul-off"],
               ].map(([Icon, heading, text, slug, linkLabel]) => {
                 const CardIcon = Icon as LucideIcon;

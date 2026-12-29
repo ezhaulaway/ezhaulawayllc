@@ -172,6 +172,24 @@ describe("blog EZ price rewrite", () => {
     expect(rewriteEzPriceText("Brand X charges $800 for a full trailer.", guide)).toBe(
       "Brand X charges $800 for a full trailer.",
     );
+    expect(
+      rewriteEzPriceText(
+        "Our Denver-area trailer-load pricing starts at $150 (minimum load) and tops out at $800 for a full trailer.",
+        guide,
+        true,
+      ),
+    ).toBe(
+      "Our Denver-area cubic-yard pricing starts at [[min]] (minimum load) and tops out at [[yd:14]] for 14 cubic yards.",
+    );
+    expect(
+      rewriteEzPriceText(
+        "Our Denver-area trailer-load pricing starts at $150 (minimum load) and tops out at $840.",
+        guide,
+        true,
+      ),
+    ).toBe(
+      "Our Denver-area cubic-yard pricing starts at [[min]] (minimum load) and tops out at [[yd:14]] for 14 cubic yards.",
+    );
     expect(rewriteEzPriceText("The $150 minimum still applies.", guide)).toBe(
       "The $150 minimum still applies.",
     );

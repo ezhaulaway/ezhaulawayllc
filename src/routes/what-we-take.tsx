@@ -191,7 +191,7 @@ function WhatWeTakePage() {
               className="font-bold text-primary hover:underline"
             >
               furniture removal in Denver
-            </CityServiceLink>{" "}
+            </CityServiceLink>
             , from single couches to whole-room cleanouts.
           </p>
         </div>

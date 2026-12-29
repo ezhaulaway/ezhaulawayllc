@@ -425,7 +425,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
       `starting at ${min} for a minimum load up to ${full} for 14 cubic yards`,
     ],
     [
-      /starts at \$\d{1,3}(?:,\d{3})* \(minimum load\) and tops out at \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
+      /starts at \$\d{1,3}(?:,\d{3})* \(minimum load\) and tops out at \$\d{1,3}(?:,\d{3})*(?: for a full trailer| for 14 cubic yards)?/gi,
       `starts at ${min} (minimum load) and tops out at ${full} for 14 cubic yards`,
     ],
   ];

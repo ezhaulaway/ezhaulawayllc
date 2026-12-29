@@ -32,7 +32,7 @@ import {
 type FaqPair = [string, string];
 
 const HOT_TUB_CITY_COST =
-  "A small hot tub is [[item:hot-tub-small]], a standard spa (4–6 people) is [[item:hot-tub-standard]], and a large spa or swim spa is [[item:hot-tub-large]]. Size, access, and whether a deck has to come apart can change the quote. There is [[travel]]. Jobs more than 30 miles from Parker add that fee. Text photos and we confirm the price before any cutting starts.";
+  "A small hot tub is [[item:hot-tub-small]], a standard spa (4–6 people) is [[item:hot-tub-standard]], and a large spa or swim spa is [[item:hot-tub-large]]. Size, access, and whether a deck has to come apart can change the quote. There is [[travel]]. Text photos and we confirm the price before any cutting starts.";
 
 function cityServiceCostQuestion(serviceName: string, city: string) {
   const lower = serviceName.toLowerCase();
