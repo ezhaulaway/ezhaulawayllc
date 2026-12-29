@@ -436,7 +436,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     (match, offset: number, whole: string) => {
       const window = whole.slice(Math.max(0, offset - 140), Math.min(whole.length, offset + 80));
       if (
-        /brand\s+[a-z0-9]|competitor|junk king|1-800|college hunks|loadup|national|average|typical|homeowners pay|angi/i.test(
+        /brand\s+[a-z0-9]|competitor|\bjunk king\b|1-800|\bcollege hunks\b|\bloadup\b|national|average|typical|homeowners pay|\bangi\b/i.test(
           window,
         ) &&
         !/ez haulaway|our |published|we price/i.test(window)
@@ -799,7 +799,7 @@ function rewritePricedFractions(input: string): string {
     out = out.replace(pattern, (match, offset: number, whole: string) => {
       const window = whole.slice(Math.max(0, offset - 48), Math.min(whole.length, offset + match.length + 48));
       if (
-        /brand\s+[a-z0-9]|competitor|junk king|1-800|college hunks|loadup|national average|homeowners pay/i.test(
+        /brand\s+[a-z0-9]|competitor|\bjunk king\b|1-800|\bcollege hunks\b|\bloadup\b|national average|homeowners pay/i.test(
           window,
         ) &&
         !/ez haulaway|our |published|we price/i.test(window)
@@ -927,12 +927,12 @@ function rewritePerYardSentences(
       /small load|small job|haulaway|jobs |trailer|our |denver|ez haulaway|published/i.test(window);
     if (
       !ezStartingPrice &&
-      /national|guide|homeowners pay|angi|near me|typical|average|fence|dump fee/i.test(window)
+      /national|guide|homeowners pay|\bangi\b|near me|typical|average|fence|dump fee/i.test(window)
     ) {
       return match;
     }
     if (
-      /brand\s+[a-z0-9]|competitor|junk king|1-800|college hunks|loadup|parker junk|jolly junk|altitude hauling|another company|other compan/i.test(
+      /brand\s+[a-z0-9]|competitor|\bjunk king\b|1-800|\bcollege hunks\b|\bloadup\b|\bparker junk\b|\bjolly junk\b|\baltitude hauling\b|another company|other compan/i.test(
         window,
       ) &&
       !/ez haulaway/i.test(window)
@@ -953,7 +953,7 @@ function rewritePerYardSentences(
       if (!(a > b)) return match;
       const window = whole.slice(Math.max(0, offset - 90), Math.min(whole.length, offset + 90));
       if (!/ez haulaway|our |published|minimum|trailer|cubic yard|pickup/i.test(window)) return match;
-      if (/national|guide reports|homeowners pay|angi/i.test(window)) return match;
+      if (/national|guide reports|homeowners pay|\bangi\b/i.test(window)) return match;
       return a === guide.minimum ? min : `${min} to ${full}`;
     },
   );
