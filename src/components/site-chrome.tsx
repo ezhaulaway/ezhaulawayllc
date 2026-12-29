@@ -6,7 +6,7 @@ import { QuoteFormPreview } from "@/components/quote-form-preview";
 import { isLiveCityService } from "@/content/live-pages";
 import { type ReactNode, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, MessageSquareText, Phone } from "lucide-react";
+import { Camera, Menu, MessageSquareText, Phone } from "lucide-react";
 import wordmarkSrc from "@/assets/ez-haulaway-wordmark-sm.webp";
 import stackedSrc from "@/assets/ez-haulaway-stacked-sm.webp";
 import truckAsset from "@/assets/real-IMG_5096.jpg.asset.json";
@@ -268,6 +268,14 @@ export function SiteHeader() {
             <PhoneLink location="header_mobile">
               <Phone />
             </PhoneLink>
+          </Button>
+          <Button asChild size="icon" className="sm:hidden">
+            <Link to="/instant-estimate" aria-label="Instant estimate">
+              <Camera />
+            </Link>
+          </Button>
+          <Button asChild size="sm" className="hidden sm:inline-flex md:hidden">
+            <Link to="/instant-estimate">Estimate</Link>
           </Button>
           <Button asChild size="lg" className="hidden md:inline-flex">
             <Link to="/instant-estimate">Instant Estimate</Link>

@@ -192,7 +192,7 @@ function CityPage() {
           </nav>
         </div>
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-          <div>
+          <div className="order-2 lg:order-1">
             <div className="flex items-center gap-2 text-primary">
               <MapPin className="size-4" />
               <span className="text-xs font-bold uppercase tracking-[0.16em]">
@@ -241,7 +241,7 @@ function CityPage() {
             )}
           </div>
           {photo && (
-            <figure className="overflow-hidden rounded-xl border border-border bg-muted">
+            <figure className="order-1 overflow-hidden rounded-xl border border-border bg-muted lg:order-2">
               <img
                 {...responsiveImage(photo.src)}
                 fetchPriority="high"
