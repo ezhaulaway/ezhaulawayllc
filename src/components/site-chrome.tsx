@@ -166,7 +166,7 @@ export function QuoteButton({
           {label}
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[92vh] overflow-y-auto pb-[calc(5.75rem+env(safe-area-inset-bottom))] sm:max-w-xl md:pb-6">
+      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl md:pb-6">
         <DialogHeader>
           <div className="flex items-center gap-5">
             <div>

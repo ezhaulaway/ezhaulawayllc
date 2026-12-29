@@ -175,6 +175,8 @@ export type AiEstimate = {
   crew_and_time: string;
   prep_tips: string[];
   confidence: "low" | "medium" | "high";
+  /** True only when every item in the job is a fridge, freezer, or AC. */
+  only_freon_appliances?: boolean;
 };
 
 const schema = {
@@ -183,6 +185,7 @@ const schema = {
   required: [
     "load_size", "price_low", "price_high", "summary", "items_identified",
     "special_items", "recommended_service", "crew_and_time", "prep_tips", "confidence",
+    "only_freon_appliances",
   ],
   properties: {
     load_size: {
@@ -207,6 +210,11 @@ const schema = {
     crew_and_time: { type: "string" },
     prep_tips: { type: "array", items: { type: "string" } },
     confidence: { type: "string", enum: ["low", "medium", "high"] },
+    only_freon_appliances: {
+      type: "boolean",
+      description:
+        "True only when every item in the job is a fridge, freezer, or AC. False if any other item is included.",
+    },
   },
 };
 
@@ -305,7 +313,7 @@ export const generateAiEstimate = createServerFn({ method: "POST" })
       return { ok: false, error: "We couldn't read the estimate. Please try again." };
     }
     const ruled = applyEstimatePriceRules(estimate, guide, {
-      description: customerText,
+      description: data.description,
       details: job,
     });
     estimate.price_low = ruled.price_low;
@@ -401,6 +409,7 @@ const estimateSchema = z.object({
   crew_and_time: z.string(),
   prep_tips: z.array(z.string()),
   confidence: z.enum(["low", "medium", "high"]),
+  only_freon_appliances: z.boolean().optional(),
 });
 
 const lockInSchema = z.object({
