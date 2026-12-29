@@ -125,6 +125,11 @@ describe("one price guide", () => {
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).toContain(
       "Fridge / Freezer (full size)",
     );
+    expect(
+      SNAPSHOT_GUIDE.specialty.find((item) => item.item === "Fridge / Freezer (full size)")?.amount,
+    ).toBe(200);
+    expect(SNAPSHOT_GUIDE.specialty.find((item) => item.item === "AC unit")?.amount).toBe(200);
+    expect(priceText("[[item:fridge-full]]", SNAPSHOT_GUIDE)).toBe("$200");
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).toEqual(
       expect.arrayContaining([
         "Mattress — twin / twin XL",
@@ -262,8 +267,9 @@ describe("one price guide", () => {
     expect(rendered).toContain("does not go under our $150 minimum");
     expect(rendered).toContain("leaves a cushion in the range");
     expect(rendered).toContain("usually lands in the middle");
-    expect(rendered).toContain("a recliner or loveseat is $125");
-    expect(rendered).toContain("a small couch (2 to 3 seats) is $150");
+    expect(rendered).toContain("a recliner or loveseat on its own is $150");
+    expect(rendered).not.toContain("a recliner or loveseat is $125");
+    expect(rendered).toMatch(/a small couch \(2 to 3 seats\) is \$150/i);
     expect(rendered).toContain("A large sectional on the list is $350");
     expect(rendered).toContain("about $500 to $600");
     expect(rendered).toContain("about $60 a cushion");
@@ -302,6 +308,24 @@ describe("one price guide", () => {
     expect(heavyYardAmount(SNAPSHOT_GUIDE, 1)).toBe(150);
     expect(heavyYardAmount(SNAPSHOT_GUIDE, 2)).toBe(200);
     expect(heavyYardAmount(SNAPSHOT_GUIDE, 3)).toBe(300);
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "A fridge, freezer, or AC picked up by itself is $200, and that price includes Freon removal",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toMatch(
+      /Two or more of those units alone are \$200 each/i,
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "add $100 Freon per unit",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "a job that is only this item is $150",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "Box spring (add-on): $75",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE, { city: "Castle Rock" })).toContain(
+      "CUSTOMER CITY: Castle Rock",
+    );
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
       "1 cubic yard of heavy material alone is $150",
     );

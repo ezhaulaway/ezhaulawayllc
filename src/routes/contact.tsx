@@ -49,11 +49,12 @@ function ContactPage() {
         imageAlt="EZ Haulaway crew member tipping a reclining sofa onto a dolly outside a home"
         imageWidth={1280}
         imageHeight={960}
+        quoteHref="#quote-form"
       />
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 lg:grid-cols-2 lg:px-8">
-          <div>
+          <div className="order-2 lg:order-1">
             <SectionHeader eyebrow="Reach us" title="Call, Text, or Send Photos" />
             <div className="mt-8 grid gap-4">
               <div className="rounded-lg border border-border bg-card p-6">
@@ -94,7 +95,9 @@ function ContactPage() {
               </div>
             </div>
           </div>
-          <InlineQuoteForm />
+          <div className="order-1 lg:order-2">
+            <InlineQuoteForm />
+          </div>
         </div>
       </section>
 

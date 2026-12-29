@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { isReachablePhone } from "@/lib/phone";
 
 /** Uuid folder, one file, image extension. Stricter than the bucket policy on the file name itself. */
 export const QUOTE_PHOTO_PATH =
@@ -8,7 +9,12 @@ export const QUOTE_PHOTO_PATH =
 
 const quoteSchema = z.object({
   name: z.string().trim().min(1).max(100),
-  phone: z.string().trim().min(1).max(30),
+  phone: z
+    .string()
+    .trim()
+    .min(1)
+    .max(30)
+    .refine(isReachablePhone, "Please add a phone number we can reach you at."),
   location: z.string().trim().min(1).max(100),
   details: z.string().trim().min(1).max(2000),
   // Paths are created by our form as <uuid folder>/<index>-<safe file name>; anything else is refused

@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { trackEvent } from "@/lib/analytics";
 import { Camera, Loader2, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AiEstimatorIntro } from "@/components/ai-estimator-intro";
 import { generateAiEstimate, submitEstimateLead, type AiEstimate } from "@/lib/ai-estimate.functions";
+import {
+  ACCESS_OPTIONS,
+  FREON_OPTIONS,
+  MATERIAL_OPTIONS,
+  MATTRESS_OPTIONS,
+  PLACEMENT_OPTIONS,
+  composeEstimateDescription,
+  type EstimateJobDetails,
+} from "@/lib/estimate-job";
+import { isReachablePhone, PHONE_REQUIRED_MESSAGE } from "@/lib/phone";
 
 const LEGACY_YARDS: Record<string, number> = {
   minimum: 1,
@@ -111,7 +121,9 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
   const [address, setAddress] = useState("");
   const [preferredDay, setPreferredDay] = useState("");
   const [description, setDescription] = useState("");
+  const [job, setJob] = useState<EstimateJobDetails>({});
   const [images, setImages] = useState<string[]>([]);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<AiEstimate | null>(null);
@@ -132,9 +144,9 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
     e.preventDefault();
     if (name.trim().length < 1) return setError("Please add your name.");
     if (address.trim().length < 2) return setError("Please add your city.");
-    if (phone.replace(/\D/g, "").length < 10) return setError("Please add a phone number we can reach you at.");
-    if (description.trim().length < 5) {
-      setError("Tell us a little about what needs to go.");
+    if (!isReachablePhone(phone)) return setError(PHONE_REQUIRED_MESSAGE);
+    if (description.trim().length < 5 && images.length === 0) {
+      setError("Add photos or a short note about what needs to go.");
       return;
     }
     setLoading(true);
@@ -143,7 +155,9 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
     setLeadSent(false);
     setLeadError(null);
     try {
-      const res = await run({ data: { description, images, track: trackingInfo() } });
+      const res = await run({
+        data: { description, images, city: address, job, track: trackingInfo() },
+      });
       if (res.ok) {
         setEstimate(res.estimate);
         trackEvent("estimate_generated", { photos: images.length });
@@ -164,9 +178,12 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
       await lockIn({
         data: {
           name, phone, address,
-          description: preferredDay.trim()
-            ? `${description.slice(0, Math.max(0, 1970 - preferredDay.trim().length))}\n\nPreferred day: ${preferredDay.trim()}`
-            : description,
+          description: (() => {
+            const composed = composeEstimateDescription(description, job, images.length);
+            if (!preferredDay.trim()) return composed;
+            return `${composed.slice(0, Math.max(0, 1970 - preferredDay.trim().length))}\n\nPreferred day: ${preferredDay.trim()}`;
+          })(),
+          job,
           photoCount: images.length,
           eventId: evId,
           website,
@@ -188,14 +205,32 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
     }
   }
 
-  const inputCls = "mt-1 w-full rounded-md border border-input bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
+  useEffect(() => {
+    if (!estimate) return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [estimate]);
+
+  const inputCls =
+    "mt-1 w-full rounded-md border border-input bg-background p-3 text-base focus:outline-none focus:ring-2 focus:ring-ring md:text-sm";
+
+  function toggleJob<K extends keyof EstimateJobDetails>(key: K, value: NonNullable<EstimateJobDetails[K]>) {
+    setJob((current) => {
+      if (current[key] === value) {
+        const next = { ...current };
+        delete next[key];
+        return next;
+      }
+      return { ...current, [key]: value };
+    });
+  }
 
   return (
     <section id="instant-estimate" className={campaign ? "py-4 sm:py-6" : "py-16 sm:py-24"}>
       <div className={campaign ? "mx-auto max-w-6xl" : "mx-auto max-w-5xl px-5 lg:px-8"}>
         {showIntro && <AiEstimatorIntro />}
 
-        <div className={`${showIntro ? "mt-10" : ""} grid gap-5 lg:grid-cols-2`}>
+        <div className={`${showIntro ? "mt-10" : ""} grid gap-5 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0 lg:grid-cols-2`}>
           <form onSubmit={submit} className={`rounded-lg border border-border bg-card shadow-sm ${campaign ? "p-5 sm:p-6" : "p-6"}`}>
             {/* Spam trap: hidden from people and screen readers; only bots fill it in. */}
             <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
@@ -225,6 +260,40 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
               )}
             </div>
 
+            <fieldset className="mt-4 space-y-3">
+              <legend className="text-sm font-bold">Job details (optional)</legend>
+              <QuickPick
+                label="Stairs or access"
+                options={ACCESS_OPTIONS}
+                value={job.access}
+                onChange={(value) => toggleJob("access", value)}
+              />
+              <QuickPick
+                label="Curbside or inside"
+                options={PLACEMENT_OPTIONS}
+                value={job.placement}
+                onChange={(value) => toggleJob("placement", value)}
+              />
+              <QuickPick
+                label="Material type"
+                options={MATERIAL_OPTIONS}
+                value={job.material}
+                onChange={(value) => toggleJob("material", value)}
+              />
+              <QuickPick
+                label="Mattress size"
+                options={MATTRESS_OPTIONS}
+                value={job.mattress}
+                onChange={(value) => toggleJob("mattress", value)}
+              />
+              <QuickPick
+                label="Fridge, freezer, or AC"
+                options={FREON_OPTIONS}
+                value={job.freonAppliance}
+                onChange={(value) => toggleJob("freonAppliance", value)}
+              />
+            </fieldset>
+
             <label className="mt-4 block text-sm font-bold" htmlFor="ai-desc">What needs to go?</label>
             <textarea
               id="ai-desc"
@@ -233,8 +302,9 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
               maxLength={2000}
               rows={5}
               placeholder="e.g. Old couch, 2 mattresses, about 15 boxes in the garage. Ground floor, driveway access."
-              className="mt-2 w-full rounded-md border border-input bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-2 w-full rounded-md border border-input bg-background p-3 text-base focus:outline-none focus:ring-2 focus:ring-ring md:text-sm"
             />
+            <p className="mt-1 text-xs text-muted-foreground">Photos or a short note is enough.</p>
 
             <div className="mt-4">
               <p className="text-sm font-bold">Photos (optional, up to 4)</p>
@@ -274,7 +344,11 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
             </p>
           </form>
 
-          <div className={`rounded-lg border border-border bg-muted ${campaign ? "min-h-72 p-5 sm:p-6" : "p-6"}`}>
+          <div
+            ref={resultRef}
+            id="estimate-result"
+            className={`scroll-mt-28 rounded-lg border border-border bg-muted ${campaign ? "min-h-72 p-5 sm:p-6" : "p-6"}`}
+          >
             {!estimate && !loading && (
               <div className="flex h-full flex-col items-center justify-center text-center text-muted-foreground">
                 <Sparkles className="h-8 w-8 text-primary" />
@@ -350,7 +424,7 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
                 </div>
 
                 <p className="mt-3 text-xs text-muted-foreground">
-                  Estimates and pricing can subject to change. Final price is confirmed before any work starts.
+                  Estimates and pricing can change. Final price is confirmed before any work starts.
                 </p>
                 {leadSent ? (
                   <div className="mt-4 rounded-md border border-primary bg-background p-4 text-center" role="status">
@@ -375,5 +449,43 @@ export function AiEstimator({ campaign = false, showIntro = true }: AiEstimatorP
         </div>
       </div>
     </section>
+  );
+}
+
+function QuickPick<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: ReadonlyArray<{ id: T; label: string }>;
+  value: T | undefined;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div>
+      <p className="text-xs font-semibold text-muted-foreground">{label}</p>
+      <div className="mt-1.5 flex flex-wrap gap-2">
+        {options.map((option) => {
+          const selected = value === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(option.id)}
+              className={`rounded-full border px-3 py-2 text-base font-semibold md:py-1.5 md:text-sm ${
+                selected
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background text-foreground"
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }

@@ -520,7 +520,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **appliance removal in Denver**? We haul refrigerators, freezers, washers, dryers, stoves, dishwashers and water heaters from your kitchen, basement or garage.",
       "We do the lifting, use dollies and straps on the stairs, and protect your floors on the way out.",
-      "Appliances run [[item:fridge-full]] for a full-size fridge or freezer. Other sizes are a call or text for a quote. A single item falls under our [[min]] minimum. Fridges and freezers with Freon have a [[adj:freon]] handling fee.",
+      "A full-size fridge, freezer, or AC picked up by itself is [[item:fridge-full]], Freon included. Other sizes are a call or text for a quote. If a fridge, freezer, or AC is part of a bigger job, the job is priced by volume and Freon is [[adj:freon]] per unit.",
     ],
     localHeading: "Old Appliance Pickup Anywhere in Denver",
     localText: [
@@ -533,7 +533,7 @@ const RAW_CUSTOM_PAGES: Record<
         heading: "Fridge Removal in Denver",
         paragraphs: [
           "**Fridge removal** is our most common Denver appliance job. We take full-size, side-by-side, French door and garage fridges, plus mini fridges and chest freezers. Empty the food, unplug it a day early so it defrosts, and shut off the ice-maker line. We do the rest.",
-          "A full-size refrigerator is about [[item:fridge-full]]. A side-by-side is a call or text for a quote. The [[adj:freon]] fee covers proper handling of the refrigerant.",
+          "A full-size refrigerator picked up by itself is [[item:fridge-full]], Freon included. A side-by-side is a call or text for a quote. If the fridge is part of a bigger job, Freon is [[adj:freon]] per unit.",
         ],
       },
       {
@@ -553,7 +553,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does appliance removal cost in Denver?",
-        "Most appliances run [[item:fridge-full]] for a full-size fridge or freezer. Other sizes are a call or text for a quote. A single item falls under our [[min]] minimum. Fridges and freezers add a [[adj:freon]] Freon fee.",
+        "A full-size fridge, freezer, or AC picked up by itself is [[item:fridge-full]], Freon included. Other sizes are a call or text for a quote. If one is part of a bigger job, the job is priced by volume and Freon is [[adj:freon]] per unit.",
       ],
       [
         "Do I need to disconnect my appliance first?",
@@ -577,7 +577,7 @@ const RAW_CUSTOM_PAGES: Record<
     intro: [
       "Need **appliance removal in Parker**? We're based here, so old fridges, freezers, washers, dryers, stoves, dishwashers and water heaters are usually on our trailer within a few days.",
       "Our crew carries the appliance out of the kitchen, laundry room, basement or garage. You don't drag anything to the curb.",
-      "Appliances run [[item:fridge-full]] for a full-size fridge or freezer. Other sizes are a call or text for a quote. A single item falls under our [[min]] minimum, and fridges and freezers have a [[adj:freon]] handling fee.",
+      "A full-size fridge, freezer, or AC picked up by itself is [[item:fridge-full]], Freon included. Other sizes are a call or text for a quote. If one is part of a bigger job, the job is priced by volume and Freon is [[adj:freon]] per unit.",
     ],
     localHeading: "Fridge Removal and Appliance Disposal Across Parker",
     localText: [
@@ -589,7 +589,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does appliance removal cost in Parker?",
-        "Most appliances run [[item:fridge-full]] for a full-size fridge or freezer. Other sizes are a call or text for a quote. A single item falls under our [[min]] minimum, and fridges and freezers add a [[adj:freon]] fee.",
+        "A full-size fridge, freezer, or AC picked up by itself is [[item:fridge-full]], Freon included. Other sizes are a call or text for a quote. If one is part of a bigger job, the job is priced by volume and Freon is [[adj:freon]] per unit.",
       ],
       [
         "Will Parker trash pickup take my old fridge?",
