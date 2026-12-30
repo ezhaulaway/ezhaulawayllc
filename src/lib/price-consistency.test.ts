@@ -21,6 +21,7 @@ import {
   priceText,
   publicPricing,
   QUOTE_ONLY,
+  sleeperCouchAmount,
   SNAPSHOT_GUIDE,
   travelPhrase,
   type PriceGuide,
@@ -142,6 +143,15 @@ describe("one price guide", () => {
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Mattress");
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Box spring");
     expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Couch");
+    expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Couch small (2-3 seat)");
+    expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain("Sleeper Couch");
+    expect(SNAPSHOT_GUIDE.specialty.map((item) => item.item)).not.toContain(
+      "Sectional couch large (6+ seats)",
+    );
+    expect(
+      SNAPSHOT_GUIDE.adjustments.find((adjustment) => adjustment.id === "sleeper-couch-add-on-each-5")
+        ?.amountNumber,
+    ).toBe(100);
     expect(
       priceText("[[min]] [[rate]] [[yd:3]] [[yd:7]] [[yd:14]] [[load:8]] [[heavy:min]] [[item:Couch]] [[item:Hot tub]] [[adj:freon]] [[adj:heavy]]", SNAPSHOT_GUIDE),
     ).toBe("$150 $60 $180 $420 $840 $840 $200 call or text for a quote call or text for a quote $100 $100");
@@ -195,6 +205,12 @@ describe("one price guide", () => {
         2 * fixture.pricePerCubicYard,
       (fixture.adjustments.find((adjustment) => adjustment.id === "heavy")?.amountNumber ?? 0) +
         fixture.pricePerCubicYard,
+      Math.max(fixture.minimum, 2 * fixture.pricePerCubicYard) +
+        (fixture.adjustments.find((adjustment) => adjustment.id === "sleeper-couch-add-on-each-5")
+          ?.amountNumber ?? 0),
+      Math.max(fixture.minimum, 3 * fixture.pricePerCubicYard) +
+        (fixture.adjustments.find((adjustment) => adjustment.id === "sleeper-couch-add-on-each-5")
+          ?.amountNumber ?? 0),
       ...fixture.loads.map((load) => load.price),
       ...fixture.specialty.map((item) => item.amount ?? -1),
       ...fixture.adjustments.map((adjustment) => adjustment.amountNumber ?? -1),
@@ -224,8 +240,14 @@ describe("one price guide", () => {
     );
     expect(taken?.text).toMatch(/Pianos are starting at \$[\d,]+\./);
     expect(taken?.text).not.toMatch(/starting at starting at/i);
-    expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).toBe("$150");
+    expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).toContain(
+      "priced by volume at $60 per cubic yard",
+    );
+    expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).not.toBe("$150");
+    expect(priceText("[[item:sleeper-couch]]", SNAPSHOT_GUIDE)).toContain("$100");
+    expect(priceText("[[item:sectional-large]]", SNAPSHOT_GUIDE)).not.toBe("$350");
     expect(priceText("[[item:couch-small]]", SNAPSHOT_GUIDE)).not.toContain("cushion");
+    expect(priceText("[[adj:sleeper-couch-add-on-each-5]]", SNAPSHOT_GUIDE)).toBe("$100");
     expect(priceText("[[item:mattress-twin]]", SNAPSHOT_GUIDE)).toBe("$150");
     expect(priceText("[[item:mattress-full]]", SNAPSHOT_GUIDE)).toBe("$165");
     expect(priceText("[[item:mattress-queen]]", SNAPSHOT_GUIDE)).toBe("$175");
@@ -267,13 +289,14 @@ describe("one price guide", () => {
     expect(rendered).toContain("does not go under our $150 minimum");
     expect(rendered).toContain("leaves a cushion in the range");
     expect(rendered).toContain("usually lands in the middle");
-    expect(rendered).toContain("a recliner or loveseat on its own is $150");
+    expect(rendered).toContain("A recliner or loveseat on its own is $150");
     expect(rendered).not.toContain("a recliner or loveseat is $125");
-    expect(rendered).toMatch(/a small couch \(2 to 3 seats\) is \$150/i);
-    expect(rendered).toContain("A large sectional on the list is $350");
-    expect(rendered).toContain("about $500 to $600");
-    expect(rendered).toContain("about $60 a cushion");
-    expect(rendered).toContain("rough examples from jobs I see");
+    expect(rendered).toContain("Couches, sofas, and sectionals are priced by volume at $60 per cubic yard");
+    expect(rendered).toContain("Example: a 2 cubic yard sleeper is $150 plus $100");
+    expect(rendered).toContain("Example: a 3 cubic yard sleeper is $180 plus $100");
+    expect(rendered).not.toMatch(/a small couch \(2 to 3 seats\) is \$150/i);
+    expect(rendered).not.toContain("A large sectional on the list is $350");
+    expect(rendered).not.toContain("about $60 a cushion");
     expect(rendered).toContain("not a binding final price");
     expect(rendered).toContain("before we load anything");
     expect(rendered).not.toContain("[[");
@@ -295,8 +318,10 @@ describe("one price guide", () => {
     )?.acceptedAnswer?.text;
     expect(answer).toContain("$150");
     expect(answer).toContain("leaves a cushion in the range");
-    expect(answer).toContain("About $60 a cushion");
-    expect(answer).toContain("$500 to $600");
+    expect(answer).toContain("Couches, sofas, and sectionals are priced by volume at $60 per cubic yard");
+    expect(answer).toContain("Example: a 2 cubic yard sleeper is $150 plus $100");
+    expect(answer).toContain("Example: a 3 cubic yard sleeper is $180 plus $100");
+    expect(answer).not.toContain("About $60 a cushion");
     expect(answer).not.toContain("[[");
   });
 
@@ -322,6 +347,28 @@ describe("one price guide", () => {
     );
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
       "Box spring (add-on): $75",
+    );
+    expect(sleeperCouchAmount(SNAPSHOT_GUIDE, 2)).toBe(250);
+    expect(sleeperCouchAmount(SNAPSHOT_GUIDE, 3)).toBe(280);
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "Example: a 2 cubic yard sleeper is $150 + $100 = $250",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "Example: a 3 cubic yard sleeper is $180 + $100 = $280",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).toContain(
+      "The sleeper add-on is not a standalone item",
+    );
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toContain("Couch small (2-3 seat)");
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toContain("Sleeper Couch:");
+    expect(buildEstimatorInstructions(SNAPSHOT_GUIDE)).not.toContain(
+      "Sectional couch large (6+ seats)",
+    );
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("Small couch (2–3 seats): $150");
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("Sleeper couch: $250");
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("Large sectional: $350");
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).toContain(
+      "Couches, sofas, and sectionals: priced by volume at $60 per cubic yard",
     );
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE, { city: "Castle Rock" })).toContain(
       "CUSTOMER CITY: Castle Rock",
@@ -377,6 +424,36 @@ describe("one price guide", () => {
     expect(rendered).not.toMatch(/2 yd³ minimum|2-yard minimum/i);
     expect(rendered).toContain("1 cubic yard of heavy material is $150");
     expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("2 yd³ minimum");
+  });
+
+  it("drops retired flat couch items and never falls back to the old prices", () => {
+    const stale = {
+      ...(snapshotJson as object),
+      specialty: [
+        ...((snapshotJson as { specialty: unknown[] }).specialty ?? []),
+        { item: "Couch small (2-3 seat)", price: 150 },
+        { item: "Sleeper Couch", price: 250 },
+        { item: "Sectional couch large (6+ seats)", price: 350 },
+      ],
+    };
+    const guide = normalizeFeed(stale, { live: true, source: "ez-crew" });
+    expect(guide).toBeTruthy();
+    expect(guide?.specialty.map((item) => item.item)).not.toContain("Couch small (2-3 seat)");
+    expect(guide?.specialty.map((item) => item.item)).not.toContain("Sleeper Couch");
+    expect(guide?.specialty.map((item) => item.item)).not.toContain(
+      "Sectional couch large (6+ seats)",
+    );
+    expect(priceText("[[item:couch-small]]", guide!)).not.toBe("$150");
+    expect(priceText("[[item:sleeper-couch]]", guide!)).not.toBe("$250");
+    expect(priceText("[[item:sectional-large]]", guide!)).not.toBe("$350");
+    expect(publicPricing(guide!).specialty.map((item) => item.item)).not.toContain(
+      "Couch small (2-3 seat)",
+    );
+    const instructions = buildEstimatorInstructions(guide!);
+    expect(instructions).not.toMatch(/Couch small \(2-3 seat\): \$150/);
+    expect(instructions).not.toMatch(/Sleeper Couch: \$250/);
+    expect(instructions).toContain("Sleeper couch add-on (each): $100");
+    expect(instructions).toContain("not a standalone item");
   });
 
   it("reads the travel fee from the guide", () => {

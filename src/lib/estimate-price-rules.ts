@@ -177,7 +177,7 @@ function protectedNote(item: string, note: string): boolean {
   return (
     isAddOnOrUnitPrice(item) ||
     isFreonApplianceLabel(item) ||
-    /add-on|box spring|per bag|pallet|leaf bag/i.test(`${item} ${note}`) ||
+    /add-on|box spring|sleeper couch add-on|per bag|pallet|leaf bag/i.test(`${item} ${note}`) ||
     PROTECTED_NOTE.test(`${item} ${note}`) ||
     feeInItem ||
     separateFeeLine

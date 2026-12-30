@@ -309,3 +309,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: pending
 - Review notes:
 - Status: in PR #98
+
+### CR-013
+
+- Date: Dec 30, 2026
+- Proposed by: Ben
+- Page or file: Non-blog pricing copy, `/pricing`, `/faq`, furniture and city pages, `/instant-estimate`, `/llms.txt`, `src/lib/price-guide.ts`, `src/content/price-snapshot.json`, and the estimator instructions
+- Proposed change: Price couches, sofas, and sectionals by volume at `[[rate]]` per cubic yard, whole yards, with `[[min]]` as a floor. Each sleeper couch adds `[[adj:sleeper-couch-add-on-each-5]]` after that floor. Drop the old flat couch tokens from non-blog copy. Keep recliner/loveseat at `[[item:recliner]]`, with a lone pickup still the `[[min]]` minimum. Do not invent a standard couch size.
+- Reason / evidence: Ben, Dec 30, 2026. Live feed `https://ezhaulawaycrew.lovable.app/api/public/pricing` updated `2026-12-30T16:41:31.697706+00:00` no longer lists Couch small (2-3 seat), Sleeper Couch, or Sectional couch large (6+ seats). It lists sleeper add-on `sleeper-couch-add-on-each-5` at $100. Example math: 2 cubic yard sleeper $150 + $100; 3 cubic yard sleeper $180 + $100. Live site on Dec 30 still served snapshot `2026-12-26T18:04:13.272874+00:00`, so pages were stale with the old flats.
+- Reviewer: Claude
+- Review verdict: pending
+- Review notes:
+- Status: proposed

@@ -11,6 +11,31 @@ describe("estimate price rules", () => {
     );
   });
 
+  it("does not raise a sleeper couch add-on to the single-item minimum", () => {
+    expect(
+      sanitizeSpecialItemNote(
+        "Sleeper couch add-on (each)",
+        "$100 add-on",
+        SNAPSHOT_GUIDE,
+        { singleItemJob: true },
+      ),
+    ).toBe("$100 add-on");
+    const ruled = applyEstimatePriceRules(
+      {
+        price_low: 250,
+        price_high: 250,
+        summary: "One sleeper couch.",
+        items_identified: ["Sleeper couch"],
+        special_items: [{ item: "Sleeper couch add-on (each)", note: "$100 add-on" }],
+      },
+      SNAPSHOT_GUIDE,
+      { description: "Just a sleeper couch" },
+    );
+    expect(ruled.special_items[0]?.note).toBe("$100 add-on");
+    expect(ruled.special_items[0]?.note).not.toContain("$150");
+    expect(ruled.price_low).toBe(250);
+  });
+
   it("raises a washer-only note to the minimum pickup", () => {
     const ruled = applyEstimatePriceRules(
       {

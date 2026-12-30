@@ -87,6 +87,11 @@
       "id": "wood-flooring-siding-4",
       "label": "Wood, flooring, siding",
       "amount": 80
+    },
+    {
+      "id": "sleeper-couch-add-on-each-5",
+      "label": "Sleeper couch add-on (each)",
+      "amount": 100
     }
   ],
   "discounts": [
@@ -147,20 +152,8 @@
       "price": 75
     },
     {
-      "item": "Couch small (2-3 seat)",
-      "price": 150
-    },
-    {
       "item": "Recliner/loveseat",
       "price": 125
-    },
-    {
-      "item": "Sleeper Couch",
-      "price": 250
-    },
-    {
-      "item": "Sectional couch large (6+ seats)",
-      "price": 350
     },
     {
       "item": "Wood pallet",
@@ -195,5 +188,5 @@
       "price": 75
     }
   ],
-  "updatedAt": "2026-12-26T18:04:13.272874+00:00"
+  "updatedAt": "2026-12-30T16:41:31.697706+00:00"
 }

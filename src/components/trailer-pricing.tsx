@@ -48,8 +48,9 @@ export function TrailerPricing() {
             of our {TRAILER_SPEC.length} × {TRAILER_SPEC.width} × {TRAILER_SPEC.height} dump trailer, and 14 cubic yards
             is a full trailer. Prices include standard labor, loading, hauling, and disposal. Mattresses are{" "}
             {priceText("[[item:mattress-twin]]", guide)} to {priceText("[[item:mattress-king]]", guide)} depending on
-            size, with a {priceText("[[item:box-spring]]", guide)} box spring add-on. Furniture, electronics, appliances,
-            and other oversized items are priced individually rather than by volume.
+            size, with a {priceText("[[item:box-spring]]", guide)} box spring add-on. Couches, sofas, and sectionals
+            are priced by volume. Each sleeper couch adds {priceText("[[adj:sleeper-couch-add-on-each-5]]", guide)}.
+            Hot tubs and some other specialty items are priced individually rather than by volume.
           </p>
         </div>
 

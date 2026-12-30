@@ -28,7 +28,7 @@ const cards = [
     still: stillCouch,
     alt: "One couch loaded at the front of the trailer",
     title: "One couch",
-    text: "A couch takes up a few cubic yards. On its own, a 2 to 3 seat couch is [[item:couch-small]].",
+    text: "A couch takes up space in the trailer. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]].",
   },
   {
     anim: animFridge,

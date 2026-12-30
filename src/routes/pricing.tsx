@@ -29,7 +29,7 @@ export const pricingFaqs = [
   ["Do you charge for the quote?", "No. Quotes are always free."],
   ["What payment do you take?", "We take all forms of payment: card, Venmo, ACH and more. We can send an invoice so you can pay after the job is done."],
   ["Is the on-site price ever different from the estimate?", "Only if the job turns out to be bigger than the photos showed. If that happens, you hear the new number before we load anything."],
-  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Single items like a couch or hot tub have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles) are [[adj:heavy]] per cubic yard. Wood, flooring and siding are [[adj:wood-flooring-siding-4]] per cubic yard. The [[min]] minimum is the floor for every load, so 1 cubic yard of heavy material is [[min]] and 2 cubic yards is [[heavy:min]]."],
+  ["How do junk removal companies charge?", "I charge by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Couches, sofas, and sectionals use that same volume price. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price, and the floor applies before the add-on. Hot tubs and some other specialty items have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Heavy materials (concrete, asphalt, plaster, dirt, rock, tile, shingles) are [[adj:heavy]] per cubic yard. Wood, flooring and siding are [[adj:wood-flooring-siding-4]] per cubic yard. The [[min]] minimum is the floor for every load, so 1 cubic yard of heavy material is [[min]] and 2 cubic yards is [[heavy:min]]."],
   ["How much does junk removal cost in Parker, CO?", "Junk removal in Parker starts at our [[min]] minimum. I price by volume at [[rate]] per cubic yard in whole yards, so 7 cubic yards is [[yd:7]] and 14 cubic yards is [[yd:14]]. Text photos and I confirm the price before we start."],
 ] as const;
 
@@ -104,7 +104,7 @@ function PricingPage() {
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <p className="text-lg leading-8 text-muted-foreground">
             {priceText(
-              "I price junk removal by volume at [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]] minimum. Every quote includes the labor, loading, haul-away and cleanup. Single items like a couch or hot tub have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Text me a few photos and I'll give you a firm price before we start.",
+              "I price junk removal by volume at [[rate]] per cubic yard, rounded to whole cubic yards, with a [[min]] minimum. Every quote includes the labor, loading, haul-away and cleanup. Couches, sofas, and sectionals are priced by that same volume. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price. The floor applies before the add-on. Hot tubs and some other specialty items have flat prices. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a box spring is [[item:box-spring]] as an add-on. Text me a few photos and I'll give you a firm price before we start.",
             )}
           </p>
         </div>
@@ -175,11 +175,13 @@ function PricingPage() {
                 ))}
               </ul>
               <p className="bg-muted px-5 py-3 text-xs leading-5 text-muted-foreground">
-                Specialty items are priced individually instead of by volume. A fridge, freezer, or AC picked up by itself
+                Specialty items are priced individually instead of by volume. Couches, sofas, and sectionals are priced
+                by volume, not as specialty items. Each sleeper couch adds {priceText("[[adj:sleeper-couch-add-on-each-5]]")}{" "}
+                on top of the volume price. A fridge, freezer, or AC picked up by itself
                 is {priceText("[[item:fridge-full]]")}, Freon included. If one is part of a bigger job, the job is priced
                 by volume and Freon is {priceText("[[adj:freon]]")} per unit. A job that is only one item under the{" "}
-                {priceText("[[min]]")} minimum is charged {priceText("[[min]]")}. Add-on prices, such as a box spring,
-                stay at the add-on amount. Don't see your item? Send us a photo and we'll price it.
+                {priceText("[[min]]")} minimum is charged {priceText("[[min]]")}. Add-on prices, such as a box spring or
+                the sleeper couch add-on, stay at the add-on amount. Don't see your item? Send us a photo and we'll price it.
               </p>
             </div>
           </div>
