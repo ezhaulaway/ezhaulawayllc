@@ -12,6 +12,7 @@ import { SiteHeader, SiteFooter, MobileCtaBar, QuoteButton } from "@/components/
 import { DeferredReviews } from "@/components/deferred-reviews";
 import { DeferredAiEstimator } from "@/components/deferred-ai-estimator";
 import { usePriceGuide } from "@/hooks/use-price-guide";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { locations, services as serviceData } from "@/content/navigation";
 import { PRIORITY_CITIES, PRIORITY_CITY_SERVICES } from "@/content/local-seo";
 import type { LucideIcon } from "lucide-react";
@@ -209,9 +210,11 @@ function SectionHeader({ eyebrow, title, text, center = false }: { eyebrow: stri
 export function HomePage() {
   const guide = usePriceGuide();
   const [showAllServices, setShowAllServices] = useState(false);
+  const page = useRef<HTMLDivElement>(null);
+  useScrollReveal(page);
 
   return (
-    <div id="top" className="min-h-screen overflow-x-hidden bg-background">
+    <div id="top" ref={page} className="min-h-screen overflow-x-hidden bg-background">
       <SiteHeader />
 
       <main>
@@ -250,7 +253,7 @@ export function HomePage() {
                 Family-owned junk removal in Parker. You point, we haul — EZ in, junk out. We carry out the furniture, appliances, and clutter, donate what is still usable, and recycle what we can.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg">
+                <Button asChild size="lg" className="edge-light">
                   <Link to="/instant-estimate">Get My Free Instant Estimate</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
@@ -361,8 +364,8 @@ export function HomePage() {
               <QuoteButton className="w-fit" label="Ask About Your Job" />
             </div>
             <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(({ slug, title, text, icon: Icon, image, imageAlt, position }) => (
-                <Link to="/services/$slug" params={{ slug }} key={title} className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden bg-secondary p-7 sm:min-h-72">
+              {services.map(({ slug, title, text, icon: Icon, image, imageAlt, position }, index) => (
+                <Link to="/services/$slug" params={{ slug }} key={title} data-reveal={(index % 3) * 120} className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden bg-secondary p-7 sm:min-h-72">
                   <img
                     src={image}
                     srcSet={cardSrcSet[image]}
@@ -447,7 +450,7 @@ export function HomePage() {
             </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <figure>
+              <figure data-reveal={0}>
                 <img
                   src={basementBefore960}
                   srcSet={`${basementBefore640} 640w, ${basementBefore960} 960w`}
@@ -461,7 +464,7 @@ export function HomePage() {
                 />
                 <figcaption className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Before</figcaption>
               </figure>
-              <figure>
+              <figure data-reveal={300}>
                 <img
                   src={basementAfter960}
                   srcSet={`${basementAfter640} 640w, ${basementAfter960} 960w`}
@@ -515,11 +518,13 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="reviews" className="bg-card py-14 sm:py-20">
+        <section id="reviews" className="overflow-hidden bg-secondary py-14 text-secondary-foreground sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHeader eyebrow="CUSTOMER REVIEWS" title="What Our Customers Say" text="Real 5-star reviews from EZ Haulaway customers on Google." />
-            <DeferredReviews />
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary-bright">CUSTOMER REVIEWS</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">What Our Customers Say</h2>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-secondary-foreground/75 sm:text-lg">Real 5-star reviews from EZ Haulaway customers on Google.</p>
           </div>
+          <DeferredReviews />
         </section>
 
         <section id="about" className="bg-background py-14 sm:py-20">

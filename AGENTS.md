@@ -26,3 +26,4 @@
 - Responsive image variants use per-page-family registries sharing one helper; hero preloads and image srcsets must match so mobile avoids duplicate downloads and unrelated asset lists stay out of initial bundles.
 - Deferred below-fold controls render matching static views in SSR, including all FAQ answers; interaction modules load near the viewport and must not alter visible text or form behavior.
 - FAQ content opens without height animation; only opacity and transform animate to keep motion compositor-friendly.
+- Homepage motion (Dec 30, 2026): `useScrollReveal` hides only `data-reveal` items still below the screen, after load; reviews are in the server HTML once, and the extra copies for the moving loop are added in the browser and hidden from screen readers. Animate opacity and transform only, keep the Pause button, and show everything still with reduced motion.
