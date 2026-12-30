@@ -613,8 +613,8 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Dropping it off yourself is free, so if you have a truck and the piece is in good shape, that's the cheapest way. If we haul it, the price is the same whether it ends up donated, resold or at the landfill. You don't get a discount for donating, and it doesn't cost extra either.</p>
 <p>Straight from me:</p>
 <blockquote><p>"We charge the same whether we donate it or bring it to the landfill. Our prices include our services to come out and haul it away, the fuel costs, and all of that included."</p></blockquote>
-<p>Our current single-item prices: a 2 to 3 seat couch is [[item:couch-small]], a sleeper couch is [[item:sleeper-couch]] and a large sectional is [[item:sectional-large]]. A dresser, recliner, or loveseat on its own is [[min]]. Bigger loads are priced by how many cubic yards they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
-<p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. A 3-seat couch in Parker was our standard couch price. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
+<p>I price couches, including sectionals, by volume at [[rate]] per cubic yard in whole cubic yards. The [[min]] minimum is the floor: if the volume price is under [[min]], the job is [[min]]. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price. A 3 cubic yard sleeper is [[yd:3]] plus [[adj:sleeper-couch-add-on-each-5]]. A dresser, recliner, or loveseat on its own is [[min]]. Bigger loads are priced by how many cubic yards they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
+<p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. We also hauled a 3-seat couch in Parker, brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped), and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
 <h2>What do you do with a mattress nobody will take?</h2>
 <p>Most charities won't take mattresses, so plan for one separately. If you live in Denver and have city trash service, Large Item Pickup comes every nine weeks and takes mattresses that are bagged and wrapped. Outside the city, a hauler is usually the easiest way.</p>
 <p>Denver's <a href="https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Large-Item-Pickup" rel="noopener">Large Item Pickup</a> takes up to 5 large items and 10 bags on your regular trash day, set out by 6 a.m. We haul mattresses for [[item:mattress-twin]] to [[item:mattress-king]] depending on size, through our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a>. A box spring is [[item:box-spring]] as an add-on. For worn-out couches and the city and drop-off options, our <a href="https://www.ezhaulawayllc.com/blog/furniture-disposal-denver">furniture disposal guide for Denver</a> goes deeper.</p>
@@ -650,7 +650,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "Do you charge less if my furniture gets donated?",
         answer:
-          "No. We charge the same whether a piece is donated, resold or taken to the landfill. The price covers coming out, carrying it out, hauling and fuel. A 2 to 3 seat couch is [[item:couch-small]], and jobs start at [[min]].",
+          "No. We charge the same whether a piece is donated, resold or taken to the landfill. The price covers coming out, carrying it out, hauling and fuel. I price couches by volume at [[rate]] per cubic yard, and jobs start at [[min]].",
       },
       {
         question: "What happens to furniture EZ Haulaway hauls away?",
@@ -797,10 +797,10 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <h2>Do photos really beat a description?</h2>
 <p>Yes, most of the time. "A lot" or "a couple couches" means something different to everybody. A picture settles it. You don't have to send photos to use the instant estimate, and a good description works. The price is just closer when I can see it.</p>
 <p>One Parker request this fall just said "a lot of junk." A couple minutes later they texted me two photos: wood flooring scraps, some wire racks, a big trash can and a bag of debris on a garage floor. The estimate on file for that one is about 2 cubic yards. A lot less than "a lot" sounds like.</p>
-<p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. The photo changed the price. On my price list a small couch is [[item:couch-small]]. A recliner or loveseat on its own is [[min]].</p>
+<p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. The photo changed the price. I price a couch by volume at [[rate]] per cubic yard in whole yards, with the [[min]] minimum as the floor. A recliner or loveseat on its own is [[min]].</p>
 
 <h2>Can I get a quote by photo for just one item?</h2>
-<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Single items have their own prices: mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and a 2 to 3 seat couch is [[item:couch-small]]. A recliner or loveseat on its own is the [[min]] minimum.</p>
+<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Mattresses have their own prices by size: [[item:mattress-twin]] to [[item:mattress-king]]. I price a couch by volume at [[rate]] per cubic yard in whole yards. A recliner or loveseat on its own is the [[min]] minimum.</p>
 <img src="/blog/photo-quote-how-to/single-item-sofa.webp" alt="Gray reclining sofa tipped onto a hand truck on a sidewalk outside a townhome, with an EZ Haulaway crew member bent over behind it" width="1600" height="900">
 <p>Get the whole piece in the frame, not just a cushion. In the picture above you can tell it's a three-seat reclining sofa, and you can even see the power cord. So I know it's a power recliner before I ever show up.</p>
 
