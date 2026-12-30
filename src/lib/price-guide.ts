@@ -83,7 +83,7 @@ export function sleeperCouchAmount(guide: PriceGuide, yards: number): number | n
 }
 
 export function couchVolumePhrase(guide: PriceGuide): string {
-  return `priced by volume at ${formatMoney(guide.pricePerCubicYard)} per cubic yard, rounded to whole yards, with the ${formatMoney(guide.minimum)} minimum as a floor`;
+  return `priced by volume at ${formatMoney(guide.pricePerCubicYard)} per cubic yard, rounded to whole yards, with a ${formatMoney(guide.minimum)} minimum`;
 }
 
 export function sleeperCouchPhrase(guide: PriceGuide): string {

@@ -28,7 +28,7 @@ const cards = [
     still: stillCouch,
     alt: "One couch loaded at the front of the trailer",
     title: "One couch",
-    text: "A couch takes up space in the trailer. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]].",
+    text: "A couch usually fills a few cubic yards. We price couches, sofas, and sectionals at [[rate]] per cubic yard, with a [[min]] minimum. A sleeper adds [[adj:sleeper-couch-add-on-each-5]].",
   },
   {
     anim: animFridge,
