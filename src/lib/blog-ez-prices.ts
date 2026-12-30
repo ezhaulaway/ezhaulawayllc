@@ -132,7 +132,19 @@ function couchWords(guide: PriceGuide, tokens = false): string {
 }
 
 function couchCell(guide: PriceGuide, tokens = false): string {
-  return `I price this by volume at ${rateWords(guide, tokens)} per cubic yard, with the ${minWords(guide, tokens)} minimum as the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)}`;
+  return `I price this by volume at ${rateWords(guide, tokens)} per cubic yard, with the ${minWords(guide, tokens)} minimum as the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)} on top of the volume price.`;
+}
+
+function couchVolumeSentence(guide: PriceGuide, tokens = false): string {
+  return `I price a couch by volume at ${rateWords(guide, tokens)} per cubic yard, with the ${minWords(guide, tokens)} minimum as the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)} on top of the volume price.`;
+}
+
+/** [[item:piano]] already expands to "starting at $375", so the visible sentence says "starts at". */
+function pianoStartsAtClause(guide: PriceGuide, tokens = false): string {
+  if (tokens) return "a piano is [[item:piano]]";
+  const words = itemWords(guide, "piano", false);
+  if (words.startsWith("starting at ")) return `a piano starts at ${words.slice("starting at ".length)}`;
+  return `a piano is ${words}`;
 }
 
 function couchRule(guide: PriceGuide, tokens = false): string {
@@ -291,11 +303,55 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
     ],
     [
       /For reference, our published prices are \$60 per cushion for a couch,[\s\S]{0,500}?hot tub[^<.]*(?:<[^>]+>[^<]*)*\./gi,
-      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, a piano is ${itemWords(guide, "piano", tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
     ],
     [
       /For reference, (?:our published prices are |a couch is )?priced by volume at [^.]+\. Each sleeper couch adds [^,]+, \$150 to \$200 for a mattress, depending on size, starting at \$375 for a piano, \$150 for a treadmill, and [^.]+\./gi,
-      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, a piano is ${itemWords(guide, "piano", tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+    ],
+    [
+      /a piano is starting at (\$\d{1,3}(?:,\d{3})*)/gi,
+      "a piano starts at $1",
+    ],
+    [
+      /Specific items are priced on their own: a mattress is \$100, a washer or dryer is \$100 per unit, a treadmill is \$150, and a couch is \$60 per cushion\./gi,
+      `Specific items are priced on their own: a mattress is $100, a washer or dryer is $100 per unit, and a treadmill is $150. ${couchVolumeSentence(guide, tokens)}`,
+    ],
+    [
+      /Specific items are priced on their own: mattresses are [^.]{0,80}, a washer or dryer is [^,]+, a treadmill is [^,]+, and a couch is priced by volume at [^.]+?\./gi,
+      `Specific items are priced on their own: mattresses are ${mattress}, a washer or dryer is ${itemWords(guide, "washer-dryer", tokens)}, and a treadmill is ${itemWords(guide, "treadmill", tokens)}. ${couchVolumeSentence(guide, tokens)}`,
+    ],
+    [
+      /Specialty items are priced separately: hot tub removal runs \$450 to \$850, couch removal is \$60 per cushion, and piano removal starts from \$375\./gi,
+      `Specialty items are priced separately: hot tub removal runs $450 to $850, and piano removal starts from $375. ${couchVolumeSentence(guide, tokens)}`,
+    ],
+    [
+      /Specialty items are priced separately: hot tub removal runs [^.]{0,220}, couch removal is priced by volume at [^.]{0,180}, and piano removal starts from \$375\./gi,
+      `Specialty items are priced separately: hot tub removal runs ${hotTubWords(guide, tokens)}, and piano removal starts from $375. ${couchVolumeSentence(guide, tokens)}`,
+    ],
+    [
+      /<li>Couch removal: \$60 per cushion<\/li>\s*/gi,
+      "",
+    ],
+    [
+      /<li>Couch removal: priced by volume at [^<]*<\/li>\s*/gi,
+      "",
+    ],
+    [
+      /Couches are \$60 per cushion\./gi,
+      `I price couches by volume at ${rate} per cubic yard, with the ${min} minimum as the floor.`,
+    ],
+    [
+      /Couches are priced by volume at \$60 per cubic yard in whole cubic yards, with the \$150 minimum as the floor\./gi,
+      `I price couches by volume at ${rate} per cubic yard, with the ${min} minimum as the floor.`,
+    ],
+    [
+      /the couch is priced separately by cushion/gi,
+      `I price the couch by volume, not by the cushion`,
+    ],
+    [
+      /the couch is priced by volume, not by the cushion/gi,
+      `I price the couch by volume, not by the cushion`,
     ],
     [
       /would involve the \$100 mattress price, \$180 for the couch, and a small trailer share for the rest\./gi,
@@ -363,6 +419,15 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
   ];
   let out = input;
   for (const [pattern, replacement] of phrases) out = out.replace(pattern, replacement);
+  if (
+    /Specialty items priced individually/i.test(out) &&
+    !/I price a couch by volume at /i.test(out)
+  ) {
+    out = out.replace(
+      /(<h3\b[^>]*>Specialty items priced individually<\/h3>[\s\S]*?<\/ul>)/i,
+      (_match, list: string) => `${list}\n<p>${couchVolumeSentence(guide, tokens)}</p>`,
+    );
+  }
   return out;
 }
 

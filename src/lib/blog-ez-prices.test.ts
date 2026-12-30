@@ -20,9 +20,9 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("from $150 for a minimum load to $840 for 14 cubic yards");
     expect(out).toContain("<td>$150</td>");
     expect(out).not.toContain("$60 per cushion");
-    expect(out).toContain("priced by volume at $60 per cubic yard");
+    expect(out).toContain("I price couches by volume at $60 per cubic yard");
     expect(out).toContain("I price this by volume at $60 per cubic yard");
-    expect(out).toContain("Each sleeper couch adds $100");
+    expect(out).toContain("Each sleeper couch adds $100 on top of the volume price.");
     expect(out).not.toContain("$450 to $850");
     expect(out).toContain("$500 flat rate");
     expect(out).toContain("$150");
@@ -724,6 +724,18 @@ describe("blog EZ price rewrite", () => {
           sampleGuide,
         ),
       ).toContain("Mattresses are $150 to $200 depending on size");
+      expect(
+        fillBlogPriceText(
+          "For reference, our published prices are $60 per cushion for a couch, $100 for a mattress, from $375 for a piano, $150 for a treadmill, and $450 to $850 for a hot tub.",
+          sampleGuide,
+        ),
+      ).toContain("a piano starts at $375");
+      expect(
+        fillBlogPriceText(
+          "For reference, our published prices are $60 per cushion for a couch, $100 for a mattress, from $375 for a piano, $150 for a treadmill, and $450 to $850 for a hot tub.",
+          sampleGuide,
+        ),
+      ).not.toContain("a piano is starting at");
       expect(fillBlogPriceText("Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]].", sampleGuide)).toBe(
         "Each sleeper couch adds $100.",
       );
@@ -768,6 +780,46 @@ describe("blog EZ price rewrite", () => {
         guide,
       ),
     ).toBe("Brand X charges $250 for a sleeper and $350 for a large sectional.");
+  });
+
+  it("keeps couch volume pricing out of specialty lists and in first person", () => {
+    const dirt = rewriteEzPriceText(
+      "Specific items are priced on their own: a mattress is $100, a washer or dryer is $100 per unit, a treadmill is $150, and a couch is $60 per cushion.",
+      guide,
+    );
+    expect(dirt).toContain("a treadmill is $150.");
+    expect(dirt).toContain("I price a couch by volume at $60 per cubic yard");
+    expect(dirt).not.toMatch(/priced on their own:[^.]*couch/i);
+
+    const eco = rewriteEzPriceText(
+      "Specialty items are priced separately: hot tub removal runs $450 to $850, couch removal is $60 per cushion, and piano removal starts from $375.",
+      guide,
+    );
+    expect(eco).toContain("piano removal starts from $375.");
+    expect(eco).toContain("I price a couch by volume at $60 per cubic yard");
+    expect(eco).not.toMatch(/priced separately:[^.]*couch/i);
+
+    const basement = rewriteEzPriceText(
+      '<h3 id="specialty-items-priced-individually">Specialty items priced individually</h3><p>Some basement regulars have their own prices:</p><ul><li>Couch removal: $60 per cushion</li><li>Mattress removal: $100</li><li>Additional labor: $50 per hour per crew member</li></ul>',
+      guide,
+    );
+    expect(basement).not.toContain("Couch removal:");
+    expect(basement).toContain("<li>Mattress removal:");
+    expect(basement).toContain("I price a couch by volume at $60 per cubic yard");
+    expect(rewriteEzPriceText(basement, guide)).toBe(basement);
+
+    expect(rewriteEzPriceText("Couches are $60 per cushion.", guide)).toBe(
+      "I price couches by volume at $60 per cubic yard, with the $150 minimum as the floor.",
+    );
+    expect(
+      rewriteEzPriceText(
+        "the minimum load at $150 would cover the boxes and lamp but the couch is priced separately by cushion, so ask us to quote the combination from a photo.",
+        guide,
+      ),
+    ).toContain("I price the couch by volume, not by the cushion");
+    expect(rewriteEzPriceText("<tr><td>Couch</td><td>$60 per cushion</td></tr>", guide)).toContain(
+      "Each sleeper couch adds $100 on top of the volume price.",
+    );
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
