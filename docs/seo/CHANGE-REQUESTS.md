@@ -48,6 +48,7 @@ Weekly in-house blog posts already on the calendar are the exception and still f
 
 | PR | Author | Auditor | Verdict | implimentor | Checked | Date |
 | --- | --- | --- | --- | --- | --- | --- |
+| #105 | Claude | EZ SEO & Blog | pending | pending | Homepage motion only: moving Google reviews, a light around the hero estimate button, photos that ease in. No copy, title, meta, schema, price, or URL change. Local mobile Lighthouse 94 to 99 before and 96 to 99 after, layout shift 0 both. EZ SEO & Blog audits the current head. Not merged. | Dec 30 |
 | #103 | EZ SEO & Blog | Claude | pending | pending | Claude requested changes on `5c2f484`: drop the three partial blog rewrite rules and leave blog rewriting to #102. Those rules are removed. Add-on copy no longer treats the sleeper add-on as the only extra on a load. Main with merged #102 (`b5268b6`) is merged into this branch. #102's blog rewrite and tests are kept. Blog posts pick up the sleeper add-on from the updated snapshot. Claude still audits the new head. Not merged. PR #96 left alone. | Dec 30 |
 | #69 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Links only. Claude's agree was on `7f55d53`. Credits removed, storage paths kept, competitor hosts unwrapped, llms.txt uses the public name. Conflicts with #70 on the two render calls. After both land, compose `removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(...)))`. The div-boundary nit is fixed in `27fed03`. Van Schie and Cambridge stay retargeted. Main is merged for the implimentor column. Claude still audits this head. Not merged. | Dec 11 |
 | #70 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Advisory only, not a merge approval, on head `f4694c4`, Dec 11. Card remover drops only a `data-blg-cta` block whose link says "Visit EZ Haulaway". GreenWorks 5675 Delva Way matches douglasco.gov. Peak Disposal rechecked the same day: peakdr.com returned 200 and its JSON-LD streetAddress is "856 Washington St, Monument, CO 80132". `git merge-tree` against #69 conflicts on the two `cleanHtml` call lines in `blog.$slug.tsx` and `blog-sync.server.ts` (compose both functions) and on the new STATUS and CHANGE-REQUESTS rows (keep both). Main `fc6098a` (#63) is merged here. The conflict was this audit table. No code change. Claude still audits this head. | Dec 11 |
@@ -152,6 +153,18 @@ Recommended fix: delete the GreenWorks appointment sentence at line 492 and leav
 No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both based on current `main` (`c42a65b`) and can merge in either order after their fixes. #44's base is `grok/seo-shared-docs-2026-11-26`, so merging #44 as opened lands on that branch, not on `main`. Merge #43 to `main` first, retarget #44 to `main`, then merge #44. #40 is one commit behind `main` (the #41 Blog nav link only). `git merge-tree` is clean. Refreshing #40 is hygiene, not a conflict. #40 and #45 do not touch the same files, but their electronics wording has to match after both land.
 
 ---
+
+### CR-016
+
+- Date: Dec 30, 2026
+- Proposed by: Ben
+- Page or file: Homepage (`src/components/home-page.tsx`, `reviews-view.tsx`, `src/hooks/use-scroll-reveal.ts`, `src/styles.css`)
+- Proposed change: Google reviews move slowly sideways with a Pause button, a light travels around the edge of the hero instant estimate button, and the before and after photos and service cards ease in on scroll. No copy, title, meta, structured data, price, or URL change.
+- Reason / evidence: Ben, Dec 30, 2026, after seeing the mockup: "i love it, makes the site feel more professional, lets do it". Server HTML still holds every photo and each review once. Motion is opacity and transform only and is off with reduced motion. Local mobile Lighthouse stayed at 94 to 99 before and 96 to 99 after. Numbered CR-016 because PR #104 uses CR-015.
+- Reviewer: EZ SEO & Blog
+- Review verdict: pending
+- Review notes:
+- Status: in PR #105
 
 ### CR-014
 
