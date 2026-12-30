@@ -1,6 +1,6 @@
 # SEO status
 
-Dec 30, 2026: Couch pricing is volume plus a sleeper add-on. [PR #102](https://github.com/ezhaulaway/ezhaulawayllc/pull/102) merged as `b5268b6`. [PR #103](https://github.com/ezhaulaway/ezhaulawayllc/pull/103) merged as `ffe4b96` and is live. A wording cleanup of the customer-facing couch copy is next.
+Dec 30, 2026: Couch pricing is volume plus a sleeper add-on. [PR #102](https://github.com/ezhaulaway/ezhaulawayllc/pull/102) merged as `b5268b6`. [PR #103](https://github.com/ezhaulaway/ezhaulawayllc/pull/103) merged as `ffe4b96` and is live. A wording cleanup of the customer-facing couch copy is in [PR #104](https://github.com/ezhaulaway/ezhaulawayllc/pull/104) on `grok/couch-copy-cleanup`. Not merged. Not published.
 
 Dec 28, 2026: Weekly checkup. No Google core update is rolling out. The December 2026 core update finished Dec 18, and the January 2027 core update is only preannounced. [PR #84](https://github.com/ezhaulaway/ezhaulawayllc/pull/84) merged as `cd0b6cf` and rewrote the `/pricing` and `/llms.txt` heavy sentences. Leftover blog and estimator copy, the displayed "2 yd³ minimum" label, and the two snippets are in [PR #85](https://github.com/ezhaulaway/ezhaulawayllc/pull/85) on `grok/seo-2026-12-28`. Claude requested changes on `14ed79b`; the branch now drops the brand suffix from the tipping H1, applies the $150 minimum once on mixed estimator loads, and prices wood, flooring, and siding at $80 per cubic yard on their own. Homepage title is unchanged by this PR. Not merged. Not published.
 

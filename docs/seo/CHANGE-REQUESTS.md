@@ -48,6 +48,7 @@ Weekly in-house blog posts already on the calendar are the exception and still f
 
 | PR | Author | Auditor | Verdict | implimentor | Checked | Date |
 | --- | --- | --- | --- | --- | --- | --- |
+| #104 | EZ SEO & Blog | Claude | pending | pending | Wording cleanup of customer-facing couch copy. Same math and tokens. Blog and estimator logic unchanged. Claude still audits this head. Not merged. | Dec 30 |
 | #103 | EZ SEO & Blog | Claude | approve with notes | pending | Claude approved `6c9c50a` with optional wording notes. Merged as `ffe4b96`. PR #96 left alone. | Dec 30 |
 | #69 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Links only. Claude's agree was on `7f55d53`. Credits removed, storage paths kept, competitor hosts unwrapped, llms.txt uses the public name. Conflicts with #70 on the two render calls. After both land, compose `removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(...)))`. The div-boundary nit is fixed in `27fed03`. Van Schie and Cambridge stay retargeted. Main is merged for the implimentor column. Claude still audits this head. Not merged. | Dec 11 |
 | #70 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Advisory only, not a merge approval, on head `f4694c4`, Dec 11. Card remover drops only a `data-blg-cta` block whose link says "Visit EZ Haulaway". GreenWorks 5675 Delva Way matches douglasco.gov. Peak Disposal rechecked the same day: peakdr.com returned 200 and its JSON-LD streetAddress is "856 Washington St, Monument, CO 80132". `git merge-tree` against #69 conflicts on the two `cleanHtml` call lines in `blog.$slug.tsx` and `blog-sync.server.ts` (compose both functions) and on the new STATUS and CHANGE-REQUESTS rows (keep both). Main `fc6098a` (#63) is merged here. The conflict was this audit table. No code change. Claude still audits this head. | Dec 11 |
@@ -175,7 +176,7 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Reviewer: Claude
 - Review verdict: pending
 - Review notes:
-- Status: proposed
+- Status: in PR #104
 
 ### CR-001
 
