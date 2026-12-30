@@ -311,3 +311,64 @@
 .accordion-content[data-state="open"] > div {
   animation: faq-reveal 160ms ease-out;
 }
+
+/* Homepage quote button: a light travels around the edge. Only a transform animates. */
+.edge-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--primary) 75%, transparent);
+}
+/* Unlayered so this outline wins over the button's focus-visible:outline-none.
+   The edge-light box-shadow above replaces Tailwind's focus ring. */
+.edge-light:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.edge-light::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: 32rem;
+  height: 32rem;
+  margin: -16rem 0 0 -16rem;
+  background: conic-gradient(transparent 0 68%, var(--primary-bright) 82%, oklch(0.95 0.04 65) 92%, transparent 100%);
+  animation: edge-light-turn 4s linear infinite;
+}
+.edge-light::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: var(--primary);
+}
+@keyframes edge-light-turn {
+  to { transform: rotate(1turn); }
+}
+
+/* Photos ease in as they are scrolled to (use-scroll-reveal.ts). Opacity and transform only. */
+[data-reveal-state="waiting"] { opacity: 0; transform: translateY(18px); }
+[data-reveal-state="shown"] { transition: opacity 600ms ease-out, transform 600ms ease-out; }
+
+/* Google reviews drift sideways. The copies that make the loop seamless are added in the browser. */
+.review-lane { overflow-x: auto; }
+.review-lane[data-moving="true"] {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.review-lane[data-moving="true"] .review-track { animation: review-drift var(--drift, 60s) linear infinite; }
+.review-lane[data-paused="true"] .review-track,
+.review-lane:focus-within .review-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .review-lane:hover .review-track { animation-play-state: paused; }
+}
+@keyframes review-drift {
+  to { transform: translateX(calc(-100% - 1rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-light::before { display: none; }
+}
