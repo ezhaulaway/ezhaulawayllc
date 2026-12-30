@@ -800,7 +800,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Another one out of Elizabeth said "2 couches and a recliner." In the photos, one of the couches was really a reclining loveseat with a center console. The photo changed the price. I price a couch by volume at [[rate]] per cubic yard in whole yards, with the [[min]] minimum as the floor. A recliner or loveseat on its own is [[min]].</p>
 
 <h2>Can I get a quote by photo for just one item?</h2>
-<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Mattresses have their own prices by size: [[item:mattress-twin]] to [[item:mattress-king]]. A couch is priced by volume at [[rate]] per cubic yard in whole yards. A recliner or loveseat on its own is the [[min]] minimum.</p>
+<p>Yes. For one item, one clear picture of the whole thing is usually all I need, plus a note if it's upstairs or in a basement. Mattresses have their own prices by size: [[item:mattress-twin]] to [[item:mattress-king]]. I price a couch by volume at [[rate]] per cubic yard in whole yards. A recliner or loveseat on its own is the [[min]] minimum.</p>
 <img src="/blog/photo-quote-how-to/single-item-sofa.webp" alt="Gray reclining sofa tipped onto a hand truck on a sidewalk outside a townhome, with an EZ Haulaway crew member bent over behind it" width="1600" height="900">
 <p>Get the whole piece in the frame, not just a cushion. In the picture above you can tell it's a three-seat reclining sofa, and you can even see the power cord. So I know it's a power recliner before I ever show up.</p>
 

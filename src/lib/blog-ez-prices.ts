@@ -280,8 +280,80 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
   const seat = String.raw`2(?:–|-| to )3 seat couch`;
   const flatCouch = String.raw`\$150 for a ${seat}, \$250 for a sleeper, and \$350 for a large sectional`;
   const quoteCouch = `${quote} for a ${seat}, ${quote} for a sleeper, and ${quote} for a large sectional`;
+  const tokenCouch = String.raw`\[\[item:couch-small\]\] for a ${seat}, \[\[item:sleeper-couch\]\] for a sleeper, and \[\[item:sectional-large\]\] for a large sectional`;
+  const anyCouch = String.raw`(?:${flatCouch}|${quoteCouch}|${tokenCouch}|priced by volume at [^,<]{0,180})`;
   const oldTail = String.raw`so a ${seat} is (?:\$150|${quote}), a sleeper is (?:\$250|${quote}), and a large sectional is (?:\$350|${quote})`;
+  const couchSentence = couchVolumeSentence(guide, tokens);
   const phrases: [RegExp, string][] = [
+    [
+      /For reference, our published prices are \$60 per cushion for a couch,[\s\S]{0,700}?\./gi,
+      `For reference, ${couchSentence} Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+    ],
+    [
+      new RegExp(
+        String.raw`For reference, our published prices are ${anyCouch},[\s\S]{0,700}?\.(?=\s|<|$|\\)`,
+        "gi",
+      ),
+      `For reference, ${couchSentence} Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+    ],
+    [
+      /For reference, (?:our published prices are |a couch is )?priced by volume at [^.]+\. Each sleeper couch adds [^,]+, \$150 to \$200 for a mattress, depending on size, starting at \$375 for a piano, \$150 for a treadmill, and [^.]+\./gi,
+      `For reference, ${couchSentence} Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+    ],
+    [
+      new RegExp(
+        String.raw`With us, a single couch is (?:\$60 per cushion and a mattress is \$100|${anyCouch} and mattresses are [^,]+), and larger loads are priced by (?:trailer space|volume)\.`,
+        "gi",
+      ),
+      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are ${mattress}. Larger loads are priced by volume.`,
+    ],
+    [
+      /With us, a single couch is priced by volume at [^.]+\. Each sleeper couch adds [^ ]+ on top of the volume price and mattresses are /gi,
+      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are `,
+    ],
+    [
+      /With us, a single couch is priced by volume at [^,]+, with the \$150 minimum as the floor and mattresses are /gi,
+      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are `,
+    ],
+    [
+      new RegExp(
+        String.raw`A couch is (?:${flatCouch}|${quoteCouch}|${tokenCouch}) and (?:a mattress is \$150|mattresses are [^.<]{0,80}) with us\.`,
+        "gi",
+      ),
+      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are ${mattress} with us. Each sleeper couch adds ${sleeper} on top of the volume price.`,
+    ],
+    [
+      /A couch is priced by volume at [^,]+, with the \$150 minimum as the floor and mattresses are /gi,
+      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are `,
+    ],
+    [
+      /A couch is priced by volume at [^.]+\. Each sleeper couch adds [^ ]+ on top of the volume price and mattresses are /gi,
+      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are `,
+    ],
+    [
+      new RegExp(String.raw`we charge (?:\$60 per cushion|${anyCouch})\.`, "gi"),
+      `${rule}.`,
+    ],
+    [
+      /we charge priced by volume at [^.]+?\./gi,
+      `${rule}.`,
+    ],
+    [
+      /A 2(?:–|-| to )3 seat couch is (?:\$150|call or text for a quote|\[\[item:couch-small\]\])\.\s*A sleeper couch is (?:\$250|call or text for a quote|\[\[item:sleeper-couch\]\])\.\s*A large sectional is (?:\$350|call or text for a quote|\[\[item:sectional-large\]\])\./gi,
+      `${rule}.`,
+    ],
+    [
+      /(?:\[\[item:couch-small\]\]|call or text for a quote) for the couch/gi,
+      `I price the couch by volume at ${rate} per cubic yard`,
+    ],
+    [
+      /<a\b[^>]*>couch<\/a> at \$60 per cushion/gi,
+      `<a href="/pricing">couch</a>, which I price by volume at ${rate} per cubic yard, with the ${min} minimum as the floor,`,
+    ],
+    [
+      /couch at \$60 per cushion/gi,
+      `couch, which I price by volume at ${rate} per cubic yard, with the ${min} minimum as the floor,`,
+    ],
     [
       /We price couches at \$60 per cushion, so a three-cushion sofa is \$180, and you can see that on our /gi,
       `${rule}. You can see that on our `,
@@ -300,14 +372,6 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
     [
       /In our case, couches are \$60 per cushion\./gi,
       `In our case, I price couches by volume at ${rate} per cubic yard, with the ${min} minimum as the floor.`,
-    ],
-    [
-      /For reference, our published prices are \$60 per cushion for a couch,[\s\S]{0,500}?hot tub[^<.]*(?:<[^>]+>[^<]*)*\./gi,
-      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
-    ],
-    [
-      /For reference, (?:our published prices are |a couch is )?priced by volume at [^.]+\. Each sleeper couch adds [^,]+, \$150 to \$200 for a mattress, depending on size, starting at \$375 for a piano, \$150 for a treadmill, and [^.]+\./gi,
-      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, ${pianoStartsAtClause(guide, tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
     ],
     [
       /a piano is starting at (\$\d{1,3}(?:,\d{3})*)/gi,
@@ -361,40 +425,14 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
       /would involve a mattress at [^,]+, and a couch priced by volume at [^.]+\. Each sleeper couch adds [^,]+, and a volume price for the rest\./gi,
       `would involve a mattress at ${mattress}, and I price the couch by volume at ${rate} per cubic yard, plus a volume price for the rest.`,
     ],
-    [
-      new RegExp(
-        String.raw`A couch is ${flatCouch} and a mattress is \$150 with us\.`,
-        "gi",
-      ),
-      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are ${mattress} with us. Each sleeper couch adds ${sleeper} on top of the volume price.`,
-    ],
-    [
-      /A couch is priced by volume at [^.]+\. Each sleeper couch adds [^ ]+ on top of the volume price and mattresses are /gi,
-      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are `,
-    ],
-    [
-      /With us, a single couch is \$60 per cushion and a mattress is \$100, and larger loads are priced by (?:trailer space|volume)\./gi,
-      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are ${mattress}. Larger loads are priced by volume.`,
-    ],
-    [
-      /With us, a single couch is priced by volume at [^.]+\. Each sleeper couch adds [^ ]+ on top of the volume price and mattresses are /gi,
-      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are `,
-    ],
-    [
-      /we charge \$60 per cushion\./gi,
-      `${rule}.`,
-    ],
-    [
-      new RegExp(String.raw`we charge ${flatCouch}\.`, "gi"),
-      `${rule}.`,
-    ],
     [new RegExp(flatCouch, "gi"), words],
     [new RegExp(quoteCouch, "gi"), words],
-    [new RegExp(oldTail, "gi"), `so I price the couch by volume at ${rate} per cubic yard`],
+    [new RegExp(tokenCouch, "gi"), words],
     [
-      /A 2(?:–|-| to )3 seat couch is \$150\.\s*A sleeper couch is \$250\.\s*A large sectional is \$350\./gi,
-      `${rule}.`,
+      /(?:\$150|\[\[item:couch-small\]\]|call or text for a quote) for a 2(?:–|-| to )3 seat couch(?!,)/gi,
+      `I price the couch by volume at ${rate} per cubic yard`,
     ],
+    [new RegExp(oldTail, "gi"), `so I price the couch by volume at ${rate} per cubic yard`],
     [/A 2(?:–|-| to )3 seat couch is \$150/gi, `A couch is ${words}`],
     [/a 2(?:–|-| to )3 seat couch is \$150/gi, `a couch is ${words}`],
     [/\[\[item:couch-small\]\]/gi, words],
@@ -1225,10 +1263,14 @@ export function rewriteEzPriceJsonTokens(value: unknown, guide: PriceGuide): unk
   return rewriteEzPriceJson(value, guide, true);
 }
 
-/** Price tokens first, then the same stale-dollar rewrite imported posts already use. */
+/**
+ * Rewrite couch tokens and stale couch prices before missing couch items
+ * become the quote fallback, then fill the remaining tokens and rewrite again.
+ */
 export function fillBlogPriceText(value: string, guide: PriceGuide): string {
   const blogGuide = withBlogCouchPricing(guide);
-  return rewriteEzPriceText(priceText(value, blogGuide), blogGuide);
+  const rewritten = rewriteEzPriceText(value, blogGuide, true);
+  return rewriteEzPriceText(priceText(rewritten, blogGuide), blogGuide);
 }
 
 export function fillBlogPriceJson(value: unknown, guide: PriceGuide): unknown {

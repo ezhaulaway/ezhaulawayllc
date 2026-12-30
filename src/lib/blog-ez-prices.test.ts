@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fillBlogPriceJson, fillBlogPriceText, rewriteEzPriceText, rewriteEzPriceTokens } from "@/lib/blog-ez-prices";
-import { formatMoney, SNAPSHOT_GUIDE } from "@/lib/price-guide";
+import { prepareBlogSource } from "@/lib/blog-source";
+import { formatMoney, SNAPSHOT_GUIDE, type PriceGuide } from "@/lib/price-guide";
 
 const guide = SNAPSHOT_GUIDE;
 
@@ -820,6 +821,78 @@ describe("blog EZ price rewrite", () => {
     expect(rewriteEzPriceText("<tr><td>Couch</td><td>$60 per cushion</td></tr>", guide)).toContain(
       "Each sleeper couch adds $100 on top of the volume price.",
     );
+  });
+
+  it("renders stored couch sentences through the production blog path", () => {
+    const liveLike: PriceGuide = {
+      ...guide,
+      specialty: guide.specialty.filter((item) => !/^(Couch small|Sleeper Couch|Sectional couch)/.test(item.item)),
+      adjustments: [
+        ...guide.adjustments.filter((adjustment) => adjustment.id !== "sleeper-couch-add-on-each-5"),
+        {
+          id: "sleeper-couch-add-on-each-5",
+          label: "Sleeper couch add-on (each)",
+          amount: "$100",
+          amountNumber: 100,
+        },
+      ],
+    };
+    const stored = [
+      "For reference, our published prices are $60 per cushion for a couch, $100 for a mattress, from $375 for a piano, $150 for a treadmill, and $450 to $850 for a hot tub.",
+      "With us, a single couch is $60 per cushion and a mattress is $100, and larger loads are priced by trailer space.",
+      "If you need it gone quickly, a hauler can remove it, and we charge $60 per cushion.",
+      "A 2–3 seat couch is $150. A sleeper couch is $250. A large sectional is $350.",
+      "Couches are $60 per cushion.",
+      "would involve the $100 mattress price, $180 for the couch, and a small trailer share for the rest.",
+      "By item that would be $150 for the treadmill, $100 for the mattress and $180 for the couch.",
+      'We also publish per-item prices for things like a <a href="https://ezhaulawayllc.com/pricing">couch</a> at $60 per cushion or a mattress at $100, which are often on the same pile after the holidays.',
+      "A couch is $150 for a 2–3 seat couch, $250 for a sleeper, and $350 for a large sectional and a mattress is $150 with us.",
+    ];
+    const tokenForms = [
+      "For reference, our published prices are [[item:couch-small]] for a 2–3 seat couch, [[item:sleeper-couch]] for a sleeper, and [[item:sectional-large]] for a large sectional, [[item:mattress-twin]] to [[item:mattress-king]] for a mattress, depending on size, starting at $375 for a piano, $150 for a treadmill, and $400 flat rate for a small tub, $500 flat rate for a standard spa (4–6 people), and $700 flat rate for a large spa or swim spa.",
+      "With us, a single couch is [[item:couch-small]] for a 2–3 seat couch, [[item:sleeper-couch]] for a sleeper, and [[item:sectional-large]] for a large sectional and mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, and larger loads are priced by volume.",
+      "If you need it gone quickly, a hauler can remove it, and we charge [[item:couch-small]] for a 2–3 seat couch, [[item:sleeper-couch]] for a sleeper, and [[item:sectional-large]] for a large sectional.",
+      "A 2–3 seat couch is [[item:couch-small]]. A sleeper couch is [[item:sleeper-couch]]. A large sectional is [[item:sectional-large]].",
+      "and [[item:couch-small]] for the couch, and a volume price for the rest.",
+      "and [[item:couch-small]] for a 2–3 seat couch.",
+    ];
+    const quoteForms = [
+      "A 2–3 seat couch is call or text for a quote. A sleeper couch is call or text for a quote. A large sectional is call or text for a quote.",
+      "we charge call or text for a quote for a 2–3 seat couch, call or text for a quote for a sleeper, and call or text for a quote for a large sectional.",
+      "and call or text for a quote for the couch, and a volume price for the rest.",
+    ];
+
+    const render = (html: string, sampleGuide: PriceGuide) => {
+      const post = prepareBlogSource(
+        {
+          meta_description: html,
+          content_html: `<p>${html}</p>`,
+          json_ld: null,
+          faq_json_ld: null,
+          faqs: null,
+        },
+        sampleGuide,
+      );
+      return fillBlogPriceText(post.content_html ?? "", sampleGuide);
+    };
+
+    for (const sampleGuide of [guide, liveLike]) {
+      for (const sentence of [...stored, ...tokenForms, ...quoteForms]) {
+        const out = render(sentence, sampleGuide);
+        expect(out, sentence).toMatch(/I price/);
+        expect(out, sentence).not.toMatch(
+          /call or text for a quote for a 2|our published prices are priced|we charge priced|as the floor and mattresses|\$60 per cushion|\$250 for a sleeper|\$350 for a large sectional|\[\[item:(?:couch-small|sleeper-couch|sectional-large)\]\]/,
+        );
+        expect(fillBlogPriceText(out, sampleGuide), sentence).toBe(out);
+      }
+      expect(fillBlogPriceText(tokenForms[0]!, sampleGuide)).toContain("a piano starts at $375");
+      expect(fillBlogPriceText(tokenForms[1]!, sampleGuide)).toContain(
+        "I price a single couch by volume at $60 per cubic yard",
+      );
+      expect(fillBlogPriceText(tokenForms[2]!, sampleGuide)).toContain(
+        "I price couches, including sectionals, by volume",
+      );
+    }
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
