@@ -282,7 +282,7 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
   const quoteCouch = `${quote} for a ${seat}, ${quote} for a sleeper, and ${quote} for a large sectional`;
   const tokenCouch = String.raw`\[\[item:couch-small\]\] for a ${seat}, \[\[item:sleeper-couch\]\] for a sleeper, and \[\[item:sectional-large\]\] for a large sectional`;
   const anyCouch = String.raw`(?:${flatCouch}|${quoteCouch}|${tokenCouch}|priced by volume at [^,<]{0,180})`;
-  const oldTail = String.raw`so a ${seat} is (?:\$150|${quote}), a sleeper is (?:\$250|${quote}), and a large sectional is (?:\$350|${quote})`;
+  const oldTail = String.raw`so a ${seat} is (?:\$150|${quote}|\[\[item:couch-small\]\]), a sleeper is (?:\$250|${quote}|\[\[item:sleeper-couch\]\]), and a large sectional is (?:\$350|${quote}|\[\[item:sectional-large\]\])`;
   const couchSentence = couchVolumeSentence(guide, tokens);
   const phrases: [RegExp, string][] = [
     [
@@ -347,11 +347,17 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
       `I price the couch by volume at ${rate} per cubic yard`,
     ],
     [
-      /<a\b[^>]*>couch<\/a> at \$60 per cushion/gi,
+      new RegExp(
+        String.raw`<a\b[^>]*>couch<\/a> at (?:\$60 per cushion|${flatCouch}|${quoteCouch}|${tokenCouch})`,
+        "gi",
+      ),
       `<a href="/pricing">couch</a>, which I price by volume at ${rate} per cubic yard, with the ${min} minimum as the floor,`,
     ],
     [
-      /couch at \$60 per cushion/gi,
+      new RegExp(
+        String.raw`couch at (?:\$60 per cushion|${flatCouch}|${quoteCouch}|${tokenCouch})`,
+        "gi",
+      ),
       `couch, which I price by volume at ${rate} per cubic yard, with the ${min} minimum as the floor,`,
     ],
     [
@@ -360,7 +366,7 @@ function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): str
     ],
     [
       new RegExp(
-        String.raw`We price couches at (?:\$60 per cubic yard[^.<]{0,180}|${flatCouch}|${quoteCouch}|priced by volume[^.<]{0,180}), ${oldTail}, and you can see that on our `,
+        String.raw`We price couches at (?:\$60 per cubic yard[^.<]{0,180}|${flatCouch}|${quoteCouch}|${tokenCouch}|priced by volume[^.<]{0,180}), ${oldTail}, and you can see that on our `,
         "gi",
       ),
       `${rule}. You can see that on our `,

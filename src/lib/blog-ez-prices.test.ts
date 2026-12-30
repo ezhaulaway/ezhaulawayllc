@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { fillBlogPriceJson, fillBlogPriceText, rewriteEzPriceText, rewriteEzPriceTokens } from "@/lib/blog-ez-prices";
+import couchForms from "@/lib/blog-couch-forms.fixture.json";
 import { prepareBlogSource } from "@/lib/blog-source";
+import { scheduledPostForSlug } from "@/content/scheduled-posts";
 import { formatMoney, SNAPSHOT_GUIDE, type PriceGuide } from "@/lib/price-guide";
 
 const guide = SNAPSHOT_GUIDE;
@@ -893,6 +895,77 @@ describe("blog EZ price rewrite", () => {
         "I price couches, including sectionals, by volume",
       );
     }
+  });
+
+  it("rewrites stored, main-loader token, and quote forms for every affected blog post", () => {
+    const liveLike: PriceGuide = {
+      ...guide,
+      specialty: guide.specialty.filter((item) => !/^(Couch small|Sleeper Couch|Sectional couch)/.test(item.item)),
+      adjustments: [
+        ...guide.adjustments.filter((adjustment) => adjustment.id !== "sleeper-couch-add-on-each-5"),
+        {
+          id: "sleeper-couch-add-on-each-5",
+          label: "Sleeper couch add-on (each)",
+          amount: "$100",
+          amountNumber: 100,
+        },
+      ],
+    };
+    const broken = [
+      /at priced by volume/i,
+      /charge priced/i,
+      /prices[\s\S]{0,80}are priced by volume/i,
+      /\[\[item:(?:couch-small|sleeper-couch|sectional-large)\]\]/,
+      /(?:couch|sleeper|sectional)[^.]{0,100}call or text for a quote/i,
+      /call or text for a quote[^.]{0,80}(?:couch|sleeper|sectional|2–3 seat)/i,
+      /\$60 per cushion/i,
+      /\$250 for a sleeper/i,
+      /\$350 for a large sectional/i,
+    ];
+    const render = (html: string, sampleGuide: PriceGuide) => {
+      const post = prepareBlogSource(
+        {
+          meta_description: html,
+          content_html: html,
+          json_ld: null,
+          faq_json_ld: null,
+          faqs: null,
+        },
+        sampleGuide,
+      );
+      return `${fillBlogPriceText(post.content_html ?? "", sampleGuide)}\n${fillBlogPriceText(post.meta_description ?? "", sampleGuide)}`;
+    };
+
+    expect(Object.keys(couchForms).length).toBeGreaterThan(10);
+    expect(couchForms["bed-frame-disposal"].token).toContain("[[item:couch-small]]");
+    expect(couchForms["bed-frame-disposal"].token).toContain("We price couches at");
+
+    for (const sampleGuide of [guide, liveLike]) {
+      for (const [slug, forms] of Object.entries(couchForms)) {
+        for (const form of ["stored", "token", "quote"] as const) {
+          const out = render(forms[form], sampleGuide);
+          for (const pattern of broken) {
+            expect(out, `${slug} ${form}`).not.toMatch(pattern);
+          }
+        }
+      }
+      for (const slug of ["photo-quote-how-to", "what-can-be-donated"]) {
+        const post = scheduledPostForSlug(slug, Date.parse("2026-12-30T18:00:00Z"));
+        expect(post, slug).not.toBeNull();
+        const prepared = prepareBlogSource(post!, sampleGuide);
+        const out = `${fillBlogPriceText(prepared.content_html ?? "", sampleGuide)}\n${(prepared.faqs ?? [])
+          .map((item) => fillBlogPriceText(item.answer, sampleGuide))
+          .join("\n")}`;
+        for (const pattern of broken) {
+          expect(out, slug).not.toMatch(pattern);
+        }
+        expect(out, slug).toMatch(/I price a couch|I price couches/);
+      }
+    }
+
+    const bedFrame = render(couchForms["bed-frame-disposal"].token, guide);
+    expect(bedFrame).toContain("I price couches, including sectionals, by volume");
+    expect(bedFrame).not.toContain("We price couches at priced by volume");
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
