@@ -319,6 +319,12 @@
   overflow: hidden;
   box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--primary) 75%, transparent);
 }
+/* Unlayered so this outline wins over the button's focus-visible:outline-none.
+   The edge-light box-shadow above replaces Tailwind's focus ring. */
+.edge-light:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 .edge-light::before {
   content: "";
   position: absolute;
