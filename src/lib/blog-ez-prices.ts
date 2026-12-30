@@ -87,6 +87,38 @@ function hotTubWords(guide: PriceGuide, tokens = false): string {
 }
 
 const SLEEPER_ADD_ON_ID = "sleeper-couch-add-on-each-5";
+const REMOVED_COUCH_FEED_ITEMS = new Set([
+  "Couch small (2-3 seat)",
+  "Sleeper Couch",
+  "Sectional couch large (6+ seats)",
+]);
+/** Live EZ Crew amount. Used only when a blog guide is missing the sleeper add-on row. */
+const SLEEPER_ADD_ON_FALLBACK = 100;
+
+/**
+ * Blog rendering only. Drop the retired couch flats so a leftover token cannot
+ * revive them from the snapshot, and fill the sleeper add-on when that row is absent.
+ */
+export function withBlogCouchPricing(guide: PriceGuide): PriceGuide {
+  const specialty = guide.specialty.filter((item) => !REMOVED_COUCH_FEED_ITEMS.has(item.item));
+  const hasAddOn = guide.adjustments.some((adjustment) => adjustment.id === SLEEPER_ADD_ON_ID);
+  if (specialty.length === guide.specialty.length && hasAddOn) return guide;
+  return {
+    ...guide,
+    specialty,
+    adjustments: hasAddOn
+      ? guide.adjustments
+      : [
+          ...guide.adjustments,
+          {
+            id: SLEEPER_ADD_ON_ID,
+            label: "Sleeper couch add-on (each)",
+            amount: formatMoney(SLEEPER_ADD_ON_FALLBACK),
+            amountNumber: SLEEPER_ADD_ON_FALLBACK,
+          },
+        ],
+  };
+}
 
 function sleeperAddOnWords(guide: PriceGuide, tokens = false): string {
   if (tokens) return `[[adj:${SLEEPER_ADD_ON_ID}]]`;
@@ -94,12 +126,17 @@ function sleeperAddOnWords(guide: PriceGuide, tokens = false): string {
   return amount == null ? QUOTE_ONLY : formatMoney(amount);
 }
 
+/** Clause that can sit inside a list. No sleeper sentence. */
 function couchWords(guide: PriceGuide, tokens = false): string {
-  return `priced by volume at ${rateWords(guide, tokens)} per cubic yard in whole cubic yards, with the ${minWords(guide, tokens)} minimum as the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)} on top of the volume price`;
+  return `priced by volume at ${rateWords(guide, tokens)} per cubic yard in whole cubic yards, with the ${minWords(guide, tokens)} minimum as the floor`;
+}
+
+function couchCell(guide: PriceGuide, tokens = false): string {
+  return `I price this by volume at ${rateWords(guide, tokens)} per cubic yard, with the ${minWords(guide, tokens)} minimum as the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)}`;
 }
 
 function couchRule(guide: PriceGuide, tokens = false): string {
-  return `Couches, including sectionals, are ${couchWords(guide, tokens)}. A 3 cubic yard sleeper is ${yardWords(guide, 3, tokens)} plus ${sleeperAddOnWords(guide, tokens)}`;
+  return `I price couches, including sectionals, by volume at ${rateWords(guide, tokens)} per cubic yard in whole cubic yards. The ${minWords(guide, tokens)} minimum is the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)} on top of the volume price. A 3 cubic yard sleeper is ${yardWords(guide, 3, tokens)} plus ${sleeperAddOnWords(guide, tokens)}`;
 }
 
 const LOAD_LABELS: { pattern: string; eighths: number }[] = [
@@ -181,7 +218,7 @@ function priceForRowLabel(label: string, guide: PriceGuide, tokens = false): str
   if (volume) {
     return volume.yards == null ? minWords(guide, tokens) : yardWords(guide, volume.yards, tokens);
   }
-  if (/^couches?(?:\s+removal)?(?:\s*\([^)]*\))?$/i.test(text)) return couchWords(guide, tokens);
+  if (/^couch(?:es)?(?:\s+removal)?(?:\s*\([^)]*\))?$/i.test(text)) return couchCell(guide, tokens);
   if (/^mattress(?:es)?(?:\s+removal)?$/i.test(text) || /^mattress\s*\([^)]*\)$/i.test(text)) {
     return mattressPhrase(guide, tokens);
   }
@@ -207,7 +244,8 @@ function rewritePriceTables(input: string, guide: PriceGuide, tokens = false): s
     if (cells.length !== 2) return row;
     const label = plainCell(cells[0]?.[1] ?? "");
     const price = cells[1]?.[1] ?? "";
-    if (!/\$/.test(price)) return row;
+    const couchRow = /^couch(?:es)?(?:\s+removal)?(?:\s*\([^)]*\))?$/i.test(label);
+    if (!couchRow && !/\$/.test(price)) return row;
     const next = priceForRowLabel(label, guide, tokens);
     if (!next || !cells[1] || !cells[0]) return row;
     const volume = volumeRow(label);
@@ -222,64 +260,109 @@ function rewritePriceTables(input: string, guide: PriceGuide, tokens = false): s
 function rewriteCouchCopy(input: string, guide: PriceGuide, tokens = false): string {
   const words = couchWords(guide, tokens);
   const rule = couchRule(guide, tokens);
+  const rate = rateWords(guide, tokens);
+  const min = minWords(guide, tokens);
+  const sleeper = sleeperAddOnWords(guide, tokens);
+  const mattress = mattressPhrase(guide, tokens);
   const quote = QUOTE_ONLY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const flatCouch =
-    String.raw`\$150 for a 2(?:–|-| to )3 seat couch, \$250 for a sleeper, and \$350 for a large sectional`;
-  const quoteCouch = `${quote} for a 2(?:–|-| to )3 seat couch, ${quote} for a sleeper, and ${quote} for a large sectional`;
+  const seat = String.raw`2(?:–|-| to )3 seat couch`;
+  const flatCouch = String.raw`\$150 for a ${seat}, \$250 for a sleeper, and \$350 for a large sectional`;
+  const quoteCouch = `${quote} for a ${seat}, ${quote} for a sleeper, and ${quote} for a large sectional`;
+  const oldTail = String.raw`so a ${seat} is (?:\$150|${quote}), a sleeper is (?:\$250|${quote}), and a large sectional is (?:\$350|${quote})`;
   const phrases: [RegExp, string][] = [
-    [new RegExp(`we charge ${flatCouch}`, "gi"), rule],
-    [new RegExp(`we charge ${quoteCouch}`, "gi"), rule],
+    [
+      /We price couches at \$60 per cushion, so a three-cushion sofa is \$180, and you can see that on our /gi,
+      `${rule}. You can see that on our `,
+    ],
+    [
+      new RegExp(
+        String.raw`We price couches at (?:\$60 per cubic yard[^.<]{0,180}|${flatCouch}|${quoteCouch}|priced by volume[^.<]{0,180}), ${oldTail}, and you can see that on our `,
+        "gi",
+      ),
+      `${rule}. You can see that on our `,
+    ],
+    [
+      /Our minimum load is \$150, mattresses are \$100 each and couches are \$60 per cushion\./gi,
+      `Our minimum load is ${min}, mattresses are ${mattress}, and I price couches by volume at ${rate} per cubic yard.`,
+    ],
+    [
+      /In our case, couches are \$60 per cushion\./gi,
+      `In our case, I price couches by volume at ${rate} per cubic yard, with the ${min} minimum as the floor.`,
+    ],
+    [
+      /For reference, our published prices are \$60 per cushion for a couch,[\s\S]{0,500}?hot tub[^<.]*(?:<[^>]+>[^<]*)*\./gi,
+      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, a piano is ${itemWords(guide, "piano", tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+    ],
+    [
+      /For reference, (?:our published prices are |a couch is )?priced by volume at [^.]+\. Each sleeper couch adds [^,]+, \$150 to \$200 for a mattress, depending on size, starting at \$375 for a piano, \$150 for a treadmill, and [^.]+\./gi,
+      `For reference, I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are ${mattress}, a piano is ${itemWords(guide, "piano", tokens)}, a treadmill is ${itemWords(guide, "treadmill", tokens)}, and a hot tub is ${hotTubWords(guide, tokens)}.`,
+    ],
+    [
+      /would involve the \$100 mattress price, \$180 for the couch, and a small trailer share for the rest\./gi,
+      `would involve a mattress at ${mattress}, and I price the couch by volume at ${rate} per cubic yard, plus a volume price for the rest.`,
+    ],
+    [
+      /would involve a mattress at [^,]+, and a couch priced by volume at [^.]+\. Each sleeper couch adds [^,]+, and a volume price for the rest\./gi,
+      `would involve a mattress at ${mattress}, and I price the couch by volume at ${rate} per cubic yard, plus a volume price for the rest.`,
+    ],
+    [
+      new RegExp(
+        String.raw`A couch is ${flatCouch} and a mattress is \$150 with us\.`,
+        "gi",
+      ),
+      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are ${mattress} with us. Each sleeper couch adds ${sleeper} on top of the volume price.`,
+    ],
+    [
+      /A couch is priced by volume at [^.]+\. Each sleeper couch adds [^ ]+ on top of the volume price and mattresses are /gi,
+      `I price a couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are `,
+    ],
+    [
+      /With us, a single couch is \$60 per cushion and a mattress is \$100, and larger loads are priced by (?:trailer space|volume)\./gi,
+      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor, and mattresses are ${mattress}. Larger loads are priced by volume.`,
+    ],
+    [
+      /With us, a single couch is priced by volume at [^.]+\. Each sleeper couch adds [^ ]+ on top of the volume price and mattresses are /gi,
+      `With us, I price a single couch by volume at ${rate} per cubic yard, with the ${min} minimum as the floor. Each sleeper couch adds ${sleeper} on top of the volume price. Mattresses are `,
+    ],
+    [
+      /we charge \$60 per cushion\./gi,
+      `${rule}.`,
+    ],
+    [
+      new RegExp(String.raw`we charge ${flatCouch}\.`, "gi"),
+      `${rule}.`,
+    ],
     [new RegExp(flatCouch, "gi"), words],
     [new RegExp(quoteCouch, "gi"), words],
-    [
-      /we price couches at priced by volume/gi,
-      "we price couches by volume",
-    ],
-    [
-      /we charge priced by volume/gi,
-      "we price couches by volume",
-    ],
+    [new RegExp(oldTail, "gi"), `so I price the couch by volume at ${rate} per cubic yard`],
     [
       /A 2(?:–|-| to )3 seat couch is \$150\.\s*A sleeper couch is \$250\.\s*A large sectional is \$350\./gi,
       `${rule}.`,
     ],
-    [
-      /A 2(?:–|-| to )3 seat couch is \$150/gi,
-      `A couch is ${words}`,
-    ],
-    [
-      /a 2(?:–|-| to )3 seat couch is \$150/gi,
-      `a couch is ${words}`,
-    ],
-    [/\$180 for the couch/gi, `a couch ${words}`],
-    [/\$150 for the couch/gi, `a couch ${words}`],
-    [/\$150 for a 2(?:–|-| to )3 seat couch/gi, `a couch ${words}`],
+    [/A 2(?:–|-| to )3 seat couch is \$150/gi, `A couch is ${words}`],
+    [/a 2(?:–|-| to )3 seat couch is \$150/gi, `a couch is ${words}`],
     [/\[\[item:couch-small\]\]/gi, words],
     [/\[\[item:sleeper-couch\]\]/gi, words],
     [/\[\[item:sectional-large\]\]/gi, words],
     [
       /For a single couch, mattress or appliance, a flat per-item fee is simpler\./gi,
-      `For a single mattress or appliance, a flat per-item fee is simpler. A couch is ${words}.`,
+      `For a single mattress or appliance, a flat per-item fee is simpler. I price a couch by volume.`,
     ],
     [
       /with set prices for mattresses, appliances, couches and other bulky items/gi,
-      `with set prices for mattresses, appliances and other bulky items. Couches are ${words}`,
+      `with set prices for mattresses, appliances and other bulky items. I price couches by volume`,
     ],
     [
       /Sleeper sofas, pianos, treadmills and appliances are the items that slow a crew down\. That is why they have their own prices instead of being estimated by eye\./gi,
-      `Sleeper sofas, pianos, treadmills and appliances are the items that slow a crew down. Pianos, treadmills and appliances have their own prices. A sleeper is ${words}.`,
+      `Sleeper sofas, pianos, treadmills and appliances are the items that slow a crew down. Pianos, treadmills and appliances have their own prices. I price a sleeper by volume, then add ${sleeper} for each sleeper couch.`,
     ],
     [
       /Sleeper sofas, pianos, workout equipment, old water heaters and appliances take more hands and more time\. Some haulers price these individually\. We do too, and the list is below\./gi,
-      `Sleeper sofas, pianos, workout equipment, old water heaters and appliances take more hands and more time. Pianos, water heaters and appliances have their own prices. A sleeper is ${words}.`,
-    ],
-    [
-      /a single couch is \$150 for a 2(?:–|-| to )3 seat couch/gi,
-      `a single couch is ${words}`,
+      `Sleeper sofas, pianos, workout equipment, old water heaters and appliances take more hands and more time. Pianos, water heaters and appliances have their own prices. I price a sleeper by volume, then add ${sleeper} for each sleeper couch. The list is below.`,
     ],
   ];
   let out = input;
-  for (const [pattern, replacement] of phrases) out = replacePhrase(out, pattern, replacement);
+  for (const [pattern, replacement] of phrases) out = out.replace(pattern, replacement);
   return out;
 }
 
@@ -296,6 +379,7 @@ function replaceFreonFees(input: string, guide: PriceGuide, tokens = false): str
 }
 
 export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = false): string {
+  guide = withBlogCouchPricing(guide);
   const min = minWords(guide, tokens);
   const eighth = yardWords(guide, 2, tokens);
   const quarter = yardWords(guide, 4, tokens);
@@ -320,6 +404,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
   const jump = spread - minimum;
 
   let out = rewritePriceTables(input, guide, tokens);
+  out = rewriteCouchCopy(out, guide, tokens);
   // Imported posts still describe trailer fractions. EZ Haulaway prices whole cubic yards.
   out = out.replace(/,?\s*in fractions: an eighth, a quarter, half, full/gi, "");
 
@@ -348,7 +433,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
         `the ${MONEY} mattress price,\\s*${MONEY} for the couch`,
         "gi",
       ),
-      `a mattress at ${mattress}, and a couch ${couchWords(guide, tokens)}`,
+      `a mattress at ${mattress}, and I price the couch by volume at ${rateWords(guide, tokens)} per cubic yard`,
     ],
     [
       /A basement that(?:'|’)s about half full of ordinary household items is \$\d{1,3}(?:,\d{3})*/gi,
@@ -385,7 +470,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     ],
     [
       /so a three-cushion sofa is \$180/gi,
-      `so a couch is ${couchWords(guide, tokens)}`,
+      `so I price the couch by volume at ${rateWords(guide, tokens)} per cubic yard`,
     ],
     [
       /A three-cushion couch, for example, comes to \$180\./gi,
@@ -395,12 +480,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
       /A loveseat with two cushions comes to \$120\./gi,
       `A recliner or loveseat on its own is the ${minWords(guide, tokens)} minimum.`,
     ],
-    [
-      /our published prices are \$60 per cushion for a couch/gi,
-      `a couch is ${couchWords(guide, tokens)}`,
-    ],
-    [/\$60 per cushion for a couch/gi, couchWords(guide, tokens)],
-    [/we charge \$60 per cushion/gi, couchRule(guide, tokens)],
+    [/we charge \$60 per cushion/gi, couchRule(guide, tokens).replace(/^I /, "I ")],
     [
       /at \$60 per cushion/gi,
       `at ${rateWords(guide, tokens)} per cubic yard in whole cubic yards, with the ${minWords(guide, tokens)} minimum as the floor`,
@@ -411,7 +491,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     ],
     [
       /we price couches at \$60 per cushion/gi,
-      `We price couches by volume at ${rateWords(guide, tokens)} per cubic yard in whole cubic yards, with the ${minWords(guide, tokens)} minimum as the floor. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)} on top of the volume price`,
+      couchRule(guide, tokens),
     ],
     [/\$60 per cushion/gi, couchWords(guide, tokens)],
     [/\$100 per unit for a washer or dryer/gi, `${washer} for a washer or dryer`],
@@ -427,7 +507,11 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
         `By item that would be ${MONEY} for the treadmill, ${MONEY} for the mattress and ${MONEY} for the couch\\.`,
         "gi",
       ),
-      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide, tokens)}, and a couch ${couchWords(guide, tokens)}.`,
+      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide, tokens)}, and I price the couch by volume at ${rateWords(guide, tokens)} per cubic yard.`,
+    ],
+    [
+      /By item that would be \$150 for the treadmill, \$150 for the mattress and a couch priced by volume at \$60 per cubic yard in whole cubic yards, with the \$150 minimum as the floor\./gi,
+      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide, tokens)}, and I price the couch by volume at ${rateWords(guide, tokens)} per cubic yard.`,
     ],
     [
       /If the furniture fills half a trailer, that(?:'|’)s \$\d{1,3}(?:,\d{3})* plus \$\d{1,3}(?:,\d{3})* for the pair, so \$\d{1,3}(?:,\d{3})* total\./gi,
@@ -1078,11 +1162,13 @@ export function rewriteEzPriceJsonTokens(value: unknown, guide: PriceGuide): unk
 
 /** Price tokens first, then the same stale-dollar rewrite imported posts already use. */
 export function fillBlogPriceText(value: string, guide: PriceGuide): string {
-  return rewriteEzPriceText(priceText(value, guide), guide);
+  const blogGuide = withBlogCouchPricing(guide);
+  return rewriteEzPriceText(priceText(value, blogGuide), blogGuide);
 }
 
 export function fillBlogPriceJson(value: unknown, guide: PriceGuide): unknown {
-  if (typeof value === "string") return fillBlogPriceText(value, guide);
+  const blogGuide = withBlogCouchPricing(guide);
+  if (typeof value === "string") return fillBlogPriceText(value, blogGuide);
   if (Array.isArray(value)) return value.map((entry) => fillBlogPriceJson(entry, guide));
   if (value && typeof value === "object") {
     const out: Record<string, unknown> = {};

@@ -614,7 +614,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
 <p>Straight from me:</p>
 <blockquote><p>"We charge the same whether we donate it or bring it to the landfill. Our prices include our services to come out and haul it away, the fuel costs, and all of that included."</p></blockquote>
 <p>I price couches, including sectionals, by volume at [[rate]] per cubic yard in whole cubic yards. The [[min]] minimum is the floor: if the volume price is under [[min]], the job is [[min]]. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price. A 3 cubic yard sleeper is [[yd:3]] plus [[adj:sleeper-couch-add-on-each-5]]. A dresser, recliner, or loveseat on its own is [[min]]. Bigger loads are priced by how many cubic yards they fill. See the <a href="/pricing">pricing page</a> for the full list.</p>
-<p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. A 3-seat couch in Parker was our standard couch price. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
+<p>A few real jobs from this fall: that 8-foot couch out of the Parker garage on November 2 came in at our [[min]] minimum. We also hauled a 3-seat couch in Parker. We've also brought a pull-out couch down from a fourth-floor unit in Highlands Ranch (the elevator helped) and hauled about a pickup truck load of furniture in Aurora. If you can set things at the curb yourself, ask about our curbside discount.</p>
 <h2>What do you do with a mattress nobody will take?</h2>
 <p>Most charities won't take mattresses, so plan for one separately. If you live in Denver and have city trash service, Large Item Pickup comes every nine weeks and takes mattresses that are bagged and wrapped. Outside the city, a hauler is usually the easiest way.</p>
 <p>Denver's <a href="https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Large-Item-Pickup" rel="noopener">Large Item Pickup</a> takes up to 5 large items and 10 bags on your regular trash day, set out by 6 a.m. We haul mattresses for [[item:mattress-twin]] to [[item:mattress-king]] depending on size, through our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a>. A box spring is [[item:box-spring]] as an add-on. For worn-out couches and the city and drop-off options, our <a href="https://www.ezhaulawayllc.com/blog/furniture-disposal-denver">furniture disposal guide for Denver</a> goes deeper.</p>
@@ -650,7 +650,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       {
         question: "Do you charge less if my furniture gets donated?",
         answer:
-          "No. We charge the same whether a piece is donated, resold or taken to the landfill. The price covers coming out, carrying it out, hauling and fuel. Couches are priced by volume at [[rate]] per cubic yard, and jobs start at [[min]].",
+          "No. We charge the same whether a piece is donated, resold or taken to the landfill. The price covers coming out, carrying it out, hauling and fuel. I price couches by volume at [[rate]] per cubic yard, and jobs start at [[min]].",
       },
       {
         question: "What happens to furniture EZ Haulaway hauls away?",
