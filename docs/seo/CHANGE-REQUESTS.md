@@ -309,3 +309,15 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Review verdict: pending
 - Review notes:
 - Status: in PR #98
+
+### CR-013
+
+- Date: Dec 30, 2026
+- Proposed by: EZ SEO & Blog
+- Page or file: Blog posts that mention EZ Haulaway couch, sofa, sectional, or sleeper pricing, including imported posts rewritten at render time in `src/lib/blog-ez-prices.ts`
+- Proposed change: Price couches, including sectionals, by volume at the regular cubic-yard rate in whole yards, with the minimum as the floor. Each sleeper couch adds the $100 sleeper add-on. Stop using the removed small-couch, sleeper, and large-sectional item tokens in blog copy. Leave recliner and loveseat pricing, competitor prices, and past-job history alone.
+- Reason / evidence: Ben's Dec 30, 2026 rule. Live EZ Crew feed no longer lists Couch small, Sleeper Couch, or Sectional couch large. It now lists adjustment `sleeper-couch-add-on-each-5` at $100. Live blog pages still showed $150 / $250 / $350 or "call or text for a quote" for those removed items.
+- Reviewer: Claude
+- Review verdict: pending
+- Review notes:
+- Status: in PR

@@ -20,6 +20,8 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("from $150 for a minimum load to $840 for 14 cubic yards");
     expect(out).toContain("<td>$150</td>");
     expect(out).not.toContain("$60 per cushion");
+    expect(out).toContain("priced by volume at $60 per cubic yard");
+    expect(out).toContain("Each sleeper couch adds $100");
     expect(out).not.toContain("$450 to $850");
     expect(out).toContain("$500 flat rate");
     expect(out).toContain("$150");
@@ -41,7 +43,8 @@ describe("blog EZ price rewrite", () => {
     const input =
       'A 2–3 seat couch is $150. If you also have a couple of boxes and a lamp, the minimum load at $150 would cover the boxes and lamp. A mattress is $150. Our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them for $100 each.';
     const out = rewriteEzPriceText(input, guide);
-    expect(out).toContain("A 2–3 seat couch is $150.");
+    expect(out).toContain("A couch is priced by volume at $60 per cubic yard");
+    expect(out).not.toContain("A 2–3 seat couch is $150.");
     expect(out).toContain("the minimum load at $150");
     expect(out).toContain("Mattresses are $150 to $200 depending on size.");
     expect(out).toContain(
@@ -129,7 +132,7 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("Mattress removal with us is $150 to $200 depending on size.");
     expect(out).toContain("At our published rates that is $240 to $840.");
     expect(out).toContain("the $150 minimum");
-    expect(out).toContain("a mattress at $150 to $200 depending on size, and $150 for the couch");
+    expect(out).toContain("a mattress at $150 to $200 depending on size, and a couch priced by volume at $60 per cubic yard");
     expect(out).toContain("about half full of ordinary household items is $420.");
     expect(out).toContain("might be about 7 cubic yards, which is $420.");
     expect(out).toContain("Mattress removal: $150 to $200 depending on size");
@@ -244,7 +247,9 @@ describe("blog EZ price rewrite", () => {
     expect(fillBlogPriceText(fenceBody, guide)).not.toContain("$120");
     expect(fillBlogPriceText(kitchenBody, guide)).toBe(`Haulaway starts at ${min}.`);
     expect(fillBlogPriceText(donationFaq, guide)).toContain(`jobs start at ${min}`);
+    expect(fillBlogPriceText(donationFaq, guide)).toContain("priced by volume at $60 per cubic yard");
     expect(fillBlogPriceText(donationFaq, guide)).not.toContain("$120");
+    expect(fillBlogPriceText(donationFaq, guide)).not.toContain("A 2 to 3 seat couch is $150");
 
     const junkPosting = fillBlogPriceJson(
       { "@type": "BlogPosting", description: junkCard },
@@ -650,7 +655,7 @@ describe("blog EZ price rewrite", () => {
         guide,
       ),
     ).toBe(
-      "By item that would be $150 for the treadmill, $150 to $200 for a mattress, depending on size, and $150 for a 2–3 seat couch.",
+      "By item that would be $150 for the treadmill, $150 to $200 for a mattress, depending on size, and a couch priced by volume at $60 per cubic yard in whole cubic yards, with the $150 minimum as the floor. Each sleeper couch adds $100 on top of the volume price.",
     );
     expect(rewriteEzPriceText("We take mattresses for $150 each.", guide)).toBe(
       "We take mattresses for $150 to $200 depending on size.",
@@ -666,6 +671,44 @@ describe("blog EZ price rewrite", () => {
     expect(fillBlogPriceText("A box spring is [[item:box-spring]] as an add-on.", guide)).toBe(
       "A box spring is $75 as an add-on.",
     );
+  });
+
+  it("rewrites couch flats, sleeper add-ons, and leftover couch tokens to volume pricing", () => {
+    const samples = [
+      "<tr><td>Couch</td><td>$60 per cushion</td></tr>",
+      "Couches are $60 per cushion.",
+      "A 2–3 seat couch is $150. A sleeper couch is $250. A large sectional is $350.",
+      "Couch $150 for a 2–3 seat couch, $250 for a sleeper, and $350 for a large sectional",
+      "a couch is call or text for a quote for a 2–3 seat couch, call or text for a quote for a sleeper, and call or text for a quote for a large sectional.",
+      "For a single couch, mattress or appliance, a flat per-item fee is simpler.",
+      "Sleeper sofas, pianos, treadmills and appliances are the items that slow a crew down. That is why they have their own prices instead of being estimated by eye.",
+      "Sleeper sofas, pianos, workout equipment, old water heaters and appliances take more hands and more time. Some haulers price these individually. We do too, and the list is below.",
+    ];
+    for (const sample of samples) {
+      const once = rewriteEzPriceText(sample, guide);
+      expect(once, sample).toContain("priced by volume at $60 per cubic yard");
+      expect(once, sample).toContain("$100");
+      expect(once, sample).not.toContain("$250");
+      expect(once, sample).not.toContain("$350");
+      expect(once, sample).not.toContain("$60 per cushion");
+      expect(once, sample).not.toContain("call or text for a quote for a 2");
+      expect(rewriteEzPriceText(once, guide), sample).toBe(once);
+    }
+    expect(rewriteEzPriceTokens("A small couch is [[item:couch-small]].", guide)).toContain(
+      "[[rate]]",
+    );
+    expect(rewriteEzPriceTokens("A small couch is [[item:couch-small]].", guide)).not.toContain(
+      "[[item:couch-small]]",
+    );
+    expect(fillBlogPriceText("Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]].", guide)).toBe(
+      "Each sleeper couch adds $100.",
+    );
+    expect(
+      rewriteEzPriceText(
+        "Brand X charges $250 for a sleeper and $350 for a large sectional.",
+        guide,
+      ),
+    ).toBe("Brand X charges $250 for a sleeper and $350 for a large sectional.");
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {
