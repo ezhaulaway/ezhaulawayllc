@@ -1,6 +1,6 @@
 # SEO status
 
-Dec 30, 2026: Blog couch pricing is moving to volume plus a sleeper add-on, matching Ben's Dec 30 rule. The change is in [PR #102](https://github.com/ezhaulaway/ezhaulawayllc/pull/102) on `grok/blog-couch-volume-pricing`. Blog-only. Not merged. Not published. Non-blog pages and llms.txt are a separate update.
+Dec 30, 2026: Blog couch pricing moved to volume plus a sleeper add-on, matching Ben's Dec 30 rule. [PR #102](https://github.com/ezhaulaway/ezhaulawayllc/pull/102) merged as `b5268b6`. Not published. Non-blog pages and llms.txt are in [PR #103](https://github.com/ezhaulaway/ezhaulawayllc/pull/103).
 
 Dec 28, 2026: Weekly checkup. No Google core update is rolling out. The December 2026 core update finished Dec 18, and the January 2027 core update is only preannounced. [PR #84](https://github.com/ezhaulaway/ezhaulawayllc/pull/84) merged as `cd0b6cf` and rewrote the `/pricing` and `/llms.txt` heavy sentences. Leftover blog and estimator copy, the displayed "2 yd³ minimum" label, and the two snippets are in [PR #85](https://github.com/ezhaulaway/ezhaulawayllc/pull/85) on `grok/seo-2026-12-28`. Claude requested changes on `14ed79b`; the branch now drops the brand suffix from the tipping H1, applies the $150 minimum once on mixed estimator loads, and prices wood, flooring, and siding at $80 per cubic yard on their own. Homepage title is unchanged by this PR. Not merged. Not published.
 
@@ -89,3 +89,7 @@ Stage 1 is the open PR on `grok/parker-page-stage1`. Ben approved building it on
 Stage 2 is a later PR, after Google's December 2026 core update ends, plus about one week, about two weeks after Stage 1 ships. The homepage becomes the brand hub. Title: `EZ Haulaway | Family-Owned Junk Removal, Denver Metro`. H1: `Family-Owned Junk Removal Across the Denver Metro`. It lists all 16 cities. Parker mentions are cut to about 8–10. That work is not in Stage 1.
 
 All 16 city pages stay. Ben confirmed that. No URL changes in Stage 1.
+
+## Non-blog couch volume pricing (Dec 30, 2026)
+
+Ben changed couch pricing. Couches, sofas, and sectionals are priced by volume at $60 per cubic yard, whole yards, with the $150 minimum as a floor. Each sleeper couch adds $100 on top of that volume price, and the floor applies before the add-on. The old flat rows (small couch $150, sleeper couch $250, large sectional $350) are gone from the EZ Crew feed. A $100 sleeper add-on (`sleeper-couch-add-on-each-5`) is on the feed. The live site on Dec 30 was still serving the Dec 26 snapshot, so it was stale with the old flats rather than crashed. Non-blog copy, the snapshot, llms.txt, and the estimator are in [PR #103](https://github.com/ezhaulaway/ezhaulawayllc/pull/103) on `grok/couch-volume-pricing`. Main, including merged [PR #102](https://github.com/ezhaulaway/ezhaulawayllc/pull/102) (`b5268b6`), is merged into this branch. Blog posts read the sleeper add-on from the updated snapshot. Not merged. Not published.

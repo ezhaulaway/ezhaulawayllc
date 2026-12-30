@@ -77,8 +77,9 @@ export function buildLlmsText(guide: PriceGuide): string {
 
 ${serviceLines}
 
-Published single-item prices from this guide:
-- Small couch (2–3 seats): [[item:couch-small]]. Recliner or loveseat on its own: [[min]] minimum. Sleeper couch: [[item:sleeper-couch]]. Large sectional: [[item:sectional-large]].
+Published prices from this guide:
+- Couches, sofas, and sectionals: priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price. The floor applies before the add-on. Example: a 2 cubic yard sleeper is [[min]] plus [[adj:sleeper-couch-add-on-each-5]]. Example: a 3 cubic yard sleeper is [[yd:3]] plus [[adj:sleeper-couch-add-on-each-5]]. The sleeper add-on is not a standalone item.
+- Recliner or loveseat: [[item:recliner]]. On its own: [[min]] minimum.
 - Mattresses, priced by size: twin or twin XL [[item:mattress-twin]], full [[item:mattress-full]], queen [[item:mattress-queen]], king or California king [[item:mattress-king]]. Box spring add-on: [[item:box-spring]]. Treadmill: [[item:treadmill]]. Piano: [[item:piano]].
 - Full-size fridge, freezer, or AC picked up by itself: [[item:fridge-full]], Freon included. If one is part of a bigger job, the job is priced by volume and Freon is [[adj:freon]] per unit. Washer or dryer: [[item:washer-dryer]]. Water heater: [[item:water-heater]]. A job that is only one item under the [[min]] minimum is charged [[min]].
 - Hot tub, small: [[item:hot-tub-small]]. Standard: [[item:hot-tub-standard]]. Large or swim spa: [[item:hot-tub-large]].

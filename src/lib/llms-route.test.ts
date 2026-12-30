@@ -45,6 +45,11 @@ describe("/llms.txt handlers", () => {
     expect(body).not.toContain("Mattress: call or text for a quote");
     expect(body).not.toContain("Box spring: call or text for a quote");
     expect(body).not.toMatch(/Mattress: \$150/);
+    expect(body).not.toContain("Couch small (2-3 seat)");
+    expect(body).not.toContain("Sleeper Couch: $250");
+    expect(body).not.toContain("Sectional couch large");
+    expect(body).toContain("Couches, sofas, and sectionals: priced by volume at $60 per cubic yard");
+    expect(body).toContain("Sleeper couch add-on (each): $100");
 
     const head = await handlers.HEAD();
     expect(head.status).toBe(200);

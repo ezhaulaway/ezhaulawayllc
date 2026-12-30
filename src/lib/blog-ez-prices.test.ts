@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { fillBlogPriceJson, fillBlogPriceText, rewriteEzPriceText, rewriteEzPriceTokens } from "@/lib/blog-ez-prices";
+import {
+  fillBlogPriceJson,
+  fillBlogPriceText,
+  rewriteEzPriceText,
+  rewriteEzPriceTokens,
+  withBlogCouchPricing,
+} from "@/lib/blog-ez-prices";
 import couchForms from "@/lib/blog-couch-forms.fixture.json";
 import { prepareBlogSource } from "@/lib/blog-source";
 import { scheduledPostForSlug } from "@/content/scheduled-posts";
@@ -966,6 +972,44 @@ describe("blog EZ price rewrite", () => {
     const bedFrame = render(couchForms["bed-frame-disposal"].token, guide);
     expect(bedFrame).toContain("I price couches, including sectionals, by volume");
     expect(bedFrame).not.toContain("We price couches at priced by volume");
+  });
+
+  it("reads the sleeper add-on from the shared snapshot instead of the blog fallback", () => {
+    const snapshotAddOn = SNAPSHOT_GUIDE.adjustments.find(
+      (adjustment) => adjustment.id === "sleeper-couch-add-on-each-5",
+    );
+    expect(snapshotAddOn?.amountNumber).toBe(100);
+    expect(withBlogCouchPricing(SNAPSHOT_GUIDE)).toBe(SNAPSHOT_GUIDE);
+
+    const mutated: PriceGuide = {
+      ...SNAPSHOT_GUIDE,
+      adjustments: SNAPSHOT_GUIDE.adjustments.map((adjustment) =>
+        adjustment.id === "sleeper-couch-add-on-each-5"
+          ? { ...adjustment, amount: "$137", amountNumber: 137 }
+          : adjustment,
+      ),
+    };
+    const couchRow = "<tr><td>Couch</td><td>$60 per cushion</td></tr>";
+    expect(fillBlogPriceText(couchRow, SNAPSHOT_GUIDE)).toContain(
+      "Each sleeper couch adds $100 on top of the volume price.",
+    );
+    expect(fillBlogPriceText(couchRow, mutated)).toContain(
+      "Each sleeper couch adds $137 on top of the volume price.",
+    );
+    expect(fillBlogPriceText(couchRow, mutated)).not.toContain("$100");
+    expect(fillBlogPriceText("Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]].", mutated)).toBe(
+      "Each sleeper couch adds $137.",
+    );
+
+    const missingAddOn: PriceGuide = {
+      ...SNAPSHOT_GUIDE,
+      adjustments: SNAPSHOT_GUIDE.adjustments.filter(
+        (adjustment) => adjustment.id !== "sleeper-couch-add-on-each-5",
+      ),
+    };
+    expect(fillBlogPriceText(couchRow, missingAddOn)).toContain(
+      "Each sleeper couch adds $100 on top of the volume price.",
+    );
   });
 
   it("leaves trailer-as-vehicle mentions and third-party mattress rows unchanged", () => {

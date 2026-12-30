@@ -45,6 +45,54 @@ export function isAddOnOrUnitPrice(name: string): boolean {
   return /add-on|box spring|pallet|leaf bag|debris bags/i.test(name);
 }
 
+/** Ben, Dec 30, 2026: sleeper couches add this fee on top of the volume price. */
+export const SLEEPER_COUCH_ADD_ON_ID = "sleeper-couch-add-on-each-5";
+
+const RETIRED_COUCH_FEED_ITEMS = new Set([
+  "Couch small (2-3 seat)",
+  "Sleeper Couch",
+  "Sectional couch large (6+ seats)",
+]);
+
+/** Old flat couch rows must not come back from a stale snapshot or a mixed feed. */
+export function isRetiredCouchItem(name: string): boolean {
+  return RETIRED_COUCH_FEED_ITEMS.has(name.trim());
+}
+
+export function isSleeperAddOn(adjustment: { id: string; label: string }): boolean {
+  return (
+    adjustment.id === SLEEPER_COUCH_ADD_ON_ID || /sleeper couch add-on/i.test(adjustment.label)
+  );
+}
+
+export function sleeperAddOnAmount(guide: PriceGuide): number | null {
+  return (
+    guide.adjustments.find((adjustment) => isSleeperAddOn(adjustment))?.amountNumber ?? null
+  );
+}
+
+/**
+ * Couches, sofas, and sectionals use whole-yard volume with the job minimum as
+ * the floor. A sleeper adds the published add-on after that floor.
+ */
+export function sleeperCouchAmount(guide: PriceGuide, yards: number): number | null {
+  const volume = yardAmount(guide, yards);
+  const addOn = sleeperAddOnAmount(guide);
+  if (volume == null || addOn == null) return null;
+  return volume + addOn;
+}
+
+export function couchVolumePhrase(guide: PriceGuide): string {
+  return `priced by volume at ${formatMoney(guide.pricePerCubicYard)} per cubic yard, rounded to whole yards, with the ${formatMoney(guide.minimum)} minimum as a floor`;
+}
+
+export function sleeperCouchPhrase(guide: PriceGuide): string {
+  const addOn = sleeperAddOnAmount(guide);
+  const base = couchVolumePhrase(guide);
+  if (addOn == null) return base;
+  return `${base}, plus ${formatMoney(addOn)} for each sleeper couch`;
+}
+
 export function freonAmount(guide: PriceGuide): number | null {
   return guide.adjustments.find((adjustment) => adjustment.id === "freon")?.amountNumber ?? null;
 }
@@ -97,10 +145,7 @@ export const ITEM_CATALOG: Record<string, { feedItem: string; unit?: PriceUnit }
   piano: { feedItem: "Piano (starting)", unit: "starting at" },
   tv: { feedItem: "TV / monitor" },
   bbq: { feedItem: "BBQ grill" },
-  "couch-small": { feedItem: "Couch small (2-3 seat)" },
   recliner: { feedItem: "Recliner/loveseat" },
-  "sleeper-couch": { feedItem: "Sleeper Couch" },
-  "sectional-large": { feedItem: "Sectional couch large (6+ seats)" },
   "hot-tub-small": { feedItem: "Hot tub — small (2–3 person), flat rate", unit: "flat rate" },
   "hot-tub-standard": { feedItem: "Hot tub — standard (4–6 person), flat rate", unit: "flat rate" },
   "hot-tub-large": {
@@ -345,6 +390,7 @@ export function normalizeFeed(
     const priced = moneyText(item["price"]);
     if (!name || !priced) return null;
     if (specialty.some((existing) => existing.item === name)) return null;
+    if (isRetiredCouchItem(name)) continue;
     specialty.push({ item: name, amount: priced.amount, price: priced.text });
   }
 
@@ -560,6 +606,10 @@ export function resolveToken(token: string, guide: PriceGuide): string {
   }
   if (kind === "item") {
     if (arg === "mattress") return mattressPricePhrase(guide);
+    // Leftover blog tokens from the old flat couch list. Resolve to the volume
+    // rule so a post does not render a raw token or a stale $150 / $250 / $350.
+    if (arg === "couch-small" || arg === "sectional-large") return couchVolumePhrase(guide);
+    if (arg === "sleeper-couch") return sleeperCouchPhrase(guide);
     const found = specialtyForKey(guide, arg);
     return found ? formatItemPrice(found.item, found.unit) : QUOTE_ONLY;
   }
@@ -662,6 +712,9 @@ export function buildEstimatorInstructions(
   const woodTwoYards = woodYardAmount(guide, 2);
   const soloFreon = freonApplianceSoloAmount(guide);
   const freon = freonAmount(guide);
+  const sleeperAddOn = sleeperAddOnAmount(guide);
+  const sleeperTwoYards = sleeperCouchAmount(guide, 2);
+  const sleeperThreeYards = sleeperCouchAmount(guide, 3);
   const cityLine = extras.city?.trim()
     ? `CUSTOMER CITY: ${extras.city.trim()}. Use this city when deciding whether the travel fee applies.`
     : "CUSTOMER CITY: not given. Do not invent a travel fee unless the description names a far town.";
@@ -677,9 +730,11 @@ WHOLE-YARD PRICING at ${formatMoney(guide.pricePerCubicYard)} per cubic yard (in
 ${yards}
 - More than ${TRAILER_CUBIC_YARDS} cubic yards: price each extra whole yard at ${formatMoney(guide.pricePerCubicYard)} and use load_size "15" or the whole-yard count as a string such as "16".
 
-ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price.
+ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price. The sleeper couch add-on, Freon, the travel fee when it applies, and hot tub flat rates are separate add-ons, listed below.
 
-ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the travel fee when it applies, and hot tub flat rates. Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price. Nothing else may be added to a volume price.
+ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the sleeper couch add-on, the travel fee when it applies, and hot tub flat rates. Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price. Nothing else may be added to a volume price.
+
+COUCHES: Couches, sofas, and sectionals are priced by volume at ${formatMoney(guide.pricePerCubicYard)} per cubic yard, rounded to whole yards, with the ${formatMoney(guide.minimum)} minimum as a floor. Do not use a flat couch, sofa, sleeper, or sectional price. Estimate the cubic yards from the photos and description. Each sleeper couch adds ${sleeperAddOn == null ? QUOTE_ONLY : formatMoney(sleeperAddOn)} on top of that volume price. Apply the floor before the add-on. Example: a 2 cubic yard sleeper is ${formatMoney(guide.minimum)} + ${sleeperAddOn == null ? QUOTE_ONLY : formatMoney(sleeperAddOn)} = ${sleeperTwoYards == null ? QUOTE_ONLY : formatMoney(sleeperTwoYards)}. Example: a 3 cubic yard sleeper is ${yardPrice(guide, 3)} + ${sleeperAddOn == null ? QUOTE_ONLY : formatMoney(sleeperAddOn)} = ${sleeperThreeYards == null ? QUOTE_ONLY : formatMoney(sleeperThreeYards)}. The sleeper add-on is not a standalone item, is not a ${formatMoney(sleeperAddOn ?? 0)} pickup by itself, and is not raised to the ${formatMoney(guide.minimum)} minimum. A recliner or loveseat stays on the specialty list; a job that is only a recliner or loveseat is the ${formatMoney(guide.minimum)} minimum.
 
 FREON APPLIANCES: A fridge, freezer, or AC picked up by itself is ${soloFreon == null ? QUOTE_ONLY : formatMoney(soloFreon)}, and that price includes Freon removal. Do not add the ${freon == null ? "Freon" : formatMoney(freon)} Freon fee on top of that standalone price. If a fridge, freezer, or AC is part of a bigger job, price the rest of the job by volume and add ${freon == null ? QUOTE_ONLY : formatMoney(freon)} Freon per unit.
 
@@ -701,7 +756,7 @@ DISCOUNTS: ${discounts || "none"}. Apply a discount only when the description cl
 
 SPECIALTY / SINGLE-ITEM PRICING (use these INSTEAD OF volume pricing only when the job is just a few of these items; put each one in special_items with this price):
 ${specialty || "none published"}.
-SINGLE-ITEM FLOOR: A job that is only one item whose catalog price is under ${formatMoney(guide.minimum)} is charged ${formatMoney(guide.minimum)}. Never show a standalone price under the minimum. Keep add-on prices, such as a box spring, at the add-on amount when they go with another item. A box spring by itself is still the ${formatMoney(guide.minimum)} minimum.
+SINGLE-ITEM FLOOR: A job that is only one item whose catalog price is under ${formatMoney(guide.minimum)} is charged ${formatMoney(guide.minimum)}. Never show a standalone price under the minimum. Keep add-on prices, such as a box spring or the sleeper couch add-on, at the add-on amount when they go with another item. A box spring by itself is still the ${formatMoney(guide.minimum)} minimum. The sleeper couch add-on is never a standalone item.
 MATTRESSES: Price each mattress by size from the specialty list (twin / twin XL, full, queen, king / cal king). Do not quote one flat mattress price. A box spring is an add-on at the published box-spring price.
 
 METHOD: Estimate volume from the photos and description in whole cubic yards (1, 2, 3, ... ${TRAILER_CUBIC_YARDS}+). Set load_size to that whole-yard count as a string ("1" through "14", or "15" and up). Be honest about uncertainty by lowering confidence, not by inventing a dollar spread. Keep summary to 2-3 sentences, at most 12 items, at most 4 prep tips. Plain friendly language. This is a preliminary estimate; the final price is approved before work begins.`;
