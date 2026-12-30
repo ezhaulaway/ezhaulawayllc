@@ -307,7 +307,7 @@ function InstantEstimatePage() {
             </p>
             <p>
               {priceText(
-                "A recliner or loveseat on its own is [[min]]. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price. The floor applies before the add-on. Example: a 2 cubic yard sleeper is [[min]] plus [[adj:sleeper-couch-add-on-each-5]]. Example: a 3 cubic yard sleeper is [[yd:3]] plus [[adj:sleeper-couch-add-on-each-5]]. If the couch is going out with a roomful of other junk, we price the cubic yards of the whole load, and we add the sleeper add-on when a sleeper is in that load.",
+                "A recliner or loveseat on its own is [[min]]. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]] on top of the volume price. The floor applies before the add-on. Example: a 2 cubic yard sleeper is [[min]] plus [[adj:sleeper-couch-add-on-each-5]]. Example: a 3 cubic yard sleeper is [[yd:3]] plus [[adj:sleeper-couch-add-on-each-5]]. If the couch is going out with a roomful of other junk, we price the cubic yards of the whole load. A sleeper in that load still adds the sleeper add-on, and a fridge, freezer, or AC in that load adds Freon per unit.",
               )}
             </p>
             <p>

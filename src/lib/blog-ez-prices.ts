@@ -1,11 +1,9 @@
 import {
-  couchVolumePhrase,
   formatMoney,
   ITEM_CATALOG,
   mattressPricePhrase,
   priceText,
   QUOTE_ONLY,
-  sleeperAddOnAmount,
   yardPrice,
   type PriceGuide,
 } from "@/lib/price-guide";
@@ -88,17 +86,8 @@ function hotTubWords(guide: PriceGuide, tokens = false): string {
   return `${itemWords(guide, "hot-tub-small", tokens)} for a small tub, ${itemWords(guide, "hot-tub-standard", tokens)} for a standard spa (4–6 people), and ${itemWords(guide, "hot-tub-large", tokens)} for a large spa or swim spa`;
 }
 
-function sleeperAddOnWords(guide: PriceGuide, tokens = false): string {
-  if (tokens) return "[[adj:sleeper-couch-add-on-each-5]]";
-  const amount = sleeperAddOnAmount(guide);
-  return amount == null ? QUOTE_ONLY : formatMoney(amount);
-}
-
 function couchWords(guide: PriceGuide, tokens = false): string {
-  const volume = tokens
-    ? "priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor"
-    : couchVolumePhrase(guide);
-  return `${volume}. Each sleeper couch adds ${sleeperAddOnWords(guide, tokens)}`;
+  return `${itemWords(guide, "couch-small", tokens)} for a 2–3 seat couch, ${itemWords(guide, "sleeper-couch", tokens)} for a sleeper, and ${itemWords(guide, "sectional-large", tokens)} for a large sectional`;
 }
 
 const LOAD_LABELS: { pattern: string; eighths: number }[] = [
@@ -258,9 +247,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
   // Imported posts still describe trailer fractions. EZ Haulaway prices whole cubic yards.
   out = out.replace(/,?\s*in fractions: an eighth, a quarter, half, full/gi, "");
 
-  const couchVolume = tokens
-    ? "priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor"
-    : couchVolumePhrase(guide);
+  const couchSmall = itemWords(guide, "couch-small", tokens);
   const phrases: [RegExp, string][] = [
     [
       /\$\d{1,3}(?:,\d{3})* minimum, \$\d{1,3}(?:,\d{3})* for a 1\/4 trailer, \$\d{1,3}(?:,\d{3})* for a 1\/2 trailer, \$\d{1,3}(?:,\d{3})* for a full trailer/gi,
@@ -286,7 +273,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
         `the ${MONEY} mattress price,\\s*${MONEY} for the couch`,
         "gi",
       ),
-      `a mattress at ${mattress}, and a couch ${couchVolume}`,
+      `a mattress at ${mattress}, and ${couchSmall} for the couch`,
     ],
     [
       /A basement that(?:'|’)s about half full of ordinary household items is \$\d{1,3}(?:,\d{3})*/gi,
@@ -319,15 +306,15 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     [/\$450\s*(?:–|-|to)\s*\$850/gi, hotTubWords(guide, tokens)],
     [
       /At \$60 per cushion, that(?:'|’)s \$180\./gi,
-      `Couches, sofas, and sectionals are ${couchWords(guide, tokens)}.`,
+      `A 2–3 seat couch is ${itemWords(guide, "couch-small", tokens)}. A sleeper couch is ${itemWords(guide, "sleeper-couch", tokens)}. A large sectional is ${itemWords(guide, "sectional-large", tokens)}.`,
     ],
     [
       /so a three-cushion sofa is \$180/gi,
-      `so couches, sofas, and sectionals are ${couchWords(guide, tokens)}`,
+      `so a 2–3 seat couch is ${itemWords(guide, "couch-small", tokens)}, a sleeper is ${itemWords(guide, "sleeper-couch", tokens)}, and a large sectional is ${itemWords(guide, "sectional-large", tokens)}`,
     ],
     [
       /A three-cushion couch, for example, comes to \$180\./gi,
-      `Couches, sofas, and sectionals are ${couchWords(guide, tokens)}.`,
+      `A 2–3 seat couch is ${itemWords(guide, "couch-small", tokens)}. A sleeper couch is ${itemWords(guide, "sleeper-couch", tokens)}. A large sectional is ${itemWords(guide, "sectional-large", tokens)}.`,
     ],
     [
       /A loveseat with two cushions comes to \$120\./gi,
@@ -335,18 +322,6 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
     ],
     [/\$60 per cushion for a couch/gi, couchWords(guide, tokens)],
     [/\$60 per cushion/gi, couchWords(guide, tokens)],
-    [
-      /A 2[–-]3 seat couch is \$150/gi,
-      `Couches, sofas, and sectionals are ${couchWords(guide, tokens)}`,
-    ],
-    [
-      /A 2 to 3 seat couch is \$150/gi,
-      `Couches, sofas, and sectionals are ${couchWords(guide, tokens)}`,
-    ],
-    [
-      /\$150 for a 2[–-]3 seat couch/gi,
-      couchVolume,
-    ],
     [/\$100 per unit for a washer or dryer/gi, `${washer} for a washer or dryer`],
     [/priced separately by cushion/gi, "priced as a whole couch, not by the cushion"],
     [
@@ -359,7 +334,7 @@ export function rewriteEzPriceText(input: string, guide: PriceGuide, tokens = fa
         `By item that would be ${MONEY} for the treadmill, ${MONEY} for the mattress and ${MONEY} for the couch\\.`,
         "gi",
       ),
-      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide, tokens)}, and a couch ${couchVolume}.`,
+      `By item that would be ${treadmill} for the treadmill, ${mattressForPhrase(guide, tokens)}, and ${itemWords(guide, "couch-small", tokens)} for a 2–3 seat couch.`,
     ],
     [
       /If the furniture fills half a trailer, that(?:'|’)s \$\d{1,3}(?:,\d{3})* plus \$\d{1,3}(?:,\d{3})* for the pair, so \$\d{1,3}(?:,\d{3})* total\./gi,

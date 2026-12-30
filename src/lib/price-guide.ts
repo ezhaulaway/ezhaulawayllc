@@ -730,7 +730,7 @@ WHOLE-YARD PRICING at ${formatMoney(guide.pricePerCubicYard)} per cubic yard (in
 ${yards}
 - More than ${TRAILER_CUBIC_YARDS} cubic yards: price each extra whole yard at ${formatMoney(guide.pricePerCubicYard)} and use load_size "15" or the whole-yard count as a string such as "16".
 
-ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price, except the sleeper couch add-on below.
+ALL-INCLUSIVE RULE: Volume prices already include labor, loading, hauling, and disposal for everything that fits in the yards. NEVER add furniture or single-item prices on top of a volume price. The sleeper couch add-on, Freon, the travel fee when it applies, and hot tub flat rates are separate add-ons, listed below.
 
 ONLY ADD-ONS ALLOWED ON TOP OF A VOLUME PRICE: Freon, the sleeper couch add-on, the travel fee when it applies, and hot tub flat rates. Heavy materials and wood, flooring, and siding are not add-ons on top of the regular volume price. Nothing else may be added to a volume price.
 

@@ -256,7 +256,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
     intro: [
       "Need a sofa, a sectional, or a whole room of furniture out of a Denver home? We carry it from the room it sits in and haul it away the same visit. You point. We lift.",
-      "A recliner, loveseat, or chair on its own falls under our [[min]] minimum. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a volume price, except the sleeper add-on.",
+      "A recliner, loveseat, or chair on its own falls under our [[min]] minimum. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a volume price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit.",
       "Only an old mattress or box spring? That job has its own page: [mattress removal in Denver](/service-areas/denver/mattress-and-bulky-item-removal). If the mattress is leaving with the bedroom set, it can ride on the same trailer.",
     ],
     localHeading: "Furniture pickup across Denver",
@@ -296,7 +296,7 @@ const RAW_CUSTOM_PAGES: Record<
       {
         heading: "How Denver furniture removal pricing works",
         paragraphs: [
-          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a dresser is [[item:dresser]]. A recliner, loveseat, or dresser on its own is the [[min]] minimum. A roomful is priced by volume: [[yd:4]] for about 4 cubic yards, [[yd:7]] for about 7 cubic yards, and [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price, except the sleeper add-on.",
+          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a dresser is [[item:dresser]]. A recliner, loveseat, or dresser on its own is the [[min]] minimum. A roomful is priced by volume: [[yd:4]] for about 4 cubic yards, [[yd:7]] for about 7 cubic yards, and [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit.",
           "Labor, loading, hauling, and disposal are included. There is no automatic stair fee. If a carry is hard enough to add labor, that rate is [[labor]] per hour per crew member, and we tell you before we lift. The full chart is on our [pricing page](/pricing). Send photos for a free quote, or use the [free instant estimate](/instant-estimate).",
         ],
       },
@@ -304,7 +304,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does furniture removal cost in Denver?",
-        "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner, loveseat, or other single piece on the item list falls under our [[min]] minimum. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price, except the sleeper add-on. Text photos to " +
+        "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner, loveseat, or other single piece on the item list falls under our [[min]] minimum. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit. Text photos to " +
           PHONE +
           " for a firm number before any work starts.",
       ],

@@ -41,8 +41,7 @@ describe("blog EZ price rewrite", () => {
     const input =
       'A 2–3 seat couch is $150. If you also have a couple of boxes and a lamp, the minimum load at $150 would cover the boxes and lamp. A mattress is $150. Our <a href="/services/mattress-and-bulky-item-removal">mattress and bulky item removal</a> service handles them for $100 each.';
     const out = rewriteEzPriceText(input, guide);
-    expect(out).toContain("Couches, sofas, and sectionals are priced by volume at $60 per cubic yard");
-    expect(out).not.toContain("A 2–3 seat couch is $150.");
+    expect(out).toContain("A 2–3 seat couch is $150.");
     expect(out).toContain("the minimum load at $150");
     expect(out).toContain("Mattresses are $150 to $200 depending on size.");
     expect(out).toContain(
@@ -131,8 +130,9 @@ describe("blog EZ price rewrite", () => {
     expect(out).toContain("At our published rates that is $240 to $840.");
     expect(out).toContain("the $150 minimum");
     expect(out).toContain(
-      "a mattress at $150 to $200 depending on size, and a couch priced by volume at $60 per cubic yard",
+      "a mattress at $150 to $200 depending on size, and priced by volume at $60 per cubic yard, rounded to whole yards, with the $150 minimum as a floor for the couch",
     );
+    expect(out).not.toContain("$150 for the couch");
     expect(out).toContain("about half full of ordinary household items is $420.");
     expect(out).toContain("might be about 7 cubic yards, which is $420.");
     expect(out).toContain("Mattress removal: $150 to $200 depending on size");
@@ -653,7 +653,7 @@ describe("blog EZ price rewrite", () => {
         guide,
       ),
     ).toBe(
-      "By item that would be $150 for the treadmill, $150 to $200 for a mattress, depending on size, and a couch priced by volume at $60 per cubic yard, rounded to whole yards, with the $150 minimum as a floor.",
+      "By item that would be $150 for the treadmill, $150 to $200 for a mattress, depending on size, and priced by volume at $60 per cubic yard, rounded to whole yards, with the $150 minimum as a floor for a 2–3 seat couch.",
     );
     expect(rewriteEzPriceText("We take mattresses for $150 each.", guide)).toBe(
       "We take mattresses for $150 to $200 depending on size.",

@@ -521,7 +521,10 @@ describe("trailer wording follow-up copy", () => {
     expect(aurora?.paragraphs.join(" ")).not.toContain("included, There is");
 
     const denverFurniture = customCityServices["denver/furniture-removal"]?.intro.join(" ") ?? "";
-    expect(denverFurniture).toContain("Furniture item prices are not added on top of a volume price, except the sleeper add-on.");
+    expect(denverFurniture).toContain("Furniture item prices are not added on top of a volume price.");
+    expect(denverFurniture).toContain("A sleeper in that load still adds");
+    expect(denverFurniture).toContain("Freon per unit");
+    expect(denverFurniture).not.toContain("except the sleeper add-on");
     expect(denverFurniture).not.toContain("trailer price");
   });
 });
