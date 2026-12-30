@@ -48,6 +48,7 @@ Weekly in-house blog posts already on the calendar are the exception and still f
 
 | PR | Author | Auditor | Verdict | implimentor | Checked | Date |
 | --- | --- | --- | --- | --- | --- | --- |
+| #103 | EZ SEO & Blog | Claude | pending | pending | Couch volume pricing on non-blog pages. Old flats gone from snapshot and specialty list. Sleeper add-on stays $100. Claude still audits this head. Not merged. PR #96 left alone. | Dec 30 |
 | #69 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Links only. Claude's agree was on `7f55d53`. Credits removed, storage paths kept, competitor hosts unwrapped, llms.txt uses the public name. Conflicts with #70 on the two render calls. After both land, compose `removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(...)))`. The div-boundary nit is fixed in `27fed03`. Van Schie and Cambridge stay retargeted. Main is merged for the implimentor column. Claude still audits this head. Not merged. | Dec 11 |
 | #70 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Advisory only, not a merge approval, on head `f4694c4`, Dec 11. Card remover drops only a `data-blg-cta` block whose link says "Visit EZ Haulaway". GreenWorks 5675 Delva Way matches douglasco.gov. Peak Disposal rechecked the same day: peakdr.com returned 200 and its JSON-LD streetAddress is "856 Washington St, Monument, CO 80132". `git merge-tree` against #69 conflicts on the two `cleanHtml` call lines in `blog.$slug.tsx` and `blog-sync.server.ts` (compose both functions) and on the new STATUS and CHANGE-REQUESTS rows (keep both). Main `fc6098a` (#63) is merged here. The conflict was this audit table. No code change. Claude still audits this head. | Dec 11 |
 | #58 | EZ SEO & Blog | Claude | agree | pending | Dec 7 audit agreed: Google shows 5.0 from 23 reviews and the live minimum is $120. Title stays on `[[min]]`, 51 characters; description 151. Every claim in the new meta is already in the page body (family-owned, homes and offices, office section, photo quote). After #62 merged, the homepage aggregateRating is gone, so the review-count fallback edit is dropped. What remains is the Denver furniture title and meta. Optional nit: "Home & Office from [[min]]" (58 characters) reads better than "Office from". | Dec 7 |
@@ -320,4 +321,4 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Reviewer: Claude
 - Review verdict: pending
 - Review notes:
-- Status: proposed
+- Status: in PR #103
