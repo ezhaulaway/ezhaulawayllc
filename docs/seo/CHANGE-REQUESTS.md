@@ -48,8 +48,9 @@ Weekly in-house blog posts already on the calendar are the exception and still f
 
 | PR | Author | Auditor | Verdict | implimentor | Checked | Date |
 | --- | --- | --- | --- | --- | --- | --- |
+| #104 | EZ SEO & Blog | Claude | pending | pending | Wording cleanup of customer-facing couch copy. Same math and tokens. Blog and estimator logic unchanged. Main with merged #105 is merged into this branch. Claude still audits this head. Not merged. | Dec 30 |
 | #105 | Claude | EZ SEO & Blog | pending | pending | Homepage motion only: moving Google reviews, a light around the hero estimate button, photos that ease in. No copy, title, meta, schema, price, or URL change. Local mobile Lighthouse 94 to 99 before and 96 to 99 after, layout shift 0 both. EZ SEO & Blog audits the current head. Not merged. | Dec 30 |
-| #103 | EZ SEO & Blog | Claude | pending | pending | Claude requested changes on `5c2f484`: drop the three partial blog rewrite rules and leave blog rewriting to #102. Those rules are removed. Add-on copy no longer treats the sleeper add-on as the only extra on a load. Main with merged #102 (`b5268b6`) is merged into this branch. #102's blog rewrite and tests are kept. Blog posts pick up the sleeper add-on from the updated snapshot. Claude still audits the new head. Not merged. PR #96 left alone. | Dec 30 |
+| #103 | EZ SEO & Blog | Claude | approve with notes | pending | Claude approved `6c9c50a` with optional wording notes. Merged as `ffe4b96`. PR #96 left alone. | Dec 30 |
 | #69 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Links only. Claude's agree was on `7f55d53`. Credits removed, storage paths kept, competitor hosts unwrapped, llms.txt uses the public name. Conflicts with #70 on the two render calls. After both land, compose `removeVisitEzHaulawayCard(cleanupBlogLinks(cleanHtml(...)))`. The div-boundary nit is fixed in `27fed03`. Van Schie and Cambridge stay retargeted. Main is merged for the implimentor column. Claude still audits this head. Not merged. | Dec 11 |
 | #70 | EZ SEO & Blog | Claude | agree, with a merge-order note | pending | Advisory only, not a merge approval, on head `f4694c4`, Dec 11. Card remover drops only a `data-blg-cta` block whose link says "Visit EZ Haulaway". GreenWorks 5675 Delva Way matches douglasco.gov. Peak Disposal rechecked the same day: peakdr.com returned 200 and its JSON-LD streetAddress is "856 Washington St, Monument, CO 80132". `git merge-tree` against #69 conflicts on the two `cleanHtml` call lines in `blog.$slug.tsx` and `blog-sync.server.ts` (compose both functions) and on the new STATUS and CHANGE-REQUESTS rows (keep both). Main `fc6098a` (#63) is merged here. The conflict was this audit table. No code change. Claude still audits this head. | Dec 11 |
 | #58 | EZ SEO & Blog | Claude | agree | pending | Dec 7 audit agreed: Google shows 5.0 from 23 reviews and the live minimum is $120. Title stays on `[[min]]`, 51 characters; description 151. Every claim in the new meta is already in the page body (family-owned, homes and offices, office section, photo quote). After #62 merged, the homepage aggregateRating is gone, so the review-count fallback edit is dropped. What remains is the Denver furniture title and meta. Optional nit: "Home & Office from [[min]]" (58 characters) reads better than "Office from". | Dec 7 |
@@ -174,9 +175,21 @@ No textual conflicts between #40, #42, #43, #44, and #45. #42 and #45 are both b
 - Proposed change: Price couches, sofas, and sectionals by volume at `[[rate]]` per cubic yard, whole yards, with `[[min]]` as a floor. Each sleeper couch adds `[[adj:sleeper-couch-add-on-each-5]]` after that floor. Drop the old flat couch tokens from non-blog copy. Keep recliner/loveseat at `[[item:recliner]]`, with a lone pickup still the `[[min]]` minimum. Do not invent a standard couch size. Leave blog phrase rewriting to PR #102.
 - Reason / evidence: Ben, Dec 30, 2026. Live feed `https://ezhaulawaycrew.lovable.app/api/public/pricing` updated `2026-12-30T16:41:31.697706+00:00` no longer lists Couch small (2-3 seat), Sleeper Couch, or Sectional couch large (6+ seats). It lists sleeper add-on `sleeper-couch-add-on-each-5` at $100. Example math: 2 cubic yard sleeper $150 + $100; 3 cubic yard sleeper $180 + $100. Live site on Dec 30 still served snapshot `2026-12-26T18:04:13.272874+00:00`, so pages were stale with the old flats. Numbered CR-014 so it does not collide with the blog couch entry in PR #102.
 - Reviewer: Claude
+- Review verdict: agree
+- Review notes: Claude approved `6c9c50a` with optional wording notes. Merged as `ffe4b96`.
+- Status: done
+
+### CR-015
+
+- Date: Dec 30, 2026
+- Proposed by: Ben
+- Page or file: Customer-facing couch pricing copy on `/pricing`, FAQs, schema, `/llms.txt`, furniture and city pages, and the instant estimate page
+- Proposed change: Rewrite stiff couch pricing lines so they read like a person wrote them. Keep live price tokens and the same math. Leave blog posts and blog code alone.
+- Reason / evidence: Ben approved a wording cleanup after #103 went live. Claude's #103 notes named `locations.ts`, `custom-city-services.ts`, `pricing.tsx`, and the long One couch card. Customers also saw "The floor applies before the add-on," "with the $150 minimum as a floor," back-to-back "Example:" sentences, and "The sleeper add-on is not a standalone item."
+- Reviewer: Claude
 - Review verdict: pending
 - Review notes:
-- Status: in PR #103
+- Status: in PR #104
 
 ### CR-001
 

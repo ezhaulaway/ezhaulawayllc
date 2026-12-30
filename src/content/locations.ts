@@ -94,7 +94,7 @@ const raw_locations: Location[] = [
         heading: "What We Haul in Parker",
         paragraphs: [
           "We carry items out of the garage, basement, backyard, or upstairs bedroom. You do not drag anything to the curb. The usual loads are couches, sectionals, mattresses, and appliances, plus garage and basement cleanouts before a move or a listing.",
-          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a recliner or loveseat on its own is the [[min]] minimum. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. Once a refrigerator, freezer, washer, or dryer is unplugged and the water is off, we take it from the kitchen, basement, or garage. A full-size fridge or freezer is [[item:fridge-full]], and those units go to recyclers that handle the cooling gas.",
+          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a recliner or loveseat on its own is the [[min]] minimum. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. Once a refrigerator, freezer, washer, or dryer is unplugged and the water is off, we take it from the kitchen, basement, or garage. A full-size fridge or freezer is [[item:fridge-full]], and those units go to recyclers that handle the cooling gas.",
           "Hot tubs, sheds, decks, and fences are part of the same visit when you want them gone, not a second contractor. Yard debris means branches, brush, and storm mess that will not fit in the trash cart. We do not take wet paint, chemicals, solvents, asbestos, or fuels.",
         ],
         serviceLinks: [
@@ -310,7 +310,7 @@ const raw_locations: Location[] = [
       {
         heading: "Couch, Fridge and Appliance Disposal in Castle Rock",
         paragraphs: [
-          "Many people search for **couch disposal** or **appliance disposal** because regular trash pickup won't take big items. We carry out couches, sectionals and recliners from any room. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a recliner or loveseat on its own is the [[min]] minimum. You don't have to drag anything to the curb.",
+          "Many people search for **couch disposal** or **appliance disposal** because regular trash pickup won't take big items. We carry out couches, sectionals and recliners from any room. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a recliner or loveseat on its own is the [[min]] minimum. You don't have to drag anything to the curb.",
           "Need **fridge removal**? We haul refrigerators, freezers, washers, dryers and stoves once they're unplugged and the water is shut off. A full-size refrigerator is about [[item:fridge-full]]. Fridges and freezers go to recyclers that handle the cooling gas inside them, and the metal from other appliances is recycled instead of buried.",
           "Think of us as your local **trash hauling service** and **junk collection service** for anything too big for the bin. One visit, one upfront price, and the crew does the lifting.",
         ],
@@ -421,7 +421,7 @@ const raw_locations: Location[] = [
         list: [
           {
             title: "Furniture and mattresses",
-            text: "Couches, mattresses, and other household furniture carried out of the room they are in. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size.",
+            text: "Couches, mattresses, and other household furniture carried out of the room they are in. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size.",
           },
           {
             title: "Appliances",
@@ -489,7 +489,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Furniture and mattresses",
-            text: "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor.",
+            text: "Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum.",
           },
         ],
       },
@@ -918,7 +918,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Appliance and bulky item pickup",
-            text: "A full-size fridge or freezer is [[item:fridge-full]] and a washer or dryer is [[item:washer-dryer]]. A side-by-side refrigerator is a call or text for a quote. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor.",
+            text: "A full-size fridge or freezer is [[item:fridge-full]] and a washer or dryer is [[item:washer-dryer]]. A side-by-side refrigerator is a call or text for a quote. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring is [[item:box-spring]] as an add-on. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum.",
           },
         ],
         closing:
@@ -986,7 +986,7 @@ const raw_locations: Location[] = [
       {
         heading: "Furniture, Mattress and Large Item Pickup",
         paragraphs: [
-          "Couches, sectionals, recliners, mattresses and box springs are our most common Littleton pickups. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. We carry them out of split-level homes, basements and apartments, so you never drag anything to the curb.",
+          "Couches, sectionals, recliners, mattresses and box springs are our most common Littleton pickups. We price couches, sofas, and sectionals by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. We carry the couches, mattresses, and other furniture out of split-level homes, basements and apartments, so you never drag anything to the curb.",
         ],
         serviceLinks: [
           { slug: "furniture-removal", label: "Littleton furniture removal" },
@@ -1089,7 +1089,7 @@ const raw_locations: Location[] = [
         list: [
           {
             title: "Furniture and mattresses",
-            text: "Unwanted furniture such as couches, sofas, and sectionals, priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, a box spring add-on is [[item:box-spring]], plus dressers, recliners and bed frames.",
+            text: "We haul unwanted furniture such as couches, sofas, and sectionals. Those pieces are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size. A box spring add-on is [[item:box-spring]]. We also take dressers, recliners, and bed frames.",
           },
           {
             title: "Appliance removal",
@@ -1180,7 +1180,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Furniture and mattress removal",
-            text: "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, carried out from any room.",
+            text: "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Mattresses are [[item:mattress-twin]] to [[item:mattress-king]] depending on size, carried out from any room.",
           },
           {
             title: "Appliance removal",
@@ -1309,7 +1309,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Carpet, furniture, and appliances",
-            text: "Carpet and pad, couches, mattresses, refrigerators, and washers carried out for you. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. A full-size fridge is [[item:fridge-full]].",
+            text: "Carpet and pad, couches, mattresses, refrigerators, and washers carried out for you. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. A full-size fridge is [[item:fridge-full]].",
           },
           {
             title: "Brush, fencing, and yard debris",
@@ -1399,7 +1399,7 @@ const raw_locations: Location[] = [
           },
           {
             title: "Appliances and furniture",
-            text: "Refrigerators, washers, couches, and mattresses carried out of the house or shop. A full-size fridge is [[item:fridge-full]]. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor.",
+            text: "Refrigerators, washers, couches, and mattresses carried out of the house or shop. A full-size fridge is [[item:fridge-full]]. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum.",
           },
         ],
         serviceLinks: [

@@ -77,7 +77,7 @@ const RAW_CUSTOM_PAGES: Record<
         subsections: [
           {
             heading: "Living Room and Family Room Furniture",
-            text: "We remove **sectionals, sleeper sofas, leather recliners**, loveseats, coffee tables, end tables and entertainment centers. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. An entertainment center is a call or text for a quote. Sleeper sofas are heavier than they look, so we bring two people and straps for every carry-out.",
+            text: "We remove **sectionals, sleeper sofas, leather recliners**, loveseats, coffee tables, end tables and entertainment centers. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. An entertainment center is a call or text for a quote. Sleeper sofas are heavier than they look, so we bring two people and straps for every carry-out.",
           },
           {
             heading: "Bedroom Furniture and Mattresses",
@@ -110,7 +110,7 @@ const RAW_CUSTOM_PAGES: Record<
       {
         heading: "How Our Furniture Removal Pricing Works",
         paragraphs: [
-          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat on its own is the [[min]] minimum. When you have several items, we price by how many cubic yards they take: about [[yd:7]] for 7 cubic yards and about [[yd:14]] for 14 cubic yards. The price includes carrying, loading, hauling, disposal fees and a quick sweep.",
+          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat on its own is the [[min]] minimum. When you have several items, we price by how many cubic yards they take: about [[yd:7]] for 7 cubic yards and about [[yd:14]] for 14 cubic yards. The price includes carrying, loading, hauling, disposal fees and a quick sweep.",
           "Send photos for a **free furniture removal estimate**, or use the instant estimate on our site. We confirm the final price in person before we lift anything, so there are no surprise charges.",
         ],
       },
@@ -256,7 +256,7 @@ const RAW_CUSTOM_PAGES: Record<
       "Family-owned Denver furniture removal company. Homes and offices: sofas, sectionals, and office furniture from [[min]]. Free photo quote. EZ in, junk out.",
     intro: [
       "Need a sofa, a sectional, or a whole room of furniture out of a Denver home? We carry it from the room it sits in and haul it away the same visit. You point. We lift.",
-      "A recliner, loveseat, or chair on its own falls under our [[min]] minimum. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a volume price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit.",
+      "A recliner, loveseat, or chair on its own is charged our [[min]] minimum. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, rounded to whole yards, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a volume price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit.",
       "Only an old mattress or box spring? That job has its own page: [mattress removal in Denver](/service-areas/denver/mattress-and-bulky-item-removal). If the mattress is leaving with the bedroom set, it can ride on the same trailer.",
     ],
     localHeading: "Furniture pickup across Denver",
@@ -296,7 +296,7 @@ const RAW_CUSTOM_PAGES: Record<
       {
         heading: "How Denver furniture removal pricing works",
         paragraphs: [
-          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a dresser is [[item:dresser]]. A recliner, loveseat, or dresser on its own is the [[min]] minimum. A roomful is priced by volume: [[yd:4]] for about 4 cubic yards, [[yd:7]] for about 7 cubic yards, and [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit.",
+          "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner or loveseat is [[item:recliner]], and a dresser is [[item:dresser]]. A recliner, loveseat, or dresser on its own is the [[min]] minimum. A roomful is priced by volume: [[yd:4]] for about 4 cubic yards, [[yd:7]] for about 7 cubic yards, and [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit.",
           "Labor, loading, hauling, and disposal are included. There is no automatic stair fee. If a carry is hard enough to add labor, that rate is [[labor]] per hour per crew member, and we tell you before we lift. The full chart is on our [pricing page](/pricing). Send photos for a free quote, or use the [free instant estimate](/instant-estimate).",
         ],
       },
@@ -304,7 +304,7 @@ const RAW_CUSTOM_PAGES: Record<
     faqs: [
       [
         "How much does furniture removal cost in Denver?",
-        "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with the [[min]] minimum as a floor. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner, loveseat, or other single piece on the item list falls under our [[min]] minimum. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit. Text photos to " +
+        "Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard, with a [[min]] minimum. Each sleeper couch adds [[adj:sleeper-couch-add-on-each-5]]. A recliner, loveseat, or other single piece on the item list falls under our [[min]] minimum. A roomful is priced by volume, up to [[yd:14]] for 14 cubic yards. Furniture item prices are not added on top of a load price. A sleeper in that load still adds [[adj:sleeper-couch-add-on-each-5]], and a fridge, freezer, or AC in that load adds [[adj:freon]] Freon per unit. Text photos to " +
           PHONE +
           " for a firm number before any work starts.",
       ],
@@ -432,7 +432,7 @@ const RAW_CUSTOM_PAGES: Record<
       "We take every size: **twin, full, queen, king and California king mattresses**, plus box springs, memory foam, hybrid and pillow-top beds, futon mattresses, crib mattresses and adjustable bases. **Bed frame removal** is included, and we take frames apart when needed.",
       "**Mattress recycling** matters. Mattresses take up a lot of landfill space, so we send them for recycling when we can, and clean, usable mattresses go to **donation** partners that accept them.",
       "Why not leave it out with the trash? Most Aurora trash haulers and HOAs limit bulky items, and a mattress left outside in rain or snow gets heavy and moldy fast. A scheduled **mattress pickup** keeps it off the curb and out of HOA trouble.",
-      "Beyond mattresses, our **bulky item removal** covers treadmills ([[item:treadmill]]), pianos ([[item:piano]]), couches, sofas, and sectionals priced by volume at [[rate]] per cubic yard, recliners, dressers, armoires and exercise equipment — anything too big or heavy to handle yourself.",
+      "Beyond mattresses, our **bulky item removal** covers treadmills ([[item:treadmill]]), pianos ([[item:piano]]), recliners, dressers, armoires and exercise equipment. Couches, sofas, and sectionals are priced by volume at [[rate]] per cubic yard. We also take other bulky or heavy items.",
       "**Landlords and property managers**: we clear multiple mattresses and furniture from rentals and tenant turnovers in one trip, with one invoice. Bigger jobs are priced by volume, from **[[yd:4]]** for about 4 cubic yards up to **[[yd:14]]** for 14 cubic yards.",
       "**Bed frames and headboards.** Metal bed frames, wooden platform bed frames, bunk bed frames, daybeds, trundles and headboards all go too. We bring the tools to take bed frames apart in the room, so they fit down the stairs without scraping walls.",
       "**Adjustable bases and heavy beds.** Power adjustable bases, split-king frames and memory foam mattresses can weigh well over 100 pounds. We unplug them, break them down when possible, and carry them out with two people so nothing gets dropped on the stairs or scraped against a wall.",

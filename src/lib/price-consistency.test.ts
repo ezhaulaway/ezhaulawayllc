@@ -292,8 +292,11 @@ describe("one price guide", () => {
     expect(rendered).toContain("A recliner or loveseat on its own is $150");
     expect(rendered).not.toContain("a recliner or loveseat is $125");
     expect(rendered).toContain("Couches, sofas, and sectionals are priced by volume at $60 per cubic yard");
-    expect(rendered).toContain("Example: a 2 cubic yard sleeper is $150 plus $100");
-    expect(rendered).toContain("Example: a 3 cubic yard sleeper is $180 plus $100");
+    expect(rendered).toContain("A 2 cubic yard sleeper is the $150 minimum plus $100");
+    expect(rendered).toContain("a 3 cubic yard sleeper is $180 plus $100");
+    expect(rendered).toContain("We apply the $150 minimum first, then add the sleeper charge");
+    expect(rendered).not.toContain("The floor applies before the add-on");
+    expect(rendered).not.toContain("Example: a 2 cubic yard sleeper");
     expect(rendered).not.toMatch(/a small couch \(2 to 3 seats\) is \$150/i);
     expect(rendered).not.toContain("A large sectional on the list is $350");
     expect(rendered).not.toContain("about $60 a cushion");
@@ -319,8 +322,10 @@ describe("one price guide", () => {
     expect(answer).toContain("$150");
     expect(answer).toContain("leaves a cushion in the range");
     expect(answer).toContain("Couches, sofas, and sectionals are priced by volume at $60 per cubic yard");
-    expect(answer).toContain("Example: a 2 cubic yard sleeper is $150 plus $100");
-    expect(answer).toContain("Example: a 3 cubic yard sleeper is $180 plus $100");
+    expect(answer).toContain("A 2 cubic yard sleeper is the $150 minimum plus $100");
+    expect(answer).toContain("a 3 cubic yard sleeper is $180 plus $100");
+    expect(answer).toContain("We apply the $150 minimum first, then add the sleeper charge");
+    expect(answer).not.toContain("The floor applies before the add-on");
     expect(answer).not.toContain("About $60 a cushion");
     expect(answer).not.toContain("[[");
   });
@@ -370,6 +375,14 @@ describe("one price guide", () => {
     expect(buildLlmsText(SNAPSHOT_GUIDE)).toContain(
       "Couches, sofas, and sectionals: priced by volume at $60 per cubic yard",
     );
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).toContain(
+      "We apply the $150 minimum first, then add the sleeper charge",
+    );
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).toContain(
+      "A 2 cubic yard sleeper is the $150 minimum plus $100, and a 3 cubic yard sleeper is $180 plus $100",
+    );
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("The floor applies before the add-on");
+    expect(buildLlmsText(SNAPSHOT_GUIDE)).not.toContain("The sleeper add-on is not a standalone item");
     expect(buildEstimatorInstructions(SNAPSHOT_GUIDE, { city: "Castle Rock" })).toContain(
       "CUSTOMER CITY: Castle Rock",
     );
