@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2027-01-01",
   "currency": "USD",
   "notes": "Read-only reference. null = unknown. Flag prices older than 60 days as stale.",
   "ez_haulaway": {
@@ -10,8 +10,8 @@
     "heavy_materials_per_cubic_yard": 100,
     "heavy_materials_minimum_yards": 2,
     "google_rating": 5.0,
-    "google_reviews": 22,
-    "checked": "2026-12-21"
+    "google_reviews": 23,
+    "checked": "2027-01-01"
   },
   "competitors": [
     {
@@ -32,10 +32,10 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Online slider only. One setting showed $250 to $299, rechecked 2026-12-01. Rating 4.9 is from 2026-11-26.",
+      "pricing_notes": "Online slider still showed $250 to $299 on 2027-01-01. Google star rating 4.9 seen on Google Maps 2027-01-01; review count not shown in the logged-out Maps view, so the previous count of 126 is kept and was not rechecked. comparejunkremoval still lists 4.9 (126), but that company page says the Google rating was checked Nov 4, 2026.",
       "google_rating": 4.9,
       "google_reviews": 126,
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "source_url": "https://parkerjunkremoval.com/"
     },
     {
@@ -56,11 +56,11 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "From $125, stairs $25 a flight, read 2026-11-11 and not rechecked 2026-12-01. Parker Google listing 4.9 (65) and Castle Rock listing 4.9 (629), Exa 2026-11-26.",
+      "pricing_notes": "From $125, rechecked 2027-01-01. Stair fee is still assessed per flight, but the pricing page no longer states the $25 amount. $20 off online booking still shown. Google star rating 4.9 seen on Google Maps 2027-01-01; review count not shown, so the previous count of 65 is kept and was not rechecked.",
       "google_rating": 4.9,
       "google_reviews": 65,
-      "checked": "2026-11-11",
-      "source_url": "https://jollyjunk.com/parker/"
+      "checked": "2027-01-01",
+      "source_url": "https://jollyjunk.com/pricing/"
     },
     {
       "name": "Altitude Hauling",
@@ -80,17 +80,17 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Minimum and review count rechecked 2026-12-01. Full load $625, per-cubic-yard rates, and a 12-yard dumpster at $350 were read 2026-11-11. Rating 5.0 copied 2026-11-04.",
+      "pricing_notes": "Minimum $145 and full truck $625 rechecked 2027-01-01. $20 off online booking was on the site. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown, so the previous count of 939 is kept and was not rechecked.",
       "google_rating": 5.0,
       "google_reviews": 939,
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "source_url": "https://altitudehauling.com/pricing/"
     },
     {
       "name": "V&J Junk Removal",
       "website": "https://www.vjjunkremoval.com/service-area/castle-rock/",
       "based_in": "Castle Rock",
-      "minimum": 99,
+      "minimum": 150,
       "price_range_low": null,
       "price_range_high": null,
       "load_prices": {
@@ -104,11 +104,11 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Sixth-load $150. Full load is 18 cubic yards. Prices read 2026-11-11. Google 5.0 (429) copied 2026-11-04.",
+      "pricing_notes": "Minimum charge is $150, rechecked 2027-01-01 (was $99 in the Dec 1 tracker). 1/6 $150 (3 yd), 2/6 $250 (6 yd), 1/2 $350 (9 yd), 4/6 $450 (12 yd), 5/6 $550 (15 yd), full $600 (18 yd). Google 5.0 from 445 reviews shown by the Google review widget on vjjunkremoval.com, read 2027-01-01. Homepage structured data also showed 499, which was not used.",
       "google_rating": 5.0,
-      "google_reviews": 429,
-      "checked": "2026-11-11",
-      "source_url": "https://www.vjjunkremoval.com/service-area/castle-rock/"
+      "google_reviews": 445,
+      "checked": "2027-01-01",
+      "source_url": "https://www.vjjunkremoval.com/pricing/"
     },
     {
       "name": "Rockies Cleanouts",
@@ -128,7 +128,7 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "About $150 small to about $950 full, from its Aurora FAQ, read 2026-11-11. Google 5.0 (694) copied 2026-11-04.",
+      "pricing_notes": "About $150 small to about $950 full, from its Aurora FAQ, read 2026-11-11. On 2027-01-01 no dollar prices were found on the homepage or Aurora services page, so those amounts were not reconfirmed. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown, so 694 is kept and was not rechecked.",
       "google_rating": 5.0,
       "google_reviews": 694,
       "checked": "2026-11-11",
@@ -152,11 +152,11 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Minimum $95, read 2026-11-11. Not rechecked 2026-12-01. Google rating and review count not verified.",
+      "pricing_notes": "Minimum pickup $95, rechecked 2027-01-01. Google rating and review count not verified. A Google Maps result named Mountain Men Junk Removal showed 4.4, but its phone did not match mountainmenjunk.com, so that rating was not recorded.",
       "google_rating": null,
       "google_reviews": null,
-      "checked": "2026-11-11",
-      "source_url": "https://www.mountainmenjunk.com/junk-removal-parker/"
+      "checked": "2027-01-01",
+      "source_url": "https://www.mountainmenjunk.com/pricing/"
     },
     {
       "name": "Out of Space Junk Removal & Demolition",
@@ -176,7 +176,7 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "No public price. Free on-site quote. Google 5.0 (69) copied 2026-11-04.",
+      "pricing_notes": "No public price. Free on-site quote. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown, so 69 is kept and was not rechecked.",
       "google_rating": 5.0,
       "google_reviews": 69,
       "checked": "2026-11-26",
@@ -200,10 +200,10 @@
         "mattress": 90,
         "bag": null
       },
-      "pricing_notes": "TV $50 and fridge $90. Says it matches written competitor quotes. Prices read 2026-11-26. Google 5.0 (30) copied 2026-11-04.",
+      "pricing_notes": "Minimum $99; 1/4 $225; 1/2 $325; 3/4 $495; full $650; TV $50; mattress/box spring $90; fridge $90. Rechecked 2027-01-01, unchanged. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown, so 30 is kept and was not rechecked.",
       "google_rating": 5.0,
       "google_reviews": 30,
-      "checked": "2026-11-26",
+      "checked": "2027-01-01",
       "source_url": "https://www.jcs-junk-removal.com/"
     },
     {
@@ -224,7 +224,7 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "No public price list. Google 4.9 (2,287) copied 2026-11-04.",
+      "pricing_notes": "No public price list. Google star rating 4.9 seen on Google Maps 2027-01-01; review count not shown, so 2,287 is kept and was not rechecked. $30 off online booking still shown; a displayed holiday coupon said it expired 2026-12-31.",
       "google_rating": 4.9,
       "google_reviews": 2287,
       "checked": "2026-11-26",
@@ -248,11 +248,11 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "No price list. Single item or truck volume, read 2026-11-26 and not rechecked 2026-12-01. 4.98 is the rating on its site. Review count not verified.",
-      "google_rating": 4.98,
+      "pricing_notes": "Full-service work is quoted on site. Flex curbside pickup for 1 to 4 items has instant pricing from $39, read 2027-01-01. Google Maps showed 5.0 on 2027-01-01; the earlier 4.98 was the rating on its own site. Local review count not verified.",
+      "google_rating": 5.0,
       "google_reviews": null,
-      "checked": "2026-11-26",
-      "source_url": "https://www.1800gotjunk.com/us_en/locations/junk-removal-denver/us04031/parker"
+      "checked": "2027-01-01",
+      "source_url": "https://www.1800gotjunk.com/en-us/locations/metros/denver"
     },
     {
       "name": "The Junkluggers of Colorado",
@@ -272,7 +272,7 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Free written on-site estimate by volume. Read 2026-11-26. Page has rating markup; the value was not verified.",
+      "pricing_notes": "Free written on-site estimate by volume. Castle Rock page read 2027-01-01 still showed no dollar prices. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not verified.",
       "google_rating": null,
       "google_reviews": null,
       "checked": "2026-11-26",
@@ -296,7 +296,7 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "No public price list. Google 5.0 (522) is the Centennial location, copied 2026-11-04.",
+      "pricing_notes": "No public price list. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown, so 522 is kept and was not rechecked. The former jdogsouthdenver.com Parker page showed a parked domain on 2027-01-01.",
       "google_rating": 5.0,
       "google_reviews": 522,
       "checked": "2026-11-26",
@@ -320,10 +320,10 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "$99 to $699 range, rechecked 2026-12-01. Google 4.9 (894) copied 2026-11-04.",
+      "pricing_notes": "$99 to $699 range, rechecked 2027-01-01. The same page also says average costs can range from $150 to $750. Google Maps listing showed 4.9 (916) on 2027-01-01.",
       "google_rating": 4.9,
-      "google_reviews": 894,
-      "checked": "2026-12-01",
+      "google_reviews": 916,
+      "checked": "2027-01-01",
       "source_url": "https://www.collegehunkshaulingjunk.com/south-denver/"
     },
     {
@@ -344,10 +344,10 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "From $75 in Parker, Monument, and Castle Pines, rechecked 2026-12-01. From $60 in Kiowa. Same-day adds $10 and curbside saves $5, read 2026-11-26. Local Google rating not verified.",
+      "pricing_notes": "From $75 in Parker, additional items from +$15, rechecked 2027-01-01. Denver page lists mattress removal from $90. Google Maps showed 4.8 for one Denver listing on 2027-01-01; local review count not verified.",
       "google_rating": null,
       "google_reviews": null,
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "source_url": "https://goloadup.com/junk-removal/co/parker/"
     },
     {
@@ -368,11 +368,11 @@
         "mattress": 89,
         "bag": 59
       },
-      "pricing_notes": "Bag $59 and sofa $79 rechecked 2026-12-01. Mattress from $89 for the first item, later items cheaper, read 2026-11-26. Google rating not verified. Site says 400+ reviews across Google and Trustpilot.",
-      "google_rating": null,
+      "pricing_notes": "Bag $59, sofa $79 first, twin mattress $89, queen mattress $99, fridge $109, rechecked 2027-01-01. Own site showed Google 5.0; the displayed review counts were marked as checked September 2026, so the review count stays unknown.",
+      "google_rating": 5.0,
       "google_reviews": null,
-      "checked": "2026-12-01",
-      "source_url": "https://dropcurb.com/co/parker"
+      "checked": "2027-01-01",
+      "source_url": "https://www.dropcurb.com/pricing"
     },
     {
       "name": "Haultogo",
@@ -392,11 +392,11 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Englewood page: $75 single item, $150 small, $300 half, $550 full. Read 2026-11-26. Site shows 4.9. Review count not verified.",
+      "pricing_notes": "Parker page: single item $75, small load $150, half truck $300, full truck $550, rechecked 2027-01-01. Google star rating 4.9 seen on Google Maps 2027-01-01; review count not verified.",
       "google_rating": 4.9,
       "google_reviews": null,
-      "checked": "2026-11-26",
-      "source_url": "https://haultogo.com/englewood-co/"
+      "checked": "2027-01-01",
+      "source_url": "https://haultogo.com/junk-removal-parker-co/"
     },
     {
       "name": "Junkman Enterprises",
@@ -416,10 +416,10 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Dirt, concrete, and sod bed loads $250 to $550. Prices read 2026-11-26. Google 5.0 (1,723) copied 2026-11-04.",
+      "pricing_notes": "Minimum $75; 1/4 $275; 1/2 $375; 3/4 $475; full $575. Heavy bed loads $250 to $550. Rechecked 2027-01-01, unchanged. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown, so 1,723 is kept and was not rechecked.",
       "google_rating": 5.0,
       "google_reviews": 1723,
-      "checked": "2026-11-26",
+      "checked": "2027-01-01",
       "source_url": "https://junkmanonline.com/pricing/"
     },
     {
@@ -440,10 +440,10 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Half and full prices read 2026-11-26. A cost guide dated 2026-04-12 lists more load sizes that were not recorded. Google rating not verified.",
+      "pricing_notes": "$125 for a few small items; quarter $239; half $379; full $654, rechecked 2027-01-01. Google rating not verified.",
       "google_rating": null,
       "google_reviews": null,
-      "checked": "2026-11-26",
+      "checked": "2027-01-01",
       "source_url": "https://www.junkrangers.co/pricing"
     },
     {
@@ -478,20 +478,20 @@
       "price_range_low": null,
       "price_range_high": null,
       "load_prices": {
-        "quarter": null,
-        "half": null,
-        "three_quarter": null,
-        "full": null
+        "quarter": 249,
+        "half": 429,
+        "three_quarter": 599,
+        "full": 795
       },
       "single_items": {
         "sofa": null,
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "From $95 in the page title, read 2026-11-26. Google rating not verified.",
+      "pricing_notes": "Minimum $95; 1/4 $249; 1/2 $429; 3/4 $599; full $795; refrigerators and appliances from $129. Read 2027-01-01. Google rating not verified.",
       "google_rating": null,
       "google_reviews": null,
-      "checked": "2026-11-26",
+      "checked": "2027-01-01",
       "source_url": "https://lonetreejunk.com/"
     },
     {
@@ -584,10 +584,10 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "Jobs from $245, read 2026-11-26. Rating 5.0 (39) is from its own page.",
+      "pricing_notes": "Jobs from $245, rechecked 2027-01-01. Google 5.0 (58) shown on its own page, read 2027-01-01.",
       "google_rating": 5.0,
-      "google_reviews": 39,
-      "checked": "2026-11-26",
+      "google_reviews": 58,
+      "checked": "2027-01-01",
       "source_url": "https://junkernautjunkremoval.com/service-areas/monument/"
     },
     {
@@ -608,7 +608,7 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "From $99 in the page title, read 2026-11-26. Google rating not verified.",
+      "pricing_notes": "From $99 in the page title, read 2026-11-26. On 2027-01-01 the former Kiowa junk-removal URL redirected to a labor-only clean-out page, so the $99 junk-removal minimum was not reconfirmed. Google rating not verified.",
       "google_rating": null,
       "google_reviews": null,
       "checked": "2026-11-26",
@@ -640,9 +640,9 @@
     },
     {
       "name": "RK",
-      "website": null,
+      "website": "https://www.rkhaulaway.net/",
       "based_in": null,
-      "minimum": null,
+      "minimum": 150,
       "price_range_low": null,
       "price_range_high": null,
       "load_prices": {
@@ -656,11 +656,59 @@
         "mattress": null,
         "bag": null
       },
-      "pricing_notes": "No row in the competitor log. Not verified on 2026-12-01.",
+      "pricing_notes": "Treated as RK Haul Away. Own website says prices start at $150, read 2027-01-01. Google star rating 5.0 seen on Google Maps 2027-01-01; review count not shown. The Dec 1 tracker had a $100 starting price on Thumbtack.",
       "google_rating": null,
       "google_reviews": null,
-      "checked": null,
-      "source_url": null
+      "checked": "2027-01-01",
+      "source_url": "https://www.rkhaulaway.net/"
+    },
+    {
+      "name": "Junk Same Day",
+      "website": "https://junksameday.com/",
+      "based_in": "Aurora",
+      "minimum": 99,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": 249,
+        "half": 499,
+        "three_quarter": null,
+        "full": 699
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Added 2027-01-01. Not in the Dec 1 tracker; named in Dec 28 research. Minimum $99 for 1 to 2 curbside items; quarter $249; half $499; full $699. Stairs add $25 per job. Own site showed 5.0 from 74 Google reviews, read 2027-01-01. Appeared first in general web results for junk removal Parker CO and junk removal Castle Rock.",
+      "google_rating": 5.0,
+      "google_reviews": 74,
+      "checked": "2027-01-01",
+      "source_url": "https://junksameday.com/"
+    },
+    {
+      "name": "Green Earth Junk Removal",
+      "website": "https://greenearthjunk.com/service-areas/parker/",
+      "based_in": "Denver",
+      "minimum": 100,
+      "price_range_low": null,
+      "price_range_high": null,
+      "load_prices": {
+        "quarter": null,
+        "half": null,
+        "three_quarter": null,
+        "full": null
+      },
+      "single_items": {
+        "sofa": null,
+        "mattress": null,
+        "bag": null
+      },
+      "pricing_notes": "Added 2027-01-01. Not in the Dec 1 tracker; named in Dec 28 research. Jobs from $100. Own site showed 4.9 on Google from 85 reviews, read 2027-01-01. Appeared in general web results for junk removal Parker CO.",
+      "google_rating": 4.9,
+      "google_reviews": 85,
+      "checked": "2027-01-01",
+      "source_url": "https://greenearthjunk.com/service-areas/parker/"
     }
   ]
 }
